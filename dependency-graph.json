@@ -118,6 +118,51 @@
    "kind": "thm",
    "title": "thm-exch",
    "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-counterfactual-account",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-counterfactual-account",
+   "kind": "def",
+   "title": "Counterfactual account of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-manipulability",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-manipulability",
+   "kind": "def",
+   "title": "Manipulability account of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-mechanistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-mechanistic-view",
+   "kind": "def",
+   "title": "Mechanistic view of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-probabilistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-probabilistic-view",
+   "kind": "def",
+   "title": "Probabilistic view of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-regularity-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-regularity-view",
+   "kind": "def",
+   "title": "Regularity view of causation",
+   "external": false
   }
  ],
  "edges": [],
