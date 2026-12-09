@@ -1,0 +1,24 @@
+# Fails when a def/thm/lem/cor/prp div a PR adds or edits has an id or a name
+# that another div here, or an earlier lab site, already defines
+# (Morrison-Lab/gha#2371). Link the existing definition instead, or add
+# <!-- local-definition-ok: how this one differs --> in the div.
+# `sites` lists the earlier sites in the course sequence (cie uses the
+# probability of pds); only sites that publish an anchor-index.json can be named.
+name: Check duplicate definitions
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-duplicate-definitions.yml@v3
+    with:
+      sites: 'mcs mds pds'
+      # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+      paths-ignore: '_extensions/**'
