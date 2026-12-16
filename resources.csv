@@ -20,6 +20,7 @@ UC Davis Datalab learning group,Other links,reading group,,,https://datalab-icma
 UC Davis Datalab learning group,Other links,course,Lab exercises by Ben Noble,,https://github.com/bennoble/causal-inference-2022,,author's site,https://benjaminnoble.org/,
 Books,,book,,,,,,,pearlprimer
 Books,,book,,,,,,,hernan2020causal
+Books,,book,,,,,,,westreich2019epidemiology
 Books,Free online books,book,Causal Inference: The Mixtape,Scott Cunningham,https://mixtape.scunning.com/,"a free online textbook, with its data files and code in a public repository",data and code,https://github.com/scunning1975/mixtape,
 Books,Free online books,book,Causal Inference in R,"Malcolm Barrett, Lucy D'Agostino McGowan and Travis Gerke",https://www.r-causal.org/,"a free online book in the tidyverse style, loosely structured around Hernán and Robins's What If",source,https://github.com/r-causal/causal-inference-in-R,
 Books,Free online books,book,Statistical Tools for Causal Inference,Sylvain Chabé-Ferret,https://chabefer.github.io/STCI/,an open source collaborative book that starts from the Rubin causal model,,,
