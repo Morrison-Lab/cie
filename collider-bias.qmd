@@ -29,6 +29,8 @@ Controlling for a collider can induce a distorted association between the exposu
 
 Because collider bias can be induced by sampling (restricting the study to certain values of the collider), selection bias can sometimes be considered to be a form of collider bias [@catalogofbias_collider].
 
+*Video:* Waernbaum discusses selection bias and multiple inclusion criteria in observational studies [@waernbaum2023selection].
+
 ## Classic example: Sackett's hospitalized patients
 
 A classic example of collider bias was provided by @sackett1979bias and discussed by @catalogofbias_collider. He analyzed data from 257 hospitalized individuals and detected an association between locomotor disease and respiratory disease (odds ratio 4.06). However, when he repeated the analysis in a sample of 2,783 individuals from the general population, he found no association (odds ratio 1.06). The original analysis of hospitalized individuals was biased because both diseases caused individuals to be hospitalized. By looking only within the stratum of hospitalized individuals, Sackett had observed a distorted association. In this example, locomotor disease and respiratory disease are independent causes of hospitalization—the collider. Controlling for the collider by study design (selection bias) induced a distorted association between the two diseases.

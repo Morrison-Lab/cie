@@ -13,3 +13,5 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 {{< include _sec-bias-analyses.qmd >}}
+
+*Video:* Freidling presents sensitivity analysis with the $R^2$-calculus [@freidling2023r2calculus].
