@@ -23,6 +23,13 @@ Difference-in-differences makes a weaker exchangeability assumption:
 
 $$\Expf{\potout{0,t} - \potout{0,t'} \given X = 1} = \Expf{\potout{0,t} - \potout{0,t'} \given X = 0}$$
 
+Video talks on difference in differences from the Online Causal Inference Seminar:
+
+- Athey presents synthetic difference in differences [@athey2021sdid].
+- Gelman's talk is titled "Better than difference-in-differences" [@gelman2023betterdid].
+- Miratrix's talk is titled "A devil's bargain? Repairing a Diff-in-Diff parallel trends assumption with matching" [@miratrix2022devilsbargain].
+- Xu presents factorial difference in differences [@xu2024factorialdid].
+
 ## Change in Changes
 
 The **Change in Changes (CiC)** model [@atheyimbens2006] is a DiD-type method that estimates the **Quantile Treatment Effect on the Treated (QTET)** — that is, treatment effects across the full distribution of outcomes, not just the mean [@bcallaway_cic].
