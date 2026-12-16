@@ -24,8 +24,10 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/preview.yml@v3
     with:
       render-profile: website
-      # Web pages, slide decks and PDF handouts, as each chapter's front matter lists.
+      # Web pages, slide decks, PDF and Word handouts, as each chapter's front matter lists.
       formats: default
+      # The gha preview skips Word files unless asked, so the Word handouts would go unbuilt.
+      skip-docx: false
       # The math macros come from the latex-macros submodule.
       submodules: 'recursive'
       use-renv: false
