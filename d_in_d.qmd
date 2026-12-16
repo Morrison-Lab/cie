@@ -8,6 +8,8 @@ format:
     output-file: d_in_d-slides.html
   pdf:
     output-file: d_in_d-handout.pdf
+  docx:
+    output-file: d_in_d-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}

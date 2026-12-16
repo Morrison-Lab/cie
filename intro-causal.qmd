@@ -8,6 +8,8 @@ format:
     output-file: intro-causal-slides.html
   pdf:
     output-file: intro-causal-handout.pdf
+  docx:
+    output-file: intro-causal-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}
