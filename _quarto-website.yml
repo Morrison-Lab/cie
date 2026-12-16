@@ -70,8 +70,8 @@ author:
     url: https://demorrison.ucdavis.edu/
     affiliation: Department of Public Health Sciences, School of Medicine, University of California, Davis
 
-# Every page renders as a web page. A chapter also renders as a slide deck and
-# a PDF handout: its front matter lists those formats and names each output
+# Every page renders as a web page. A chapter also renders as a slide deck, a
+# PDF handout and a Word handout: its front matter lists those formats and names each output
 # file. The options below are shared by every page that renders the format.
 format:
   html:
@@ -111,7 +111,7 @@ format:
 # `#thm-`, `#exm-`, `#exr-`, `#sol-` ... div in a callout, and
 # `custom-callout` gives each type its color.
 # These two blocks follow lds's `_quarto-website.yml`.
-# The PDF handouts keep Quarto's own theorem headings.
+# The PDF and Word handouts keep Quarto's own theorem headings.
 callouty-theorem:
   thm:
     callout:
