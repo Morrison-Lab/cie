@@ -1,14 +1,35 @@
 :::{#exm-path}
 
-#### Causal and noncausal paths between statin use and heart attack
-<!-- no-figure: refers to the figure in the previous example -->
+#### Paths between statin use and heart attack
 
 In @fig-dag-common-cause,
-there are two paths between statin use $\Predvar$ and heart attack $\Outvar$.
-The path $\Predvar \to \Outvar$ is a causal path.
-The path $\Predvar \leftarrow \vZ \to \Outvar$ is a noncausal path,
-because its first arrow points toward $\Predvar$:
-age is a common cause of both variables,
-so it makes them associated even if the statin has no effect.
+there are two paths between statin use $\Predvar$
+and heart attack $\Outvar$.
+One is $\Predvar \to \Outvar$.
+The other is $\Predvar \leftarrow \text{age} \to \Outvar$,
+which passes through age.
+@fig-paths-common-cause draws each path in its own panel.
+
+```{r}
+#| label: fig-paths-common-cause
+#| fig-cap: >-
+#|   The two paths between statin use and heart attack,
+#|   one per panel, with the path's arrows highlighted.
+#| fig-alt: >-
+#|   Two panels of the Age, Statin and MI diagram.
+#|   The left panel highlights the arrow from Statin to MI.
+#|   The right panel highlights the arrows from Age to Statin
+#|   and from Age to MI.
+ggdag_paths(
+  dag_common_cause,
+  from = "Statin",
+  to = "MI",
+  adjust_for = NULL,
+  shadow = TRUE,
+  text_size = 3
+) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "none")
+```
 
 :::

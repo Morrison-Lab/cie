@@ -1,0 +1,10 @@
+:::{#def-causal-path}
+
+#### causal path
+
+A **causal path** from $\Predvar$ to $\Outvar$
+is a path (@def-path) in which every arrow points away from $\Predvar$
+and toward $\Outvar$.
+Any other path between them is a **noncausal path**.
+
+:::

@@ -45,3 +45,11 @@ can differ from a causal effect.
 ---
 
 {{< include definitions/_exm-path.qmd >}}
+
+---
+
+{{< include definitions/_def-causal-path.qmd >}}
+
+---
+
+{{< include definitions/_exm-causal-path.qmd >}}

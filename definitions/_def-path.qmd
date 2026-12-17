@@ -1,14 +1,10 @@
 :::{#def-path}
 
-#### path, causal path
+#### path
 
 A **path** between two variables in a causal DAG (@def-dag)
 is a sequence of distinct variables
 in which each neighboring pair is joined by an arrow,
 pointing in either direction.
-A **causal path** from $\Predvar$ to $\Outvar$
-is a path in which every arrow points away from $\Predvar$
-and toward $\Outvar$.
-Any other path between them is a **noncausal path**.
 
 :::
