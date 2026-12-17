@@ -16,7 +16,9 @@ format:
 ```{r}
 #| label: setup-ipw
 #| include: false
-sys.source("tools/simulate_screening.R", envir = knitr::knit_global())
+for (f in list.files("tools/screening", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
 params <- default_screening_params()
 cohort <- simulate_screening_cohort(20000, params, seed = 1)
 ```
@@ -26,8 +28,7 @@ says what to compare.
 In observational data,
 the people who follow each strategy differ in other ways,
 and those differences can confound the comparison.
-This chapter shows how
-[inverse probability (IP) weighting](#def-ip-weighting), defined below,
+[Inverse probability (IP) weighting](#def-ip-weighting)
 removes the confounding due to measured covariates $\vZ$
 by reweighting the sample so that $\vZ$ no longer predicts the strategy $X$
 [@robins2000; @hernan2020causal, chapter 12].
@@ -38,7 +39,7 @@ covers this material in more depth,
 including proofs of the properties stated here.
 :::
 
-## The confounded comparison
+# The confounded comparison
 
 ::: {#exm-screening-crude}
 ### A crude comparison of screening strategies
@@ -89,7 +90,7 @@ round(100 * true_rd, 2)
 
 The crude comparison gets even the sign wrong.
 
-## Propensity scores and IP weights
+# Propensity scores and IP weights
 
 ::: {#def-propensity-score}
 ### Propensity score
@@ -102,8 +103,8 @@ $\Prf{X = 1 \given \vZ = \vz}$.
 ::: {#exm-screening-propensity}
 ### Propensity scores for annual screening
 
-The propensity model is a logistic regression
-of annual screening on family history and age:
+A logistic regression of annual screening on family history and age
+estimates each woman's [propensity score](#def-propensity-score):
 
 ```{r}
 #| label: fig-propensity
@@ -120,7 +121,8 @@ graphics::boxplot(
 )
 ```
 
-Women who followed annual screening have higher propensity scores
+Women who followed annual screening have higher
+[propensity scores](#def-propensity-score)
 (median `r round(stats::median(ps[cohort$annual == 1]), 2)`,
 against `r round(stats::median(ps[cohort$annual == 0]), 2)`
 for biennial screeners),
@@ -132,10 +134,10 @@ because they are more often older or have a family history.
 
 The **IP weight** of a person is the inverse of the probability
 of the strategy she actually followed, given her covariates:
-$$W \eqdef \frac{1}{\Prf{X = x \given \vZ = \vz}}$$
+$$W \eqdef \frac{1}{\Prf{X = x \given \vZ = \vz}}$$ {#eq-ip-weight}
 evaluated at her own $x$ and $\vz$.
-For a binary strategy it is the inverse of the propensity score
-(@def-propensity-score) for people with $X = 1$,
+For a binary strategy it is the inverse of the
+[propensity score](#def-propensity-score) for people with $X = 1$,
 and the inverse of one minus it for people with $X = 0$.
 :::
 
@@ -168,8 +170,8 @@ and for the people like her who followed the other strategy.
 ### Pseudo-population
 
 The **pseudo-population** is the population
-in which each person counts as many times as her IP weight
-(@def-ip-weights).
+in which each person counts as many times as her
+[IP weight](#def-ip-weights).
 In it, $\vZ$ and $X$ are independent,
 so it looks as if the strategy had been assigned at random.
 :::
@@ -194,15 +196,17 @@ round(100 * fh_by_strategy, 1)
 ```
 
 In the cohort, family history is more common among annual screeners.
-In the pseudo-population, it is equally common under both strategies.
+In the [pseudo-population](#def-pseudo-population),
+it is equally common under both strategies.
 :::
 
 ::: {#def-ip-weighting}
 ### Inverse probability weighting
 
-**Inverse probability (IP) weighting** estimates the effect of a strategy
+**Inverse probability (IP) weighting** estimates the
+[effect](intro-causal.qmd#def-effect) of a strategy
 by comparing the outcomes of the strategies
-in the pseudo-population (@def-pseudo-population)
+in the [pseudo-population](#def-pseudo-population)
 rather than in the original sample.
 :::
 
@@ -213,8 +217,8 @@ rather than in the original sample.
 
 IP weighting compares breast-cancer death
 between annual and biennial screeners,
-with each woman counted as many times as her IP weight
-(@exm-screening-ip-weights).
+with each woman counted as many times as her
+[IP weight](#def-ip-weights) (@exm-screening-ip-weights).
 In that comparison,
 family history is equally common under both strategies
 (@exm-screening-pseudo-population),
@@ -237,28 +241,33 @@ for every $x$ and every $\vz$ with $\Prf{\vZ = \vz} > 0$.
 
 In the simulated cohort,
 every woman has a chance of following either strategy:
-the estimated propensity scores range from
-`r round(min(ps), 2)` to `r round(max(ps), 2)`,
-never reaching 0 or 1 (@fig-propensity).
+the smallest estimated [propensity score](#def-propensity-score)
+is `r round(min(ps), 2)`
+and the largest is `r round(max(ps), 2)` (@fig-propensity),
+so none is 0 and none is 1.
 :::
 
-::: {#thm-ipw-identification}
-### Identification by IP weighting
+::: {#exr-ipw-identification}
+### Deriving the IP weighted mean
 
 Suppose [conditional exchangeability](intro-causal.qmd#def-cond-exch)
 given $\vZ$,
 [consistency](intro-causal.qmd#def-consistency),
-and positivity (@def-positivity).
-Then
-$$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y W}}{\Expf{\indicp{X = x} W}}.$$
+and [positivity](#def-positivity).
+
+Show that the [IP weighted](#def-ip-weights) mean of $Y$
+among people who followed strategy $x$
+equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+$\Expf{\potout{x}}$.
 :::
 
-::: {.proof}
-Under positivity,
+::: {#sol-ipw-identification}
+Under [positivity](#def-positivity),
 $\Expf{\indicp{X = x} W \given \vZ} = \Prf{X = x \given \vZ} / \Prf{X = x \given \vZ} = 1$,
-so the denominator is $1$.
-For the numerator, by iterated expectations, consistency,
-and then conditional exchangeability,
+so $\Expf{\indicp{X = x} W} = 1$.
+For the numerator, by iterated expectations,
+[consistency](intro-causal.qmd#def-consistency),
+and then [conditional exchangeability](intro-causal.qmd#def-cond-exch),
 $$
 \begin{aligned}
 \Expf{\indicp{X = x} Y W}
@@ -266,18 +275,38 @@ $$
 &= \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\potout{x}}.
 \end{aligned}
-$$
+$$ {#eq-ipw-numerator}
+Dividing @eq-ipw-numerator by the denominator, which is $1$,
+gives $\Expf{\potout{x}}$.
 :::
 
-## Estimating the effect
+::: {#thm-ipw-identification}
+### IP weighting recovers the mean potential outcome
+
+Under [conditional exchangeability](intro-causal.qmd#def-cond-exch)
+given $\vZ$,
+[consistency](intro-causal.qmd#def-consistency),
+and [positivity](#def-positivity),
+the [IP weighted](#def-ip-weights) mean of $Y$
+among people who followed strategy $x$
+equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+under strategy $x$:
+$$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y W}}{\Expf{\indicp{X = x} W}}.$$ {#eq-ipw-identification}
+:::
+
+::: {.proof}
+See the solution to @exr-ipw-identification.
+:::
+
+# Estimating the effect
 
 ::: {#def-hajek}
 ### Hájek estimator
 
 The **Hájek estimator** of $\Expf{\potout{x}}$
-replaces the expectations of @thm-ipw-identification by sample means,
+replaces the expectations of @eq-ipw-identification by sample means,
 with $W$ estimated from a model for the propensity score:
-$$\hmu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$
+$$\hmu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$ {#eq-hajek}
 [@hajek1971].
 It is the weighted mean of $Y$ among people who followed strategy $x$.
 Dividing by the sum of the weights, rather than by $n$,
@@ -303,7 +332,7 @@ mu_hat <- vapply(
 ipw_estimate <- mu_hat[["1"]] - mu_hat[["0"]]
 ```
 
-The IP weighted risk difference is
+The [IP weighted](#def-ip-weights) risk difference is
 `r round(100 * ipw_estimate, 2)` percentage points,
 close to the true `r round(100 * true_rd, 2)`.
 :::
@@ -313,7 +342,7 @@ close to the true `r round(100 * true_rd, 2)`.
 
 The **stabilized IP weight** multiplies $W$ by the marginal probability
 of the strategy followed:
-$$\tilde{W} \eqdef \frac{\Prf{X = x}}{\Prf{X = x \given \vZ = \vz}}.$$
+$$\tilde{W} \eqdef \frac{\Prf{X = x}}{\Prf{X = x \given \vZ = \vz}}.$$ {#eq-stabilized-weight}
 :::
 
 ::: {#exm-screening-stabilized}
@@ -337,7 +366,7 @@ fit <- ipw_rd(cohort)
 summary(fit$sw)
 ```
 
-The stabilized weights have mean `r round(mean(fit$sw), 3)`
+The [stabilized weights](#def-stabilized-weights) have mean `r round(mean(fit$sw), 3)`
 and range from `r round(min(fit$sw), 2)` to `r round(max(fit$sw), 2)`
 (@fig-weights).
 The risk difference is `r round(100 * fit$rd, 2)` percentage points,
@@ -356,13 +385,15 @@ graphics::abline(h = 1, lty = 2)
 ```
 :::
 
-Stabilized weights have expected mean 1 when the propensity model is right,
-so a mean far from 1 signals a wrong model or a positivity problem.
+[Stabilized weights](#def-stabilized-weights) have expected mean 1
+when the propensity model is right,
+so a mean far from 1 signals a wrong model
+or a [positivity](#def-positivity) problem.
 For a comparison of two strategies,
 stabilized and unstabilized weights give the same Hájek estimate,
 because the constant factor cancels within each strategy.
 
-## Confidence intervals
+# Confidence intervals
 
 The weights are estimated,
 so the uncertainty in the estimate comes partly from the propensity model.
@@ -403,8 +434,8 @@ Here the two intervals are close.
 When the propensity model is correctly specified and fit by maximum likelihood,
 holding the weights fixed gives a
 [conservative](https://morrison-lab.github.io/sds/inference.html#def-conservative-confidence-interval)
-interval for the average effect,
-because estimating the propensity score from the data
+interval for the average [effect](intro-causal.qmd#def-effect),
+because estimating the [propensity score](#def-propensity-score) from the data
 makes the estimate less variable, not more
 [@lunceford2004; @hernan2020causal, chapter 12].
 The bootstrap does not depend on that argument.
@@ -413,28 +444,30 @@ a real analysis would use at least 1000.
 <!-- no-figure: two intervals, shown in the table above -->
 :::
 
-## When positivity fails
+# Checking positivity
 
 The weights are large when someone followed a strategy
 that people like her rarely follow.
 If some kind of person never follows one of the strategies,
-positivity (@def-positivity) fails and the weights cannot fix it:
+[positivity](#def-positivity) fails and the weights cannot fix it:
 the data say nothing about what would have happened to those people
 under the strategy they never follow.
-Before trusting an IP weighted estimate,
-check the propensity scores in each strategy
+Before trusting an [IP weighted](#def-ip-weights) estimate,
+check the [propensity scores](#def-propensity-score) in each strategy
 and the largest weights,
 and say whom the estimate is about
 if some groups had to be excluded.
 
-## Exercises
+# Exercises
 
 ::: {#exr-ipw-misspecified}
 ### A propensity model that leaves out a confounder
 
-Refit the propensity model in @exm-screening-propensity
-with age alone, leaving out family history,
-and compute the IP weighted risk difference with the new weights.
+The propensity model of @exm-screening-propensity
+uses family history and age.
+
+Compute the [IP weighted](#def-ip-weights) risk difference
+with weights from a propensity model that uses age alone.
 :::
 
 ::: {.solution}
@@ -452,7 +485,7 @@ round(100 * rd_age, 2)
 :::
 
 ::: {#exr-ipw-misspecified-why}
-### Why leaving out a confounder biases the estimate
+### Explaining the bias from leaving out a confounder
 
 Explain why the estimate of @exr-ipw-misspecified
 differs from the estimate of @exm-screening-ipw.
@@ -462,7 +495,7 @@ differs from the estimate of @exm-screening-ipw.
 Family history raises both the chance of annual screening
 and the risk of breast-cancer death.
 Leaving it out of the propensity model
-leaves that confounding in the pseudo-population,
+leaves that confounding in the [pseudo-population](#def-pseudo-population),
 so the estimate moves back toward the crude difference,
 away from the true value.
 :::

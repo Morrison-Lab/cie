@@ -14,7 +14,7 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-An observational study of a treatment
+An observational study of a [treatment](intro-causal.qmd#def-action)
 answers a causal question best
 when it is designed as an attempt to emulate
 a randomized trial that could, in principle, have been run
@@ -34,13 +34,13 @@ if it could be run.
 
 <!-- no-figure: a one-sentence description of a trial, with no data -->
 
-This chapter and the next use one running question:
+Consider a running question about screening frequency:
 
 > Does annual screening mammography,
 > compared with biennial (every-other-year) screening,
 > lower a woman's risk of dying of breast cancer?
 
-Its target trial would randomize women,
+Its [target trial](#def-target-trial) would randomize women,
 at a screening mammogram,
 to annual or to biennial screening,
 and follow them for breast-cancer death.
@@ -49,8 +49,9 @@ That question has been studied this way with real data
 :::
 
 Every number in these chapters comes from a small simulated cohort
-(`tools/simulate_screening.R`),
-so the true effects are known and each estimate can be checked against them.
+(the functions in `tools/screening/`),
+so the true [effects](intro-causal.qmd#def-effect) are known
+and each estimate can be checked against them.
 
 ::: {.notes}
 The chapter on [IP weighting](ip-weighting.qmd)
@@ -61,7 +62,7 @@ see [What If notes](https://morrison-lab.github.io/win/),
 whose chapter 22 covers this material in more depth.
 :::
 
-## The target trial protocol
+# The target trial protocol
 
 ::: {#def-target-trial-protocol}
 ### Target trial protocol
@@ -70,7 +71,7 @@ At a minimum, the **protocol** of a target trial specifies:
 
 - eligibility criteria;
 - start and end of follow-up;
-- treatment strategies;
+- [treatment](intro-causal.qmd#def-action) strategies;
 - assignment procedures;
 - outcomes of interest;
 - causal contrast;
@@ -86,23 +87,23 @@ The protocol of @exm-target-trial-screening:
 
 - **Eligibility:** women aged 40 to 74
   with no history of breast cancer
-  who have just had a screening mammogram.
+  who are having a screening mammogram.
 - **Strategies:** (1) annual screening,
   meaning a next screen within a window around 12 months
-  (a [grace period](#def-grace-period), defined below),
+  (a [grace period](#def-grace-period)),
   and every screen after it on the same schedule;
   (2) biennial screening, the same with 24 months.
 - **Assignment:** at random, at the index mammogram.
-- **Follow-up:** from the index mammogram (time zero)
-  until breast-cancer death, death from another cause,
+- **Follow-up:** from the index mammogram, which is [time zero](#def-time-zero),
+  until breast-cancer death, death from another cause, <!-- check-term-links: allow: a cause of death, not the causal sense of cause -->
   loss to follow-up, or 10 years, whichever comes first.
 - **Outcome:** death from breast cancer.
-- **Causal contrast:** the [per-protocol effect](#def-pp) (defined below),
+- **Causal contrast:** the [per-protocol effect](#def-pp),
   as a 10-year risk difference.
 - **Analysis plan:** the observational analog of the per-protocol effect,
   with adjustment for baseline confounders
   ([IP weighting](ip-weighting.qmd)),
-  and with death from other causes handled as a competing event,
+  and with death from other causes handled as a competing event, <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
   the subject of a later chapter.
 :::
 
@@ -111,7 +112,7 @@ before looking at the outcome data,
 forces each design choice to be stated
 instead of being made implicitly by the analysis code.
 
-## Intention-to-treat and per-protocol effects
+# Intention-to-treat and per-protocol effects
 
 Let $R$ denote the strategy a woman is assigned to,
 and let $X$ denote the strategy she follows,
@@ -122,7 +123,8 @@ and $\potout{R = r}$ her outcome had she been assigned to strategy $r$.
 ::: {#def-itt}
 ### Intention-to-treat effect
 
-The **intention-to-treat effect** is the causal effect of the assignment itself,
+The **intention-to-treat effect** is the causal [effect](intro-causal.qmd#def-effect)
+of the assignment itself,
 whether or not people then follow the strategy they were assigned,
 for example the risk difference
 $\Prf{\potout{R = 1} = 1} - \Prf{\potout{R = 0} = 1}$.
@@ -134,7 +136,7 @@ $\Prf{\potout{R = 1} = 1} - \Prf{\potout{R = 0} = 1}$.
 <!-- no-figure: a verbal contrast, with no data -->
 
 In the trial of @exm-screening-protocol,
-the intention-to-treat effect compares breast-cancer death
+the [intention-to-treat effect](#def-itt) compares breast-cancer death
 between the women randomized to annual screening
 and the women randomized to biennial screening,
 counting a woman randomized to annual screening
@@ -144,7 +146,7 @@ in the annual group even if she never returned for another mammogram.
 ::: {#def-pp}
 ### Per-protocol effect
 
-The **per-protocol effect** is the causal effect
+The **per-protocol effect** is the causal [effect](intro-causal.qmd#def-effect)
 had everyone followed the strategy they were assigned,
 for example the risk difference
 $\Prf{\potout{1} = 1} - \Prf{\potout{0} = 1}$.
@@ -156,7 +158,7 @@ $\Prf{\potout{1} = 1} - \Prf{\potout{0} = 1}$.
 <!-- no-figure: a verbal contrast, with no data -->
 
 In the same trial,
-the per-protocol effect compares breast-cancer death
+the [per-protocol effect](#def-pp) compares breast-cancer death
 had every woman been screened every year
 with breast-cancer death had every woman been screened every other year.
 The woman randomized to annual screening who never returned
@@ -165,15 +167,16 @@ so she contributes to this comparison only until she deviates from it.
 :::
 
 An observational study has no assignment,
-so it cannot estimate the intention-to-treat effect,
-and its natural target is the per-protocol effect:
-the effect of following annual screening
+so it cannot estimate the [intention-to-treat effect](#def-itt),
+and its natural target is the [per-protocol effect](#def-pp):
+the [effect](intro-causal.qmd#def-effect) of following annual screening
 compared with following biennial screening.
 Both groups' adherence then has to be defined,
-and departures from a strategy are handled by censoring,
-as the section on cloning and censoring below describes.
+and departures from a strategy are handled by
+[censoring](#def-cloning-censoring-weighting),
+as the section on [cloning](#def-cloning-censoring-weighting) and censoring describes.
 
-## Time zero
+# Time zero
 
 ::: {#def-time-zero}
 ### Time zero
@@ -190,13 +193,13 @@ In a randomized trial, it is the time an eligible person is assigned to a strate
 <!-- no-figure: a single time point, with no data -->
 
 In @exm-screening-protocol,
-time zero is the index mammogram:
+[time zero](#def-time-zero) is the index mammogram:
 a woman must be eligible then,
 is assigned then,
 and her deaths are counted from then on.
 :::
 
-In the target trial,
+In the [target trial](#def-target-trial),
 eligibility, assignment, and the start of follow-up
 all happen at the same moment.
 An emulation should line the three up the same way.
@@ -213,10 +216,10 @@ the people in one group cannot have the outcome.
 ::: {#def-immortal-time-bias}
 ### Immortal time bias
 
-**Immortal time bias** is the bias caused by counting immortal time
-(@def-immortal-time)
+**Immortal time bias** is the bias that results from counting
+[immortal time](#def-immortal-time)
 as treated person-time,
-or by dropping it from the analysis.
+or from dropping it from the analysis.
 :::
 
 ::: {#exm-immortal-time-screening}
@@ -232,26 +235,28 @@ is counted as a biennial screener,
 while a woman counted as an annual screener
 must have survived until her second mammogram.
 The time from the first mammogram to the second
-is immortal time for annual screeners,
-and counting it as annual person-time causes immortal time bias:
+is [immortal time](#def-immortal-time) for annual screeners,
+and counting it as annual person-time causes <!-- check-term-links: allow: the verb, not the defined noun cause -->
+[immortal time bias](#def-immortal-time-bias):
 the comparison favors annual screening
-even if screening frequency has no effect.
+even if screening frequency has no [effect](intro-causal.qmd#def-effect).
 :::
 
 The fix is not to start the annual group's follow-up at the second mammogram:
 that compares people who have survived longer against people who have not.
-The fix the target trial suggests is to start everyone's follow-up at time zero,
+The fix the target trial suggests is to start everyone's follow-up
+at [time zero](#def-time-zero),
 and to deal with the fact that, during the first months,
 a woman's data are compatible with both strategies.
 
-## Data compatible with more than one strategy
+# Data compatible with more than one strategy
 
 At month 6 after the index mammogram,
 a woman who has not been screened again
 is following both strategies so far:
 neither the annual nor the biennial strategy calls for a screen yet.
 She cannot be assigned to one group on the basis of what she does later,
-because that is the immortal time problem again.
+because that is the [immortal time](#def-immortal-time) problem again.
 
 ::: {#def-cloning-censoring-weighting}
 ### Cloning, censoring, and weighting
@@ -263,7 +268,7 @@ when a person's early data are compatible with more than one of them:
    that her data are compatible with at time zero.
 2. **Censor:** censor each clone
    at the first time her data stop being compatible with that clone's strategy.
-3. **Weight:** correct for the selection the censoring causes
+3. **Weight:** correct for the selection the censoring causes <!-- check-term-links: allow: the verb, not the defined noun cause -->
    with inverse probability of censoring weights,
    which use the time-varying factors that predict deviation
    [@cain2010; @hernan2018].
@@ -275,7 +280,8 @@ when a person's early data are compatible with more than one of them:
 <!-- no-figure: two clones of one woman, described in words -->
 
 A woman who is screened again at month 12
-keeps her annual clone and has her biennial clone censored at month 12,
+keeps her annual clone and has her biennial clone
+[censored](#def-cloning-censoring-weighting) at month 12,
 because a 12-month screen deviates from the biennial schedule.
 A woman who is not screened again by the end of the annual window
 has her annual clone censored then.
@@ -289,7 +295,8 @@ not rows.
 ::: {#def-grace-period}
 ### Grace period
 
-A **grace period** is a window around the time a strategy calls for an action
+A **grace period** is a window around the time a strategy calls for an
+[action](intro-causal.qmd#def-action)
 during which taking the action still counts as following the strategy.
 :::
 
@@ -305,24 +312,26 @@ and a woman not yet screened at month 14 still follows it.
 A woman still unscreened at the end of month 15 has deviated from it.
 :::
 
-During a grace period a person's data are compatible with more than one strategy,
+During a [grace period](#def-grace-period)
+a person's data are compatible with more than one strategy,
 so grace periods are another reason to clone.
 With grace periods, nearly everyone contributes a clone to every strategy
-at time zero, so the clones, not the people, are compared.
+at [time zero](#def-time-zero), so the clones, not the people, are compared.
 
-The simulated cohort in the next chapter is simpler than this.
+The simulated cohort in the next chapter has neither grace periods nor deviations.
 Each woman's strategy is fixed at time zero and she follows it perfectly,
-so no clone is ever censored,
-and that chapter needs no censoring weights.
+so no clone is ever [censored](#def-cloning-censoring-weighting),
+and the IP weighting analysis needs no
+[censoring](#def-cloning-censoring-weighting) weights.
 The simulated risks are also far higher than real breast-cancer death risks,
 so that differences show up in a cohort small enough to simulate quickly.
 The magnitudes are illustrative only.
 
-## What the emulation does not fix
+# Confounding remains after emulation
 
-Target trial emulation makes the design explicit
+[Target trial](#def-target-trial) emulation makes the design explicit
 and removes biases that come from design choices,
-such as immortal time bias.
+such as [immortal time bias](#def-immortal-time-bias).
 It does not remove confounding:
 women who choose annual screening may differ from those who choose biennial
 in family history, age, health, and access to care.
@@ -330,7 +339,7 @@ The [next chapter](ip-weighting.qmd) adjusts for measured confounders,
 and a later chapter on negative controls
 looks for traces of the confounders that were not measured.
 
-## Exercises
+# Exercises
 
 ::: {#exr-tte-protocol}
 ### Writing a protocol
@@ -339,23 +348,27 @@ A health system wants to know whether starting a statin at age 50,
 compared with not starting one,
 lowers ten-year cardiovascular mortality.
 It has electronic health records for its members.
-Write out the target trial protocol (@def-target-trial-protocol)
+
+Write out the [target trial protocol](#def-target-trial-protocol)
 for this question.
 :::
 
 ::: {.solution}
 **Eligibility:** members turning 50 with no statin use
 and no cardiovascular disease in the past two years.
-**Strategies:** start a statin within a grace period after the 50th birthday,
+**Strategies:** start a statin within a [grace period](#def-grace-period)
+after the 50th birthday,
 against no statin during follow-up.
 **Assignment:** at random at the 50th birthday.
-**Follow-up:** from the 50th birthday (time zero) for ten years,
+**Follow-up:** from the 50th birthday,
+which is [time zero](#def-time-zero), for ten years,
 or until death or disenrollment.
 **Outcome:** cardiovascular death.
 **Contrast:** per-protocol risk difference at ten years.
 **Analysis:** clone each member into both strategies at the birthday,
-censor each clone when it deviates,
-and weight for the censoring and for baseline confounders.
+[censor](#def-cloning-censoring-weighting) each clone when it deviates,
+and weight for the [censoring](#def-cloning-censoring-weighting)
+and for baseline confounders.
 :::
 
 ::: {#exr-tte-immortal-time}
@@ -365,7 +378,8 @@ In the statin question of @exr-tte-protocol,
 suppose "statin users" were defined as anyone who filled a prescription
 within two years after their 50th birthday,
 with follow-up starting at the birthday.
-Identify the immortal time (@def-immortal-time) in this comparison.
+
+Identify the [immortal time](#def-immortal-time) in this comparison.
 :::
 
 ::: {.solution}
