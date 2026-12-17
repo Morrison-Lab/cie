@@ -10,8 +10,12 @@ and the statin also affects the risk of a heart attack.
 
 ```{r}
 #| label: fig-dag-common-cause
-#| fig-cap: "A causal DAG in which age (Z) is a common cause of statin use (X) and heart attack (Y)."
-#| fig-alt: "Three nodes labeled Z, X and Y. Arrows point from Z to X, from Z to Y and from X to Y."
+#| fig-cap: >-
+#|   A causal DAG in which age (Z) is a common cause of
+#|   statin use (X) and heart attack (Y).
+#| fig-alt: >-
+#|   Three nodes labeled Z, X and Y.
+#|   Arrows point from Z to X, from Z to Y and from X to Y.
 library(ggdag)
 
 dag_common_cause <- dagify(
