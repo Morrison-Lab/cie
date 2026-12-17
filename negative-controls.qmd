@@ -35,7 +35,8 @@ A **negative control** is an outcome or [exposure](intro-causal.qmd#def-action)
 for which the true [effect](intro-causal.qmd#def-effect) is known to be null,
 analyzed the same way as the main question
 [@wikipedia_negative_control].
-If the analysis finds a non-null effect for it, that is evidence the analysis is biased.
+If the analysis finds a non-null effect for it,
+that is evidence the analysis is biased.
 :::
 
 ::: {#exm-negative-control-screening}

@@ -581,7 +581,7 @@ Explain why this formula is the risk that analysis would estimate.
 Censoring a woman at her death from another cause <!-- check-term-links: allow: cause of death, not the causal sense of cause; censoring in the survival-analysis sense, not cloning -->
 removes her from the risk set without counting an outcome.
 So the estimated probability of remaining free of breast-cancer death is
-$\prod_{\tidx} \paren{1 - \est{\h}\paren{\tidx}}$,
+$\prodto{\tidx}{\horizon} \paren{1 - \est{\h}\paren{\tidx}}$,
 the product of one minus the [cause-specific hazard](#def-cause-specific-hazard),
 and the estimated risk, one minus that product, is the [net risk](#def-net-risk).
 It estimates the net risk without bias
@@ -601,7 +601,7 @@ The [cumulative incidence](#def-cumulative-incidence) of @prp-cumulative-inciden
 weights each month's hazard by $\Sf{\tidx - 1}$,
 the chance of being alive from all causes. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 That chance is smaller than the chance of being free of breast-cancer death alone,
-$\prod_{\tidxalt < \tidx} \paren{1 - \cshazf{\tidxalt}}$,
+$\prodto{\tidxalt}{\tidx - 1} \paren{1 - \cshazf{\tidxalt}}$,
 which is the weight the [net risk](#def-net-risk) uses.
 So the net risk is larger.
 It also counts the breast-cancer deaths that would have happened
