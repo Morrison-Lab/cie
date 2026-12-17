@@ -58,3 +58,33 @@ and leave the finer points to philosophers.
 ---
 
 {{< include definitions/_exm-ace-identification.qmd >}}
+
+## Effect measures
+
+For a binary outcome, the risk is the probability of the outcome,
+so the average causal effect is a difference between two risks.
+Ratios of risks, and ratios of odds, are also common effect measures.
+
+---
+
+{{< include definitions/_def-causal-rd.qmd >}}
+
+---
+
+{{< include definitions/_exm-causal-rd.qmd >}}
+
+---
+
+{{< include definitions/_def-causal-rr.qmd >}}
+
+---
+
+{{< include definitions/_exm-causal-rr.qmd >}}
+
+---
+
+{{< include definitions/_def-causal-or.qmd >}}
+
+---
+
+{{< include definitions/_exm-causal-or.qmd >}}
