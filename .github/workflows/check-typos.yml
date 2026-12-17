@@ -2,7 +2,8 @@
 #
 # This stands in for rme's `check-spelling.yaml`. That workflow calls gha's
 # `spellcheck.yml`, which runs `spelling::spell_check_package()` and so needs
-# an R package with a DESCRIPTION file. This repository is not one. gha's
+# an R package. This repository's DESCRIPTION is a dependency manifest,
+# not a package. gha's
 # `check-typos.yml` (crate-ci/typos) covers the same need for Quarto sites: it
 # checks a list of known misspellings rather than a dictionary, so it needs no
 # curated wordlist, and it is diff-scoped, so it flags only what a PR adds.
