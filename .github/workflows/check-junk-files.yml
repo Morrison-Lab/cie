@@ -1,0 +1,42 @@
+# Thin caller of Morrison-Lab/gha's reusable junk-file check. Ported from
+# d-morrison/rme.
+#
+# Fails when operating-system or editor detritus (`.DS_Store`, `.quarto/`,
+# `Thumbs.db`, ...) is tracked. It reads the index rather than the diff, so a
+# file committed long ago is still reported. The tree is clean as of this
+# file's introduction.
+name: Check junk files
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        # The PR CI watchdog (pr-ci-watchdog.yml) dispatches this on the PR's
+        # branch when GitHub delivered no pull_request event for its head
+        # (lds#3774). The check reads the checked-out tree, not a diff, so the
+        # branch head is checked as the pull_request run checks it; the number
+        # only keys the concurrency group.
+        description: "Number of the pull request whose branch this run checks"
+        required: false
+        type: string
+
+concurrency:
+  # A newer push to the same PR cancels this run without a runner (lds ci-pipeline diagnosis, 2026-11-07).
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check-junk-files:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-junk-files.yml@v3
+    with:
+      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+      # The upstream default plus rme's `*-tmp.yml`, which matches the
+      # temporary profile files a Quarto render can leave behind.
+      patterns: ".DS_Store, ._*, .Rproj.user, .Rhistory, .RData, .httr-oauth, .quarto, Thumbs.db, desktop.ini, *-tmp.yml"

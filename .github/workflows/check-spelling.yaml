@@ -9,15 +9,20 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     name: Spellcheck
     container:
-      image: rocker/tidyverse:latest
+      image: rocker/tidyverse:4.5
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run Spelling Check test
         uses: insightsengineering/r-spellcheck-action@v3.0.2
