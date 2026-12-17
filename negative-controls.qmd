@@ -23,11 +23,34 @@ sys.source("tools/simulate_screening.R", envir = knitr::knit_global())
 [IP weighting](ip-weighting.qmd) removes confounding by the covariates it uses.
 It cannot remove confounding by a covariate nobody measured,
 and the data alone cannot show that no such covariate exists.
+Negative controls give an indirect check
+[@lipsitch2010].
+
+## Negative controls
+
+::: {#def-negative-control}
+### Negative control
+
 A **negative control** is an outcome or exposure
 for which the true effect is known to be null,
-analyzed the same way as the main question:
-a non-null estimate is evidence that the analysis is biased
-[@lipsitch2010].
+analyzed the same way as the main question.
+A non-null estimate for it is evidence that the analysis is biased.
+:::
+
+::: {#exm-negative-control-screening}
+### Two negative controls for the screening comparison
+
+The [screening target trial](target-trial-emulation.qmd#exm-screening-protocol)
+compares annual with biennial screening.
+Its analysis can be repeated with
+an outcome that screening for breast cancer cannot change,
+such as death from heart disease,
+or with an exposure that cannot change breast-cancer death,
+such as a recent colorectal cancer screening test.
+If either repeated analysis estimates a clearly non-null effect,
+the main comparison is suspect too.
+<!-- no-figure: a list of two choices, with no quantities to plot -->
+:::
 
 ## Negative control outcomes
 
@@ -42,16 +65,20 @@ is an outcome $N$ that
    the same confounders, the same selection, the same measurement.
 :::
 
-If $X$ has no effect on $N$,
-then an analysis free of bias estimates a null effect of $X$ on $N$.
-So when the same analysis, with the same adjustment,
-estimates a non-null effect of $X$ on $N$,
-something other than $X$ is producing an association:
-most often a confounder that the adjustment missed.
+::: {#exm-nco-dag}
+### A negative control outcome for screening
+
+Women who screen often may differ from those who do not
+in general health and access to care.
+Those traits also affect death from heart disease,
+which screening for breast cancer does not prevent.
+So death from heart disease can serve as the negative control outcome $N$
+for the effect of the strategy $X$ on breast-cancer death $Y$,
+as @fig-nco-dag shows.
 
 ```{dot}
 //| label: fig-nco-dag
-//| fig-cap: "A negative control outcome N. The unmeasured U affects the strategy X, the outcome Y, and N. X affects Y but not N, so an association between X and N that remains after adjustment for the measured Z points to U. When N is a competing event of Y, X can still change the total risk of N through Y; the arrow from X is missing only for N's hazard (see the next section)."
+//| fig-cap: "A negative control outcome N. The unmeasured U affects the strategy X, the outcome Y, and N. X affects Y but not N, so an association between X and N that remains after adjustment for the measured Z points to U. When N is a competing event of Y, X can still change the total risk of N through Y; the arrow from X is missing only for N's hazard."
 digraph G {
   rankdir = LR;
   node [shape = plaintext];
@@ -61,47 +88,84 @@ digraph G {
   U [fontcolor = gray40];
 }
 ```
+:::
 
-A null estimate for a negative control does not prove that the main analysis is unbiased:
+If $X$ has no effect on $N$,
+then an analysis free of bias estimates a null effect of $X$ on $N$.
+So when the same analysis, with the same adjustment,
+estimates a non-null effect of $X$ on $N$,
+something other than $X$ is producing an association:
+most often a confounder that the adjustment missed.
+
+A null estimate for a negative control
+does not prove that the main analysis is unbiased:
 a confounder could affect $Y$ but not $N$.
 The more closely $N$ shares the confounding of $Y$,
 the more a null result reassures.
 
-A **negative control exposure** is the mirror image:
-an exposure that cannot affect $Y$
-but shares the confounders of $X$,
-such as a strategy chosen for the same reasons
-at a time when it could not yet have mattered.
+## Negative control exposures
+
+::: {#def-negative-control-exposure}
+### Negative control exposure
+
+A **negative control exposure** for a study of the effect of $X$ on $Y$
+is an exposure $E$ that
+
+1. cannot affect $Y$, and
+2. shares, as far as possible, the confounders of $X$.
+:::
+
+::: {#exm-nce-screening}
+### A negative control exposure for screening
+
+A colorectal cancer screening test in the two years before time zero
+cannot change a woman's risk of dying of breast cancer.
+But women who keep up with colorectal screening
+are likely to keep up with mammograms,
+for the same reasons of health and access to care.
+An analysis that adjusts for the same covariates
+and finds that recent colorectal screening predicts lower breast-cancer death
+points to confounding by those reasons.
+The test must come before time zero:
+an exposure measured during follow-up
+is less likely for women who die early,
+and would be associated with death by construction.
+<!-- no-figure: a choice of exposure, with no quantities to plot -->
+:::
 
 ## Death from other causes as a negative control
 
 In the screening example,
 screening for breast cancer should not change the hazard of death from other causes,
-and women who screen often may differ from those who do not
-in general health and access to care,
-which also affect death from other causes.
+and the confounding that worries us,
+by general health and access to care,
+also affects death from other causes.
 So death from other causes is a natural negative control outcome.
 
-But death from other causes is also the [competing event](competing-events.qmd#def-competing-event)
+But death from other causes is also the
+[competing event](competing-events.qmd#def-competing-event)
 of the main analysis.
 If annual screening prevents some breast-cancer deaths,
-the women it saves can later die of something else,
-so annual screening *raises* the total risk of death from other causes,
+the women it saves can later die of something else.
+So annual screening *raises* the total risk of death from other causes,
 even though it does not change that cause's hazard
-(see the [competing events chapter](competing-events.qmd#exm-screening-competing)).
+(see the [competing events chapter](competing-events.qmd#exm-total-effect-screening)).
 The total effect on the negative control is not null,
 and a non-null estimate of it would not point to bias.
 
-The estimand whose true value is null is the controlled direct effect,
-the [net risk](competing-events.qmd#def-controlled-direct-effect-competing)
-of death from other causes with breast-cancer death prevented.
-An analysis estimates it by treating breast-cancer death as censoring
-in the negative-control analysis.
-That censoring is informative whenever the two kinds of death share causes,
-such as age,
-so the analysis must adjust for those causes too,
-as the [competing events chapter](competing-events.qmd#def-controlled-direct-effect-competing) explains;
-otherwise the net estimate can be non-null without any confounding of the strategy.
+The estimand whose true value is null is the
+[controlled direct effect](competing-events.qmd#def-controlled-direct-effect-competing),
+the contrast in the net risk of death from other causes
+with breast-cancer death prevented.
+An analysis estimates it
+by treating breast-cancer death as censoring in the negative-control analysis.
+That censoring is informative
+whenever the two kinds of death share causes, such as age.
+So the analysis must adjust for those causes too,
+as the [competing events chapter](competing-events.qmd#sec-net-risk-identification)
+explains.
+Otherwise the net estimate can be non-null
+without any confounding of the strategy.
 
 ::: {#exm-nco-screening}
 ### Death from other causes, with and without hidden confounding
@@ -110,13 +174,13 @@ Two simulated cohorts differ in one way.
 In the first, the unmeasured trait $U$,
 which lowers the hazards of both kinds of death,
 has no effect on the choice of strategy.
-In the second, women with the trait are more likely to choose annual screening,
-so $U$ confounds the comparison,
-and the analysis, which adjusts only for family history and age, cannot remove it.
-
+In the second,
+women with the trait are more likely to choose annual screening,
+so $U$ confounds the comparison.
+The analysis adjusts only for family history and age,
+so it cannot remove that confounding.
 It uses the standardized hazard models of the
-[competing events chapter](competing-events.qmd#exm-screening-cif),
-which adjust for family history and age.
+[competing events chapter](competing-events.qmd#exm-screening-cif).
 
 ```{r}
 #| label: nco-fit
@@ -177,37 +241,43 @@ both estimates are far below their true values.
 Only the net estimate gives a clean test,
 because its true value is known to be zero
 without knowing how much screening lowers breast-cancer death.
+On real data,
+the same check needs a confidence interval,
+and the question is whether the interval for the net effect excludes zero.
 :::
 
-The same check, done on real data,
-needs a confidence interval:
-the question is whether the interval for the net negative-control effect
-excludes zero.
+## Exercises
 
-## Exercise
-
-::: {#exr-nco-choice}
-### Choosing a negative control
+::: {#exr-nco-outcome}
+### Choosing a negative control outcome
 
 A cohort study finds that people who get an annual influenza vaccine
 have lower all-cause mortality in winter than people who do not.
-Propose a negative control outcome and a negative control exposure,
-and say what bias each one would detect.
+Propose a negative control outcome,
+and say what bias a non-null estimate for it would point to.
 :::
 
 ::: {.solution}
-A negative control outcome:
-mortality in the weeks before influenza season starts,
+Mortality in the weeks before influenza season starts,
 when the vaccine cannot yet prevent influenza deaths
 [@lipsitch2010].
 A lower mortality among the vaccinated then would point to
 "healthy vaccinee" confounding:
 people who get vaccinated are healthier in ways the adjustment missed.
+:::
 
-A negative control exposure:
-another preventive service recorded before the winter,
-such as a recent cancer screening test,
-that shares the reasons people get vaccinated
+::: {#exr-nco-exposure}
+### Choosing a negative control exposure
+
+For the influenza vaccine study of @exr-nco-outcome,
+propose a negative control exposure,
+and say what bias a non-null estimate for it would point to.
+:::
+
+::: {.solution}
+Another preventive service recorded before the winter,
+such as a recent cancer screening test.
+It shares the reasons people get vaccinated,
 but cannot plausibly prevent deaths this winter.
 An association between it and winter mortality,
 after the same adjustment,
