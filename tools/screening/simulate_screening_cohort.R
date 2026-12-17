@@ -7,6 +7,9 @@
 # also the monthly hazards of the outcome and of a competing death, so the
 # crude comparison is confounded and the true effects are known exactly.
 
+# default_screening_params() and screening_hazards() are defined in the
+# sibling files of tools/screening/, which the chapters source together.
+# nolint start: object_usage_linter.
 simulate_screening_cohort <- function(n, params = default_screening_params(),
                                       horizon = 120, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
@@ -35,3 +38,4 @@ simulate_screening_cohort <- function(n, params = default_screening_params(),
   }
   return(dat)
 }
+# nolint end
