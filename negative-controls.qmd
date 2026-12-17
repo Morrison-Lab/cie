@@ -17,22 +17,22 @@ format:
 ```{r}
 #| label: setup-nc
 #| include: false
-sys.source("tools/simulate_screening.R", envir = knitr::knit_global())
+for (f in list.files("tools/screening", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
 ```
 
 [IP weighting](ip-weighting.qmd) removes confounding by the covariates it uses.
 It cannot remove confounding by a covariate nobody measured,
 and the data alone cannot show that no such covariate exists.
-Negative controls give an indirect check
+[Negative controls](#def-negative-control) give an indirect check
 [@lipsitch2010].
-
-## Negative controls
 
 ::: {#def-negative-control}
 ### Negative control
 
-A **negative control** is an outcome or exposure
-for which the true effect is known to be null,
+A **negative control** is an outcome or [exposure](intro-causal.qmd#def-action)
+for which the true [effect](intro-causal.qmd#def-effect) is known to be null,
 analyzed the same way as the main question.
 A non-null estimate for it is evidence that the analysis is biased.
 :::
@@ -45,19 +45,19 @@ compares annual with biennial screening.
 Its analysis can be repeated with
 an outcome that screening for breast cancer cannot change,
 such as death from heart disease,
-or with an exposure that cannot change breast-cancer death,
+or with an [exposure](intro-causal.qmd#def-action) that cannot change breast-cancer death,
 such as a recent colorectal cancer screening test.
-If either repeated analysis estimates a clearly non-null effect,
+If either repeated analysis estimates a clearly non-null [effect](intro-causal.qmd#def-effect),
 the main comparison is suspect too.
 <!-- no-figure: a list of two choices, with no quantities to plot -->
 :::
 
-## Negative control outcomes
+# Negative control outcomes
 
 ::: {#def-negative-control-outcome}
 ### Negative control outcome
 
-A **negative control outcome** for a study of the effect of $X$ on $Y$
+A **negative control outcome** for a study of the [effect](intro-causal.qmd#def-effect) of $X$ on $Y$
 is an outcome $N$ that
 
 1. is not caused by $X$, and
@@ -72,8 +72,8 @@ Women who screen often may differ from those who do not
 in general health and access to care.
 Those traits also affect death from heart disease,
 which screening for breast cancer does not prevent.
-So death from heart disease can serve as the negative control outcome $N$
-for the effect of the strategy $X$ on breast-cancer death $Y$,
+So death from heart disease can serve as the [negative control outcome](#def-negative-control-outcome) $N$
+for the [effect](intro-causal.qmd#def-effect) of the strategy $X$ on breast-cancer death $Y$,
 as @fig-nco-dag shows.
 
 ```{dot}
@@ -90,26 +90,26 @@ digraph G {
 ```
 :::
 
-If $X$ has no effect on $N$,
+If $X$ has no [effect](intro-causal.qmd#def-effect) on $N$,
 then an analysis free of bias estimates a null effect of $X$ on $N$.
 So when the same analysis, with the same adjustment,
 estimates a non-null effect of $X$ on $N$,
 something other than $X$ is producing an association:
 most often a confounder that the adjustment missed.
 
-A null estimate for a negative control
+A null estimate for a [negative control](#def-negative-control)
 does not prove that the main analysis is unbiased:
 a confounder could affect $Y$ but not $N$.
 The more closely $N$ shares the confounding of $Y$,
 the more a null result reassures.
 
-## Negative control exposures
+# Negative control exposures
 
 ::: {#def-negative-control-exposure}
 ### Negative control exposure
 
-A **negative control exposure** for a study of the effect of $X$ on $Y$
-is an exposure $E$ that
+A **negative control exposure** for a study of the [effect](intro-causal.qmd#def-effect) of $X$ on $Y$
+is an [exposure](intro-causal.qmd#def-action) $E$ that
 
 1. cannot affect $Y$, and
 2. shares, as far as possible, the confounders of $X$.
@@ -118,7 +118,7 @@ is an exposure $E$ that
 ::: {#exm-nce-screening}
 ### A negative control exposure for screening
 
-A colorectal cancer screening test in the two years before time zero
+A colorectal cancer screening test in the two years before [time zero](target-trial-emulation.qmd#def-time-zero)
 cannot change a woman's risk of dying of breast cancer.
 But women who keep up with colorectal screening
 are likely to keep up with mammograms,
@@ -127,41 +127,41 @@ An analysis that adjusts for the same covariates
 and finds that recent colorectal screening predicts lower breast-cancer death
 points to confounding by those reasons.
 The test must come before time zero:
-an exposure measured during follow-up
+an [exposure](intro-causal.qmd#def-action) measured during follow-up
 is less likely for women who die early,
 and would be associated with death by construction.
 <!-- no-figure: a choice of exposure, with no quantities to plot -->
 :::
 
-## Death from other causes as a negative control
+# Death from other causes as a negative control
 
 In the screening example,
-screening for breast cancer should not change the hazard of death from other causes,
+screening for breast cancer should not change the hazard of death from other causes, <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 and the confounding that worries us,
 by general health and access to care,
-also affects death from other causes.
-So death from other causes is a natural negative control outcome.
+also affects death from other causes. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+So death from other causes is a natural [negative control outcome](#def-negative-control-outcome). <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 
-But death from other causes is also the
+But death from other causes is also the <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 [competing event](competing-events.qmd#def-competing-event)
 of the main analysis.
 If annual screening prevents some breast-cancer deaths,
 the women it saves can later die of something else.
-So annual screening *raises* the total risk of death from other causes,
-even though it does not change that cause's hazard
+So annual screening *raises* the total risk of death from other causes, <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+even though it does not change that cause's hazard <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 (see the [competing events chapter](competing-events.qmd#exm-total-effect-screening)).
-The total effect on the negative control is not null,
+The [total effect](competing-events.qmd#def-total-effect-competing) on the [negative control](#def-negative-control) is not null,
 and a non-null estimate of it would not point to bias.
 
 The estimand whose true value is null is the
 [controlled direct effect](competing-events.qmd#def-controlled-direct-effect-competing),
-the contrast in the net risk of death from other causes
+the contrast in the [net risk](competing-events.qmd#def-net-risk) of death from other causes <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 with breast-cancer death prevented.
 An analysis estimates it
-by treating breast-cancer death as censoring in the negative-control analysis.
-That censoring is informative
-whenever the two kinds of death share causes, such as age.
-So the analysis must adjust for those causes too,
+by treating breast-cancer death as censoring in the negative-control analysis. <!-- check-term-links: allow: censoring in the survival-analysis sense, not cloning -->
+That censoring is informative <!-- check-term-links: allow: censoring in the survival-analysis sense, not cloning -->
+whenever the two kinds of death share [causes](intro-causal.qmd#def-cause), such as age.
+So the analysis must adjust for those shared causes too,
 as the [competing events chapter](competing-events.qmd#sec-net-risk-identification)
 explains.
 Otherwise the net estimate can be non-null
@@ -173,7 +173,7 @@ without any confounding of the strategy.
 Two simulated cohorts differ in one way.
 In the first, the unmeasured trait $U$,
 which lowers the hazards of both kinds of death,
-has no effect on the choice of strategy.
+has no [effect](intro-causal.qmd#def-effect) on the choice of strategy.
 In the second,
 women with the trait are more likely to choose annual screening,
 so $U$ confounds the comparison.
@@ -184,7 +184,9 @@ It uses the standardized hazard models of the
 
 ```{r}
 #| label: nco-fit
-sys.source("tools/standardized_risks.R", envir = knitr::knit_global())
+for (f in list.files("tools/gformula", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
 scenarios <- data.frame(
   name = c("No hidden confounding", "Hidden confounding"),
   confounding_u = c(0, 1.5),
@@ -246,15 +248,16 @@ the same check needs a confidence interval,
 and the question is whether the interval for the net effect excludes zero.
 :::
 
-## Exercises
+# Exercises
 
 ::: {#exr-nco-outcome}
 ### Choosing a negative control outcome
 
 A cohort study finds that people who get an annual influenza vaccine
 have lower all-cause mortality in winter than people who do not.
-Propose a negative control outcome,
-and say what bias a non-null estimate for it would point to.
+
+Name a [negative control outcome](#def-negative-control-outcome) for this study.
+What bias would a non-null estimate for it point to?
 :::
 
 ::: {.solution}
@@ -269,9 +272,10 @@ people who get vaccinated are healthier in ways the adjustment missed.
 ::: {#exr-nco-exposure}
 ### Choosing a negative control exposure
 
-For the influenza vaccine study of @exr-nco-outcome,
-propose a negative control exposure,
-and say what bias a non-null estimate for it would point to.
+Consider again the influenza vaccine study of @exr-nco-outcome.
+
+Name a [negative control exposure](#def-negative-control-exposure) for this study.
+What bias would a non-null estimate for it point to?
 :::
 
 ::: {.solution}
@@ -282,7 +286,7 @@ but cannot plausibly prevent deaths this winter.
 An association between it and winter mortality,
 after the same adjustment,
 would again point to confounding by health or health-seeking behavior.
-An exposure measured after the outcome period would not work:
+An [exposure](intro-causal.qmd#def-action) measured after the outcome period would not work:
 people who died during the winter could not have it,
 so it would be associated with winter mortality by construction.
 :::
