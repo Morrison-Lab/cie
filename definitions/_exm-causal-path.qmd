@@ -1,0 +1,53 @@
+:::{#exm-causal-path}
+
+#### Causal and noncausal paths with a mediator
+
+Suppose the statin also lowers LDL cholesterol,
+which in turn lowers the risk of a heart attack.
+@fig-paths-mediator draws the three paths
+between statin use $\Predvar$ and heart attack $\Outvar$.
+The paths $\Predvar \to \Outvar$
+and $\Predvar \to \text{LDL} \to \Outvar$ are causal paths,
+because every arrow points away from $\Predvar$ and toward $\Outvar$.
+The path $\Predvar \leftarrow \text{age} \to \Outvar$
+is a noncausal path,
+because its first arrow points toward $\Predvar$.
+Age is a common cause of both variables,
+so it makes them associated
+even if the statin has no effect.
+
+```{r}
+#| label: fig-paths-mediator
+#| fig-cap: >-
+#|   The three paths between statin use and heart attack
+#|   when the statin also lowers LDL cholesterol.
+#| fig-alt: >-
+#|   Three panels of a diagram with nodes Age, Statin, LDL and MI.
+#|   The first panel highlights Statin to LDL to MI,
+#|   the second highlights Statin to MI,
+#|   and the third highlights Age to Statin and Age to MI.
+dag_mediator <- dagify(
+  MI ~ Statin + Age + LDL,
+  LDL ~ Statin,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, LDL = 1, MI = 2),
+    y = c(Statin = 0, Age = 2, LDL = 1, MI = 0)
+  )
+)
+
+ggdag_paths(
+  dag_mediator,
+  from = "Statin",
+  to = "MI",
+  adjust_for = NULL,
+  shadow = TRUE,
+  text_size = 3
+) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::

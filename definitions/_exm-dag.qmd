@@ -1,0 +1,39 @@
+:::{#exm-dag}
+
+#### A causal DAG with a common cause
+<!-- no-figure: this example is the figure -->
+
+Suppose age affects
+whether people take a statin $\Predvar$
+and their risk of a heart attack $\Outvar$,
+and the statin also affects the risk of a heart attack.
+@fig-dag-common-cause draws these three variables
+and their direct effects,
+labeling a heart attack (myocardial infarction) as MI.
+
+```{r}
+#| label: fig-dag-common-cause
+#| fig-cap: >-
+#|   A causal DAG in which age is a common cause of
+#|   statin use and heart attack.
+#| fig-alt: >-
+#|   Three nodes labeled Age, Statin and MI.
+#|   Arrows point from Age to Statin, from Age to MI
+#|   and from Statin to MI.
+library(ggdag)
+
+dag_common_cause <- dagify(
+  MI ~ Statin + Age,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, MI = 2),
+    y = c(Statin = 0, Age = 1, MI = 0)
+  )
+)
+
+ggdag(dag_common_cause, text_size = 3) + theme_dag()
+```
+
+:::

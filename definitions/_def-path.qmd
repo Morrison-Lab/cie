@@ -1,0 +1,10 @@
+:::{#def-path}
+
+#### path
+
+A **path** between two variables in a causal DAG (@def-dag)
+is a sequence of distinct variables
+in which each neighboring pair is joined by an arrow,
+pointing in either direction.
+
+:::

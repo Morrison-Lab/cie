@@ -1,0 +1,35 @@
+:::{#exm-path}
+
+#### Paths between statin use and heart attack
+
+In @fig-dag-common-cause,
+there are two paths between statin use $\Predvar$
+and heart attack $\Outvar$.
+One is $\Predvar \to \Outvar$.
+The other is $\Predvar \leftarrow \text{age} \to \Outvar$,
+which passes through age.
+@fig-paths-common-cause draws each path in its own panel.
+
+```{r}
+#| label: fig-paths-common-cause
+#| fig-cap: >-
+#|   The two paths between statin use and heart attack,
+#|   one per panel, with the path's arrows highlighted.
+#| fig-alt: >-
+#|   Two panels of the Age, Statin and MI diagram.
+#|   The left panel highlights the arrow from Statin to MI.
+#|   The right panel highlights the arrows from Age to Statin
+#|   and from Age to MI.
+ggdag_paths(
+  dag_common_cause,
+  from = "Statin",
+  to = "MI",
+  adjust_for = NULL,
+  shadow = TRUE,
+  text_size = 3
+) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::
