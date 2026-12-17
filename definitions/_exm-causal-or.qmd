@@ -3,14 +3,14 @@
 #### A causal odds ratio
 <!-- no-figure: arithmetic on the table in @exm-ace, nothing to plot -->
 
-In the table of @exm-ace,
-the odds under exposure are $\oddsf{1} = (3/4)/(1/4) = 3$,
-and the odds under no exposure are $\oddsf{0} = (1/4)/(3/4) = 1/3$.
+In @exm-odds,
+the odds are $3$ under exposure and $1/3$ under no exposure.
 So the causal odds ratio is $\OR = 3 / (1/3) = 9$:
 exposure multiplies the odds by $9$.
 
 The odds ratio of $9$ is further from 1 than the risk ratio of $3$.
-When the risk ratio is above 1, the odds ratio is always larger than it,
+When the risk ratio is above 1,
+the odds ratio is always larger than it,
 and the gap grows with the risks.
 
 :::

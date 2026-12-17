@@ -83,6 +83,14 @@ Ratios of risks, and ratios of odds, are also common effect measures.
 
 ---
 
+{{< include definitions/_def-odds.qmd >}}
+
+---
+
+{{< include definitions/_exm-odds.qmd >}}
+
+---
+
 {{< include definitions/_def-causal-or.qmd >}}
 
 ---

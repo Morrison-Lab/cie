@@ -1,0 +1,13 @@
+:::{#def-odds}
+
+#### odds
+
+The **odds** of a binary outcome $\Outvar$ under exposure level $\predvar$ are
+the risk divided by one minus the risk:
+
+$$\oddsf{\predvar}
+= \frac{\Prf{\potout{\predvar} = 1}}{\Prf{\potout{\predvar} = 0}}$$
+
+The odds are undefined when the risk is 1.
+
+:::
