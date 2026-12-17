@@ -1,0 +1,20 @@
+# Runs every diff-scoped content check in Morrison-Lab/gha in one job, on the
+# lines a pull request adds (gha#1848). A check added to gha runs here after
+# gha's next tag slide, with no change to this file. Checks this repository
+# runs in a caller of their own are turned off in .github/content-checks.yml.
+# Copied from Morrison-Lab/lds.
+# No push trigger: a push has no base to diff against, so every check would skip.
+# labeled and unlabeled are listed because check-pr-concerns reads the PR's
+# labels (mixed-ok) from the event, and a re-run replays the old event's labels.
+name: Content checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/content-checks.yml@v3

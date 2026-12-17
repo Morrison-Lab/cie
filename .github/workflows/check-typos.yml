@@ -1,0 +1,49 @@
+# Thin caller of Morrison-Lab/gha's reusable typo check.
+#
+# This stands in for rme's `check-spelling.yaml`. That workflow calls gha's
+# `spellcheck.yml`, which runs `spelling::spell_check_package()` and so needs
+# an R package. This repository's DESCRIPTION is a dependency manifest,
+# not a package. gha's
+# `check-typos.yml` (crate-ci/typos) covers the same need for Quarto sites: it
+# checks a list of known misspellings rather than a dictionary, so it needs no
+# curated wordlist, and it is diff-scoped, so it flags only what a PR adds.
+# No `push` trigger: with no PR base to diff against, the reusable workflow
+# skips, so a push run would report success having checked nothing.
+name: Check typos
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        # The PR CI watchdog (pr-ci-watchdog.yml) dispatches this on the PR's
+        # branch when GitHub delivered no pull_request event for its head
+        # (lds#3774). A dispatched checkout is the branch head, not GitHub's
+        # merge commit, so HEAD^1 is not the base: the run diffs against
+        # origin/main instead, whose merge base with the head is the PR's fork
+        # point. A PR stacked on another branch is then checked with the lower
+        # PR's lines too, which can only add findings, never hide one.
+        description: "Number of the pull request whose branch this run checks"
+        required: false
+        type: string
+
+concurrency:
+  # A newer push to the same PR cancels this run without a runner (lds ci-pipeline diagnosis, 2026-11-07).
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-typos.yml@v3
+    with:
+      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+      globs: '*.md *.qmd *.R'
+      # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+      # `latex-macros/` is a submodule and `_freeze/` is generated output.
+      paths-ignore: '_extensions/**,latex-macros/**,_freeze/**'
+      # A manual run has no PR to diff against, and would otherwise skip
+      # having examined nothing; make it scan the whole tree instead. A
+      # watchdog run (pr_number set) diffs against origin/main.
+      base-ref: ${{ github.event_name == 'workflow_dispatch' && (inputs.pr_number && 'origin/main' || 'all') || '' }}

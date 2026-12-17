@@ -1,0 +1,35 @@
+# Housekeeping half of the PR-preview family, delegated to the reusable
+# workflow in Morrison-Lab/gha. Periodically deletes gh-pages preview
+# directories for PRs that are no longer open, and orphan-squashes gh-pages to a
+# single commit so the deleted snapshots stop bloating the repository.
+# GitHub Pages rejects a site artifact over 1 GB.
+# On 2026-11-09 the gh-pages artifact reached 1.17 GB, the Pages deploy failed,
+# and the site stayed on its 2026-11-08 build (lds#2262).
+# Running every 6 hours keeps closed-PR previews from piling up between runs.
+# GitHub delayed that cron to about every 12 hours on 2026-11-28,
+# and the closed-PR previews then filled the Pages build's disk (lds#3356),
+# so a PR's close also runs the cleanup.
+# The reusable job's gh-pages concurrency group keeps at most one run waiting,
+# so a burst of merges runs it at most twice: the run in progress and the last one queued.
+name: Clean up PR Previews
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *' # Every 6 hours, at minute 0 UTC
+  pull_request:
+    types: [closed]
+
+jobs:
+  cleanup:
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: read
+    uses: Morrison-Lab/gha/.github/workflows/cleanup-pr-previews.yml@v3
+    with:
+      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+      compact-history: true
+      # Do not wait for a successful publish run before pruning merged-PR previews.
+      # Cancelled publish runs never succeed, so waiting kept every merged preview.
+      wait-for-publish: false
