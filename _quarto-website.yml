@@ -9,7 +9,7 @@ project:
     - dependency-graph.js
     - dependency-graph.json
   output-dir: _site
-  # Explicit, so drafts at the root (intro.qmd, dnd.qmd, adnd.qmd) and the
+  # Explicit, so drafts at the root (dnd.qmd, adnd.qmd) and the
   # latex-macros submodule's own pages are not rendered.
   render:
     - index.qmd
