@@ -134,7 +134,7 @@ because they are more often older or have a family history.
 
 The **IP weight** of a person is the inverse of the probability
 of the strategy she actually followed, given her covariates:
-$$W \eqdef \frac{1}{\Prf{X = x \given \vZ = \vz}}$$ {#eq-ip-weight}
+$$\ipw \eqdef \frac{1}{\Prf{X = x \given \vZ = \vz}}$$ {#eq-ip-weight}
 evaluated at her own $x$ and $\vz$.
 For a binary strategy it is the inverse of the
 [propensity score](#def-propensity-score) for people with $X = 1$,
@@ -263,14 +263,14 @@ $\Expf{\potout{x}}$.
 
 ::: {#sol-ipw-identification}
 Under [positivity](#def-positivity),
-$\Expf{\indicp{X = x} W \given \vZ} = \Prf{X = x \given \vZ} / \Prf{X = x \given \vZ} = 1$,
-so $\Expf{\indicp{X = x} W} = 1$.
+$\Expf{\indicp{X = x} \ipw \given \vZ} = \Prf{X = x \given \vZ} / \Prf{X = x \given \vZ} = 1$,
+so $\Expf{\indicp{X = x} \ipw} = 1$.
 For the numerator, by iterated expectations,
 [consistency](intro-causal.qmd#def-consistency),
 and then [conditional exchangeability](intro-causal.qmd#def-cond-exch),
 $$
 \begin{aligned}
-\Expf{\indicp{X = x} Y W}
+\Expf{\indicp{X = x} Y \ipw}
 &= \Expf{\frac{\Expf{\indicp{X = x} \potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}} \\
 &= \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\potout{x}}.
@@ -291,21 +291,21 @@ the [IP weighted](#def-ip-weights) mean of $Y$
 among people who followed strategy $x$
 equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
 under strategy $x$:
-$$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y W}}{\Expf{\indicp{X = x} W}}.$$ {#eq-ipw-identification}
+$$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y \ipw}}{\Expf{\indicp{X = x} \ipw}}.$$ {#eq-ipw-identification}
 :::
 
 ::: {.proof}
 [Positivity](#def-positivity) keeps the weight finite,
 and the weight cancels the probability of the strategy followed,
 so by iterated expectations over $\vZ$ the denominator is one:
-$$\Expf{\indicp{X = x} W}
-= \Expf{\Expf{\indicp{X = x} W \given \vZ}}
+$$\Expf{\indicp{X = x} \ipw}
+= \Expf{\Expf{\indicp{X = x} \ipw \given \vZ}}
 = \Expf{\frac{\Prf{X = x \given \vZ}}{\Prf{X = x \given \vZ}}} = 1.$$ {#eq-ipw-denominator}
 In the numerator,
 [consistency](intro-causal.qmd#def-consistency) replaces the outcome by the [potential outcome](intro-causal.qmd#def-potential-outcome),
 [conditional exchangeability](intro-causal.qmd#def-cond-exch) factors the conditional mean,
 and iterated expectations finish the step:
-$$\Expf{\indicp{X = x} Y W}
+$$\Expf{\indicp{X = x} Y \ipw}
 = \Expf{\frac{\Expf{\indicp{X = x} \potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\potout{x}}.$$ {#eq-ipw-numerator-proof}
@@ -319,8 +319,8 @@ $$\Expf{\indicp{X = x} Y W}
 
 The **Hájek estimator** of $\Expf{\potout{x}}$
 replaces the expectations of @eq-ipw-identification by sample means,
-with $W$ estimated from a model for the propensity score:
-$$\emu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$ {#eq-hajek}
+with $\ipw$ estimated from a model for the propensity score:
+$$\emu_x = \frac{\sumin \indicp{X_i = x} Y_i \eipw_i}{\sumin \indicp{X_i = x} \eipw_i}$$ {#eq-hajek}
 [@hajek1971].
 It is the weighted mean of $Y$ among people who followed strategy $x$.
 Dividing by the sum of the weights, rather than by $n$,
@@ -354,9 +354,9 @@ close to the true `r round(100 * true_rd, 2)`.
 ::: {#def-stabilized-weights}
 ### Stabilized weights
 
-The **stabilized IP weight** multiplies $W$ by the marginal probability
+The **stabilized IP weight** multiplies $\ipw$ by the marginal probability
 of the strategy followed:
-$$\tilde{W} \eqdef \frac{\Prf{X = x}}{\Prf{X = x \given \vZ = \vz}}.$$ {#eq-stabilized-weight}
+$$\sipw \eqdef \frac{\Prf{X = x}}{\Prf{X = x \given \vZ = \vz}}.$$ {#eq-stabilized-weight}
 :::
 
 ::: {#exm-screening-stabilized}
