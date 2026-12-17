@@ -49,4 +49,12 @@ and leave the finer points to philosophers.
 
 ---
 
+{{< include definitions/_exm-ace.qmd >}}
+
+---
+
 {{< include _thm-ace-identification.qmd >}}
+
+---
+
+{{< include definitions/_exm-ace-identification.qmd >}}

@@ -2,14 +2,11 @@
 
 #### average causal effect
 
-The **average causal effect** of exposure $X$ on outcome $Y$,
-comparing exposure level $x$ with exposure level $x'$,
+The **average causal effect** of exposure $\Predvar$ on outcome $\Outvar$,
+comparing exposure level $\predvar$ with exposure level $\predvar'$,
 is the difference between the expected potential outcomes
 under the two levels:
 
-$$\Expf{\potout{x}} - \Expf{\potout{x'}}$$
-
-Unlike the individual effect in @def-effect,
-the average causal effect describes a population.
+$$\Expf{\potout{\predvar}} - \Expf{\potout{\predvar'}}$$
 
 :::

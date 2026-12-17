@@ -1,0 +1,20 @@
+:::{#exm-ace-identification}
+
+#### Identification in the same population
+<!-- no-figure: continues the table in the previous example -->
+
+In the table of @exm-ace,
+the exposed and unexposed groups have the same distribution of each potential outcome:
+$\Expf{\potout{1} \given \Predvar = 1} = \Expf{\potout{1} \given \Predvar = 0} = 3/4$,
+and $\Expf{\potout{0} \given \Predvar = 1} = \Expf{\potout{0} \given \Predvar = 0} = 1/4$.
+So the groups are exchangeable.
+Each person's observed outcome is
+the potential outcome for the exposure they received,
+so consistency holds.
+The observed mean outcome is $3/4$ among the exposed
+and $1/4$ among the unexposed.
+The difference in observed means is $3/4 - 1/4 = 1/2$,
+which equals the average causal effect in @exm-ace,
+as @thm-ace-identification says.
+
+:::
