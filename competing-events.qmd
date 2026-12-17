@@ -229,7 +229,15 @@ $$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1).$$ {#eq-cif}
 :::
 
 ::: {.proof}
-See the solutions to @exr-survival-from-hazards and @exr-cumulative-incidence.
+A woman alive at the start of month $k$ survives it
+unless she has one of the two events, which cannot both happen in that month,
+so $S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}$.
+Starting from $S(0) = 1$, that recursion gives @eq-survival.
+Death from breast cancer by month $m$ is the disjoint union, over $k \le m$,
+of being alive at the start of month $k$ and dying of breast cancer in month $k$,
+an event with probability $h(k) \, S(k-1)$.
+Summing over $k$ gives @eq-cif.
+@exr-survival-from-hazards and @exr-cumulative-incidence work through each step.
 :::
 
 ::: {#exm-cumulative-incidence-formula}
