@@ -1,0 +1,8 @@
+# Configuration for crate-ci/typos, run by .github/workflows/check-typos.yml.
+#
+# Each entry is a correctly spelled term that typos' corrections list reads
+# as a misspelling. Add a term here only after checking it really is right.
+[default.extend-words]
+# Quarto theorem crossref prefix (#thm-, @thm-): typos splits
+# `thm-ipw-identification` at the hyphens and reads `thm` as "them".
+thm = "thm"
