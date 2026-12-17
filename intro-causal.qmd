@@ -8,6 +8,7 @@ format:
     output-file: intro-causal-slides.html
   pdf:
     output-file: intro-causal-handout.pdf
+  # No Word handout yet: pandoc cannot convert the \vecf macro (cie#85).
 ---
 
 {{< include latex-macros/macros.qmd >}}

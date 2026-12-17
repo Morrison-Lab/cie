@@ -1,6 +1,7 @@
 # Shared by every chapter through `metadata-files:` in its front matter.
-# A chapter renders three ways: a web page, a slide deck and a PDF handout.
-# The chapter's own front matter names the deck and handout files.
+# A chapter renders as a web page, a slide deck, a PDF handout and, where its
+# math converts, a Word handout. The chapter's own front matter lists the
+# formats and names the deck and handout files.
 format:
   html: default
   revealjs:
@@ -37,5 +38,11 @@ format:
     df-print: tibble
     links-as-notes: true
     colorlinks: true
+    number-sections: true
+    number-depth: 3
+  docx:
+    toc: true
+    toc-title: Contents
+    toc-depth: 2
     number-sections: true
     number-depth: 3

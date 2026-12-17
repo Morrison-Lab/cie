@@ -8,6 +8,8 @@ format:
     output-file: philosophy-of-causality-slides.html
   pdf:
     output-file: philosophy-of-causality-handout.pdf
+  docx:
+    output-file: philosophy-of-causality-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}

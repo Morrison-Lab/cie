@@ -8,6 +8,8 @@ format:
     output-file: bias-analyses-slides.html
   pdf:
     output-file: bias-analyses-handout.pdf
+  docx:
+    output-file: bias-analyses-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}
