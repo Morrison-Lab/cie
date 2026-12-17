@@ -82,22 +82,22 @@ Deaths from other causes outnumber breast-cancer deaths <!-- check-term-links: a
 about `r round(first_events[3] / first_events[2])` to 1.
 :::
 
-Let $D_k$ denote the indicator that a woman has died of breast cancer by month $k$,
-and let $C_k$ denote the indicator that she has died of another cause by month $k$, <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
-with $D_0 = C_0 = 0$.
+Let $\outevent{\tidx}$ denote the indicator that a woman has died of breast cancer by month $\tidx$,
+and let $\compevent{\tidx}$ denote the indicator that she has died of another cause by month $\tidx$, <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+with $\outevent{0} = \compevent{0} = 0$.
 
 ::: {#def-cause-specific-hazard}
 ### Cause-specific hazard
 
-The **cause-specific hazard** of the outcome at month $k$ is
-$$h(k) \eqdef \Prf{D_k = 1 \given D_{k-1} = 0, C_{k-1} = 0},$$ {#eq-cause-specific-hazard}
-the probability of dying of breast cancer in month $k$
-among women alive at the start of month $k$
+The **cause-specific hazard** of the outcome at month $\tidx$ is
+$$\cshazf{\tidx} \eqdef \Prf{\outevent{\tidx} = 1 \given \outevent{\tidx - 1} = 0, \compevent{\tidx - 1} = 0},$$ {#eq-cause-specific-hazard}
+the probability $\cshazf{\tidx}$ of dying of breast cancer in month $\tidx$
+among women alive at the start of month $\tidx$
 [@wiktionary_hazard].
 <!-- wiktionary-link: no-entry: cause-specific -->
-The cause-specific hazard $h^c(k)$ of the [competing event](#def-competing-event)
+The cause-specific hazard $\compcshazf{\tidx}$ of the [competing event](#def-competing-event)
 is defined the same way,
-with $C_k$ in place of $D_k$.
+with $\compevent{\tidx}$ in place of $\outevent{\tidx}$.
 :::
 
 ::: {#exm-cause-specific-hazard-screening}
@@ -137,9 +137,9 @@ and the hazard of death from other causes is the larger one throughout. <!-- che
 ::: {#def-cumulative-incidence}
 ### Cumulative incidence
 
-The **cumulative incidence** of the outcome by month $m$
-is $\Prf{D_m = 1}$,
-the probability of having died of breast cancer by month $m$
+The **cumulative incidence** of the outcome by month $\horizon$
+is $\Prf{\outevent{\horizon} = 1}$,
+the probability of having died of breast cancer by month $\horizon$
 when [competing events](#def-competing-event) happen as they would
 [@wikipedia_cumulative_incidence].
 :::
@@ -148,9 +148,9 @@ when [competing events](#def-competing-event) happen as they would
 ### Cumulative incidence in the simulated cohort
 
 Nobody in the simulation is lost to follow-up,
-so the [cumulative incidence](#def-cumulative-incidence) by month $m$
+so the [cumulative incidence](#def-cumulative-incidence) by month $\horizon$
 can be estimated by the proportion of all women
-who have died of breast cancer by month $m$.
+who have died of breast cancer by month $\horizon$.
 @fig-crude-cif shows it for both causes of death. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 
 ```{r}
@@ -184,20 +184,20 @@ have died of breast cancer.
 ### Survival from the two hazards
 
 Suppose at most one of the two events can happen in a month.
-Let $S(k)$ be the probability of being alive at the end of month $k$.
-Every woman is alive at the start of follow-up, so $S(0) = 1$.
+Let $\Sf{\tidx}$ be the probability of being alive at the end of month $\tidx$.
+Every woman is alive at the start of follow-up, so $\Sf{0} = 1$.
 
-Derive a formula for $S(k)$
+Derive a formula for $\Sf{\tidx}$
 in terms of the two [cause-specific hazards](#def-cause-specific-hazard).
 :::
 
 ::: {#sol-survival-from-hazards}
-A woman alive at the start of month $k$
+A woman alive at the start of month $\tidx$
 survives the month unless she has one of the two events,
 and the two events cannot both happen in the same month,
-so $S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}$.
-Applying that step for each month from $1$ to $k$, starting from $S(0) = 1$, gives
-$S(k) = \prodto{j}{k} \paren{1 - h(j) - h^c(j)}$.
+so $\Sf{\tidx} = \Sf{\tidx - 1} \paren{1 - \cshazf{\tidx} - \compcshazf{\tidx}}$.
+Applying that step for each month from $1$ to $\tidx$, starting from $\Sf{0} = 1$, gives
+$\Sf{\tidx} = \prodto{\tidxalt}{\tidx} \paren{1 - \cshazf{\tidxalt} - \compcshazf{\tidxalt}}$.
 :::
 
 ::: {#exr-cumulative-incidence}
@@ -206,44 +206,44 @@ $S(k) = \prodto{j}{k} \paren{1 - h(j) - h^c(j)}$.
 Make the same assumptions as in @exr-survival-from-hazards.
 
 Derive a formula for the [cumulative incidence](#def-cumulative-incidence) of the outcome
-in terms of the outcome's [cause-specific hazard](#def-cause-specific-hazard) $h$
-and the survival probability $S$.
+in terms of the outcome's [cause-specific hazard](#def-cause-specific-hazard) $\h$
+and the survival probability $\S$.
 :::
 
 ::: {#sol-cumulative-incidence}
-A woman has died of breast cancer by month $m$
-exactly when, for some $k \le m$,
-she was alive at the start of month $k$
-and died of breast cancer in month $k$.
-These events are disjoint across $k$, so
-$\Prf{D_m = 1} = \sumto{k}{m} \Prf{D_k = 1, D_{k-1} = 0, C_{k-1} = 0}$.
-Each term is the hazard $h(k)$ times $\Prf{D_{k-1} = 0, C_{k-1} = 0} = S(k-1)$,
+A woman has died of breast cancer by month $\horizon$
+exactly when, for some $\tidx \le \horizon$,
+she was alive at the start of month $\tidx$
+and died of breast cancer in month $\tidx$.
+These events are disjoint across $\tidx$, so
+$\Prf{\outevent{\horizon} = 1} = \sumto{\tidx}{\horizon} \Prf{\outevent{\tidx} = 1, \outevent{\tidx - 1} = 0, \compevent{\tidx - 1} = 0}$.
+Each term is the hazard $\cshazf{\tidx}$ times $\Prf{\outevent{\tidx - 1} = 0, \compevent{\tidx - 1} = 0} = \Sf{\tidx - 1}$,
 which gives
-$\Prf{D_m = 1} = \sumto{k}{m} h(k) \, S(k - 1)$.
+$\Prf{\outevent{\horizon} = 1} = \sumto{\tidx}{\horizon} \cshazf{\tidx} \, \Sf{\tidx - 1}$.
 :::
 
 ::: {#prp-cumulative-incidence}
 ### Cumulative incidence follows from the cause-specific hazards
 
 Suppose at most one of the two events can happen in a month.
-Let $S(k)$ be the probability of being alive at the end of month $k$.
+Let $\Sf{\tidx}$ be the probability of being alive at the end of month $\tidx$.
 Then
-$$S(k) = \prodto{j}{k} \paren{1 - h(j) - h^c(j)},$$ {#eq-survival}
+$$\Sf{\tidx} = \prodto{\tidxalt}{\tidx} \paren{1 - \cshazf{\tidxalt} - \compcshazf{\tidxalt}},$$ {#eq-survival}
 and the [cumulative incidence](#def-cumulative-incidence) of the outcome is
-$$\Prf{D_m = 1} = \sumto{k}{m} h(k) \, S(k - 1).$$ {#eq-cif}
+$$\Prf{\outevent{\horizon} = 1} = \sumto{\tidx}{\horizon} \cshazf{\tidx} \, \Sf{\tidx - 1}.$$ {#eq-cif}
 :::
 
 ::: {.proof}
-A woman alive at the start of month $k$ survives it
+A woman alive at the start of month $\tidx$ survives it
 unless she has one of the two events,
 which cannot both happen in that month,
 so
-$$S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}.$$ {#eq-survival-recursion}
-Starting from $S(0) = 1$, that recursion gives @eq-survival.
-Death from breast cancer by month $m$ is the disjoint union, over $k \le m$,
-of being alive at the start of month $k$ and dying of breast cancer in month $k$,
-an event with probability $h(k) \, S(k-1)$.
-Summing over $k$ gives @eq-cif.
+$$\Sf{\tidx} = \Sf{\tidx - 1} \paren{1 - \cshazf{\tidx} - \compcshazf{\tidx}}.$$ {#eq-survival-recursion}
+Starting from $\Sf{0} = 1$, that recursion gives @eq-survival.
+Death from breast cancer by month $\horizon$ is the disjoint union, over $\tidx \le \horizon$,
+of being alive at the start of month $\tidx$ and dying of breast cancer in month $\tidx$,
+an event with probability $\cshazf{\tidx} \, \Sf{\tidx - 1}$.
+Summing over $\tidx$ gives @eq-cif.
 @exr-survival-from-hazards and @exr-cumulative-incidence work through each step.
 :::
 
@@ -286,7 +286,7 @@ gives two different causal questions [@young2020].
 The **total effect** of a strategy on the outcome
 contrasts the [cumulative incidence](#def-cumulative-incidence) of the outcome under each strategy,
 with the [competing event](#def-competing-event) left to happen as it would:
-$$\Prf{D_m^{x = 1} = 1} - \Prf{D_m^{x = 0} = 1}$$ {#eq-total-effect}
+$$\Prf{\outeventunder{\horizon}{\trtvar = 1} = 1} - \Prf{\outeventunder{\horizon}{\trtvar = 0} = 1}$$ {#eq-total-effect}
 [@wiktionary_total; @wiktionary_effect].
 :::
 
@@ -336,11 +336,11 @@ so more women die of other causes under annual screening. <!-- check-term-links:
 ::: {#def-net-risk}
 ### Net risk
 
-The **net risk** of the outcome by month $m$ under strategy $x$
-is the risk of the outcome by month $m$
+The **net risk** of the outcome by month $\horizon$ under strategy $\trtvar$
+is the risk of the outcome by month $\horizon$
 in a hypothetical world where the [competing event](#def-competing-event) is prevented,
-$\Prf{D_m^{x, \bar c = 0} = 1}$,
-where $\bar c = 0$ means no competing event through month $m$
+$\Prf{\outeventunder{\horizon}{\trtvar, \censvalhist{\horizon} = 0} = 1}$,
+where $\censvalhist{\horizon} = 0$ means no competing event through month $\horizon$
 [@wiktionary_net; @wiktionary_risk].
 :::
 
@@ -366,8 +366,8 @@ of women who would otherwise have died of something else first.
 ### Controlled direct effect
 
 The **controlled direct effect** of a strategy on the outcome
-contrasts the [net risk](#def-net-risk) of the outcome under each strategy:
-$$\Prf{D_m^{x = 1, \bar c = 0} = 1} - \Prf{D_m^{x = 0, \bar c = 0} = 1}$$ {#eq-controlled-direct-effect}
+contrasts the [net risk](#def-net-risk) $\Prf{\outeventunder{\horizon}{\trtvar, \censvalhist{\horizon} = 0} = 1}$ of the outcome under each strategy $\trtvar$:
+$$\Prf{\outeventunder{\horizon}{\trtvar = 1, \censvalhist{\horizon} = 0} = 1} - \Prf{\outeventunder{\horizon}{\trtvar = 0, \censvalhist{\horizon} = 0} = 1}$$ {#eq-controlled-direct-effect}
 [@wiktionary_controlled; @wiktionary_direct; @wiktionary_effect].
 <!-- wiktionary-link: wrong-sense: direct effect -->
 :::
@@ -395,11 +395,11 @@ and breast-cancer death is prevented in both worlds.
 Suppose the measured covariates $\vZ$ account for every common [cause](intro-causal.qmd#def-cause)
 of the outcome and the [competing event](#def-competing-event),
 and for the confounding of the strategy.
-Let $h(k \given x, \vz)$ denote the [cause-specific hazard](#def-cause-specific-hazard)
-among women who followed strategy $x$ and have covariates $\vz$.
-Then the [net risk](#def-net-risk) under strategy $x$ is the average over $\vZ$
+Let $\cshazf{\tidx \given \trtvar, \vz}$ denote the [cause-specific hazard](#def-cause-specific-hazard)
+among women who followed strategy $\trtvar$ and have covariates $\vz$.
+Then the [net risk](#def-net-risk) under strategy $\trtvar$ is the average over $\vZ$
 of the conditional net risk:
-$$\Expf{1 - \prodto{k}{m} \paren{1 - h(k \given x, \vZ)}}.$$ {#eq-net-risk-identification}
+$$\Expf{1 - \prodto{\tidx}{\horizon} \paren{1 - \cshazf{\tidx \given \trtvar, \vZ}}}.$$ {#eq-net-risk-identification}
 It can also be estimated by weighting each woman
 by the inverse probability of remaining free of the competing event,
 given her covariates,
@@ -431,9 +431,9 @@ given the variables the analysis adjusts for.
 ### Standardization
 
 **Standardization** estimates the average of a quantity under a [policy](intro-causal.qmd#def-action)
-by predicting the quantity for every member of a population
+by predicting the quantity $\eoutvar_\iobs$ for every member $\iobs$ of a population of $\nobs$
 as if each had followed the policy,
-and averaging the predictions over that population
+and averaging the predictions $\avgin \eoutvar_\iobs$ over that population
 [@wiktionary_standardization].
 With predictions from fitted outcome models,
 it is also called the parametric g-formula
@@ -581,7 +581,7 @@ Explain why this formula is the risk that analysis would estimate.
 Censoring a woman at her death from another cause <!-- check-term-links: allow: cause of death, not the causal sense of cause; censoring in the survival-analysis sense, not cloning -->
 removes her from the risk set without counting an outcome.
 So the estimated probability of remaining free of breast-cancer death is
-$\prod_k \paren{1 - \hat h(k)}$,
+$\prod_{\tidx} \paren{1 - \est{\h}\paren{\tidx}}$,
 the product of one minus the [cause-specific hazard](#def-cause-specific-hazard),
 and the estimated risk, one minus that product, is the [net risk](#def-net-risk).
 It estimates the net risk without bias
@@ -598,10 +598,10 @@ is larger than her [cumulative incidence](#def-cumulative-incidence) of breast-c
 
 ::: {.solution}
 The [cumulative incidence](#def-cumulative-incidence) of @prp-cumulative-incidence
-weights each month's hazard by $S(k-1)$,
+weights each month's hazard by $\Sf{\tidx - 1}$,
 the chance of being alive from all causes. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 That chance is smaller than the chance of being free of breast-cancer death alone,
-$\prod_{j < k} \paren{1 - h(j)}$,
+$\prod_{\tidxalt < \tidx} \paren{1 - \cshazf{\tidxalt}}$,
 which is the weight the [net risk](#def-net-risk) uses.
 So the net risk is larger.
 It also counts the breast-cancer deaths that would have happened
