@@ -51,7 +51,9 @@ and both groups also have a higher risk of breast-cancer death.
 
 ```{r}
 #| label: fig-crude
-#| fig-cap: "Ten-year risk of breast-cancer death by screening strategy in the simulated cohort, crude and in strata of family history."
+#| fig-cap: >-
+#|   Ten-year risk of breast-cancer death by screening strategy
+#|   in the simulated cohort, crude and in strata of family history.
 crude_risk <- tapply(cohort$event == 1, cohort$annual, mean)
 strata_risk <- tapply(
   cohort$event == 1,
@@ -173,12 +175,14 @@ of annual screening on family history and age:
 ```{r}
 #| label: ipw-fit
 ipw_rd <- function(dat) {
-  ps_model <- stats::glm(annual ~ fh + age, family = stats::binomial, data = dat)
+  ps_model <- stats::glm(annual ~ fh + age,
+                         family = stats::binomial, data = dat)
   ps <- stats::fitted(ps_model)
   p_annual <- mean(dat$annual)
   sw <- ifelse(dat$annual == 1, p_annual / ps, (1 - p_annual) / (1 - ps))
   y <- as.numeric(dat$event == 1)
-  mu <- tapply(seq_along(y), dat$annual, function(i) stats::weighted.mean(y[i], sw[i]))
+  mu <- tapply(seq_along(y), dat$annual,
+               function(i) stats::weighted.mean(y[i], sw[i]))
   result <- list(rd = mu[["1"]] - mu[["0"]], mu = mu, sw = sw, y = y)
   return(result)
 }
@@ -284,12 +288,17 @@ What happens to the IP weighted risk difference, and why?
 ::: {.solution}
 ```{r}
 #| label: ipw-age-only
-ps_age <- stats::fitted(stats::glm(annual ~ age, family = stats::binomial, data = cohort))
+ps_age <- stats::fitted(
+  stats::glm(annual ~ age, family = stats::binomial, data = cohort)
+)
 p_annual <- mean(cohort$annual)
-sw_age <- ifelse(cohort$annual == 1, p_annual / ps_age, (1 - p_annual) / (1 - ps_age))
+sw_age <- ifelse(cohort$annual == 1,
+                 p_annual / ps_age,
+                 (1 - p_annual) / (1 - ps_age))
 y <- cohort$event == 1
-rd_age <- stats::weighted.mean(y[cohort$annual == 1], sw_age[cohort$annual == 1]) -
-  stats::weighted.mean(y[cohort$annual == 0], sw_age[cohort$annual == 0])
+annual <- cohort$annual == 1
+rd_age <- stats::weighted.mean(y[annual], sw_age[annual]) -
+  stats::weighted.mean(y[!annual], sw_age[!annual])
 round(100 * rd_age, 2)
 ```
 
