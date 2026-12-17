@@ -15,6 +15,7 @@ project:
     - index.qmd
     - intro-causal.qmd
     - philosophy-of-causality.qmd
+    - causal-diagrams.qmd
     - collider-bias.qmd
     - bias-analyses.qmd
     - d_in_d.qmd
@@ -43,6 +44,8 @@ website:
             href: intro-causal.qmd
           - text: "Philosophy of causality"
             href: philosophy-of-causality.qmd
+          - text: "Causal diagrams"
+            href: causal-diagrams.qmd
           - text: "Collider bias"
             href: collider-bias.qmd
           - text: "Bias analyses"
@@ -59,6 +62,7 @@ website:
       - index.qmd
       - intro-causal.qmd
       - philosophy-of-causality.qmd
+      - causal-diagrams.qmd
       - collider-bias.qmd
       - bias-analyses.qmd
       - d_in_d.qmd

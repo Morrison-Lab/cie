@@ -1,0 +1,47 @@
+---
+title: "Causal diagrams"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: causal-diagrams-slides.html
+  pdf:
+    output-file: causal-diagrams-handout.pdf
+  docx:
+    output-file: causal-diagrams-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+## Introduction
+
+A causal diagram draws our assumptions about
+which variables cause which others.
+The chapters on confounding and selection bias
+use these diagrams to show where an association
+can differ from a causal effect.
+
+---
+
+## Causal directed acyclic graphs
+
+---
+
+{{< include definitions/_def-dag.qmd >}}
+
+---
+
+{{< include definitions/_exm-dag.qmd >}}
+
+---
+
+## Paths
+
+---
+
+{{< include definitions/_def-path.qmd >}}
+
+---
+
+{{< include definitions/_exm-path.qmd >}}

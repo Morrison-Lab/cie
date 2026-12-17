@@ -1,0 +1,13 @@
+:::{#def-dag}
+
+#### causal directed acyclic graph
+
+A **causal directed acyclic graph** (causal DAG)
+draws each variable as a node
+and each direct causal effect of one variable on another as an arrow.
+The graph is **acyclic**:
+no sequence of arrows leads from a variable back to itself.
+A causal DAG includes every common cause of any two variables in it,
+measured or not.
+
+:::

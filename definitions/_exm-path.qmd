@@ -1,0 +1,14 @@
+:::{#exm-path}
+
+#### Causal and noncausal paths between statin use and heart attack
+<!-- no-figure: refers to the figure in the previous example -->
+
+In @fig-dag-common-cause,
+there are two paths between statin use $\Predvar$ and heart attack $\Outvar$.
+The path $\Predvar \to \Outvar$ is a causal path.
+The path $\Predvar \leftarrow \vZ \to \Outvar$ is a noncausal path,
+because its first arrow points toward $\Predvar$:
+age is a common cause of both variables,
+so it makes them associated even if the statin has no effect.
+
+:::
