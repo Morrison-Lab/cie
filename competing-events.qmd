@@ -175,24 +175,37 @@ By ten years,
 have died of breast cancer.
 :::
 
-::: {#exr-cumulative-incidence}
-### Cumulative incidence from the two hazards
+::: {#exr-survival-from-hazards}
+### Survival from the two hazards
 
 Suppose at most one of the two events can happen in a month.
 Let $S(k)$ be the probability of being alive at the end of month $k$.
 Every woman is alive at the start of follow-up, so $S(0) = 1$.
 
-Derive formulas for $S(k)$ and for the [cumulative incidence](#def-cumulative-incidence) of the outcome
+Derive a formula for $S(k)$
 in terms of the two [cause-specific hazards](#def-cause-specific-hazard).
 :::
 
-::: {#sol-cumulative-incidence}
+::: {#sol-survival-from-hazards}
 A woman alive at the start of month $k$
 survives the month unless she has one of the two events,
 and the two events cannot both happen in the same month,
 so $S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}$.
-Applying that step for each month from $1$ to $k$ gives @eq-survival.
+Applying that step for each month from $1$ to $k$, starting from $S(0) = 1$, gives
+$S(k) = \prod_{j=1}^{k} \paren{1 - h(j) - h^c(j)}$.
+:::
 
+::: {#exr-cumulative-incidence}
+### Cumulative incidence from the hazards and survival
+
+Make the same assumptions as in @exr-survival-from-hazards.
+
+Derive a formula for the [cumulative incidence](#def-cumulative-incidence) of the outcome
+in terms of the outcome's [cause-specific hazard](#def-cause-specific-hazard) $h$
+and the survival probability $S$.
+:::
+
+::: {#sol-cumulative-incidence}
 A woman has died of breast cancer by month $m$
 exactly when, for some $k \le m$,
 she was alive at the start of month $k$
@@ -200,7 +213,8 @@ and died of breast cancer in month $k$.
 These events are disjoint across $k$, so
 $\Prf{D_m = 1} = \sum_{k=1}^m \Prf{D_k = 1, D_{k-1} = 0, C_{k-1} = 0}$.
 Each term is the hazard $h(k)$ times $\Prf{D_{k-1} = 0, C_{k-1} = 0} = S(k-1)$,
-which gives @eq-cif.
+which gives
+$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1)$.
 :::
 
 ::: {#prp-cumulative-incidence}
@@ -215,7 +229,7 @@ $$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1).$$ {#eq-cif}
 :::
 
 ::: {.proof}
-See the solution to @exr-cumulative-incidence.
+See the solutions to @exr-survival-from-hazards and @exr-cumulative-incidence.
 :::
 
 ::: {#exm-cumulative-incidence-formula}
@@ -394,6 +408,18 @@ given the variables the analysis adjusts for.
 
 # Estimation with pooled logistic hazard models
 
+::: {#def-standardization}
+### Standardization
+
+**Standardization** estimates the average of a quantity under a strategy
+by predicting the quantity for every member of a population
+as if each had followed the strategy,
+and averaging the predictions over that population.
+With predictions from fitted outcome models,
+it is also called the parametric g-formula
+[@hernan2020causal, chapters 13, 17].
+:::
+
 To estimate both estimands under each strategy:
 
 1. Expand the data to one row per woman per month at risk.
@@ -428,18 +454,6 @@ Those weights handle confounding,
 so they give the [total effect](#def-total-effect-competing).
 For the net risk,
 they must be multiplied by weights for the [competing event](#def-competing-event) as well.
-
-::: {#def-standardization}
-### Standardization
-
-**Standardization** estimates the average of a quantity under a strategy
-by predicting the quantity for every member of a population
-as if each had followed the strategy,
-and averaging the predictions over that population.
-With predictions from fitted outcome models,
-it is also called the parametric g-formula
-[@hernan2020causal, chapters 13, 17].
-:::
 
 ::: {#exm-screening-cif}
 ### Estimated cumulative incidence

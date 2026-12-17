@@ -115,7 +115,7 @@ is an [exposure](intro-causal.qmd#def-action) $E$ that
 2. shares, as far as possible, the confounders of $X$.
 :::
 
-::: {#exm-nce-screening}
+::: {#exm-control-exposure-screening}
 ### A negative control exposure for screening
 
 A colorectal cancer screening test in the two years before [time zero](target-trial-emulation.qmd#def-time-zero)
