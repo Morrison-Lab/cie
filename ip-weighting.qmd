@@ -297,13 +297,16 @@ $$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y W}}{\Expf{\indicp{X = x} W}}.
 ::: {.proof}
 [Positivity](#def-positivity) keeps the weight finite,
 and the weight cancels the probability of the strategy followed,
-so the denominator is one:
-$$\Expf{\indicp{X = x} W} = \Expf{\frac{\Prf{X = x \given \vZ}}{\Prf{X = x \given \vZ}}} = 1.$$ {#eq-ipw-denominator}
+so by iterated expectations over $\vZ$ the denominator is one:
+$$\Expf{\indicp{X = x} W}
+= \Expf{\Expf{\indicp{X = x} W \given \vZ}}
+= \Expf{\frac{\Prf{X = x \given \vZ}}{\Prf{X = x \given \vZ}}} = 1.$$ {#eq-ipw-denominator}
 In the numerator,
 [consistency](intro-causal.qmd#def-consistency) replaces the outcome by the [potential outcome](intro-causal.qmd#def-potential-outcome),
 [conditional exchangeability](intro-causal.qmd#def-cond-exch) factors the conditional mean,
 and iterated expectations finish the step:
 $$\Expf{\indicp{X = x} Y W}
+= \Expf{\frac{\Expf{\indicp{X = x} \potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
 = \Expf{\potout{x}}.$$ {#eq-ipw-numerator-proof}
 @exr-ipw-identification works through each step.
