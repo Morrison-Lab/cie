@@ -306,7 +306,7 @@ See the solution to @exr-ipw-identification.
 The **Hájek estimator** of $\Expf{\potout{x}}$
 replaces the expectations of @eq-ipw-identification by sample means,
 with $W$ estimated from a model for the propensity score:
-$$\hmu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$ {#eq-hajek}
+$$\emu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$ {#eq-hajek}
 [@hajek1971].
 It is the weighted mean of $Y$ among people who followed strategy $x$.
 Dividing by the sum of the weights, rather than by $n$,
