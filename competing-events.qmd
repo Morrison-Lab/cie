@@ -51,7 +51,7 @@ covers causal survival analysis in more depth.
 A **competing event** is an event after which the outcome of interest
 can no longer happen under any [action](intro-causal.qmd#def-action),
 typically death from another cause <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
-[@wiktionary_competing; @wiktionary_event].
+[@wiktionary_competing; @wiktionary_event; @young2020, sec. 2].
 :::
 
 ::: {#exm-competing-event-screening}
@@ -93,7 +93,7 @@ The **cause-specific hazard** of the outcome at month $\tidx$ is
 $$\cshazf{\tidx} \eqdef \Prf{\outevent{\tidx} = 1 \given \outevent{\tidx - 1} = 0, \compevent{\tidx - 1} = 0},$$ {#eq-cause-specific-hazard}
 the probability $\cshazf{\tidx}$ of dying of breast cancer in month $\tidx$
 among women alive at the start of month $\tidx$
-[@wiktionary_hazard].
+[@wiktionary_hazard; @young2020, sec. 4, table 1].
 <!-- wiktionary-link: no-entry: cause-specific -->
 The cause-specific hazard $\compcshazf{\tidx}$ of the [competing event](#def-competing-event)
 is defined the same way,
@@ -287,7 +287,7 @@ The **total effect** of a strategy on the outcome
 contrasts the [cumulative incidence](#def-cumulative-incidence) of the outcome under each strategy,
 with the [competing event](#def-competing-event) left to happen as it would:
 $$\Prf{\outeventunder{\horizon}{\trtvar = 1} = 1} - \Prf{\outeventunder{\horizon}{\trtvar = 0} = 1}$$ {#eq-total-effect}
-[@wiktionary_total; @wiktionary_effect].
+[@wiktionary_total; @wiktionary_effect; @young2020, sec. 4.2].
 :::
 
 ::: {#exm-total-effect-screening}
@@ -341,7 +341,7 @@ is the risk of the outcome by month $\horizon$
 in a hypothetical world where the [competing event](#def-competing-event) is prevented,
 $\Prf{\outeventunder{\horizon}{\trtvar, \censvalhist{\horizon} = 0} = 1}$,
 where $\censvalhist{\horizon} = 0$ means no competing event through month $\horizon$
-[@wiktionary_net; @wiktionary_risk].
+[@wiktionary_net; @wiktionary_risk; @young2020, sec. 4.1].
 :::
 
 ::: {#exm-net-risk-screening}
@@ -368,7 +368,7 @@ of women who would otherwise have died of something else first.
 The **controlled direct effect** of a strategy on the outcome
 contrasts the [net risk](#def-net-risk) $\Prf{\outeventunder{\horizon}{\trtvar, \censvalhist{\horizon} = 0} = 1}$ of the outcome under each strategy $\trtvar$:
 $$\Prf{\outeventunder{\horizon}{\trtvar = 1, \censvalhist{\horizon} = 0} = 1} - \Prf{\outeventunder{\horizon}{\trtvar = 0, \censvalhist{\horizon} = 0} = 1}$$ {#eq-controlled-direct-effect}
-[@wiktionary_controlled; @wiktionary_direct; @wiktionary_effect].
+[@wiktionary_controlled; @wiktionary_direct; @wiktionary_effect; @young2020, sec. 4.1].
 <!-- wiktionary-link: wrong-sense: direct effect -->
 :::
 

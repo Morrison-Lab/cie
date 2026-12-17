@@ -246,9 +246,11 @@ both estimates are far below their true values.
 Only the net estimate gives a clean test,
 because its true value is known to be zero
 without knowing how much screening lowers breast-cancer death.
-On real data,
-the same check needs a confidence interval,
-and the question is whether the interval for the net effect excludes zero.
+This simulation knows the true values,
+so it can compare each estimate with its truth.
+A real analysis cannot,
+so it needs a confidence interval for the net effect,
+and the check is whether that interval excludes zero.
 :::
 
 # Exercises
