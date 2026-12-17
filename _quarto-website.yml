@@ -19,6 +19,8 @@ project:
     - collider-bias.qmd
     - bias-analyses.qmd
     - d_in_d.qmd
+    - target-trial-emulation.qmd
+    - ip-weighting.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -52,6 +54,10 @@ website:
             href: bias-analyses.qmd
           - text: "Difference in differences analyses"
             href: d_in_d.qmd
+          - text: "Target trial emulation"
+            href: target-trial-emulation.qmd
+          - text: "Inverse probability weighting"
+            href: ip-weighting.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -66,6 +72,8 @@ website:
       - collider-bias.qmd
       - bias-analyses.qmd
       - d_in_d.qmd
+      - target-trial-emulation.qmd
+      - ip-weighting.qmd
       - further-resources.qmd
       - references.qmd
 

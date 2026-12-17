@@ -1,0 +1,515 @@
+---
+title: "Inverse probability weighting"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: ip-weighting-slides.html
+  pdf:
+    output-file: ip-weighting-handout.pdf
+  # No Word handout yet: pandoc cannot convert the \vecf macro (cie#85).
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-ipw
+#| include: false
+for (f in list.files("tools/screening", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+params <- default_screening_params()
+cohort <- simulate_screening_cohort(20000, params, seed = 1)
+```
+
+The [target trial](target-trial-emulation.qmd#def-target-trial)
+says what to compare.
+In observational data,
+the people who follow each strategy differ in other ways,
+and those differences can confound the comparison.
+[Inverse probability (IP) weighting](#def-ip-weighting)
+removes the confounding due to measured covariates $\vZ$
+by reweighting the sample so that $\vZ$ no longer predicts the strategy $X$
+[@robins2000; @hernan2020causal, chapter 12].
+
+::: {.notes}
+[What If notes, chapter 12](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html)
+covers this material in more depth,
+including proofs of the properties stated here.
+:::
+
+# The confounded comparison
+
+::: {#exm-screening-crude}
+### A crude comparison of screening strategies
+
+In the simulated cohort of `r format(nrow(cohort), big.mark = ",")` women,
+`r round(100 * mean(cohort$annual))`% follow annual screening.
+Women with a family history of breast cancer, and older women,
+are more likely to choose annual screening,
+and both groups also have a higher risk of breast-cancer death.
+@fig-crude compares the 10-year risk of breast-cancer death by strategy.
+
+```{r}
+#| label: fig-crude
+#| fig-cap: >-
+#|   Ten-year risk of breast-cancer death by screening strategy
+#|   in the simulated cohort, crude and in strata of family history.
+crude_risk <- tapply(cohort$event == 1, cohort$annual, mean)
+strata_risk <- tapply(
+  cohort$event == 1,
+  list(cohort$annual, cohort$fh),
+  mean
+)
+risk_table <- cbind(Crude = crude_risk, strata_risk)
+colnames(risk_table) <- c("All women", "No family history", "Family history")
+graphics::barplot(
+  100 * risk_table,
+  beside = TRUE,
+  legend.text = c("Biennial", "Annual"),
+  args.legend = list(x = "topleft", bty = "n"),
+  ylab = "10-year risk (%)"
+)
+```
+
+The crude risk difference, annual minus biennial, is
+`r round(100 * (crude_risk[2] - crude_risk[1]), 2)` percentage points,
+but within each family-history stratum annual screening has the lower risk.
+:::
+
+The true per-protocol risk difference in this simulation is known exactly,
+because the hazards that generated the data are known:
+
+```{r}
+#| label: truth-ipw
+true_rd <- true_screening_risk(cohort, 1, params) -
+  true_screening_risk(cohort, 0, params)
+round(100 * true_rd, 2)
+```
+
+The crude comparison gets even the sign wrong.
+
+# Propensity scores and IP weights
+
+::: {#def-propensity-score}
+### Propensity score
+
+The **propensity score** of a person with covariates $\vz$
+is the probability of following strategy $X = 1$ given those covariates,
+$\Prf{X = 1 \given \vZ = \vz}$.
+:::
+
+::: {#exm-screening-propensity}
+### Propensity scores for annual screening
+
+A logistic regression of annual screening on family history and age
+estimates each woman's [propensity score](#def-propensity-score):
+
+```{r}
+#| label: fig-propensity
+#| fig-cap: >-
+#|   Estimated propensity scores for annual screening
+#|   in the simulated cohort, by strategy followed.
+ps_model <- stats::glm(annual ~ fh + age,
+                       family = stats::binomial, data = cohort)
+ps <- stats::fitted(ps_model)
+graphics::boxplot(
+  ps ~ factor(cohort$annual, labels = c("Biennial", "Annual")),
+  xlab = "Strategy followed",
+  ylab = "Propensity score"
+)
+```
+
+Women who followed annual screening have higher
+[propensity scores](#def-propensity-score)
+(median `r round(stats::median(ps[cohort$annual == 1]), 2)`,
+against `r round(stats::median(ps[cohort$annual == 0]), 2)`
+for biennial screeners),
+because they are more often older or have a family history.
+:::
+
+::: {#def-ip-weights}
+### Inverse probability weight
+
+The **IP weight** of a person is the inverse of the probability
+of the strategy she actually followed, given her covariates:
+$$\ipw \eqdef \frac{1}{\Prf{X = x \given \vZ = \vz}}$$ {#eq-ip-weight}
+evaluated at her own $x$ and $\vz$.
+For a binary strategy it is the inverse of the
+[propensity score](#def-propensity-score) for people with $X = 1$,
+and the inverse of one minus it for people with $X = 0$.
+:::
+
+::: {#exm-screening-ip-weights}
+### IP weights for screening
+
+```{r}
+#| label: fig-ip-weights
+#| fig-cap: >-
+#|   IP weights against the propensity score for annual screening,
+#|   by strategy followed.
+w <- ifelse(cohort$annual == 1, 1 / ps, 1 / (1 - ps))
+graphics::plot(ps, w, log = "y", pch = ".",
+               col = ifelse(cohort$annual == 1, "steelblue", "darkorange"),
+               xlab = "Propensity score", ylab = "IP weight")
+graphics::legend("top", c("Biennial", "Annual"),
+                 col = c("darkorange", "steelblue"), pch = 19, bty = "n")
+```
+
+The weights of annual screeners are smallest
+for the women most likely to screen annually,
+and the weights of biennial screeners are smallest
+for the women least likely to (@fig-ip-weights).
+:::
+
+Each person stands in for herself
+and for the people like her who followed the other strategy.
+
+::: {#def-pseudo-population}
+### Pseudo-population
+
+The **pseudo-population** is the population
+in which each person counts as many times as her
+[IP weight](#def-ip-weights).
+In it, $\vZ$ and $X$ are independent,
+so it looks as if the strategy had been assigned at random.
+:::
+
+::: {#exm-screening-pseudo-population}
+### Family history in the pseudo-population
+
+<!-- no-figure: a two-by-two table of proportions, shown below -->
+
+```{r}
+#| label: pseudo-population
+fh_by_strategy <- rbind(
+  Cohort = tapply(cohort$fh, cohort$annual, mean),
+  "Pseudo-population" = vapply(
+    split(seq_len(nrow(cohort)), cohort$annual),
+    function(i) stats::weighted.mean(cohort$fh[i], w[i]),
+    numeric(1)
+  )
+)
+colnames(fh_by_strategy) <- c("Biennial", "Annual")
+round(100 * fh_by_strategy, 1)
+```
+
+In the cohort, family history is more common among annual screeners.
+In the [pseudo-population](#def-pseudo-population),
+it is equally common under both strategies.
+:::
+
+::: {#def-ip-weighting}
+### Inverse probability weighting
+
+**Inverse probability (IP) weighting** estimates the
+[effect](intro-causal.qmd#def-effect) of a strategy
+by comparing the outcomes of the strategies
+in the [pseudo-population](#def-pseudo-population)
+rather than in the original sample.
+:::
+
+::: {#exm-screening-ip-weighting}
+### IP weighting for screening
+
+<!-- no-figure: a description of the comparison, with no new quantities -->
+
+IP weighting compares breast-cancer death
+between annual and biennial screeners,
+with each woman counted as many times as her
+[IP weight](#def-ip-weights) (@exm-screening-ip-weights).
+In that comparison,
+family history is equally common under both strategies
+(@exm-screening-pseudo-population),
+so it no longer confounds the comparison.
+:::
+
+::: {#def-positivity}
+### Positivity
+
+**Positivity** holds when every strategy has a positive probability
+for every covariate value that occurs:
+$\Prf{X = x \given \vZ = \vz} > 0$
+for every $x$ and every $\vz$ with $\Prf{\vZ = \vz} > 0$.
+:::
+
+::: {#exm-screening-positivity}
+### Positivity in the screening cohort
+
+<!-- no-figure: two numbers, given in the text -->
+
+In the simulated cohort,
+every woman has a chance of following either strategy:
+the smallest estimated [propensity score](#def-propensity-score)
+is `r round(min(ps), 2)`
+and the largest is `r round(max(ps), 2)` (@fig-propensity),
+so none is 0 and none is 1.
+:::
+
+::: {#exr-ipw-identification}
+### Deriving the IP weighted mean
+
+Suppose [conditional exchangeability](intro-causal.qmd#def-cond-exch)
+given $\vZ$,
+[consistency](intro-causal.qmd#def-consistency),
+and [positivity](#def-positivity).
+
+Show that the [IP weighted](#def-ip-weights) mean of $Y$
+among people who followed strategy $x$
+equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+$\Expf{\potout{x}}$.
+:::
+
+::: {#sol-ipw-identification}
+Under [positivity](#def-positivity),
+$\Expf{\indicp{X = x} \ipw \given \vZ} = \Prf{X = x \given \vZ} / \Prf{X = x \given \vZ} = 1$,
+so $\Expf{\indicp{X = x} \ipw} = 1$.
+For the numerator, by iterated expectations,
+[consistency](intro-causal.qmd#def-consistency),
+and then [conditional exchangeability](intro-causal.qmd#def-cond-exch),
+$$
+\begin{aligned}
+\Expf{\indicp{X = x} Y \ipw}
+&= \Expf{\frac{\Expf{\indicp{X = x} \potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}} \\
+&= \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
+= \Expf{\potout{x}}.
+\end{aligned}
+$$ {#eq-ipw-numerator}
+Dividing @eq-ipw-numerator by the denominator, which is $1$,
+gives $\Expf{\potout{x}}$.
+:::
+
+::: {#thm-ipw-identification}
+### IP weighting recovers the mean potential outcome
+
+Under [conditional exchangeability](intro-causal.qmd#def-cond-exch)
+given $\vZ$,
+[consistency](intro-causal.qmd#def-consistency),
+and [positivity](#def-positivity),
+the [IP weighted](#def-ip-weights) mean of $Y$
+among people who followed strategy $x$
+equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+under strategy $x$:
+$$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y \ipw}}{\Expf{\indicp{X = x} \ipw}}.$$ {#eq-ipw-identification}
+:::
+
+::: {.proof}
+[Positivity](#def-positivity) keeps the weight finite,
+and the weight cancels the probability of the strategy followed,
+so by iterated expectations over $\vZ$ the denominator is one:
+$$\Expf{\indicp{X = x} \ipw}
+= \Expf{\Expf{\indicp{X = x} \ipw \given \vZ}}
+= \Expf{\frac{\Prf{X = x \given \vZ}}{\Prf{X = x \given \vZ}}} = 1.$$ {#eq-ipw-denominator}
+In the numerator,
+[consistency](intro-causal.qmd#def-consistency) replaces the outcome by the [potential outcome](intro-causal.qmd#def-potential-outcome),
+[conditional exchangeability](intro-causal.qmd#def-cond-exch) factors the conditional mean,
+and iterated expectations finish the step:
+$$\Expf{\indicp{X = x} Y \ipw}
+= \Expf{\frac{\Expf{\indicp{X = x} \potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
+= \Expf{\frac{\Prf{X = x \given \vZ} \Expf{\potout{x} \given \vZ}}{\Prf{X = x \given \vZ}}}
+= \Expf{\potout{x}}.$$ {#eq-ipw-numerator-proof}
+@exr-ipw-identification works through each step.
+:::
+
+# Estimating the effect
+
+::: {#def-hajek}
+### Hájek estimator
+
+The **Hájek estimator** of $\Expf{\potout{x}}$
+replaces the expectations of @eq-ipw-identification by sample means,
+with $\ipw$ estimated from a model for the propensity score:
+$$\emu_x = \frac{\sumin \indicp{X_i = x} Y_i \eipw_i}{\sumin \indicp{X_i = x} \eipw_i}$$ {#eq-hajek}
+[@hajek1971].
+It is the weighted mean of $Y$ among people who followed strategy $x$.
+Dividing by the sum of the weights, rather than by $n$,
+keeps the estimate of a risk between 0 and 1
+even when the propensity model is not exactly right.
+:::
+
+::: {#exm-screening-ipw}
+### IP weighted risk difference
+
+<!-- no-figure: one estimate, given in the text -->
+
+With the weights of @exm-screening-ip-weights:
+
+```{r}
+#| label: ipw-hajek
+y <- as.numeric(cohort$event == 1)
+mu_hat <- vapply(
+  split(seq_len(nrow(cohort)), cohort$annual),
+  function(i) stats::weighted.mean(y[i], w[i]),
+  numeric(1)
+)
+ipw_estimate <- mu_hat[["1"]] - mu_hat[["0"]]
+```
+
+The [IP weighted](#def-ip-weights) risk difference is
+`r round(100 * ipw_estimate, 2)` percentage points,
+close to the true `r round(100 * true_rd, 2)`.
+:::
+
+::: {#def-stabilized-weights}
+### Stabilized weights
+
+The **stabilized IP weight** multiplies $\ipw$ by the marginal probability
+of the strategy followed:
+$$\sipw \eqdef \frac{\Prf{X = x}}{\Prf{X = x \given \vZ = \vz}}.$$ {#eq-stabilized-weight}
+:::
+
+::: {#exm-screening-stabilized}
+### Stabilized weights for screening
+
+```{r}
+#| label: ipw-fit
+ipw_rd <- function(dat) {
+  ps_model <- stats::glm(annual ~ fh + age,
+                         family = stats::binomial, data = dat)
+  ps <- stats::fitted(ps_model)
+  p_annual <- mean(dat$annual)
+  sw <- ifelse(dat$annual == 1, p_annual / ps, (1 - p_annual) / (1 - ps))
+  y <- as.numeric(dat$event == 1)
+  mu <- tapply(seq_along(y), dat$annual,
+               function(i) stats::weighted.mean(y[i], sw[i]))
+  result <- list(rd = mu[["1"]] - mu[["0"]], mu = mu, sw = sw, y = y)
+  return(result)
+}
+fit <- ipw_rd(cohort)
+summary(fit$sw)
+```
+
+The [stabilized weights](#def-stabilized-weights) have mean `r round(mean(fit$sw), 3)`
+and range from `r round(min(fit$sw), 2)` to `r round(max(fit$sw), 2)`
+(@fig-weights).
+The risk difference is `r round(100 * fit$rd, 2)` percentage points,
+the same as with the unstabilized weights.
+
+```{r}
+#| label: fig-weights
+#| fig-cap: "Stabilized IP weights in the simulated cohort, by strategy."
+graphics::boxplot(
+  fit$sw ~ factor(cohort$annual, labels = c("Biennial", "Annual")),
+  xlab = "Strategy followed",
+  ylab = "Stabilized IP weight",
+  log = "y"
+)
+graphics::abline(h = 1, lty = 2)
+```
+:::
+
+[Stabilized weights](#def-stabilized-weights) have expected mean 1
+when the propensity model is right,
+so a mean far from 1 signals a wrong model
+or a [positivity](#def-positivity) problem.
+For a comparison of two strategies,
+stabilized and unstabilized weights give the same Hájek estimate,
+because the constant factor cancels within each strategy.
+
+# Confidence intervals
+
+The weights are estimated,
+so the uncertainty in the estimate comes partly from the propensity model.
+Two common intervals are
+a [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci)
+that treats the estimated weights as known,
+and a [percentile bootstrap interval](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile),
+which refits the propensity model in every resample
+and so carries its uncertainty into the interval.
+
+::: {#exm-screening-ci}
+### Fixed-weight and bootstrap intervals
+
+```{r}
+#| label: ipw-ci
+fixed_weight_se <- function(fit, annual) {
+  arm_var <- function(a) {
+    i <- annual == a
+    w <- fit$sw[i]
+    sum(w^2 * (fit$y[i] - fit$mu[[as.character(a)]])^2) / sum(w)^2
+  }
+  se <- sqrt(arm_var(1) + arm_var(0))
+  return(se)
+}
+se_fixed <- fixed_weight_se(fit, cohort$annual)
+wald_ci <- fit$rd + c(-1, 1) * stats::qnorm(0.975) * se_fixed
+
+set.seed(2)
+boot_rd <- replicate(200, {
+  resample <- cohort[sample.int(nrow(cohort), replace = TRUE), ]
+  ipw_rd(resample)$rd
+})
+boot_ci <- stats::quantile(boot_rd, c(0.025, 0.975))
+round(100 * rbind(Wald = wald_ci, Bootstrap = boot_ci), 2)
+```
+
+Here the two intervals are close.
+When the propensity model is correctly specified and fit by maximum likelihood,
+holding the weights fixed gives a
+[conservative](https://morrison-lab.github.io/sds/inference.html#def-conservative-confidence-interval)
+interval for the average [effect](intro-causal.qmd#def-effect),
+because estimating the [propensity score](#def-propensity-score) from the data
+makes the estimate less variable, not more
+[@lunceford2004; @hernan2020causal, chapter 12].
+The bootstrap does not depend on that argument.
+It uses only 200 resamples here, to keep the page quick to render;
+a real analysis would use at least 1000.
+<!-- no-figure: two intervals, shown in the table above -->
+:::
+
+# Checking positivity
+
+The weights are large when someone followed a strategy
+that people like her rarely follow.
+If some kind of person never follows one of the strategies,
+[positivity](#def-positivity) fails and the weights cannot fix it:
+the data say nothing about what would have happened to those people
+under the strategy they never follow.
+Before trusting an [IP weighted](#def-ip-weights) estimate,
+check the [propensity scores](#def-propensity-score) in each strategy
+and the largest weights,
+and say whom the estimate is about
+if some groups had to be excluded.
+
+# Exercises
+
+::: {#exr-ipw-misspecified}
+### A propensity model that leaves out a confounder
+
+The propensity model of @exm-screening-propensity
+uses family history and age.
+
+Compute the [IP weighted](#def-ip-weights) risk difference
+with weights from a propensity model that uses age alone.
+:::
+
+::: {.solution}
+```{r}
+#| label: ipw-age-only
+ps_age <- stats::fitted(
+  stats::glm(annual ~ age, family = stats::binomial, data = cohort)
+)
+w_age <- ifelse(cohort$annual == 1, 1 / ps_age, 1 / (1 - ps_age))
+annual <- cohort$annual == 1
+rd_age <- stats::weighted.mean(y[annual], w_age[annual]) -
+  stats::weighted.mean(y[!annual], w_age[!annual])
+round(100 * rd_age, 2)
+```
+:::
+
+::: {#exr-ipw-misspecified-why}
+### Explaining the bias from leaving out a confounder
+
+Explain why the estimate of @exr-ipw-misspecified
+differs from the estimate of @exm-screening-ipw.
+:::
+
+::: {.solution}
+Family history raises both the chance of annual screening
+and the risk of breast-cancer death.
+Leaving it out of the propensity model
+leaves that confounding in the [pseudo-population](#def-pseudo-population),
+so the estimate moves back toward the crude difference,
+away from the true value.
+:::
