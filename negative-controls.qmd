@@ -121,25 +121,29 @@ which adjust for family history and age.
 ```{r}
 #| label: nco-fit
 sys.source("tools/standardized_risks.R", envir = knitr::knit_global())
-negative_control_estimates <- function(confounding_u, seed, n = 10000) {
-  params <- default_screening_params(confounding_u = confounding_u)
-  dat <- simulate_screening_cohort(n, params, seed = seed)
+scenarios <- data.frame(
+  name = c("No hidden confounding", "Hidden confounding"),
+  confounding_u = c(0, 1.5),
+  seed = c(4, 5)
+)
+nco <- NULL
+for (i in seq_len(nrow(scenarios))) {
+  nc_params <- default_screening_params(
+    confounding_u = scenarios$confounding_u[i]
+  )
+  dat <- simulate_screening_cohort(10000, nc_params, seed = scenarios$seed[i])
   fits <- fit_cause_specific_hazards(expand_person_months(dat))
   annual <- standardized_risks(fits, dat, strategy = 1)[120, ]
   biennial <- standardized_risks(fits, dat, strategy = 0)[120, ]
-  result <- c(
+  nco <- rbind(nco, c(
     total_estimate = annual$competing - biennial$competing,
-    total_truth = true_screening_risk(dat, 1, params, cause = 2) -
-      true_screening_risk(dat, 0, params, cause = 2),
+    total_truth = true_screening_risk(dat, 1, nc_params, cause = 2) -
+      true_screening_risk(dat, 0, nc_params, cause = 2),
     net_estimate = annual$net_competing - biennial$net_competing,
     net_truth = 0
-  )
-  return(result)
+  ))
 }
-nco <- rbind(
-  "No hidden confounding" = negative_control_estimates(0, seed = 4),
-  "Hidden confounding" = negative_control_estimates(1.5, seed = 5)
-)
+rownames(nco) <- scenarios$name
 round(100 * nco, 2)
 ```
 
@@ -147,7 +151,10 @@ round(100 * nco, 2)
 
 ```{r}
 #| label: fig-nco
-#| fig-cap: "Ten-year risk differences (annual minus biennial, percentage points) for death from other causes. Bars are standardized estimates; points are the true values."
+#| fig-cap: >-
+#|   Ten-year risk differences (annual minus biennial, percentage points)
+#|   for death from other causes.
+#|   Bars are standardized estimates; points are the true values.
 bar_mids <- graphics::barplot(
   100 * t(nco[, c("total_estimate", "net_estimate")]),
   beside = TRUE,
@@ -156,7 +163,8 @@ bar_mids <- graphics::barplot(
   ylab = "Risk difference (percentage points)",
   ylim = c(-6, 2)
 )
-graphics::points(bar_mids, 100 * t(nco[, c("total_truth", "net_truth")]), pch = 19)
+graphics::points(bar_mids, 100 * t(nco[, c("total_truth", "net_truth")]),
+                 pch = 19)
 graphics::abline(h = 0)
 ```
 

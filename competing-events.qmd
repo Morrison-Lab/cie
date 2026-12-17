@@ -164,7 +164,8 @@ Even so, its total effect on death from other causes is not zero:
 true_effects <- data.frame(
   cause = c("Breast cancer", "Other causes"),
   total = c(
-    true_screening_risk(cohort, 1, params) - true_screening_risk(cohort, 0, params),
+    true_screening_risk(cohort, 1, params) -
+      true_screening_risk(cohort, 0, params),
     true_screening_risk(cohort, 1, params, cause = 2) -
       true_screening_risk(cohort, 0, params, cause = 2)
   ),
@@ -243,18 +244,26 @@ with the true curves.
 
 ```{r}
 #| label: fig-cif
-#| fig-cap: "Cumulative incidence of breast-cancer death under each strategy: standardized estimates (solid) and the true curves of the simulation (dashed)."
+#| fig-cap: >-
+#|   Cumulative incidence of breast-cancer death under each strategy:
+#|   standardized estimates (solid)
+#|   and the true curves of the simulation (dashed).
 true_months <- seq(6, 120, by = 6)
-true_curve <- function(strategy) {
-  vapply(true_months, function(m) true_screening_risk(cohort, strategy, params, horizon = m),
-         numeric(1))
+true_cif <- matrix(NA_real_, nrow = length(true_months), ncol = 2)
+for (i in seq_along(true_months)) {
+  for (strategy in 0:1) {
+    true_cif[i, strategy + 1] <- true_screening_risk(
+      cohort, strategy, params, horizon = true_months[i]
+    )
+  }
 }
 graphics::plot(cif_biennial$month, 100 * cif_biennial$total, type = "l",
                xlab = "Months since the index mammogram",
                ylab = "Cumulative incidence (%)", col = "darkorange", lwd = 2)
-graphics::lines(cif_annual$month, 100 * cif_annual$total, col = "steelblue", lwd = 2)
-graphics::lines(true_months, 100 * true_curve(0), col = "darkorange", lty = 2)
-graphics::lines(true_months, 100 * true_curve(1), col = "steelblue", lty = 2)
+graphics::lines(cif_annual$month, 100 * cif_annual$total,
+                col = "steelblue", lwd = 2)
+graphics::lines(true_months, 100 * true_cif[, 1], col = "darkorange", lty = 2)
+graphics::lines(true_months, 100 * true_cif[, 2], col = "steelblue", lty = 2)
 graphics::legend("topleft", c("Biennial", "Annual"),
                  col = c("darkorange", "steelblue"), lwd = 2, bty = "n")
 ```
