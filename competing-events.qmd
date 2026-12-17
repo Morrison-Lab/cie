@@ -48,9 +48,10 @@ covers causal survival analysis in more depth.
 ::: {#def-competing-event}
 ### Competing event
 
-A **competing event** is an event that prevents the [outcome](intro-causal.qmd#def-potential-outcome) of interest
-from happening afterwards, typically death from another cause
-[@wiktionary_competing; @wiktionary_event]. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+A **competing event** is an event after which the outcome of interest
+can no longer happen under any [action](intro-causal.qmd#def-action),
+typically death from another cause <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+[@wiktionary_competing; @wiktionary_event].
 :::
 
 ::: {#exm-competing-event-screening}
@@ -196,7 +197,7 @@ survives the month unless she has one of the two events,
 and the two events cannot both happen in the same month,
 so $S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}$.
 Applying that step for each month from $1$ to $k$, starting from $S(0) = 1$, gives
-$S(k) = \prod_{j=1}^{k} \paren{1 - h(j) - h^c(j)}$.
+$S(k) = \prodto{j}{k} \paren{1 - h(j) - h^c(j)}$.
 :::
 
 ::: {#exr-cumulative-incidence}
@@ -215,10 +216,10 @@ exactly when, for some $k \le m$,
 she was alive at the start of month $k$
 and died of breast cancer in month $k$.
 These events are disjoint across $k$, so
-$\Prf{D_m = 1} = \sum_{k=1}^m \Prf{D_k = 1, D_{k-1} = 0, C_{k-1} = 0}$.
+$\Prf{D_m = 1} = \sumto{k}{m} \Prf{D_k = 1, D_{k-1} = 0, C_{k-1} = 0}$.
 Each term is the hazard $h(k)$ times $\Prf{D_{k-1} = 0, C_{k-1} = 0} = S(k-1)$,
 which gives
-$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1)$.
+$\Prf{D_m = 1} = \sumto{k}{m} h(k) \, S(k - 1)$.
 :::
 
 ::: {#prp-cumulative-incidence}
@@ -227,9 +228,9 @@ $\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1)$.
 Suppose at most one of the two events can happen in a month.
 Let $S(k)$ be the probability of being alive at the end of month $k$.
 Then
-$$S(k) = \prod_{j=1}^{k} \paren{1 - h(j) - h^c(j)},$$ {#eq-survival}
+$$S(k) = \prodto{j}{k} \paren{1 - h(j) - h^c(j)},$$ {#eq-survival}
 and the [cumulative incidence](#def-cumulative-incidence) of the outcome is
-$$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1).$$ {#eq-cif}
+$$\Prf{D_m = 1} = \sumto{k}{m} h(k) \, S(k - 1).$$ {#eq-cif}
 :::
 
 ::: {.proof}
@@ -398,7 +399,7 @@ Let $h(k \given x, \vz)$ denote the [cause-specific hazard](#def-cause-specific-
 among women who followed strategy $x$ and have covariates $\vz$.
 Then the [net risk](#def-net-risk) under strategy $x$ is the average over $\vZ$
 of the conditional net risk:
-$$\Expf{1 - \prod_{k=1}^m \paren{1 - h(k \given x, \vZ)}}.$$ {#eq-net-risk-identification}
+$$\Expf{1 - \prodto{k}{m} \paren{1 - h(k \given x, \vZ)}}.$$ {#eq-net-risk-identification}
 It can also be estimated by weighting each woman
 by the inverse probability of remaining free of the competing event,
 given her covariates,
@@ -429,9 +430,9 @@ given the variables the analysis adjusts for.
 ::: {#def-standardization}
 ### Standardization
 
-**Standardization** estimates the average of a quantity under a [strategy](intro-causal.qmd#def-action)
+**Standardization** estimates the average of a quantity under a [policy](intro-causal.qmd#def-action)
 by predicting the quantity for every member of a population
-as if each had followed the strategy,
+as if each had followed the policy,
 and averaging the predictions over that population
 [@wiktionary_standardization].
 With predictions from fitted outcome models,
