@@ -90,7 +90,9 @@ with $D_0 = C_0 = 0$.
 The **cause-specific hazard** of the outcome at month $k$ is
 $$h(k) \eqdef \Prf{D_k = 1 \given D_{k-1} = 0, C_{k-1} = 0},$$ {#eq-cause-specific-hazard}
 the probability of dying of breast cancer in month $k$
-among women alive at the start of month $k$.
+among women alive at the start of month $k$
+[@wiktionary_hazard].
+<!-- wiktionary-link: no-entry: cause-specific -->
 The cause-specific hazard $h^c(k)$ of the competing event
 is defined the same way,
 with $C_k$ in place of $D_k$.
@@ -136,7 +138,8 @@ and the hazard of death from other causes is the larger one throughout. <!-- che
 The **cumulative incidence** of the outcome by month $m$
 is $\Prf{D_m = 1}$,
 the probability of having died of breast cancer by month $m$
-when competing events happen as they would.
+when competing events happen as they would
+[@wikipedia_cumulative_incidence].
 :::
 
 ::: {#exm-cumulative-incidence-screening}
@@ -281,7 +284,8 @@ gives two different causal questions [@young2020].
 The **total effect** of a strategy on the outcome
 contrasts the cumulative incidence of the outcome under each strategy,
 with the competing event left to happen as it would:
-$$\Prf{D_m^{x = 1} = 1} - \Prf{D_m^{x = 0} = 1}.$$ {#eq-total-effect}
+$$\Prf{D_m^{x = 1} = 1} - \Prf{D_m^{x = 0} = 1}$$ {#eq-total-effect}
+[@wiktionary_total; @wiktionary_effect].
 :::
 
 ::: {#exm-total-effect-screening}
@@ -334,7 +338,8 @@ The **net risk** of the outcome by month $m$ under strategy $x$
 is the risk of the outcome by month $m$
 in a hypothetical world where the competing event is prevented,
 $\Prf{D_m^{x, \bar c = 0} = 1}$,
-where $\bar c = 0$ means no competing event through month $m$.
+where $\bar c = 0$ means no competing event through month $m$
+[@wiktionary_net; @wiktionary_risk].
 :::
 
 ::: {#exm-net-risk-screening}
@@ -360,7 +365,9 @@ of women who would otherwise have died of something else first.
 
 The **controlled direct effect** of a strategy on the outcome
 contrasts the net risk of the outcome under each strategy:
-$$\Prf{D_m^{x = 1, \bar c = 0} = 1} - \Prf{D_m^{x = 0, \bar c = 0} = 1}.$$ {#eq-controlled-direct-effect}
+$$\Prf{D_m^{x = 1, \bar c = 0} = 1} - \Prf{D_m^{x = 0, \bar c = 0} = 1}$$ {#eq-controlled-direct-effect}
+[@wiktionary_controlled].
+<!-- wiktionary-link: wrong-sense: direct effect -->
 :::
 
 ::: {#exm-cde-screening}
@@ -424,7 +431,8 @@ given the variables the analysis adjusts for.
 **Standardization** estimates the average of a quantity under a strategy
 by predicting the quantity for every member of a population
 as if each had followed the strategy,
-and averaging the predictions over that population.
+and averaging the predictions over that population
+[@wiktionary_standardization].
 With predictions from fitted outcome models,
 it is also called the parametric g-formula
 [@hernan2020causal, chapters 13, 17].

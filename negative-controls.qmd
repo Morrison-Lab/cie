@@ -33,7 +33,8 @@ and the data alone cannot show that no such covariate exists.
 
 A **negative control** is an outcome or [exposure](intro-causal.qmd#def-action)
 for which the true [effect](intro-causal.qmd#def-effect) is known to be null,
-analyzed the same way as the main question.
+analyzed the same way as the main question
+[@wikipedia_negative_control].
 A non-null estimate for it is evidence that the analysis is biased.
 :::
 
@@ -62,7 +63,8 @@ is an outcome $N$ that
 
 1. is not caused by $X$, and
 2. shares, as far as possible, the sources of bias of the $X$-$Y$ comparison:
-   the same confounders, the same selection, the same measurement.
+   the same confounders, the same selection, the same measurement
+   [@wikipedia_negative_control; @wiktionary_outcome].
 :::
 
 ::: {#exm-nco-dag}
@@ -112,7 +114,8 @@ A **negative control exposure** for a study of the [effect](intro-causal.qmd#def
 is an [exposure](intro-causal.qmd#def-action) $E$ that
 
 1. cannot affect $Y$, and
-2. shares, as far as possible, the confounders of $X$.
+2. shares, as far as possible, the confounders of $X$
+   [@wikipedia_negative_control; @wiktionary_exposure].
 :::
 
 ::: {#exm-control-exposure-screening}
