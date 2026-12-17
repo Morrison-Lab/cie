@@ -1,6 +1,7 @@
 :::{#def-effect-measures}
 
 #### causal risk difference, risk ratio and odds ratio
+<!-- local-definition-ok: "risk" here is the probability of a binary outcome under an exposure level, not the expected loss of a prediction rule that pds defines as #def-risk -->
 
 For a binary outcome $\Outvar$,
 the **risk** under exposure level $\predvar$ is
