@@ -1,0 +1,36 @@
+:::{#thm-ace-identification}
+
+#### identification of the average causal effect
+
+If consistency (@def-consistency) holds,
+and the subpopulations defined by exposure $\Predvar$ are exchangeable
+with respect to potential outcome $\potout{\predvar}$ (@def-exch),
+then the expected potential outcome equals
+the expected observed outcome among those with exposure $\predvar$:
+
+$$\Expf{\potout{\predvar}} = \Expf{\Outvar \given \Predvar = \predvar}$$
+
+So if both conditions hold for $\predvar$ and for $\predvar'$,
+the average causal effect (@def-ace) equals
+the difference in observed mean outcomes:
+
+$$\Expf{\potout{\predvar}} - \Expf{\potout{\predvar'}}
+= \Expf{\Outvar \given \Predvar = \predvar}
+- \Expf{\Outvar \given \Predvar = \predvar'}$$
+
+*Proof.*
+By @thm-exch,
+$\Expf{\potout{\predvar} \given \Predvar = \predvar'}$
+is the same for every value $\predvar'$ of $\Predvar$,
+so it equals $\Expf{\potout{\predvar} \given \Predvar = \predvar}$.
+By the
+[law of total expectation](https://en.wikipedia.org/wiki/Law_of_total_expectation),
+$\Expf{\potout{\predvar}}$ is
+a weighted average of these conditional expected values,
+so it also equals $\Expf{\potout{\predvar} \given \Predvar = \predvar}$.
+By consistency,
+$\potout{\predvar} = \Outvar$ whenever $\Predvar = \predvar$,
+so $\Expf{\potout{\predvar} \given \Predvar = \predvar}
+= \Expf{\Outvar \given \Predvar = \predvar}$.
+
+:::

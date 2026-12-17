@@ -1,0 +1,12 @@
+:::{#def-ace}
+
+#### average causal effect
+
+The **average causal effect** of exposure $\Predvar$ on outcome $\Outvar$,
+comparing exposure level $\predvar$ with exposure level $\predvar'$,
+is the difference between the expected potential outcomes
+under the two levels:
+
+$$\Expf{\potout{\predvar}} - \Expf{\potout{\predvar'}}$$
+
+:::
