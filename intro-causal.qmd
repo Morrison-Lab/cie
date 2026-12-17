@@ -39,3 +39,14 @@ and leave the finer points to philosophers.
 ---
 
 {{< include _sec-individual-causal-effects.qmd >}}
+
+
+## Average causal effects
+
+---
+
+{{< include definitions/_def-ace.qmd >}}
+
+---
+
+{{< include _thm-ace-identification.qmd >}}

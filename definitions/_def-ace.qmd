@@ -1,0 +1,15 @@
+:::{#def-ace}
+
+#### average causal effect
+
+The **average causal effect** of exposure $X$ on outcome $Y$,
+comparing exposure level $x$ with exposure level $x'$,
+is the difference between the expected potential outcomes
+under the two levels:
+
+$$\Expf{\potout{x}} - \Expf{\potout{x'}}$$
+
+Unlike the individual effect in @def-effect,
+the average causal effect describes a population.
+
+:::

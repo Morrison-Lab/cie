@@ -1,0 +1,28 @@
+:::{#thm-ace-identification}
+
+#### identification of the average causal effect
+
+If consistency (@def-consistency) holds
+and the subpopulations defined by exposure $X$ are exchangeable
+with respect to potential outcome $\potout{x}$ (@def-exch),
+then the expected potential outcome equals
+the expected observed outcome among those with exposure $x$:
+
+$$\Expf{\potout{x}} = \Expf{Y \given X = x}$$
+
+So if both conditions hold for $x$ and for $x'$,
+the average causal effect (@def-ace) equals
+the difference in observed mean outcomes:
+
+$$\Expf{\potout{x}} - \Expf{\potout{x'}} = \Expf{Y \given X = x} - \Expf{Y \given X = x'}$$
+
+*Proof.*
+By @thm-exch,
+$\Expf{\potout{x} \given X = x'}$ is the same for every value $x'$ of $X$,
+so it equals $\Expf{\potout{x} \given X = x}$.
+The expected value $\Expf{\potout{x}}$ is a weighted average of these conditional expected values,
+so it also equals $\Expf{\potout{x} \given X = x}$.
+By consistency, $\potout{x} = Y$ whenever $X = x$,
+so $\Expf{\potout{x} \given X = x} = \Expf{Y \given X = x}$.
+
+:::
