@@ -1,0 +1,11 @@
+:::{#exm-causal-rr}
+
+#### A causal risk ratio
+<!-- no-figure: arithmetic on the table in @exm-ace, nothing to plot -->
+
+In the table of @exm-ace,
+the risks are $3/4$ under exposure and $1/4$ under no exposure.
+So the causal risk ratio is $\RR = (3/4) / (1/4) = 3$:
+exposure triples the risk.
+
+:::

@@ -1,0 +1,17 @@
+:::{#def-causal-rd}
+
+#### causal risk difference
+<!-- local-definition-ok: "risk" here is the probability of a binary outcome under an exposure level, not the expected loss of a prediction rule that pds defines as #def-risk -->
+
+For a binary outcome $\Outvar$,
+the **causal risk difference** is
+the difference between the risks of the outcome
+under exposure levels $\predvar$ and $\predvar'$:
+
+$$\RD = \Prf{\potout{\predvar} = 1} - \Prf{\potout{\predvar'} = 1}$$
+
+Because $\Prf{\potout{\predvar} = 1} = \Expf{\potout{\predvar}}$,
+the causal risk difference is the average causal effect (@def-ace)
+of a binary outcome.
+
+:::

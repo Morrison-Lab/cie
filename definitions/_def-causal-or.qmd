@@ -1,0 +1,20 @@
+:::{#def-causal-or}
+
+#### causal odds ratio
+<!-- local-definition-ok: "risk" here is the probability of a binary outcome under an exposure level, not the expected loss of a prediction rule that pds defines as #def-risk -->
+
+For a binary outcome $\Outvar$,
+the **odds** of the outcome under exposure level $\predvar$ are
+the risk divided by one minus the risk:
+
+$$\oddsf{\predvar} = \frac{\Prf{\potout{\predvar} = 1}}{\Prf{\potout{\predvar} = 0}}$$
+
+The **causal odds ratio** is
+the ratio of the odds under exposure levels $\predvar$ and $\predvar'$:
+
+$$\OR = \frac{\oddsf{\predvar}}{\oddsf{\predvar'}}$$
+
+It is undefined when $\oddsf{\predvar'} = 0$,
+and when either risk is 1.
+
+:::

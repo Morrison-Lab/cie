@@ -1,0 +1,12 @@
+:::{#exm-causal-rd}
+
+#### A causal risk difference
+<!-- no-figure: arithmetic on the table in @exm-ace, nothing to plot -->
+
+In the table of @exm-ace,
+the risk under exposure is $\Prf{\potout{1} = 1} = 3/4$,
+and the risk under no exposure is $\Prf{\potout{0} = 1} = 1/4$.
+So the causal risk difference is $\RD = 3/4 - 1/4 = 1/2$:
+exposure adds $1/2$ to the risk.
+
+:::
