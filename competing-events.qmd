@@ -394,7 +394,8 @@ To estimate both estimands under each strategy:
    Compute her cumulative incidence (@prp-cumulative-incidence)
    and her net risk.
 4. Average those risks over all the women.
-   This average is standardization (defined below).
+   This average is [standardization](#def-standardization),
+   defined below.
 5. Get confidence intervals by bootstrapping women, not rows.
 
 The covariates in the hazard models do two jobs.
