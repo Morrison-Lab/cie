@@ -90,7 +90,7 @@ The protocol of @exm-target-trial-screening:
   who have just had a screening mammogram.
 - **Strategies:** (1) annual screening,
   meaning a next screen within a window around 12 months
-  (a grace period, defined below),
+  (a [grace period](#def-grace-period), defined below),
   and every screen after it on the same schedule;
   (2) biennial screening, the same with 24 months.
 - **Assignment:** at random, at the index mammogram.
@@ -98,7 +98,7 @@ The protocol of @exm-target-trial-screening:
   until breast-cancer death, death from another cause,
   loss to follow-up, or 10 years, whichever comes first.
 - **Outcome:** death from breast cancer.
-- **Causal contrast:** the per-protocol effect (defined below),
+- **Causal contrast:** the [per-protocol effect](#def-pp) (defined below),
   as a 10-year risk difference.
 - **Analysis plan:** the observational analog of the per-protocol effect,
   with adjustment for baseline confounders

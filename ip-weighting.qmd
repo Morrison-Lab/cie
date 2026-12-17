@@ -8,8 +8,7 @@ format:
     output-file: ip-weighting-slides.html
   pdf:
     output-file: ip-weighting-handout.pdf
-  docx:
-    output-file: ip-weighting-handout.docx
+  # No Word handout yet: pandoc cannot convert the \vecf macro (cie#85).
 ---
 
 {{< include latex-macros/macros.qmd >}}
@@ -27,7 +26,8 @@ says what to compare.
 In observational data,
 the people who follow each strategy differ in other ways,
 and those differences can confound the comparison.
-This chapter shows how inverse probability (IP) weighting
+This chapter shows how
+[inverse probability (IP) weighting](#def-ip-weighting), defined below,
 removes the confounding due to measured covariates $\vZ$
 by reweighting the sample so that $\vZ$ no longer predicts the strategy $X$
 [@robins2000; @hernan2020causal, chapter 12].
@@ -197,6 +197,30 @@ In the cohort, family history is more common among annual screeners.
 In the pseudo-population, it is equally common under both strategies.
 :::
 
+::: {#def-ip-weighting}
+### Inverse probability weighting
+
+**Inverse probability (IP) weighting** estimates the effect of a strategy
+by comparing the outcomes of the strategies
+in the pseudo-population (@def-pseudo-population)
+rather than in the original sample.
+:::
+
+::: {#exm-screening-ip-weighting}
+### IP weighting for screening
+
+<!-- no-figure: a description of the comparison, with no new quantities -->
+
+IP weighting compares breast-cancer death
+between annual and biennial screeners,
+with each woman counted as many times as her IP weight
+(@exm-screening-ip-weights).
+In that comparison,
+family history is equally common under both strategies
+(@exm-screening-pseudo-population),
+so it no longer confounds the comparison.
+:::
+
 ::: {#def-positivity}
 ### Positivity
 
@@ -256,6 +280,9 @@ with $W$ estimated from a model for the propensity score:
 $$\hmu_x = \frac{\sumin \indicp{X_i = x} Y_i \est{W}_i}{\sumin \indicp{X_i = x} \est{W}_i}$$
 [@hajek1971].
 It is the weighted mean of $Y$ among people who followed strategy $x$.
+Dividing by the sum of the weights, rather than by $n$,
+keeps the estimate of a risk between 0 and 1
+even when the propensity model is not exactly right.
 :::
 
 ::: {#exm-screening-ipw}
@@ -280,10 +307,6 @@ The IP weighted risk difference is
 `r round(100 * ipw_estimate, 2)` percentage points,
 close to the true `r round(100 * true_rd, 2)`.
 :::
-
-Dividing by the sum of the weights, rather than by $n$,
-keeps the estimate of a risk between 0 and 1
-even when the propensity model is not exactly right.
 
 ::: {#def-stabilized-weights}
 ### Stabilized weights
@@ -344,8 +367,9 @@ because the constant factor cancels within each strategy.
 The weights are estimated,
 so the uncertainty in the estimate comes partly from the propensity model.
 Two common intervals are
-a Wald interval that treats the estimated weights as known,
-and a nonparametric bootstrap interval,
+a [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci)
+that treats the estimated weights as known,
+and a [percentile bootstrap interval](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile),
 which refits the propensity model in every resample
 and so carries its uncertainty into the interval.
 
@@ -377,7 +401,9 @@ round(100 * rbind(Wald = wald_ci, Bootstrap = boot_ci), 2)
 
 Here the two intervals are close.
 When the propensity model is correctly specified and fit by maximum likelihood,
-holding the weights fixed gives a conservative interval for the average effect,
+holding the weights fixed gives a
+[conservative](https://morrison-lab.github.io/sds/inference.html#def-conservative-confidence-interval)
+interval for the average effect,
 because estimating the propensity score from the data
 makes the estimate less variable, not more
 [@lunceford2004; @hernan2020causal, chapter 12].
