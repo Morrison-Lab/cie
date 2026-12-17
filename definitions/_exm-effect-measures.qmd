@@ -1,0 +1,22 @@
+:::{#exm-effect-measures}
+
+#### Three effect measures for the same population
+<!-- no-figure: arithmetic on the table in the earlier example, nothing to plot -->
+
+In the table of @exm-ace,
+the risk under exposure is $\Prf{\potout{1} = 1} = 3/4$,
+and the risk under no exposure is $\Prf{\potout{0} = 1} = 1/4$.
+The causal risk difference is $3/4 - 1/4 = 1/2$.
+The causal risk ratio is $(3/4) / (1/4) = 3$.
+The odds under exposure are $(3/4)/(1/4) = 3$,
+and the odds under no exposure are $(1/4)/(3/4) = 1/3$,
+so the causal odds ratio is $3 / (1/3) = 9$.
+
+All three describe the same effect on different scales:
+exposure adds $1/2$ to the risk,
+triples the risk,
+and multiplies the odds by $9$.
+The odds ratio is further from 1 than the risk ratio
+because the risks are not small.
+
+:::

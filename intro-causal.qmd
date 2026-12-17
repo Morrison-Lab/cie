@@ -58,3 +58,14 @@ and leave the finer points to philosophers.
 ---
 
 {{< include definitions/_exm-ace-identification.qmd >}}
+
+
+## Effect measures
+
+---
+
+{{< include definitions/_def-effect-measures.qmd >}}
+
+---
+
+{{< include definitions/_exm-effect-measures.qmd >}}
