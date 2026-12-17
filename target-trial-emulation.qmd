@@ -103,8 +103,8 @@ The protocol of @exm-target-trial-screening:
 - **Analysis plan:** the observational analog of the per-protocol effect,
   with adjustment for baseline confounders
   ([IP weighting](ip-weighting.qmd)),
-  and with death from other causes handled as a competing event
-  ([competing events](competing-events.qmd)).
+  and with death from other causes handled as a
+  [competing event](competing-events.qmd#def-competing-event).
 :::
 
 Writing the protocol first,
