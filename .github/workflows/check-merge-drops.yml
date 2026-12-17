@@ -1,0 +1,24 @@
+# Reports content a merge commit silently dropped: lines either side added
+# since the merge base that appear nowhere in the merge's tree -- what
+# resolving a conflict by keeping one side of a whole file looks like.
+# Copied from Morrison-Lab/lds, with `fail: true` so such a merge fails CI
+# instead of only warning (Morrison-Lab/ai-config#5408).
+#
+# On pull requests this check runs inside content-checks.yml, with no job of
+# its own. This workflow keeps the push run on main, which checks the merges
+# a push brings in.
+name: Check merge commits for dropped content
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-merge-drops.yml@v3
+    with:
+      fail: true

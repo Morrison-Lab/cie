@@ -1,0 +1,40 @@
+# Thin caller of Morrison-Lab/gha's reusable workflow linter: actionlint
+# (syntax, expression semantics, shellcheck over `run:` blocks) plus zizmor
+# (security). Ported from d-morrison/rme.
+#
+# Blocking, because both tools report zero findings against this repo's
+# workflows as of this file's introduction, so a new finding means a new
+# problem rather than a backlog. `.github/zizmor.yml` accepts tag pins (and
+# `.github/dependabot.yml` keeps them current) while still flagging a branch
+# pin such as `@main`.
+name: Lint Workflows
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        # The PR CI watchdog (pr-ci-watchdog.yml) dispatches this on the PR's
+        # branch when GitHub delivered no pull_request event for its head
+        # (lds#3774). The check reads the checked-out tree, not a diff, so the
+        # branch head is checked as the pull_request run checks it; the number
+        # only keys the concurrency group.
+        description: "Number of the pull request whose branch this run checks"
+        required: false
+        type: string
+
+concurrency:
+  # A newer push to the same PR cancels this run without a runner (lds ci-pipeline diagnosis, 2026-11-07).
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/lint-workflows.yml@v3
+    with:
+      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}

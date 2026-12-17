@@ -1,0 +1,10 @@
+# Settings for gha's content-checks.yml, which runs every bundled diff-scoped
+# content check in one job (gha#1848; reference page:
+# https://morrison-lab.github.io/gha/reference/content-checks.html).
+# Any check gha adds later runs here with no change to this repository.
+defaults:
+  # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+  paths-ignore: '_extensions/**,latex-macros/**,_freeze/**'
+checks:
+  # Runs in its own caller, check-duplicate-definitions.yml.
+  check-duplicate-definitions: false
