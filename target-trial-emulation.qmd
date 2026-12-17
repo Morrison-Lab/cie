@@ -55,7 +55,8 @@ and each estimate can be checked against them.
 
 ::: {.notes}
 The chapter on [IP weighting](ip-weighting.qmd)
-and later chapters on competing events and negative controls
+and the chapters on [competing events](competing-events.qmd)
+and [negative controls](negative-controls.qmd)
 continue the same example.
 For a chapter-by-chapter companion to @hernan2020causal,
 see [What If notes](https://morrison-lab.github.io/win/),
@@ -103,8 +104,8 @@ The protocol of @exm-target-trial-screening:
 - **Analysis plan:** the observational analog of the per-protocol effect,
   with adjustment for baseline confounders
   ([IP weighting](ip-weighting.qmd)),
-  and with death from other causes handled as a competing event, <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
-  the subject of a later chapter.
+  and with death from other causes handled as a <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+  [competing event](competing-events.qmd#def-competing-event).
 :::
 
 Writing the protocol first,
@@ -318,10 +319,10 @@ so grace periods are another reason to clone.
 With grace periods, nearly everyone contributes a clone to every strategy
 at [time zero](#def-time-zero), so the clones, not the people, are compared.
 
-The simulated cohort in the next chapter has neither grace periods nor deviations.
+The simulated cohort in the next chapters has neither grace periods nor deviations.
 Each woman's strategy is fixed at time zero and she follows it perfectly,
 so no clone is ever [censored](#def-cloning-censoring-weighting),
-and the IP weighting analysis needs no
+and those chapters need no
 [censoring](#def-cloning-censoring-weighting) weights.
 The simulated risks are also far higher than real breast-cancer death risks,
 so that differences show up in a cohort small enough to simulate quickly.
@@ -336,7 +337,7 @@ It does not remove confounding:
 women who choose annual screening may differ from those who choose biennial
 in family history, age, health, and access to care.
 The [next chapter](ip-weighting.qmd) adjusts for measured confounders,
-and a later chapter on negative controls
+and the [chapter on negative controls](negative-controls.qmd)
 looks for traces of the confounders that were not measured.
 
 # Exercises
