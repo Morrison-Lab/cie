@@ -51,7 +51,7 @@ covers causal survival analysis in more depth.
 A **competing event** is an event after which the outcome of interest
 can no longer happen under any [action](intro-causal.qmd#def-action),
 typically death from another cause <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
-[@wiktionary_competing; @wiktionary_event; @young2020, sec. 2].
+[@wiktionary_competing; @wiktionary_event; @young2020, sec. 1].
 :::
 
 ::: {#exm-competing-event-screening}
