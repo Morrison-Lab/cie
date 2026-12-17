@@ -1,0 +1,325 @@
+---
+title: "Competing events"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: competing-events-slides.html
+  pdf:
+    output-file: competing-events-handout.pdf
+  docx:
+    output-file: competing-events-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-ce
+#| include: false
+sys.source("tools/simulate_screening.R", envir = knitr::knit_global())
+params <- default_screening_params()
+cohort <- simulate_screening_cohort(5000, params, seed = 3)
+```
+
+The outcome of the [screening target trial](target-trial-emulation.qmd#exm-screening-protocol)
+is death from breast cancer.
+Over ten years of follow-up,
+many women die of something else first,
+and a woman who has died of heart disease
+can no longer die of breast cancer.
+This chapter is about what "the effect on breast-cancer death" means
+when that happens,
+and how to estimate it
+[@young2020; @hernan2020causal, chapter 17].
+
+::: {.notes}
+This chapter uses discrete time, in months.
+The [discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)
+and the [survival function](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn)
+are defined in the probability notes.
+[What If notes, chapter 17](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html)
+covers causal survival analysis in more depth.
+:::
+
+## Competing events and cause-specific hazards
+
+::: {#def-competing-event}
+### Competing event
+
+A **competing event** is an event that prevents the outcome of interest
+from happening afterwards, typically death from another cause.
+:::
+
+Write $D_k = 1$ if a woman has died of breast cancer by month $k$
+and $C_k = 1$ if she has died of another cause by month $k$,
+with $D_0 = C_0 = 0$.
+
+::: {#def-cause-specific-hazard}
+### Cause-specific hazard
+
+The **cause-specific hazard** of the outcome at month $k$ is
+$$h(k) \eqdef \Prf{D_k = 1 \given D_{k-1} = 0, C_{k-1} = 0},$$
+the probability of dying of breast cancer in month $k$
+among women alive at the start of month $k$.
+The cause-specific hazard $h^c(k)$ of the competing event
+is defined the same way with $C_k$ in place of $D_k$.
+:::
+
+::: {#thm-cumulative-incidence}
+### Cumulative incidence from cause-specific hazards
+
+Suppose at most one of the two events can happen in a month.
+Then the risk of dying of breast cancer by month $m$,
+the **cumulative incidence** of the outcome, is
+$$\Prf{D_m = 1} = \sum_{k=1}^{m} h(k) \, S(k - 1),
+\qquad
+S(k) \eqdef \prod_{j=1}^{k} \paren{1 - h(j) - h^c(j)},$$
+where $S(k)$ is the probability of being alive at the end of month $k$
+and $S(0) = 1$.
+:::
+
+::: {.proof}
+A woman has died of breast cancer by month $m$
+exactly when, for some $k \le m$,
+she was alive at the start of month $k$ and died of breast cancer in month $k$.
+These events are disjoint across $k$, so
+$\Prf{D_m = 1} = \sum_{k=1}^m \Prf{D_k = 1, D_{k-1} = 0, C_{k-1} = 0}$.
+Each term is the hazard $h(k)$ times $\Prf{D_{k-1} = 0, C_{k-1} = 0} = S(k-1)$.
+By induction, $S(k) = S(k-1) \paren{1 - h(k) - h^c(k)}$,
+because a woman alive at the start of month $k$
+survives it unless she has one of the two events,
+and the two events cannot both happen in the same month.
+:::
+
+The cumulative incidence depends on both hazards.
+A lower hazard of the competing event
+leaves more women alive to die of breast cancer later.
+
+## Two estimands
+
+Treating the competing event in two different ways
+gives two different causal questions [@young2020].
+
+::: {#def-total-effect-competing}
+### Total effect
+
+The **total effect** of a strategy on the outcome
+contrasts the cumulative incidence of the outcome under each strategy
+(see @thm-cumulative-incidence),
+with the competing event left to happen as it would:
+$$\Prf{D_m^{x = 1} = 1} - \Prf{D_m^{x = 0} = 1}.$$
+:::
+
+::: {#def-controlled-direct-effect-competing}
+### Controlled direct effect
+
+The **controlled direct effect** of a strategy on the outcome
+contrasts the risk of the outcome under each strategy
+in a hypothetical world where the competing event is prevented,
+$$\Prf{D_m^{x = 1, \bar c = 0} = 1} - \Prf{D_m^{x = 0, \bar c = 0} = 1},$$
+where $\bar c = 0$ means no competing event through month $m$.
+The risk in that world is sometimes called the **net risk**.
+:::
+
+Suppose the measured covariates $\vZ$ account for every common cause
+of the outcome and the competing event,
+and for the confounding of the strategy.
+Write $h(k \given x, \vec z)$ for the cause-specific hazard
+among women who followed strategy $x$ and have covariates $\vec z$.
+Then the net risk under strategy $x$ is the average over $\vZ$
+of the conditional net risk:
+$$\Expf{1 - \prod_{k=1}^m \paren{1 - h(k \given x, \vZ)}}.$$
+Equivalently, it can be estimated by weighting each woman
+by the inverse probability of remaining free of the competing event,
+given her covariates,
+which removes the selection that the competing event causes
+[@young2020].
+If some common cause of the two events is left out,
+women who die of other causes first
+are not like the women who remain,
+and the net risk is estimated with bias.
+
+The total effect answers a question a woman can act on:
+what happens to her risk of dying of breast cancer if she screens annually.
+It also mixes in any effect the strategy has on other causes of death.
+The controlled direct effect isolates the outcome,
+but the intervention it imagines, preventing every other cause of death,
+cannot be carried out.
+Analyzing a competing event as if it were ordinary censoring
+targets the controlled direct effect,
+whether or not that was the question,
+and estimates it without bias only if that censoring is independent of the outcome
+given the variables the analysis adjusts for.
+
+::: {#exm-screening-competing}
+### Total and net effects in the simulated cohort
+
+In the simulation, screening frequency has no effect
+on the hazard of death from other causes.
+Even so, its total effect on death from other causes is not zero:
+
+```{r}
+#| label: true-effects-ce
+true_effects <- data.frame(
+  cause = c("Breast cancer", "Other causes"),
+  total = c(
+    true_screening_risk(cohort, 1, params) - true_screening_risk(cohort, 0, params),
+    true_screening_risk(cohort, 1, params, cause = 2) -
+      true_screening_risk(cohort, 0, params, cause = 2)
+  ),
+  net = c(
+    true_screening_risk(cohort, 1, params, remove_competing = TRUE) -
+      true_screening_risk(cohort, 0, params, remove_competing = TRUE),
+    true_screening_risk(cohort, 1, params, cause = 2, remove_competing = TRUE) -
+      true_screening_risk(cohort, 0, params, cause = 2, remove_competing = TRUE)
+  )
+)
+true_effects[, -1] <- round(100 * true_effects[, -1], 2)
+true_effects
+```
+
+Annual screening prevents some breast-cancer deaths,
+and the women it saves are then at risk of dying of something else,
+so more women die of other causes under annual screening.
+The net risk of death from other causes,
+with breast-cancer death prevented,
+is the same under both strategies.
+<!-- no-figure: four exact numbers, shown in the table; the curves are in the next example -->
+:::
+
+## Estimation with pooled logistic hazard models
+
+To estimate both estimands under each strategy:
+
+1. Expand the data to one row per woman per month at risk.
+2. Fit a logistic model for each cause-specific hazard,
+   with a flexible function of time
+   (here a natural spline in month),
+   the strategy, their interaction,
+   and the measured covariates (family history and age).
+   With short time intervals, a logistic model for the monthly hazard
+   approximates a proportional hazards model [@hernan2020causal, chapter 17].
+3. For each woman, predict both hazards in every month
+   under each strategy,
+   and compute her cumulative incidence (@thm-cumulative-incidence)
+   and her net risk.
+4. Average those risks over all the women.
+   This average, over the covariate distribution of the whole cohort,
+   is **standardization**, also called the parametric g-formula
+   [@hernan2020causal, chapters 13 and 17].
+5. Get confidence intervals by bootstrapping women, not rows.
+
+The covariates in the hazard models do two jobs:
+they adjust for confounding of the strategy,
+and they account for the causes that the two kinds of death share,
+which the net risk needs.
+An alternative to step 2 fits the hazard models with the strategy and time only,
+weighted by the stabilized IP weights of the
+[IP weighting chapter](ip-weighting.qmd#def-stabilized-weights):
+a **marginal structural model** for the hazards [@robins2000].
+Those weights handle confounding,
+so they give the total effect,
+but for the net risk they must be multiplied by weights for the competing event as well.
+
+::: {#exm-screening-cif}
+### Estimated cumulative incidence
+
+```{r}
+#| label: ce-functions
+#| file: tools/standardized_risks.R
+```
+
+```{r}
+#| label: ce-fit
+person_months <- expand_person_months(cohort)
+fits <- fit_cause_specific_hazards(person_months)
+cif_annual <- standardized_risks(fits, cohort, strategy = 1)
+cif_biennial <- standardized_risks(fits, cohort, strategy = 0)
+```
+
+@fig-cif compares the estimated cumulative incidence of breast-cancer death
+with the true curves.
+
+```{r}
+#| label: fig-cif
+#| fig-cap: "Cumulative incidence of breast-cancer death under each strategy: standardized estimates (solid) and the true curves of the simulation (dashed)."
+true_months <- seq(6, 120, by = 6)
+true_curve <- function(strategy) {
+  vapply(true_months, function(m) true_screening_risk(cohort, strategy, params, horizon = m),
+         numeric(1))
+}
+graphics::plot(cif_biennial$month, 100 * cif_biennial$total, type = "l",
+               xlab = "Months since the index mammogram",
+               ylab = "Cumulative incidence (%)", col = "darkorange", lwd = 2)
+graphics::lines(cif_annual$month, 100 * cif_annual$total, col = "steelblue", lwd = 2)
+graphics::lines(true_months, 100 * true_curve(0), col = "darkorange", lty = 2)
+graphics::lines(true_months, 100 * true_curve(1), col = "steelblue", lty = 2)
+graphics::legend("topleft", c("Biennial", "Annual"),
+                 col = c("darkorange", "steelblue"), lwd = 2, bty = "n")
+```
+
+At ten years, the estimated total effect on breast-cancer death is
+`r round(100 * (cif_annual$total[120] - cif_biennial$total[120]), 2)`
+percentage points,
+and the net risk difference, from the same fitted hazards, is
+`r round(100 * (cif_annual$net[120] - cif_biennial$net[120]), 2)`;
+the true values are in @exm-screening-competing.
+The gaps between estimates and truth here are sampling error,
+which a bootstrap interval would quantify.
+The simulation also has an unmeasured trait that lowers both hazards,
+which the models leave out;
+so even with unlimited data the net estimate would be biased (see the condition after @def-controlled-direct-effect-competing).
+:::
+
+## Choosing the estimand
+
+Neither estimand is wrong; they answer different questions.
+
+- Report the **total effect** when the question is
+  what a woman, or a screening program, can expect from the strategy.
+  Report the effect on the competing event beside it,
+  so a reader can see whether a drop in the outcome
+  came with a rise in other deaths.
+- Report the **controlled direct effect**
+  when the question is about the outcome's mechanism,
+  and say which intervention on the competing event it imagines.
+  Analyses that censor at the competing event estimate this one,
+  and need weights for that censoring
+  if the competing event shares causes with the outcome.
+
+The [next chapter](negative-controls.qmd) shows
+that this choice also decides which outcome can serve as a negative control.
+
+## Exercise
+
+::: {#exr-competing-censoring}
+### Censoring at the competing event
+
+In `standardized_risks()` (@exm-screening-cif),
+explain why each woman's `net` risk, `1 - cumprod(1 - h_out)`,
+is the estimate an analysis would get
+if it treated death from other causes as censoring,
+and why it is larger than the total cumulative incidence of breast-cancer death.
+:::
+
+::: {.solution}
+Censoring a woman at her death from another cause
+removes her from the risk set without counting an outcome,
+so the estimated survival from breast-cancer death is
+$\prod_k \paren{1 - \hat h(k)}$,
+the product of one minus the cause-specific hazard,
+and the estimated risk is one minus that product:
+the net risk of @def-controlled-direct-effect-competing,
+which estimates the net risk without bias
+only if that censoring is independent given the covariates in the model.
+The total cumulative incidence of @thm-cumulative-incidence
+weights each month's hazard by $S(k-1)$,
+the chance of being alive from all causes,
+which is smaller than the chance of being free of breast-cancer death alone,
+$\prod_{j < k} \paren{1 - h(j)}$.
+So the net risk is larger:
+it also counts the breast-cancer deaths that would have happened
+to women who in fact died of something else first,
+had they not died.
+:::

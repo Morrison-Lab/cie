@@ -21,6 +21,8 @@ project:
     - d_in_d.qmd
     - target-trial-emulation.qmd
     - ip-weighting.qmd
+    - competing-events.qmd
+    - negative-controls.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -58,6 +60,10 @@ website:
             href: target-trial-emulation.qmd
           - text: "Inverse probability weighting"
             href: ip-weighting.qmd
+          - text: "Competing events"
+            href: competing-events.qmd
+          - text: "Negative controls"
+            href: negative-controls.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -74,6 +80,8 @@ website:
       - d_in_d.qmd
       - target-trial-emulation.qmd
       - ip-weighting.qmd
+      - competing-events.qmd
+      - negative-controls.qmd
       - further-resources.qmd
       - references.qmd
 

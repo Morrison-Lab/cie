@@ -34,8 +34,8 @@ so the true effects are known and each estimate can be checked against them.
 
 ::: {.notes}
 The chapters on [IP weighting](ip-weighting.qmd),
-competing events,
-and negative controls
+[competing events](competing-events.qmd),
+and [negative controls](negative-controls.qmd)
 continue the same example.
 For a chapter-by-chapter companion to @hernan2020causal,
 see [What If notes](https://morrison-lab.github.io/win/),
@@ -86,7 +86,7 @@ instead of being made implicitly by the analysis code.
   with adjustment for baseline confounders
   ([IP weighting](ip-weighting.qmd))
   and with death from other causes handled as a competing event
-  (competing events).
+  ([competing events](competing-events.qmd)).
 :::
 
 ## Intention-to-treat and per-protocol effects
@@ -242,7 +242,7 @@ It does not remove confounding:
 women who choose annual screening may differ from those who choose biennial
 in family history, age, health, and access to care.
 The [next chapter](ip-weighting.qmd) adjusts for measured confounders,
-and a later chapter on negative controls
+and the [chapter on negative controls](negative-controls.qmd)
 looks for traces of the confounders that were not measured.
 
 ## Exercise
