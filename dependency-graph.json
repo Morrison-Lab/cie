@@ -1,0 +1,650 @@
+{
+ "site": "cie",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "nodes": [
+  {
+   "id": "cie/causal-diagrams#def-causal-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-causal-path",
+   "kind": "def",
+   "title": "causal path",
+   "external": false
+  },
+  {
+   "id": "cie/causal-diagrams#def-dag",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-dag",
+   "kind": "def",
+   "title": "causal directed acyclic graph",
+   "external": false
+  },
+  {
+   "id": "cie/causal-diagrams#def-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-path",
+   "kind": "def",
+   "title": "path",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-cause-specific-hazard",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-cause-specific-hazard",
+   "kind": "def",
+   "title": "Cause-specific hazard",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-competing-event",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-competing-event",
+   "kind": "def",
+   "title": "Competing event",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-controlled-direct-effect-competing",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-controlled-direct-effect-competing",
+   "kind": "def",
+   "title": "Controlled direct effect",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-cumulative-incidence",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-cumulative-incidence",
+   "kind": "def",
+   "title": "Cumulative incidence",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-net-risk",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-net-risk",
+   "kind": "def",
+   "title": "Net risk",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-standardization",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-standardization",
+   "kind": "def",
+   "title": "Standardization",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#def-total-effect-competing",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-total-effect-competing",
+   "kind": "def",
+   "title": "Total effect",
+   "external": false
+  },
+  {
+   "id": "cie/competing-events#prp-cumulative-incidence",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "prp-cumulative-incidence",
+   "kind": "prp",
+   "title": "Cumulative incidence follows from the cause-specific hazards",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-ace",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-ace",
+   "kind": "def",
+   "title": "average causal effect",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-action",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-action",
+   "kind": "def",
+   "title": "Action, intervention, exposure, policy, treatment",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-causal-or",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-or",
+   "kind": "def",
+   "title": "causal odds ratio",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-causal-rd",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-rd",
+   "kind": "def",
+   "title": "causal risk difference",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-causal-rr",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-rr",
+   "kind": "def",
+   "title": "causal risk ratio",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-cause",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-cause",
+   "kind": "def",
+   "title": "Cause",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-cond-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-cond-exch",
+   "kind": "def",
+   "title": "Conditional exchangeability",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-consistency",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-consistency",
+   "kind": "def",
+   "title": "Consistency",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-counterfactual",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-counterfactual",
+   "kind": "def",
+   "title": "Counterfactual outcome",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-effect",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-effect",
+   "kind": "def",
+   "title": "effect",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-exch",
+   "kind": "def",
+   "title": "Exchangeability (marginal exchangeability)",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-factual-outcome",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-factual-outcome",
+   "kind": "def",
+   "title": "Factual outcome, observed outcome",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-fund-causal-problem",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-fund-causal-problem",
+   "kind": "def",
+   "title": "Fundamental problem of causal inference",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-potential-outcome",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-potential-outcome",
+   "kind": "def",
+   "title": "potential outcome, consequence",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#def-rv",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-rv",
+   "kind": "def",
+   "title": "Random variable",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#thm-ace-identification",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-ace-identification",
+   "kind": "thm",
+   "title": "identification of the average causal effect",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#thm-cond-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-cond-exch",
+   "kind": "thm",
+   "title": "thm-cond-exch",
+   "external": false
+  },
+  {
+   "id": "cie/intro-causal#thm-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-exch",
+   "kind": "thm",
+   "title": "thm-exch",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-hajek",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-hajek",
+   "kind": "def",
+   "title": "H\u00e1jek estimator",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-ip-weighting",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-ip-weighting",
+   "kind": "def",
+   "title": "Inverse probability weighting",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-ip-weights",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-ip-weights",
+   "kind": "def",
+   "title": "Inverse probability weight",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-positivity",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-positivity",
+   "kind": "def",
+   "title": "Positivity",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-propensity-score",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-propensity-score",
+   "kind": "def",
+   "title": "Propensity score",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-pseudo-population",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-pseudo-population",
+   "kind": "def",
+   "title": "Pseudo-population",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#def-stabilized-weights",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-stabilized-weights",
+   "kind": "def",
+   "title": "Stabilized weights",
+   "external": false
+  },
+  {
+   "id": "cie/ip-weighting#thm-ipw-identification",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "thm-ipw-identification",
+   "kind": "thm",
+   "title": "IP weighting recovers the mean potential outcome",
+   "external": false
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control",
+   "kind": "def",
+   "title": "Negative control",
+   "external": false
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control-exposure",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control-exposure",
+   "kind": "def",
+   "title": "Negative control exposure",
+   "external": false
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control-outcome",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control-outcome",
+   "kind": "def",
+   "title": "Negative control outcome",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-counterfactual-account",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-counterfactual-account",
+   "kind": "def",
+   "title": "Counterfactual account of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-manipulability",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-manipulability",
+   "kind": "def",
+   "title": "Manipulability account of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-mechanistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-mechanistic-view",
+   "kind": "def",
+   "title": "Mechanistic view of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-probabilistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-probabilistic-view",
+   "kind": "def",
+   "title": "Probabilistic view of causation",
+   "external": false
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-regularity-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-regularity-view",
+   "kind": "def",
+   "title": "Regularity view of causation",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-cloning-censoring-weighting",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-cloning-censoring-weighting",
+   "kind": "def",
+   "title": "Cloning, censoring, and weighting",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-grace-period",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-grace-period",
+   "kind": "def",
+   "title": "Grace period",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-immortal-time",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-immortal-time",
+   "kind": "def",
+   "title": "Immortal time",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-immortal-time-bias",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-immortal-time-bias",
+   "kind": "def",
+   "title": "Immortal time bias",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-itt",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-itt",
+   "kind": "def",
+   "title": "Intention-to-treat effect",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-pp",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-pp",
+   "kind": "def",
+   "title": "Per-protocol effect",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-target-trial",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-target-trial",
+   "kind": "def",
+   "title": "Target trial",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-target-trial-protocol",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-target-trial-protocol",
+   "kind": "def",
+   "title": "Target trial protocol",
+   "external": false
+  },
+  {
+   "id": "cie/target-trial-emulation#def-time-zero",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-time-zero",
+   "kind": "def",
+   "title": "Time zero",
+   "external": false
+  },
+  {
+   "id": "pds/probability-basics#def-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-odds",
+   "kind": "def",
+   "title": "odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-odds"
+  }
+ ],
+ "edges": [
+  [
+   "cie/causal-diagrams#def-causal-path",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-path",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "cie/competing-events#def-cause-specific-hazard",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-competing-event",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/competing-events#def-controlled-direct-effect-competing",
+   "cie/competing-events#def-net-risk"
+  ],
+  [
+   "cie/competing-events#def-cumulative-incidence",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-net-risk",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-standardization",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/competing-events#def-total-effect-competing",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-total-effect-competing",
+   "cie/competing-events#def-cumulative-incidence"
+  ],
+  [
+   "cie/competing-events#prp-cumulative-incidence",
+   "cie/competing-events#def-cumulative-incidence"
+  ],
+  [
+   "cie/intro-causal#def-causal-or",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "cie/intro-causal#def-causal-rd",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-exch"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#thm-exch"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weighting",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weighting",
+   "cie/ip-weighting#def-pseudo-population"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weights",
+   "cie/ip-weighting#def-propensity-score"
+  ],
+  [
+   "cie/ip-weighting#def-pseudo-population",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/ip-weighting#def-positivity"
+  ],
+  [
+   "cie/negative-controls#def-negative-control",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/negative-controls#def-negative-control",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-exposure",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-exposure",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-outcome",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/target-trial-emulation#def-grace-period",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/target-trial-emulation#def-immortal-time-bias",
+   "cie/target-trial-emulation#def-immortal-time"
+  ],
+  [
+   "cie/target-trial-emulation#def-itt",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/target-trial-emulation#def-pp",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/target-trial-emulation#def-target-trial-protocol",
+   "cie/intro-causal#def-action"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
