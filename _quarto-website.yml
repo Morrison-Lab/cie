@@ -111,9 +111,14 @@ format:
     subject: "Causal Inference in Epidemiology"
     date: last-modified
     date-format: "[Last modified:] YYYY-MM-DD: H:mm:ss (A)"
+    # As in lds: cosmo with the Off-white and Parchment palettes, and darkly.
+    # theme-picker.html swaps Quarto's two-way toggle for a Light / Off-white /
+    # Parchment / Dark dropdown, Off-white by default.
     theme:
-       light: cosmo
-       dark: darkly
+      light: [cosmo, offwhite.scss, custom.scss]
+      dark: [darkly, custom.scss]
+    include-in-header:
+      - theme-picker.html
     code-tools: true
     df-print: paged
     code-fold: true
@@ -124,7 +129,6 @@ format:
     number-depth: 3
     toc-depth: 3
     code-summary: "Show R code"
-    css: custom.scss
 
 # Theorem-type, exercise and solution divs render as colored callouts, as in
 # lds and Morrison-Lab/rme (#49): `callouty-theorem` wraps each `#def-`,
