@@ -16,7 +16,9 @@ format:
 
 ## Definition
 
-A [collider](causal-diagrams.qmd#def-collider) is a variable that is caused by two or more other variables in a causal diagram (directed acyclic graph or DAG) [@catalogofbias_collider]. The term "collider" comes from the visual representation where multiple arrows "collide" into the variable.
+A [collider](causal-diagrams.qmd#def-collider) is a variable that is caused by two or more other variables in a causal diagram (directed acyclic graph or DAG) [@catalogofbias_collider].
+The term "collider" comes from the visual representation
+where multiple arrows "collide" into the variable.
 
 The basic collider structure is an **inverted [fork](causal-diagrams.qmd#def-fork) (V-structure)**, drawn in @fig-v-structure.
 
@@ -55,9 +57,14 @@ ggdag(dag_v, text_size = 2.3) + theme_dag()
 
 ---
 
-Controlling for a collider can induce a distorted association between the exposure and outcome when in fact none exists. This bias predominantly occurs in observational studies.
+Controlling for a collider can induce a distorted association
+between the exposure and outcome when in fact none exists.
+This bias predominantly occurs in observational studies.
 
-Because collider bias can be induced by sampling (restricting the study to certain values of the collider), selection bias can sometimes be considered to be a form of collider bias [@hernan2004structural].
+Because collider bias can be induced by sampling
+(restricting the study to certain values of the collider),
+selection bias can sometimes be considered
+to be a form of collider bias [@hernan2004structural].
 
 *Video:* Waernbaum discusses selection bias and multiple inclusion criteria in observational studies [@waernbaum2023selection].
 
