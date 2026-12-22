@@ -58,7 +58,7 @@ segments(
 )
 abline(h = mean(effects), lty = 2)
 text(
-  x = c(1.5, 3.5), y = c(9, 3), pos = 3,
+  x = c(2.3, 2.7), y = c(9, 3), pos = c(4, 2),
   labels = c("Treated: 9", "Untreated: 3"),
   col = c("steelblue", "darkorange")
 )
