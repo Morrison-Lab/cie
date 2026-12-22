@@ -1,0 +1,49 @@
+:::{#exm-backdoor-path}
+
+#### The path from statin use through age to heart attack
+
+In @fig-backdoor-paths,
+statin use and heart attack are joined by two
+[paths](causal-diagrams.qmd#def-path).
+The arrow from statin use to heart attack is not a
+[backdoor path](#def-backdoor-path),
+because the arrow points away from statin use.
+The path from statin use through age to heart attack
+starts with an arrow pointing into statin use,
+so it is a [backdoor path](#def-backdoor-path).
+
+```{r}
+#| label: fig-backdoor-paths
+#| fig-cap: >-
+#|   The two paths between statin use and heart attack:
+#|   the direct arrow, and the backdoor path through age.
+#| fig-alt: >-
+#|   Two copies of the Statin, Age and MI diagram,
+#|   one highlighting the direct arrow from Statin to MI
+#|   and the other highlighting the path from Statin
+#|   through Age to MI.
+library(ggdag)
+
+dag_paths <- dagify(
+  MI ~ Statin + Age,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, MI = 2),
+    y = c(Statin = 0, Age = 1, MI = 0)
+  )
+)
+
+ggdag_paths(
+  dag_paths,
+  from = "Statin",
+  to = "MI",
+  text_size = 2.3,
+  shadow = TRUE
+) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::

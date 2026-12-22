@@ -1,0 +1,70 @@
+---
+title: "Confounding"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: confounding-slides.html
+  pdf:
+    output-file: confounding-handout.pdf
+  # No Word handout yet: pandoc cannot convert the \vZ macro (cie#85).
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Introduction
+
+The [causal diagrams](causal-diagrams.qmd) chapter
+showed how a [causal DAG](causal-diagrams.qmd#def-dag)
+draws our assumptions about which variables
+[cause](intro-causal.qmd#def-cause) which others.
+A causal DAG can help identify the variables
+that must be measured and controlled
+to obtain unconfounded [effect](intro-causal.qmd#def-effect) estimates
+[@greenland1999causal].
+This chapter names those variables and says when controlling for them works.
+
+---
+
+# Confounders
+
+---
+
+{{< include definitions/_def-confounder.qmd >}}
+
+---
+
+{{< include definitions/_exm-confounder.qmd >}}
+
+---
+
+# Backdoor paths
+
+---
+
+{{< include definitions/_def-backdoor-path.qmd >}}
+
+---
+
+{{< include definitions/_exm-backdoor-path.qmd >}}
+
+---
+
+# Adjustment sets
+
+---
+
+{{< include definitions/_def-backdoor-criterion.qmd >}}
+
+---
+
+{{< include definitions/_exm-backdoor-criterion.qmd >}}
+
+---
+
+{{< include definitions/_def-adjustment-set.qmd >}}
+
+---
+
+{{< include definitions/_exm-adjustment-set.qmd >}}

@@ -1,0 +1,38 @@
+:::{#exm-confounder}
+
+#### Age confounds the effect of statins on heart attack
+
+Suppose older people are more likely to take a statin
+and more likely to have a heart attack.
+In @fig-confounder, age is a common [cause](intro-causal.qmd#def-cause) of statin use and heart attack,
+so age is a [confounder](#def-confounder)
+of the [effect](intro-causal.qmd#def-effect)
+of statin use on heart attack.
+
+```{r}
+#| label: fig-confounder
+#| fig-cap: >-
+#|   Age is a confounder of the effect of statin use
+#|   on heart attack, because it causes both.
+#| fig-alt: >-
+#|   A DAG with arrows from Age to Statin and to MI,
+#|   and from Statin to MI.
+library(ggdag)
+
+dag_confounder <- dagify(
+  MI ~ Statin + Age,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, MI = 2),
+    y = c(Statin = 0, Age = 1, MI = 0)
+  )
+)
+
+ggdag_status(dag_confounder, text_size = 2.5) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
