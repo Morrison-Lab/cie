@@ -6,11 +6,11 @@ In the [chain](#def-chain) of @fig-chain,
 the [path](#def-path) $\text{Statin} \to \text{LDL} \to \text{MI}$
 is open given the empty set,
 and the set $\{\text{LDL}\}$ blocks it.
-In the fork of @fig-fork,
+In the [fork](#def-fork) of @fig-fork,
 the path $\text{Statin} \leftarrow \text{Age} \to \text{MI}$
 is open given the empty set,
 and the set $\{\text{Age}\}$ blocks it.
-In the collider of @fig-collider,
+In the [collider](#def-collider) of @fig-collider,
 the path $\text{Statin} \to \text{Admission} \leftarrow \text{MI}$
 is blocked given the empty set,
 and the set $\{\text{Admission}\}$ opens it.

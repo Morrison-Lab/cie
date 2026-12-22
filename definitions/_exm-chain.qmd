@@ -4,7 +4,7 @@
 
 Statins lower LDL cholesterol,
 and lower LDL cholesterol lowers the risk of a heart attack.
-@fig-chain draws the chain from statin use $\Predvar$
+@fig-chain draws the [chain](#def-chain) from statin use $\Predvar$
 through LDL to heart attack $\Outvar$ (MI).
 LDL is the mediator.
 

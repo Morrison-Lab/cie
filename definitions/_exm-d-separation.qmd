@@ -6,9 +6,10 @@ Suppose age affects statin use and heart attack,
 and statins affect heart attack only through LDL cholesterol.
 @fig-d-separation draws this DAG.
 Statin use and heart attack are d-connected given the empty set,
-because both the chain through LDL and the fork through age are open.
-They are d-separated by $\{\text{Age}, \text{LDL}\}$,
-because that set blocks both paths.
+because both the [chain](#def-chain) through LDL
+and the [fork](#def-fork) through age are open.
+They are [d-separated](#def-d-separation) by $\{\text{Age}, \text{LDL}\}$,
+because that set blocks both [paths](#def-path).
 
 ```{r}
 #| label: fig-d-separation
