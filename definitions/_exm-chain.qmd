@@ -1,0 +1,31 @@
+:::{#exm-chain}
+
+#### Statin use, LDL cholesterol and heart attack form a chain
+
+Statins lower LDL cholesterol,
+and lower LDL cholesterol lowers the risk of a heart attack.
+@fig-chain draws the chain from statin use $\Predvar$
+through LDL to heart attack $\Outvar$ (MI).
+LDL is the mediator.
+
+```{r}
+#| label: fig-chain
+#| fig-cap: >-
+#|   A chain: statin use affects LDL cholesterol,
+#|   which affects heart attack.
+#| fig-alt: >-
+#|   Three nodes in a row labeled Statin, LDL and MI,
+#|   with arrows from Statin to LDL and from LDL to MI.
+dag_chain <- dagify(
+  LDL ~ Statin,
+  MI ~ LDL,
+  coords = list(
+    x = c(Statin = 0, LDL = 1, MI = 2),
+    y = c(Statin = 0, LDL = 0, MI = 0)
+  )
+)
+
+ggdag(dag_chain, text_size = 3) + theme_dag()
+```
+
+:::

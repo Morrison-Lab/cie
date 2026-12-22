@@ -1,0 +1,42 @@
+:::{#exm-d-separation}
+
+#### Statin use and heart attack, d-separated by age and LDL
+
+Suppose age affects statin use and heart attack,
+and statins affect heart attack only through LDL cholesterol.
+@fig-d-separation draws this DAG.
+Statin use and heart attack are d-connected given the empty set,
+because both the chain through LDL and the fork through age are open.
+They are d-separated by $\{\text{Age}, \text{LDL}\}$,
+because that set blocks both paths.
+
+```{r}
+#| label: fig-d-separation
+#| fig-cap: >-
+#|   Given age and LDL, statin use and heart attack are d-separated.
+#| fig-alt: >-
+#|   A diagram with nodes Age, Statin, LDL and MI.
+#|   Age points to Statin and to MI, and Statin points to LDL,
+#|   which points to MI. Age and LDL are marked as conditioned on,
+#|   and the nodes Statin and MI are shown as d-separated.
+dag_d_sep <- dagify(
+  Statin ~ Age,
+  LDL ~ Statin,
+  MI ~ LDL + Age,
+  coords = list(
+    x = c(Statin = 0, Age = 1, LDL = 1, MI = 2),
+    y = c(Statin = 0, Age = 2, LDL = 0, MI = 0)
+  )
+)
+
+ggdag_dseparated(
+  dag_d_sep,
+  from = "Statin",
+  to = "MI",
+  controlling_for = c("Age", "LDL"),
+  text_size = 3
+) +
+  theme_dag()
+```
+
+:::

@@ -1,0 +1,9 @@
+:::{#def-chain}
+
+#### chain
+
+A **chain** is a path (@def-path) of three variables in which
+the arrows point the same way, as in $A \to B \to C$.
+The middle variable $B$ is a mediator of the effect of $A$ on $C$.
+
+:::

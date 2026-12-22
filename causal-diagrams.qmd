@@ -53,3 +53,51 @@ can differ from a causal effect.
 ---
 
 {{< include definitions/_exm-causal-path.qmd >}}
+
+---
+
+## Chains, forks and colliders
+
+---
+
+{{< include definitions/_def-chain.qmd >}}
+
+---
+
+{{< include definitions/_exm-chain.qmd >}}
+
+---
+
+{{< include definitions/_def-fork.qmd >}}
+
+---
+
+{{< include definitions/_exm-fork.qmd >}}
+
+---
+
+{{< include definitions/_def-collider.qmd >}}
+
+---
+
+{{< include definitions/_exm-collider.qmd >}}
+
+---
+
+## Blocked paths and d-separation
+
+---
+
+{{< include definitions/_def-blocked-path.qmd >}}
+
+---
+
+{{< include definitions/_exm-blocked-path.qmd >}}
+
+---
+
+{{< include definitions/_def-d-separation.qmd >}}
+
+---
+
+{{< include definitions/_exm-d-separation.qmd >}}

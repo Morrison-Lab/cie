@@ -1,0 +1,29 @@
+:::{#exm-collider}
+
+#### Hospital admission is a collider
+
+Statin side effects can lead to a hospital admission,
+and a heart attack leads to a hospital admission.
+@fig-collider draws statin use $\Predvar$ and heart attack $\Outvar$
+with admission as a collider on the path between them.
+
+```{r}
+#| label: fig-collider
+#| fig-cap: >-
+#|   A collider: statin use and heart attack both
+#|   affect hospital admission.
+#| fig-alt: >-
+#|   Three nodes labeled Statin, Admission and MI.
+#|   Arrows point from Statin to Admission and from MI to Admission.
+dag_collider <- dagify(
+  Admission ~ Statin + MI,
+  coords = list(
+    x = c(Statin = 0, Admission = 1, MI = 2),
+    y = c(Statin = 1, Admission = 0, MI = 1)
+  )
+)
+
+ggdag(dag_collider, text_size = 3) + theme_dag()
+```
+
+:::

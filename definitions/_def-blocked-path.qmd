@@ -1,0 +1,16 @@
+:::{#def-blocked-path}
+
+#### blocked path
+
+Let $\vZ$ be a set of variables in a causal DAG (@def-dag).
+A path (@def-path) is **blocked** by $\vZ$ if it contains either
+
+- a chain (@def-chain) or a fork (@def-fork) whose middle variable is in $\vZ$, or
+- a collider (@def-collider) such that neither the collider
+  nor any variable it causes, directly or indirectly, is in $\vZ$.
+
+A path that $\vZ$ does not block is **open** given $\vZ$.
+With $\vZ$ empty, a path is open
+unless it contains a collider.
+
+:::

@@ -1,0 +1,9 @@
+:::{#def-fork}
+
+#### fork
+
+A **fork** is a path (@def-path) of three variables in which
+the middle variable points to both of the others, as in $A \leftarrow B \to C$.
+The middle variable $B$ is a common cause of $A$ and $C$.
+
+:::
