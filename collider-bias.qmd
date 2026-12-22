@@ -106,7 +106,6 @@ ggdag_dseparated(
 
 ## Modern example: The obesity paradox
 
-<!-- check-hardcoded-values: allow: risk ratios reported by Banack and Kaufman 2014 -->
 A more recent example can be seen in the "obesity paradox"---
 an apparent protective [effect](intro-causal.qmd#def-effect) of obesity on mortality
 in individuals with chronic conditions
@@ -123,6 +122,7 @@ obesity increases the risk of early death.
 @banack2014obesity showed
 using the third US National Health and Nutrition Examination Survey (NHANES III)
 that the unbiased mortality risk ratio for the entire cohort
+<!-- check-hardcoded-values: allow: risk ratios reported by Banack and Kaufman 2014 -->
 was 1.24 [95% CI = 1.11, 1.39] (harmful),
 but the biased stratum-specific mortality risk ratio
 in patients with CVD

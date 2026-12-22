@@ -5,6 +5,6 @@
 Inappropriately controlling for a [collider](causal-diagrams.qmd#def-collider) variable,
 by study design or statistical analysis,
 results in **collider bias**
-[@catalogofbias_collider; @greenland2003quantifying; @cole2010illustrating].
+[@catalogofbias_collider; @greenland2003quantifying; @cole2010illustrating; @wikipedia_collider_bias].
 
 :::

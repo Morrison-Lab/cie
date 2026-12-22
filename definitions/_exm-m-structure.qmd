@@ -2,13 +2,17 @@
 
 #### Conditioning on the middle of an M
 
-In @fig-m-structure, the collider M has two causes.
+In @fig-m-structure,
+the [collider](causal-diagrams.qmd#def-collider) M
+has two [causes](intro-causal.qmd#def-cause).
 Call them U1 and U2.
-U1 also causes the exposure, and U2 also causes the outcome.
+U1 also causes the [exposure](intro-causal.qmd#def-action),
+and U2 also causes the outcome.
 Neither the exposure nor the outcome causes the other.
 Conditioning on M links U1 and U2,
 so the exposure and the outcome become associated
-through the path from the exposure through U1, M, and U2 to the outcome.
+through the [path](causal-diagrams.qmd#def-path)
+from the exposure through U1, M, and U2 to the outcome.
 
 ```{r}
 #| label: fig-m-structure
