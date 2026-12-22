@@ -4,7 +4,7 @@
 
 Age affects whether people take a statin $\Predvar$
 and their risk of a heart attack $\Outvar$.
-@fig-fork draws the [fork](#def-fork) with age as the common [cause](#def-cause).
+@fig-fork draws the [fork](#def-fork) with age as the common [cause](intro-causal.qmd#def-cause).
 
 ```{r}
 #| label: fig-fork
