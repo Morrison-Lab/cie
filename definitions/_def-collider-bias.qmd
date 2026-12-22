@@ -1,0 +1,10 @@
+:::{#def-collider-bias}
+
+#### collider bias
+
+Inappropriately controlling for a collider variable,
+by study design or statistical analysis,
+results in **collider bias**
+[@catalogofbias_collider; @greenland2003quantifying; @cole2010illustrating].
+
+:::

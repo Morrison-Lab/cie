@@ -1,0 +1,43 @@
+:::{#exm-m-structure}
+
+#### Conditioning on the middle of an M
+
+In @fig-m-structure, the collider M has two causes, U1 and U2.
+U1 also causes the exposure, and U2 also causes the outcome.
+Neither the exposure nor the outcome causes the other.
+Conditioning on M links U1 and U2,
+so the exposure and the outcome become associated
+through the path from the exposure through U1, M, and U2 to the outcome.
+
+```{r}
+#| label: fig-m-structure
+#| fig-cap: >-
+#|   The M-structure: conditioning on the collider M
+#|   links its causes U1 and U2,
+#|   which connects the exposure and the outcome.
+#| fig-alt: >-
+#|   A DAG in which U1 causes Exposure and M, and U2 causes Outcome
+#|   and M, with M marked as conditioned on
+#|   and the path between Exposure and Outcome highlighted as open.
+dag_m <- dagify(
+  Exposure ~ U1,
+  M ~ U1 + U2,
+  Outcome ~ U2,
+  coords = list(
+    x = c(U1 = 0, U2 = 2, Exposure = -0.5, M = 1, Outcome = 2.5),
+    y = c(U1 = 1, U2 = 1, Exposure = 0, M = 0, Outcome = 0)
+  )
+)
+
+ggdag_dseparated(
+  dag_m,
+  from = "Exposure",
+  to = "Outcome",
+  controlling_for = "M",
+  text_size = 2.5
+) +
+  theme_dag() +
+  ggplot2::expand_limits(y = c(-0.4, 1.4))
+```
+
+:::
