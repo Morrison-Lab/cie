@@ -1,0 +1,13 @@
+:::{#def-att}
+
+#### average treatment effect on the treated (ATT)
+
+The **average treatment effect on the treated** (**ATT**)
+of a binary [exposure](#def-action) $\Predvar$ on an outcome $\Outvar$
+is the average difference between the two [potential outcomes](#def-potential-outcome)
+among the people who were exposed
+[@austin2011introduction; @greifer2023choosing]:
+
+$$\Expf{\potout{1} - \potout{0} \given \Predvar = 1}$$
+
+:::

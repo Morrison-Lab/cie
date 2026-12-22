@@ -1,0 +1,14 @@
+:::{#def-positivity}
+
+#### Positivity
+
+**Positivity** holds when every [exposure](#def-action) level $\predvar$
+has a positive probability
+at every covariate value $\vz$ that occurs in the population
+[@hernan2020causal, sec. 3.3; @wiktionary_positivity]:
+
+$$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0
+\quad \text{for every } \predvar
+\text{ and every } \vz \text{ with } \Prf{\vZ = \vz} > 0$$
+
+:::

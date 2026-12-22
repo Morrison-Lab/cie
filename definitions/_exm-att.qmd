@@ -1,0 +1,26 @@
+:::{#exm-att}
+
+#### The effect of a blood pressure drug on the people who took it
+<!-- no-figure: small table of invented potential outcomes, nothing to plot -->
+
+Suppose a population of four people,
+two of whom took a blood pressure drug ($\Predvar = 1$).
+The outcome $\Outvar$ is the fall in systolic blood pressure, in mmHg.
+As in @exm-ace, the table lists both potential outcomes for each person,
+which we could never observe in practice.
+
+| Person | $\Predvar$ | $\potout{1}$ | $\potout{0}$ | $\potout{1} - \potout{0}$ | Observed $\Outvar$ |
+|:------:|:---:|:---:|:---:|:---:|:---:|
+| A | 1 | 15 | 5 | 10 | 15 |
+| B | 1 | 12 | 4 | 8 | 12 |
+| C | 0 | 8 | 6 | 2 | 6 |
+| D | 0 | 9 | 5 | 4 | 5 |
+
+The [ATT](#def-att) averages the differences for persons A and B:
+$(10 + 8)/2 = 9$ mmHg.
+The [average causal effect](#def-ace) averages all four differences:
+$(10 + 8 + 2 + 4)/4 = 6$ mmHg.
+The drug helped the people who took it
+more than it would help this population on average.
+
+:::

@@ -53,11 +53,55 @@ and leave the finer points to philosophers.
 
 ---
 
+{{< include definitions/_def-att.qmd >}}
+
+---
+
+{{< include definitions/_exm-att.qmd >}}
+
+---
+
+{{< include definitions/_def-atu.qmd >}}
+
+---
+
+{{< include definitions/_exm-atu.qmd >}}
+
+::: {.notes}
+The *Regression Models for Epidemiology* notes also define the
+[ATT](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-att)
+and the [ATU](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-atu).
+The What If notes define
+[risk differences and risk ratios in the treated and in the untreated](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-in-treated).
+:::
+
+---
+
 {{< include _thm-ace-identification.qmd >}}
 
 ---
 
 {{< include definitions/_exm-ace-identification.qmd >}}
+## Positivity
+
+When exposure groups are only [conditionally exchangeable](#def-cond-exch)
+given covariates $\vZ$,
+we compare them within levels of $\vZ$.
+Each comparison needs people at every exposure level.
+
+---
+
+{{< include definitions/_def-positivity.qmd >}}
+
+---
+
+{{< include definitions/_exm-positivity.qmd >}}
+
+::: {.notes}
+Two other sets of lab notes also define positivity:
+[*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-positivity)
+and the [What If notes](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2).
+:::
 
 ## Effect measures
 
