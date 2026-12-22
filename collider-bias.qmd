@@ -16,33 +16,157 @@ format:
 
 ## Definition
 
-A **collider** is a variable that is caused by two or more other variables in a causal diagram (directed acyclic graph or DAG) [@catalogofbias_collider]. The term "collider" comes from the visual representation where multiple arrows "collide" into the variable.
+A [collider](causal-diagrams.qmd#def-collider) is a variable that is caused by two or more other variables in a causal diagram (directed acyclic graph or DAG) [@catalogofbias_collider].
+The term "collider" comes from the visual representation
+where multiple arrows "collide" into the variable.
 
-The basic collider structure is an **inverted fork (V-structure)**:
+The basic collider structure is an **inverted [fork](causal-diagrams.qmd#def-fork) (V-structure)**, drawn in @fig-v-structure.
+
+```{r}
+#| label: fig-v-structure
+#| fig-cap: >-
+#|   The V-structure: the collider has two causes,
+#|   the exposure and the outcome.
+#| fig-alt: >-
+#|   A DAG with arrows from Exposure to Collider
+#|   and from Outcome to Collider.
+library(ggdag)
+
+dag_v <- dagify(
+  Collider ~ Exposure + Outcome,
+  coords = list(
+    x = c(Exposure = 0, Collider = 1, Outcome = 2),
+    y = c(Exposure = 1, Collider = 0, Outcome = 1)
+  )
+)
+
+ggdag(dag_v, text_size = 2.3) + theme_dag()
 ```
-Exposure → Collider ← Outcome
-```
 
-More complex patterns exist, such as **M-structures** where multiple colliders are connected in chains, creating additional opportunities for bias when conditioning on any collider in the structure.
+---
 
-Inappropriately controlling for a collider variable, by study design or statistical analysis, results in **collider bias** [@catalogofbias_collider]. 
+{{< include definitions/_def-m-structure.qmd >}}
 
-Controlling for a collider can induce a distorted association between the exposure and outcome when in fact none exists. This bias predominantly occurs in observational studies. 
+---
 
-Because collider bias can be induced by sampling (restricting the study to certain values of the collider), selection bias can sometimes be considered to be a form of collider bias [@catalogofbias_collider].
+{{< include definitions/_exm-m-structure.qmd >}}
+
+---
+
+{{< include definitions/_def-collider-bias.qmd >}}
+
+---
+
+Controlling for a collider can induce a distorted association
+between the [exposure](intro-causal.qmd#def-action) and outcome
+when in fact none exists.
+This bias predominantly occurs in observational studies.
+
+Because [collider bias](#def-collider-bias) can be induced by sampling
+(restricting the study to certain values of the collider),
+selection bias can sometimes be considered
+to be a form of collider bias [@hernan2004structural].
 
 *Video:* Waernbaum discusses selection bias and multiple inclusion criteria in observational studies [@waernbaum2023selection].
 
 ## Classic example: Sackett's hospitalized patients
 
 A classic example of collider bias was provided by @sackett1979bias and discussed by @catalogofbias_collider. He analyzed data from 257 hospitalized individuals and detected an association between locomotor disease and respiratory disease (odds ratio 4.06). However, when he repeated the analysis in a sample of 2,783 individuals from the general population, he found no association (odds ratio 1.06). The original analysis of hospitalized individuals was biased because both diseases caused individuals to be hospitalized. By looking only within the stratum of hospitalized individuals, Sackett had observed a distorted association. In this example, locomotor disease and respiratory disease are independent causes of hospitalization—the collider. Controlling for the collider by study design (selection bias) induced a distorted association between the two diseases.
+@fig-sackett draws this example with hospital admission as the collider.
+
+```{r}
+#| label: fig-sackett
+#| fig-cap: >-
+#|   Sackett's example: restricting to hospitalized patients
+#|   conditions on the collider and opens the path
+#|   between the two diseases.
+#| fig-alt: >-
+#|   A DAG with arrows from Locomotor disease
+#|   and from Respiratory disease to Admitted,
+#|   with Admitted marked as conditioned on
+#|   and the path between the two diseases highlighted as open.
+dag_sackett <- dagify(
+  Admitted ~ Locomotor + Respiratory,
+  coords = list(
+    x = c(Locomotor = 0, Admitted = 1, Respiratory = 2),
+    y = c(Locomotor = 1, Admitted = 0, Respiratory = 1)
+  )
+)
+
+ggdag_dseparated(
+  dag_sackett,
+  from = "Locomotor",
+  to = "Respiratory",
+  controlling_for = "Admitted",
+  text_size = 1.9
+) +
+  theme_dag() +
+  ggplot2::expand_limits(y = c(-0.4, 1.4))
+```
 
 ## Modern example: The obesity paradox
 
-A more recent example can be seen in the "obesity paradox"—an apparent protective effect of obesity on mortality in individuals with chronic conditions such as cardiovascular disease (CVD) [@catalogofbias_collider]. In fact, obesity increases mortality rates in the general population. The collider bias occurs when investigators condition on CVD (by design or analysis), resulting in a distorted association. Consequently, in a sample that includes only patients with CVD, obesity falsely appears to protect against mortality, whereas in the wider population, obesity increases the risk of early death. @banack2014obesity showed using the third US National Health and Nutrition Examination Survey (NHANES III) that the unbiased mortality risk ratio for the entire cohort was 1.24 [95% CI = 1.11, 1.39] (harmful), but the biased stratum-specific mortality risk ratio in patients with CVD was 0.79 [95% CI = 0.68, 0.91] (protective).
+A more recent example can be seen in the "obesity paradox"---
+an apparent protective [effect](intro-causal.qmd#def-effect) of obesity on mortality
+in individuals with chronic conditions
+such as cardiovascular disease (CVD),
+as @catalogofbias_collider describes.
+In fact, obesity increases mortality rates in the general population.
+The [collider bias](#def-collider-bias) occurs when investigators condition on CVD
+(by design or analysis),
+resulting in a distorted association.
+Consequently, in a sample that includes only patients with CVD,
+obesity falsely appears to protect against mortality,
+whereas in the wider population,
+obesity increases the risk of early death.
+@banack2014obesity showed
+using the third US National Health and Nutrition Examination Survey (NHANES III)
+that the unbiased mortality risk ratio for the entire cohort
+<!-- check-hardcoded-values: allow: risk ratios reported by Banack and Kaufman 2014 -->
+was 1.24 [95% CI = 1.11, 1.39] (harmful),
+but the biased stratum-specific mortality risk ratio
+in patients with CVD
+was 0.79 [95% CI = 0.68, 0.91] (protective).
+
+@fig-obesity-paradox draws a simplified DAG for this example.
+It adds an unmeasured [cause](intro-causal.qmd#def-cause) U of both CVD and death.
+
+```{r}
+#| label: fig-obesity-paradox
+#| fig-cap: >-
+#|   The obesity paradox: restricting to patients with CVD
+#|   conditions on a collider
+#|   and opens a path from obesity to mortality through U.
+#| fig-alt: >-
+#|   A DAG in which Obesity and U cause CVD, U and CVD and Obesity
+#|   cause Mortality, with CVD marked as conditioned on
+#|   and the path from Obesity through CVD and U to Mortality
+#|   highlighted as open.
+dag_obesity <- dagify(
+  CVD ~ Obesity + U,
+  Mortality ~ Obesity + CVD + U,
+  exposure = "Obesity",
+  outcome = "Mortality",
+  coords = list(
+    x = c(Obesity = 0, CVD = 1, U = 2, Mortality = 3),
+    y = c(Obesity = 0, CVD = 0, U = 1, Mortality = 0)
+  )
+)
+
+ggdag_adjust(dag_obesity, var = "CVD", text_size = 2.5) +
+  theme_dag() +
+  ggplot2::expand_limits(y = c(-0.4, 1.4))
+```
 
 ## Prevention
 
-Collider bias can be prevented by carefully applying appropriate inclusion criteria—making sure that the exposure and outcome of interest do not drive inclusion or selective retention in a study [@catalogofbias_collider]. Causal diagrams (directed acyclic graphs or DAGs) can help identify colliders that should be left uncontrolled and confounders that should be controlled.
+[Collider bias](#def-collider-bias) can be prevented
+by carefully applying appropriate inclusion criteria---
+making sure that the [exposure](intro-causal.qmd#def-action) and outcome of interest
+do not drive inclusion or selective retention in a study,
+as @catalogofbias_collider explains.
+Causal diagrams (directed acyclic graphs or DAGs)
+can help identify [colliders](causal-diagrams.qmd#def-collider) that should be left uncontrolled
+and confounders that should be controlled.
 
 For more detailed information about collider bias, including causal diagrams and additional examples, see @catalogofbias_collider.
