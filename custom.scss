@@ -1,4 +1,27 @@
 /*-- scss:rules --*/
+
+/* Dark-mode fixes, as in lds. Quarto's dark CSS misses inline code outside
+p/li/td, and its secondary grey is too dim on the dark page. */
+body.quarto-dark code:not(pre > code) {
+  background-color: #404040;
+  color: #e6e6e6;
+}
+
+body.quarto-dark blockquote {
+  color: #e6e6e6;
+  border-left-color: #375a7f;
+}
+
+body.quarto-dark .code-tools-button,
+body.quarto-dark details > summary,
+body.quarto-dark .breadcrumb-item.active,
+body.quarto-dark .breadcrumb-item.active a,
+body.quarto-dark .pagedtable-index-current,
+body.quarto-dark .pagedtable-index-separator-left,
+body.quarto-dark .pagedtable-index-separator-right {
+  color: #adb5bd;
+}
+
 .caption{
    text-align: center;
 }
