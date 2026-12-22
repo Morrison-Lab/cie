@@ -1,14 +1,14 @@
 :::{#def-backdoor-criterion}
 
 #### backdoor criterion
-<!-- wiktionary-link: no-entry: backdoor criterion -->
 
 A set of variables $\vZ$ satisfies the **backdoor criterion**
-for the effect of the [exposure](intro-causal.qmd#def-action) $\Predvar$
+for the [effect](intro-causal.qmd#def-effect)
+of the [exposure](intro-causal.qmd#def-action) $\Predvar$
 on the outcome $\Outvar$
-if no variable in $\vZ$ is caused by $\Predvar$,
+if no variable in $\vZ$ is a descendant of $\Predvar$,
 and $\vZ$ [blocks](causal-diagrams.qmd#def-blocked-path)
 every [backdoor path](#def-backdoor-path) from $\Predvar$ to $\Outvar$
-[@pearl1995causal].
+[@wikipedia_backdoor_criterion].
 
 :::

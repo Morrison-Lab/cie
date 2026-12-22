@@ -20,8 +20,21 @@ so it is a [backdoor path](#def-backdoor-path).
 #|   one highlighting the direct arrow from Statin to MI
 #|   and the other highlighting the path from Statin
 #|   through Age to MI.
+library(ggdag)
+
+dag_paths <- dagify(
+  MI ~ Statin + Age,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, MI = 2),
+    y = c(Statin = 0, Age = 1, MI = 0)
+  )
+)
+
 ggdag_paths(
-  dag_confounder,
+  dag_paths,
   from = "Statin",
   to = "MI",
   text_size = 2.3,

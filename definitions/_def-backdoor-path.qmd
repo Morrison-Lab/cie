@@ -1,12 +1,11 @@
 :::{#def-backdoor-path}
 
 #### backdoor path
-<!-- wiktionary-link: no-entry: backdoor path -->
 
 A **backdoor path** from the [exposure](intro-causal.qmd#def-action) $\Predvar$
 to the outcome $\Outvar$
 is a [path](causal-diagrams.qmd#def-path) between them
 that starts with an arrow pointing into $\Predvar$
-[@pearl1995causal].
+[@wikipedia_backdoor_path].
 
 :::
