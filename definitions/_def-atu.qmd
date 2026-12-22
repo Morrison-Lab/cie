@@ -1,13 +1,14 @@
 :::{#def-atu}
 
-#### average treatment effect on the untreated (ATU)
+#### average treatment effect on the untreated, ATU
 
-The **average treatment effect on the untreated** (**ATU**)
-of a binary [exposure](#def-action) $\Predvar$ on an outcome $\Outvar$
+The **average [treatment](#def-action) [effect](#def-effect) on the untreated**
+(**ATU**)
+of a binary exposure $\Predvar$ on an outcome $\Outvar$
 is the average difference between the two [potential outcomes](#def-potential-outcome)
 among the people who were not exposed
 [@greifer2023choosing]:
 
-$$\Expf{\potout{1} - \potout{0} \given \Predvar = 0}$$
+$$\Expf{\potout{1} - \potout{0} \given \Predvar = 0}$$ {#eq-atu}
 
 :::

@@ -1,13 +1,15 @@
 :::{#exm-att}
 
 #### The effect of a blood pressure drug on the people who took it
-<!-- no-figure: small table of invented potential outcomes, nothing to plot -->
+<!-- no-figure: @fig-att-atu in the next example plots these numbers -->
 
 Suppose a population of four people,
 two of whom took a blood pressure drug ($\Predvar = 1$).
 The outcome $\Outvar$ is the fall in systolic blood pressure, in mmHg.
-As in @exm-ace, the table lists both potential outcomes for each person,
-which we could never observe in practice.
+@tbl-att lists both [potential outcomes](#def-potential-outcome) for each person,
+which we could never observe in practice (@def-fund-causal-problem).
+
+::: {#tbl-att}
 
 | Person | $\Predvar$ | $\potout{1}$ | $\potout{0}$ | $\potout{1} - \potout{0}$ | Observed $\Outvar$ |
 |:------:|:---:|:---:|:---:|:---:|:---:|
@@ -16,11 +18,16 @@ which we could never observe in practice.
 | C | 0 | 8 | 6 | 2 | 6 |
 | D | 0 | 9 | 5 | 4 | 5 |
 
+Fall in systolic blood pressure (mmHg) with the drug, $\potout{1}$,
+and without it, $\potout{0}$, for four people.
+
+:::
+
 The [ATT](#def-att) averages the differences for persons A and B:
 $(10 + 8)/2 = 9$ mmHg.
 The [average causal effect](#def-ace) averages all four differences:
 $(10 + 8 + 2 + 4)/4 = 6$ mmHg.
-The drug helped the people who took it
-more than it would help this population on average.
+The drug lowered blood pressure more in the people who took it
+than it would in this population on average.
 
 :::

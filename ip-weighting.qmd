@@ -234,8 +234,8 @@ has no finite [IP weight](#def-ip-weights) there.
 
 <!-- no-figure: two numbers, given in the text -->
 
-In the simulated cohort,
-every woman has a chance of following either strategy:
+[Positivity](intro-causal.qmd#def-positivity) holds in the simulated cohort,
+because every woman has a chance of following either strategy:
 the smallest estimated [propensity score](#def-propensity-score)
 is `r round(min(ps), 2)`
 and the largest is `r round(max(ps), 2)` (@fig-propensity),

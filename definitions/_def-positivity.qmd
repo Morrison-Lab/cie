@@ -1,6 +1,7 @@
 :::{#def-positivity}
 
 #### Positivity
+<!-- check-prose-symbols: allow: the display right after the sentence gives the probability's symbol -->
 
 **Positivity** holds when every [exposure](#def-action) level $\predvar$
 has a positive probability
@@ -9,6 +10,6 @@ at every covariate value $\vz$ that occurs in the population
 
 $$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0
 \quad \text{for every } \predvar
-\text{ and every } \vz \text{ with } \Prf{\vZ = \vz} > 0$$
+\text{ and every } \vz \text{ with } \Prf{\vZ = \vz} > 0$$ {#eq-positivity}
 
 :::
