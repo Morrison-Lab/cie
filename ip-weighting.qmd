@@ -225,26 +225,22 @@ family history is equally common under both strategies
 so it no longer confounds the comparison.
 :::
 
-::: {#def-positivity}
-### Positivity
-
-**Positivity** holds when every strategy has a positive probability
-for every covariate value that occurs:
-$\Prf{X = x \given \vZ = \vz} > 0$
-for every $x$ and every $\vz$ with $\Prf{\vZ = \vz} > 0$.
-:::
+IP weighting also needs [positivity](intro-causal.qmd#def-positivity),
+with the strategy as the [exposure](intro-causal.qmd#def-action):
+if nobody with some covariate value follows a strategy,
+no one there can be weighted to represent the people who followed the other strategy.
 
 ::: {#exm-screening-positivity}
 ### Positivity in the screening cohort
 
 <!-- no-figure: two numbers, given in the text -->
 
-In the simulated cohort,
-every woman has a chance of following either strategy:
-the smallest estimated [propensity score](#def-propensity-score)
-is `r round(min(ps), 2)`
-and the largest is `r round(max(ps), 2)` (@fig-propensity),
-so none is 0 and none is 1.
+[Positivity](intro-causal.qmd#def-positivity) holds in the simulated cohort,
+because the simulation draws each woman's strategy
+with a probability strictly between 0 and 1.
+The estimated [propensity scores](#def-propensity-score)
+range from `r round(min(ps), 2)` to `r round(max(ps), 2)` (@fig-propensity),
+so none is close to 0 or 1.
 :::
 
 ::: {#exr-ipw-identification}
@@ -253,7 +249,7 @@ so none is 0 and none is 1.
 Suppose [conditional exchangeability](intro-causal.qmd#def-cond-exch)
 given $\vZ$,
 [consistency](intro-causal.qmd#def-consistency),
-and [positivity](#def-positivity).
+and [positivity](intro-causal.qmd#def-positivity).
 
 Show that the [IP weighted](#def-ip-weights) mean of $Y$
 among people who followed strategy $x$
@@ -262,7 +258,7 @@ $\Expf{\potout{x}}$.
 :::
 
 ::: {#sol-ipw-identification}
-Under [positivity](#def-positivity),
+Under [positivity](intro-causal.qmd#def-positivity),
 $\Expf{\indicp{X = x} \ipw \given \vZ} = \Prf{X = x \given \vZ} / \Prf{X = x \given \vZ} = 1$,
 so $\Expf{\indicp{X = x} \ipw} = 1$.
 For the numerator, by iterated expectations,
@@ -286,7 +282,7 @@ gives $\Expf{\potout{x}}$.
 Under [conditional exchangeability](intro-causal.qmd#def-cond-exch)
 given $\vZ$,
 [consistency](intro-causal.qmd#def-consistency),
-and [positivity](#def-positivity),
+and [positivity](intro-causal.qmd#def-positivity),
 the [IP weighted](#def-ip-weights) mean of $Y$
 among people who followed strategy $x$
 equals the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
@@ -295,7 +291,7 @@ $$\Expf{\potout{x}} = \frac{\Expf{\indicp{X = x} Y \ipw}}{\Expf{\indicp{X = x} \
 :::
 
 ::: {.proof}
-[Positivity](#def-positivity) keeps the weight finite,
+[Positivity](intro-causal.qmd#def-positivity) keeps the weight finite,
 and the weight cancels the probability of the strategy followed,
 so by iterated expectations over $\vZ$ the denominator is one:
 $$\Expf{\indicp{X = x} \ipw}
@@ -402,7 +398,7 @@ graphics::abline(h = 1, lty = 2)
 [Stabilized weights](#def-stabilized-weights) have expected mean 1
 when the propensity model is right,
 so a mean far from 1 signals a wrong model
-or a [positivity](#def-positivity) problem.
+or a [positivity](intro-causal.qmd#def-positivity) problem.
 For a comparison of two strategies,
 stabilized and unstabilized weights give the same Hájek estimate,
 because the constant factor cancels within each strategy.
@@ -463,7 +459,7 @@ a real analysis would use at least 1000.
 The weights are large when someone followed a strategy
 that people like her rarely follow.
 If some kind of person never follows one of the strategies,
-[positivity](#def-positivity) fails and the weights cannot fix it:
+[positivity](intro-causal.qmd#def-positivity) fails and the weights cannot fix it:
 the data say nothing about what would have happened to those people
 under the strategy they never follow.
 Before trusting an [IP weighted](#def-ip-weights) estimate,

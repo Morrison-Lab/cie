@@ -1,0 +1,32 @@
+:::{#exm-positivity}
+
+#### Positivity when severe patients are treated more often
+<!-- no-figure: two proportions from a small table, nothing to plot -->
+
+Suppose a population of 1000 patients,
+where the covariate $\vZ$ is disease severity
+and severe patients receive the [treatment](#def-action) more often (@tbl-positivity).
+
+::: {#tbl-positivity}
+
+| Severity | Treated | Untreated | Proportion treated |
+|:------:|:---:|:---:|:---:|
+| Mild | 120 | 480 | 0.2 |
+| Severe | 280 | 120 | 0.7 |
+
+Treated and untreated patients at each level of severity.
+
+:::
+
+Both proportions are strictly between 0 and 1,
+so each severity level has treated and untreated patients to compare,
+and [positivity](#def-positivity) holds.
+
+If all 400 severe patients were treated instead,
+the proportion untreated among them would be 0,
+and positivity would fail.
+No untreated severe patients would exist,
+so the data could not show
+what happens to severe patients who go untreated.
+
+:::

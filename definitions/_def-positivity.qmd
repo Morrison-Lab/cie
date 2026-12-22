@@ -1,0 +1,15 @@
+:::{#def-positivity}
+
+#### Positivity
+
+**Positivity** holds
+when every [exposure](#def-action) level $\predvar$ <!-- check-prose-symbols: allow: the display that follows gives the probability's symbol -->
+has a positive probability
+at every covariate value $\vz$ that occurs in the population
+[@hernan2020causal, sec. 3.3; @wiktionary_positivity].
+In symbols:
+
+$$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0
+\quad \text{for every such } \predvar \text{ and } \vz$$ {#eq-positivity}
+
+:::

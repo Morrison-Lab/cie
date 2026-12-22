@@ -1,0 +1,68 @@
+:::{#exm-att}
+
+#### The effect of a blood pressure drug on the people who took it
+
+Suppose a population of four people,
+two of whom took a blood pressure drug ($\Predvar = 1$).
+The outcome $\Outvar$ is the fall in systolic blood pressure, in mmHg.
+@tbl-att lists both [potential outcomes](#def-potential-outcome) for each person,
+which the [fundamental problem of causal inference](#def-fund-causal-problem)
+keeps us from observing in practice.
+
+::: {#tbl-att}
+
+| Person | $\Predvar$ | $\potout{1}$ | $\potout{0}$ | $\potout{1} - \potout{0}$ | Observed $\Outvar$ |
+|:------:|:---:|:---:|:---:|:---:|:---:|
+| A | 1 | 15 | 5 | 10 | 15 |
+| B | 1 | 12 | 4 | 8 | 12 |
+| C | 0 | 8 | 6 | 2 | 6 |
+| D | 0 | 9 | 5 | 4 | 5 |
+
+Fall in systolic blood pressure (mmHg) with the drug, $\potout{1}$,
+and without it, $\potout{0}$, for four people.
+
+:::
+
+The [ATT](#def-att) averages the differences for persons A and B:
+$(10 + 8)/2 = 9$ mmHg.
+The [average causal effect](#def-ace) averages all four differences:
+$(10 + 8 + 2 + 4)/4 = 6$ mmHg.
+The drug lowered blood pressure more in the people who took it
+than it would in this population on average (@fig-att).
+
+```{r}
+#| label: fig-att
+#| code-fold: true
+#| fig-cap: >-
+#|   Individual effects of the drug on four people,
+#|   with the average in each group (solid lines)
+#|   and in everyone (dashed line).
+#| fig-alt: >-
+#|   Four points: effects of 10 and 8 mmHg for treated persons A and B,
+#|   and 2 and 4 mmHg for untreated persons C and D.
+#|   Horizontal lines mark averages of 9 for A and B, 3 for C and D,
+#|   and 6 for all four.
+effects <- c(A = 10, B = 8, C = 2, D = 4)
+group_colors <- rep(c("steelblue", "darkorange"), each = 2)
+plot(
+  seq_along(effects), effects,
+  pch = 19, cex = 1.5, col = group_colors,
+  xaxt = "n", xlim = c(0.5, 4.5), ylim = c(0, 12),
+  xlab = "Person", ylab = "Effect of the drug (mmHg)"
+)
+axis(1, at = seq_along(effects), labels = names(effects))
+segments(
+  x0 = c(0.7, 2.7), x1 = c(2.3, 4.3),
+  y0 = c(mean(effects[1:2]), mean(effects[3:4])),
+  col = c("steelblue", "darkorange"), lwd = 2
+)
+abline(h = mean(effects), lty = 2)
+text(
+  x = c(2.3, 2.7), y = c(9, 3), pos = c(4, 2),
+  labels = c("Treated: 9", "Untreated: 3"),
+  col = c("steelblue", "darkorange")
+)
+text(x = 4.1, y = 6, pos = 3, labels = "Everyone: 6")
+```
+
+:::

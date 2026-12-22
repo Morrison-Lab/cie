@@ -1,0 +1,18 @@
+:::{#exm-atu}
+
+#### The effect the drug would have had on the people who did not take it
+<!-- no-figure: @fig-att already plots these four people and both group averages; the rest is arithmetic -->
+
+In @tbl-att,
+the [ATU](#def-atu) averages the differences for persons C and D:
+$(2 + 4)/2 = 3$ mmHg (the lower solid line in @fig-att).
+The [average causal effect](#def-ace), 6 mmHg,
+is halfway between the ATU and the [ATT](#def-att), 9 mmHg,
+because half of the population took the drug.
+
+The difference in observed means is
+$(15 + 12)/2 - (6 + 5)/2 = 13.5 - 5.5 = 8$ mmHg,
+which equals none of the three averages,
+because the treated and untreated groups are not [exchangeable](#def-exch).
+
+:::

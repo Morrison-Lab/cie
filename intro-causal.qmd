@@ -53,11 +53,55 @@ and leave the finer points to philosophers.
 
 ---
 
+{{< include definitions/_def-att.qmd >}}
+
+---
+
+{{< include definitions/_exm-att.qmd >}}
+
+---
+
+{{< include definitions/_def-atu.qmd >}}
+
+---
+
+{{< include definitions/_exm-atu.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[ATT in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-att),
+[ATU in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-atu),
+and [effects in the treated and in the untreated in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-in-treated).
+:::
+
+---
+
 {{< include _thm-ace-identification.qmd >}}
 
 ---
 
 {{< include definitions/_exm-ace-identification.qmd >}}
+
+## Positivity
+
+When groups with different [exposure](#def-action) levels are only [conditionally exchangeable](#def-cond-exch)
+given covariates $\vZ$,
+we compare them within levels of $\vZ$.
+Each comparison needs people at every exposure level.
+
+---
+
+{{< include definitions/_def-positivity.qmd >}}
+
+---
+
+{{< include definitions/_exm-positivity.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[positivity in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-positivity)
+and [positivity in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2).
+:::
 
 ## Effect measures
 

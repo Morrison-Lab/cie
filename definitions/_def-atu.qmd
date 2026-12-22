@@ -1,0 +1,19 @@
+:::{#def-atu}
+
+#### average treatment effect on the untreated, ATU
+<!-- wiktionary-link: wrong-sense: ATU -->
+<!-- wiktionary-link: no-entry: ATU -->
+
+The **average [treatment](#def-action) [effect](#def-effect) on the untreated**
+(**ATU**)
+of a binary [exposure](#def-action) $\Predvar$ (1 if exposed, 0 if not)
+on an outcome $\Outvar$
+is the average, among the people who were not exposed,
+of the [potential outcome](#def-potential-outcome) with exposure
+minus the potential outcome without exposure
+[@greifer2023choosing; @wikipedia_average_treatment_effect; @wiktionary_untreated].
+In symbols, it is:
+
+$$\Expf{\potout{1} - \potout{0} \given \Predvar = 0}$$ {#eq-atu}
+
+:::
