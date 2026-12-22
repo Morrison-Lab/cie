@@ -29,8 +29,4 @@ No untreated severe patients would exist,
 so the data could not show
 what happens to severe patients who go untreated.
 
-::: {.callout-note collapse="true" title="Source"}
-Adapted from @vittinghoff2e [chapter 9].
-:::
-
 :::
