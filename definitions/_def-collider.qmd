@@ -1,0 +1,11 @@
+:::{#def-collider}
+
+#### collider
+
+A **collider** on a [path](#def-path) is a variable that
+two arrows on the path point into,
+as the middle variable does in
+$\Predvar \to \text{Collider} \leftarrow \Outvar$
+[@wiktionary_collider].
+
+:::

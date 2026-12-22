@@ -1,0 +1,10 @@
+:::{#def-fork}
+
+#### fork
+
+A **fork** is a [path](#def-path) of three variables in which
+the middle variable points to both of the others,
+as in $\Predvar \leftarrow \text{Confounder} \to \Outvar$ [@wiktionary_fork].
+The middle variable is a common [cause](intro-causal.qmd#def-cause) of $\Predvar$ and $\Outvar$.
+
+:::

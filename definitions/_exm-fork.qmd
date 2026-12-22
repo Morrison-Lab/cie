@@ -1,0 +1,28 @@
+:::{#exm-fork}
+
+#### Age is a common cause of statin use and heart attack
+
+Age affects whether people take a statin $\Predvar$
+and their risk of a heart attack $\Outvar$.
+@fig-fork draws the [fork](#def-fork) with age as the common [cause](intro-causal.qmd#def-cause).
+
+```{r}
+#| label: fig-fork
+#| fig-cap: >-
+#|   A fork: age is a common cause of statin use and heart attack.
+#| fig-alt: >-
+#|   Three nodes labeled Statin, Age and MI.
+#|   Arrows point from Age to Statin and from Age to MI.
+dag_fork <- dagify(
+  Statin ~ Age,
+  MI ~ Age,
+  coords = list(
+    x = c(Statin = 0, Age = 1, MI = 2),
+    y = c(Statin = 0, Age = 1, MI = 0)
+  )
+)
+
+ggdag(dag_fork, text_size = 3) + theme_dag()
+```
+
+:::

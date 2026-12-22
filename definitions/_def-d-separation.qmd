@@ -1,0 +1,12 @@
+:::{#def-d-separation}
+
+#### d-separation
+
+Two variables in a [causal DAG](#def-dag) are **d-separated** by a set $\vZ$
+if every [path](#def-path) between them is a [blocked path](#def-blocked-path) given $\vZ$.
+Otherwise they are d-connected given $\vZ$.
+If two variables are d-separated by $\vZ$,
+they are independent given $\vZ$ in any data
+generated according to the DAG.
+
+:::
