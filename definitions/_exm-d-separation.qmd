@@ -1,6 +1,6 @@
 :::{#exm-d-separation}
 
-#### Statin use and heart attack, d-separated by age and LDL
+#### Age and LDL cholesterol d-separate statin use from heart attack
 
 Suppose age affects statin use and heart attack,
 and statins affect heart attack only through LDL cholesterol.

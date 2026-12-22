@@ -2,8 +2,8 @@
 
 #### Blocking the path in each structure
 
-In the chain of @fig-chain,
-the path $\text{Statin} \to \text{LDL} \to \text{MI}$
+In the [chain](#def-chain) of @fig-chain,
+the [path](#def-path) $\text{Statin} \to \text{LDL} \to \text{MI}$
 is open given the empty set,
 and the set $\{\text{LDL}\}$ blocks it.
 In the fork of @fig-fork,

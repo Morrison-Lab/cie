@@ -1,6 +1,6 @@
 :::{#exm-chain}
 
-#### Statin use, LDL cholesterol and heart attack form a chain
+#### Statin use, LDL cholesterol, and heart attack form a chain
 
 Statins lower LDL cholesterol,
 and lower LDL cholesterol lowers the risk of a heart attack.

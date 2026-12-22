@@ -5,6 +5,6 @@
 A **chain** is a [path](#def-path) of three variables in which
 the arrows point the same way,
 as in $\Predvar \to \text{Mediator} \to \Outvar$ [@wiktionary_chain].
-The middle variable is a mediator of the effect of $\Predvar$ on $\Outvar$.
+The middle variable is a mediator of the [effect](#def-effect) of $\Predvar$ on $\Outvar$.
 
 :::
