@@ -2,7 +2,7 @@
 
 #### Conditioning on the middle of an M
 
-In @fig-m-structure, the collider M has two causes, U1 and U2.
+In @fig-m-structure, the collider M has two causes, named U1 and U2.
 U1 also causes the exposure, and U2 also causes the outcome.
 Neither the exposure nor the outcome causes the other.
 Conditioning on M links U1 and U2,

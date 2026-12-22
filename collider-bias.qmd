@@ -105,6 +105,7 @@ ggdag_dseparated(
 
 ## Modern example: The obesity paradox
 
+<!-- check-hardcoded-values: allow: risk ratios reported by Banack and Kaufman 2014 -->
 A more recent example can be seen in the "obesity paradox"—an apparent protective effect of obesity on mortality in individuals with chronic conditions such as cardiovascular disease (CVD), as @catalogofbias_collider describes. In fact, obesity increases mortality rates in the general population. The collider bias occurs when investigators condition on CVD (by design or analysis), resulting in a distorted association. Consequently, in a sample that includes only patients with CVD, obesity falsely appears to protect against mortality, whereas in the wider population, obesity increases the risk of early death. @banack2014obesity showed using the third US National Health and Nutrition Examination Survey (NHANES III) that the unbiased mortality risk ratio for the entire cohort was 1.24 [95% CI = 1.11, 1.39] (harmful), but the biased stratum-specific mortality risk ratio in patients with CVD was 0.79 [95% CI = 0.68, 0.91] (protective).
 
 @fig-obesity-paradox draws a simplified DAG for this example.

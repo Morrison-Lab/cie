@@ -1,6 +1,7 @@
 :::{#def-m-structure}
 
 #### M-structure
+<!-- wiktionary-link: no-entry: M-structure -->
 
 An **M-structure** is a [collider](causal-diagrams.qmd#def-collider)
 with two causes,
