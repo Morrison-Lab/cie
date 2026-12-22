@@ -16,5 +16,7 @@ and $1/4$ among the unexposed.
 The difference in observed means is $3/4 - 1/4 = 1/2$,
 which equals the average causal effect in @exm-ace,
 as @thm-ace-identification says.
+The [ATT](#def-att) and the [ATU](#def-atu) are also $3/4 - 1/4 = 1/2$,
+because the two groups have the same mean of each potential outcome.
 
 :::

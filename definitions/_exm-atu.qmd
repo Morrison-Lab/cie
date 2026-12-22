@@ -14,7 +14,5 @@ The difference in observed means is
 $(15 + 12)/2 - (6 + 5)/2 = 13.5 - 5.5 = 8$ mmHg,
 which equals none of the three averages,
 because the treated and untreated groups are not [exchangeable](#def-exch).
-In @exm-ace the groups are exchangeable,
-and there all three averages equal $1/2$.
 
 :::

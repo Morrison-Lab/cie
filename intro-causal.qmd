@@ -81,6 +81,7 @@ and [effects in the treated and in the untreated in win](https://morrison-lab.gi
 ---
 
 {{< include definitions/_exm-ace-identification.qmd >}}
+
 ## Positivity
 
 When groups with different [exposure](#def-action) levels are only [conditionally exchangeable](#def-cond-exch)

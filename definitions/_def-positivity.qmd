@@ -8,7 +8,6 @@ at every covariate value $\vz$ that occurs in the population
 [@hernan2020causal, sec. 3.3; @wiktionary_positivity].
 In symbols:
 
-$$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0
-\quad \text{whenever } \Prf{\vZ = \vz} > 0$$ {#eq-positivity}
+$$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0$$ {#eq-positivity}
 
 :::

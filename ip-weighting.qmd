@@ -225,9 +225,10 @@ family history is equally common under both strategies
 so it no longer confounds the comparison.
 :::
 
-IP weighting also needs [positivity](intro-causal.qmd#def-positivity):
-a strategy with probability zero at some covariate value
-has no finite [IP weight](#def-ip-weights) there.
+IP weighting also needs [positivity](intro-causal.qmd#def-positivity),
+with the strategy as the exposure:
+if nobody with some covariate value follows a strategy,
+no one there can be weighted to represent the people who followed the other strategy.
 
 ::: {#exm-screening-positivity}
 ### Positivity in the screening cohort
@@ -235,11 +236,11 @@ has no finite [IP weight](#def-ip-weights) there.
 <!-- no-figure: two numbers, given in the text -->
 
 [Positivity](intro-causal.qmd#def-positivity) holds in the simulated cohort,
-because every woman has a chance of following either strategy:
-the smallest estimated [propensity score](#def-propensity-score)
-is `r round(min(ps), 2)`
-and the largest is `r round(max(ps), 2)` (@fig-propensity),
-so none is 0 and none is 1.
+because the simulation draws each woman's strategy
+with a probability strictly between 0 and 1.
+The estimated [propensity scores](#def-propensity-score)
+range from `r round(min(ps), 2)` to `r round(max(ps), 2)` (@fig-propensity),
+so none is close to 0 or 1.
 :::
 
 ::: {#exr-ipw-identification}
