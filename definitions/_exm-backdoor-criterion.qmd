@@ -11,7 +11,7 @@ so the set containing only age satisfies the
 [backdoor criterion](#def-backdoor-criterion).
 The set containing only LDL does not,
 because LDL is a descendant of statin use
-and because that set does not block the path through age.
+and because that set does not block the [path](causal-diagrams.qmd#def-path) through age.
 
 ```{r}
 #| label: fig-backdoor-criterion

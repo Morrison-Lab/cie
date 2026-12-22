@@ -3,8 +3,10 @@
 #### The path from statin use through age to heart attack
 
 In @fig-backdoor-paths,
-statin use and heart attack are joined by two paths.
-The arrow from statin use to heart attack is not a backdoor path,
+statin use and heart attack are joined by two
+[paths](causal-diagrams.qmd#def-path).
+The arrow from statin use to heart attack is not a
+[backdoor path](#def-backdoor-path),
 because the arrow points away from statin use.
 The path from statin use through age to heart attack
 starts with an arrow pointing into statin use,

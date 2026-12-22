@@ -4,7 +4,7 @@
 
 Suppose older people are more likely to take a statin
 and more likely to have a heart attack.
-In @fig-confounder, age is a common cause of statin use and heart attack,
+In @fig-confounder, age is a common [cause](intro-causal.qmd#def-cause) of statin use and heart attack,
 so age is a [confounder](#def-confounder)
 of the [effect](intro-causal.qmd#def-effect)
 of statin use on heart attack.
