@@ -226,7 +226,7 @@ so it no longer confounds the comparison.
 :::
 
 IP weighting also needs [positivity](intro-causal.qmd#def-positivity),
-with the strategy as the exposure:
+with the strategy as the [exposure](intro-causal.qmd#def-action):
 if nobody with some covariate value follows a strategy,
 no one there can be weighted to represent the people who followed the other strategy.
 
