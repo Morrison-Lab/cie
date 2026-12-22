@@ -1,0 +1,41 @@
+:::{#exm-backdoor-criterion}
+
+#### Adjusting for age but not for LDL
+
+Statins lower LDL cholesterol,
+and lower LDL cholesterol lowers the risk of a heart attack.
+@fig-backdoor-criterion adds LDL to the diagram with age.
+The only backdoor path from statin use to heart attack runs through age,
+so the set containing only age satisfies the
+[backdoor criterion](#def-backdoor-criterion).
+The set containing only LDL does not,
+because statin use causes LDL
+and because that set does not block the path through age.
+
+```{r}
+#| label: fig-backdoor-criterion
+#| fig-cap: >-
+#|   The set containing only age satisfies the backdoor criterion
+#|   for the effect of statin use on heart attack.
+#| fig-alt: >-
+#|   A DAG with arrows from Age to Statin and to MI,
+#|   from Statin to LDL, and from LDL to MI,
+#|   with Age marked as the variable to adjust for.
+dag_ldl <- dagify(
+  MI ~ LDL + Age,
+  LDL ~ Statin,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, LDL = 1, Age = 1, MI = 2),
+    y = c(Statin = 0, LDL = 0, Age = 1, MI = 0)
+  )
+)
+
+ggdag_adjustment_set(dag_ldl, text_size = 2.5, shadow = TRUE) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

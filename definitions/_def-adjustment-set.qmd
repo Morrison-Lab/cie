@@ -1,0 +1,13 @@
+:::{#def-adjustment-set}
+
+#### adjustment set
+<!-- wiktionary-link: no-entry: adjustment set -->
+
+An **adjustment set** for the effect of the [exposure](intro-causal.qmd#def-action)
+on the outcome is a set of variables
+that satisfies the [backdoor criterion](#def-backdoor-criterion).
+Adjusting for the variables in an adjustment set
+removes the bias from confounding
+[@pearl1995causal].
+
+:::

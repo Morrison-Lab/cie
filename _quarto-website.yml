@@ -17,6 +17,7 @@ project:
     - philosophy-of-causality.qmd
     - causal-diagrams.qmd
     - collider-bias.qmd
+    - confounding.qmd
     - bias-analyses.qmd
     - d_in_d.qmd
     - target-trial-emulation.qmd
@@ -52,6 +53,8 @@ website:
             href: causal-diagrams.qmd
           - text: "Collider bias"
             href: collider-bias.qmd
+          - text: "Confounding"
+            href: confounding.qmd
           - text: "Bias analyses"
             href: bias-analyses.qmd
           - text: "Difference in differences analyses"
@@ -76,6 +79,7 @@ website:
       - philosophy-of-causality.qmd
       - causal-diagrams.qmd
       - collider-bias.qmd
+      - confounding.qmd
       - bias-analyses.qmd
       - d_in_d.qmd
       - target-trial-emulation.qmd

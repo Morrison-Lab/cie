@@ -1,0 +1,11 @@
+:::{#def-confounder}
+
+#### confounder
+
+A **confounder** of the [effect](intro-causal.qmd#def-effect)
+of the [exposure](intro-causal.qmd#def-action) $\Predvar$ on the outcome $\Outvar$
+is a variable that is a common [cause](intro-causal.qmd#def-cause)
+of $\Predvar$ and $\Outvar$ in a [causal DAG](causal-diagrams.qmd#def-dag)
+[@greenland1999causal; @wikipedia_confounding].
+
+:::

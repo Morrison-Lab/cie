@@ -1,0 +1,41 @@
+:::{#exm-adjustment-set}
+
+#### Two adjustment sets for age and frailty
+
+Suppose age affects statin use and frailty,
+and frailty affects the risk of a heart attack.
+In @fig-adjustment-sets,
+the only backdoor path from statin use to heart attack
+runs from statin use through age and frailty to heart attack.
+Both the set containing only age and the set containing only frailty
+block that path and contain no effect of statin use,
+so each is an [adjustment set](#def-adjustment-set).
+
+```{r}
+#| label: fig-adjustment-sets
+#| fig-cap: >-
+#|   Two adjustment sets for the effect of statin use
+#|   on heart attack: age alone, or frailty alone.
+#| fig-alt: >-
+#|   A DAG with arrows from Age to Statin and to Frailty,
+#|   from Frailty to MI, and from Statin to MI,
+#|   shown once with Age as the adjustment set
+#|   and once with Frailty.
+dag_frailty <- dagify(
+  MI ~ Statin + Frailty,
+  Frailty ~ Age,
+  Statin ~ Age,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, Frailty = 2, MI = 3),
+    y = c(Statin = 0, Age = 1, Frailty = 1, MI = 0)
+  )
+)
+
+ggdag_adjustment_set(dag_frailty, text_size = 2.3, shadow = TRUE) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
