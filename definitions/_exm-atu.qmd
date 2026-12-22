@@ -1,50 +1,14 @@
 :::{#exm-atu}
 
 #### The effect the drug would have had on the people who did not take it
+<!-- no-figure: @fig-att already plots these four people and both group averages; the rest is arithmetic -->
 
 In @tbl-att,
 the [ATU](#def-atu) averages the differences for persons C and D:
-$(2 + 4)/2 = 3$ mmHg.
+$(2 + 4)/2 = 3$ mmHg (the lower solid line in @fig-att).
 The [average causal effect](#def-ace), 6 mmHg,
 is halfway between the ATU and the [ATT](#def-att), 9 mmHg,
 because half of the population took the drug.
-@fig-att-atu shows the three averages.
-
-```{r}
-#| label: fig-att-atu
-#| code-fold: true
-#| fig-cap: >-
-#|   Individual effects of the drug on four people,
-#|   with the average in the treated (ATT),
-#|   the average in the untreated (ATU),
-#|   and the average in everyone (dashed line).
-#| fig-alt: >-
-#|   Four points: effects of 10 and 8 mmHg for treated persons A and B,
-#|   and 2 and 4 mmHg for untreated persons C and D.
-#|   Horizontal lines mark averages of 9 for A and B, 3 for C and D,
-#|   and 6 for all four.
-effects <- c(A = 10, B = 8, C = 2, D = 4)
-group_colors <- rep(c("steelblue", "darkorange"), each = 2)
-plot(
-  seq_along(effects), effects,
-  pch = 19, cex = 1.5, col = group_colors,
-  xaxt = "n", xlim = c(0.5, 4.5), ylim = c(0, 12),
-  xlab = "Person", ylab = "Effect of the drug (mmHg)"
-)
-axis(1, at = seq_along(effects), labels = names(effects))
-segments(
-  x0 = c(0.7, 2.7), x1 = c(2.3, 4.3),
-  y0 = c(mean(effects[1:2]), mean(effects[3:4])),
-  col = c("steelblue", "darkorange"), lwd = 2
-)
-abline(h = mean(effects), lty = 2)
-text(
-  x = c(1.5, 3.5), y = c(9, 3), pos = 3,
-  labels = c("ATT = 9", "ATU = 3"),
-  col = c("steelblue", "darkorange")
-)
-text(x = 4.1, y = 6, pos = 3, labels = "Everyone: 6")
-```
 
 The difference in observed means is
 $(15 + 12)/2 - (6 + 5)/2 = 13.5 - 5.5 = 8$ mmHg,

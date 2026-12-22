@@ -27,6 +27,6 @@ the proportion untreated among them would be 0,
 and positivity would fail.
 No untreated severe patients would exist,
 so the data could not show
-what happens to severe patients without treatment.
+what happens to severe patients who go untreated.
 
 :::
