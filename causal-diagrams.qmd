@@ -8,8 +8,7 @@ format:
     output-file: causal-diagrams-slides.html
   pdf:
     output-file: causal-diagrams-handout.pdf
-  docx:
-    output-file: causal-diagrams-handout.docx
+  # No Word handout yet: pandoc cannot convert the \vZ macro (cie#85).
 ---
 
 {{< include latex-macros/macros.qmd >}}
