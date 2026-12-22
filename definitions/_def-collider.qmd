@@ -1,10 +1,11 @@
 :::{#def-collider}
 
 #### collider
+<!-- wiktionary-link: wrong-sense: collider (the Wiktionary entry is the particle accelerator; here the arrows collide at a variable) -->
 
-A **collider** on a path (@def-path) is a variable that
-two arrows on the path point into, as $B$ does in $A \to B \leftarrow C$.
-A path of three variables with a collider in the middle is
-an **inverted fork** or **v-structure**.
+A **collider** on a [path](#def-path) is a variable that
+two arrows on the path point into,
+as the middle variable does in
+$\Predvar \to \text{Collider} \leftarrow \Outvar$.
 
 :::

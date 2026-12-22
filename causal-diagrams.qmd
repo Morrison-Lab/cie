@@ -56,7 +56,7 @@ can differ from a causal effect.
 
 ---
 
-## Chains, forks and colliders
+## Chains, forks, and colliders
 
 ---
 
