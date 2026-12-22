@@ -10,7 +10,6 @@ at every covariate value $\vz$ that occurs in the population
 In symbols:
 
 $$\Prf{\Predvar = \predvar \given \vZ = \vz} > 0
-\quad \text{for every } \predvar
-\text{ and every } \vz \text{ with } \Prf{\vZ = \vz} > 0$$ {#eq-positivity}
+\quad \text{whenever } \Prf{\vZ = \vz} > 0$$ {#eq-positivity}
 
 :::

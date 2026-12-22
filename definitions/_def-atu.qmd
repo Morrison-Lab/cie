@@ -1,7 +1,7 @@
 :::{#def-atu}
 
 #### average treatment effect on the untreated, ATU
-<!-- wiktionary-link: wrong-sense: ATU -->
+<!-- wiktionary-link: no-entry: ATU -->
 
 The **average [treatment](#def-action) [effect](#def-effect) on the untreated**
 (**ATU**)

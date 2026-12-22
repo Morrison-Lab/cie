@@ -1,7 +1,7 @@
 :::{#def-att}
 
 #### average treatment effect on the treated, ATT
-<!-- wiktionary-link: wrong-sense: ATT -->
+<!-- wiktionary-link: no-entry: ATT -->
 
 The **average [treatment](#def-action) [effect](#def-effect) on the treated**
 (**ATT**)
