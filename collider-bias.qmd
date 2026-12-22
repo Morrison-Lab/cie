@@ -58,10 +58,11 @@ ggdag(dag_v, text_size = 2.3) + theme_dag()
 ---
 
 Controlling for a collider can induce a distorted association
-between the exposure and outcome when in fact none exists.
+between the [exposure](intro-causal.qmd#def-action) and outcome
+when in fact none exists.
 This bias predominantly occurs in observational studies.
 
-Because collider bias can be induced by sampling
+Because [collider bias](#def-collider-bias) can be induced by sampling
 (restricting the study to certain values of the collider),
 selection bias can sometimes be considered
 to be a form of collider bias [@hernan2004structural].
@@ -106,10 +107,29 @@ ggdag_dseparated(
 ## Modern example: The obesity paradox
 
 <!-- check-hardcoded-values: allow: risk ratios reported by Banack and Kaufman 2014 -->
-A more recent example can be seen in the "obesity paradox"—an apparent protective effect of obesity on mortality in individuals with chronic conditions such as cardiovascular disease (CVD), as @catalogofbias_collider describes. In fact, obesity increases mortality rates in the general population. The collider bias occurs when investigators condition on CVD (by design or analysis), resulting in a distorted association. Consequently, in a sample that includes only patients with CVD, obesity falsely appears to protect against mortality, whereas in the wider population, obesity increases the risk of early death. @banack2014obesity showed using the third US National Health and Nutrition Examination Survey (NHANES III) that the unbiased mortality risk ratio for the entire cohort was 1.24 [95% CI = 1.11, 1.39] (harmful), but the biased stratum-specific mortality risk ratio in patients with CVD was 0.79 [95% CI = 0.68, 0.91] (protective).
+A more recent example can be seen in the "obesity paradox"---
+an apparent protective [effect](intro-causal.qmd#def-effect) of obesity on mortality
+in individuals with chronic conditions
+such as cardiovascular disease (CVD),
+as @catalogofbias_collider describes.
+In fact, obesity increases mortality rates in the general population.
+The [collider bias](#def-collider-bias) occurs when investigators condition on CVD
+(by design or analysis),
+resulting in a distorted association.
+Consequently, in a sample that includes only patients with CVD,
+obesity falsely appears to protect against mortality,
+whereas in the wider population,
+obesity increases the risk of early death.
+@banack2014obesity showed
+using the third US National Health and Nutrition Examination Survey (NHANES III)
+that the unbiased mortality risk ratio for the entire cohort
+was 1.24 [95% CI = 1.11, 1.39] (harmful),
+but the biased stratum-specific mortality risk ratio
+in patients with CVD
+was 0.79 [95% CI = 0.68, 0.91] (protective).
 
 @fig-obesity-paradox draws a simplified DAG for this example.
-It adds an unmeasured cause U of both CVD and death.
+It adds an unmeasured [cause](intro-causal.qmd#def-cause) U of both CVD and death.
 
 ```{r}
 #| label: fig-obesity-paradox
@@ -140,6 +160,13 @@ ggdag_adjust(dag_obesity, var = "CVD", text_size = 2.5) +
 
 ## Prevention
 
-Collider bias can be prevented by carefully applying appropriate inclusion criteria—making sure that the exposure and outcome of interest do not drive inclusion or selective retention in a study, as @catalogofbias_collider explains. Causal diagrams (directed acyclic graphs or DAGs) can help identify colliders that should be left uncontrolled and confounders that should be controlled.
+[Collider bias](#def-collider-bias) can be prevented
+by carefully applying appropriate inclusion criteria---
+making sure that the [exposure](intro-causal.qmd#def-action) and outcome of interest
+do not drive inclusion or selective retention in a study,
+as @catalogofbias_collider explains.
+Causal diagrams (directed acyclic graphs or DAGs)
+can help identify [colliders](causal-diagrams.qmd#def-collider) that should be left uncontrolled
+and confounders that should be controlled.
 
 For more detailed information about collider bias, including causal diagrams and additional examples, see @catalogofbias_collider.

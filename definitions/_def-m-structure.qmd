@@ -4,7 +4,7 @@
 <!-- wiktionary-link: no-entry: M-structure -->
 
 An **M-structure** is a [collider](causal-diagrams.qmd#def-collider)
-with two causes,
+with two [causes](intro-causal.qmd#def-cause),
 one of which also causes the exposure
 and the other of which also causes the outcome.
 
