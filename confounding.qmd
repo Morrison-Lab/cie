@@ -37,6 +37,17 @@ This chapter names those variables and says when controlling for them works.
 
 {{< include definitions/_exm-confounder.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[confounder in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-confounder), which has the same meaning,
+and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7), which does not.
+In win, a variable is a [confounder](#def-confounder)
+if the [exposure](intro-causal.qmd#def-action) groups are [exchangeable](intro-causal.qmd#def-exch)
+given that variable but not without it.
+A variable that is not a common [cause](intro-causal.qmd#def-cause) can meet that definition,
+for example one that lies between the common cause and the exposure.
+:::
+
 ---
 
 # Backdoor paths
@@ -48,6 +59,11 @@ This chapter names those variables and says when controlling for them works.
 ---
 
 {{< include definitions/_exm-backdoor-path.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[backdoor path in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-path-ch7).
+:::
 
 ---
 
@@ -61,6 +77,12 @@ This chapter names those variables and says when controlling for them works.
 
 {{< include definitions/_exm-backdoor-criterion.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[backdoor criterion in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-criterion-ch7)
+and [backdoor criterion in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-backdoor-criterion).
+:::
+
 ---
 
 {{< include definitions/_def-adjustment-set.qmd >}}
@@ -68,3 +90,9 @@ This chapter names those variables and says when controlling for them works.
 ---
 
 {{< include definitions/_exm-adjustment-set.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[sufficient set for confounding adjustment in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-sufficient-set),
+which must consist of measured variables.
+:::

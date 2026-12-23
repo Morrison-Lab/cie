@@ -129,6 +129,12 @@ for biennial screeners),
 because they are more often older or have a family history.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[propensity score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-propensity-score)
+and [propensity score in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-propensity-score).
+:::
+
 ::: {#def-ip-weights}
 ### Inverse probability weight
 
@@ -161,6 +167,13 @@ The weights of annual screeners are smallest
 for the women most likely to screen annually,
 and the weights of biennial screeners are smallest
 for the women least likely to (@fig-ip-weights).
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[IP weights in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weights)
+and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw),
+where the weights use the estimated propensity score rather than the true one.
 :::
 
 Each person stands in for herself
@@ -200,6 +213,14 @@ In the [pseudo-population](#def-pseudo-population),
 it is equally common under both strategies.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[pseudo-population in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-pseudo-population-ch2)
+and [pseudo-population in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-pseudo-population),
+where the weights are estimated.
+Chapter 12 of win also defines a [pseudo-population for any weights](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-pseudo-population).
+:::
+
 ::: {#def-ip-weighting}
 ### Inverse probability weighting
 
@@ -223,6 +244,14 @@ In that comparison,
 family history is equally common under both strategies
 (@exm-screening-pseudo-population),
 so it no longer confounds the comparison.
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean)
+and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw).
+The definition here names the general method.
+The one in win is a population mean, and the one in rme is a specific estimator.
 :::
 
 IP weighting also needs [positivity](intro-causal.qmd#def-positivity),
@@ -347,6 +376,13 @@ The [IP weighted](#def-ip-weights) risk difference is
 close to the true `r round(100 * true_rd, 2)`.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek)
+and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw),
+which gives this estimator without calling it the Hájek estimator.
+:::
+
 ::: {#def-stabilized-weights}
 ### Stabilized weights
 
@@ -393,6 +429,11 @@ graphics::boxplot(
 )
 graphics::abline(h = 1, lty = 2)
 ```
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[stabilized IP weights in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-stabilized-weights).
 :::
 
 [Stabilized weights](#def-stabilized-weights) have expected mean 1

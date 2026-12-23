@@ -29,6 +29,11 @@ the trial that would answer the study's causal question
 if it could be run.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[target trial in win](https://morrison-lab.github.io/win/chapters/03-observational-studies.html#def-target-trial).
+:::
+
 ::: {#exm-target-trial-screening}
 ### The target trial for screening frequency
 
@@ -77,6 +82,11 @@ At a minimum, the **protocol** of a target trial specifies:
 - outcomes of interest;
 - causal contrast;
 - data analysis plan.
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[target trial protocol in win](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html#def-target-trial-protocol).
 :::
 
 ::: {#exm-screening-protocol}
@@ -131,6 +141,11 @@ for example the risk difference
 $\Prf{\potout{R = 1} = 1} - \Prf{\potout{R = 0} = 1}$.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[intention-to-treat effect in win](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html#def-itt).
+:::
+
 ::: {#exm-itt-screening}
 ### Intention-to-treat effect of screening frequency
 
@@ -151,6 +166,13 @@ The **per-protocol effect** is the causal [effect](intro-causal.qmd#def-effect)
 had everyone followed the strategy they were assigned,
 for example the risk difference
 $\Prf{\potout{1} = 1} - \Prf{\potout{0} = 1}$.
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[per-protocol effect in win](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html#def-pp).
+There, the [effect](intro-causal.qmd#def-effect) compares settings of both the assignment and the [treatment](intro-causal.qmd#def-action).
+It equals the one here if the assignment affects the outcome only through the treatment.
 :::
 
 ::: {#exm-pp-screening}
@@ -188,6 +210,11 @@ and after which outcomes begin to be counted (but not earlier).
 In a randomized trial, it is the time an eligible person is assigned to a strategy.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[time zero in win](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html#def-time-zero).
+:::
+
 ::: {#exm-time-zero-screening}
 ### Time zero for screening frequency
 
@@ -221,6 +248,11 @@ the people in one group cannot have the outcome.
 [immortal time](#def-immortal-time)
 as treated person-time,
 or from dropping it from the analysis.
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[immortal time and immortal time bias in win](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html#def-immortal-time).
 :::
 
 ::: {#exm-immortal-time-screening}

@@ -82,6 +82,13 @@ Deaths from other causes outnumber breast-cancer deaths <!-- check-term-links: a
 about `r round(first_events[3] / first_events[2])` to 1.
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[competing event in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-competing-event)
+and [competing risks data in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-competing-risks),
+which defines the kind of data rather than the event.
+:::
+
 Let $\outevent{\tidx}$ denote the indicator that a woman has died of breast cancer by month $\tidx$,
 and let $\compevent{\tidx}$ denote the indicator that she has died of another cause by month $\tidx$, <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 with $\outevent{0} = \compevent{0} = 0$.
@@ -134,6 +141,15 @@ Both hazards rise as the women age,
 and the hazard of death from other causes is the larger one throughout. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[cause-specific hazard in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-cause-specific-hazard)
+and [cause-specific hazard function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cause-specific-hazard).
+The one in win also conditions on the [treatment](intro-causal.qmd#def-action) and on being uncensored,
+and has no separate indicator for the competing event.
+The one in rme is a rate in continuous time, not a monthly probability.
+:::
+
 ::: {#def-cumulative-incidence}
 ### Cumulative incidence
 
@@ -178,6 +194,11 @@ graphics::legend("topleft", c("Breast cancer", "Other causes"),
 By ten years,
 `r round(100 * crude_cif[120, "out"], 2)`% of the women
 have died of breast cancer.
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[cumulative incidence function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cumulative-incidence).
 :::
 
 ::: {#exr-survival-from-hazards}
@@ -438,6 +459,15 @@ and averaging the predictions $\avgin \eoutvar_\iobs$ over that population
 With predictions from fitted outcome models,
 it is also called the parametric g-formula
 [@hernan2020causal, chapters 13, 17].
+:::
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula)
+and [G-computation in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-g-computation).
+The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
+it averages the true stratum means over the population,
+rather than predictions from fitted models.
 :::
 
 To estimate both estimands under each strategy:

@@ -51,6 +51,14 @@ and leave the finer points to philosophers.
 
 {{< include definitions/_exm-ace.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[average causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-average-causal-effect)
+and [average treatment effect in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ate).
+Both compare the two levels of a binary [treatment](#def-action).
+The definition here compares any two [exposure](#def-action) levels.
+:::
+
 ---
 
 {{< include definitions/_def-att.qmd >}}
@@ -72,6 +80,7 @@ Counterparts in the lab's other notes:
 [ATT in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-att),
 [ATU in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-atu),
 and [effects in the treated and in the untreated in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-in-treated).
+The ones in win are for a binary outcome, and also give the risk ratio.
 :::
 
 ---
@@ -99,7 +108,8 @@ Each comparison needs people at every exposure level.
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[positivity in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-positivity)
+[positivity in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-positivity),
+which is for a binary [treatment](#def-action),
 and [positivity in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2).
 :::
 
@@ -132,3 +142,14 @@ Ratios of risks, and ratios of odds, are also common effect measures.
 ---
 
 {{< include definitions/_exm-causal-or.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[causal risk difference in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-causal-risk-difference),
+[causal risk ratio in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-causal-risk-ratio),
+[causal odds ratio in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-causal-odds-ratio),
+[causal marginal risk difference in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-causal-marginal-rd),
+and [causal marginal risk ratio in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-causal-marginal-rr).
+Both sites compare the two levels of a binary [treatment](#def-action).
+The definitions here compare any two [exposure](#def-action) levels.
+:::

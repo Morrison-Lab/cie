@@ -51,9 +51,25 @@ ggdag(dag_v, text_size = 2.3) + theme_dag()
 
 {{< include definitions/_exm-m-structure.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[M-bias in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-m-bias).
+That term names the bias from conditioning on the [collider](causal-diagrams.qmd#def-collider) of this structure,
+or on a descendant of that variable.
+The definition here names the structure itself.
+:::
+
 ---
 
 {{< include definitions/_def-collider-bias.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[collider bias in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-collider-bias),
+which covers adjusting for a [collider](causal-diagrams.qmd#def-collider) in the analysis but not selecting on one by design.
+Its closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias),
+which covers conditioning by design or by analysis.
+:::
 
 ---
 
