@@ -147,7 +147,7 @@ Counterparts in the lab's other notes:
 and [cause-specific hazard function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cause-specific-hazard).
 The one in win also conditions on the [treatment](intro-causal.qmd#def-action) and on being uncensored,
 and it leaves out people who had the [competing event](#def-competing-event)
-only if that event is coded as [censoring](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+only if that event is coded as censoring. <!-- check-term-links: allow: censoring in the survival-analysis sense, not cloning -->
 The one in rme is a rate in continuous time, not a monthly probability.
 :::
 

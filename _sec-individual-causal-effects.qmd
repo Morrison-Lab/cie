@@ -12,7 +12,8 @@
 Counterparts in the lab's other notes:
 [counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome)
 and [potential outcomes in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-potential-outcomes).
-Both are stated for a binary [treatment](#def-action).
+Both are stated for a binary [treatment](#def-action),
+and the one in win for a binary outcome too.
 :::
 
 ---
