@@ -33,6 +33,12 @@ can differ from a causal effect.
 
 {{< include definitions/_exm-dag.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[causal DAG in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-causal-dag),
+which also says what a missing arrow means.
+:::
+
 ---
 
 ## Paths
@@ -52,6 +58,14 @@ can differ from a causal effect.
 ---
 
 {{< include definitions/_exm-causal-path.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[path and causal path in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-path).
+There, a path is causal if all its arrows point in the same direction,
+whichever direction that is.
+Here, the arrows must lead from the [exposure](intro-causal.qmd#def-action) to the outcome.
+:::
 
 ---
 
@@ -81,6 +95,12 @@ can differ from a causal effect.
 
 {{< include definitions/_exm-collider.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[collider in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-collider)
+and [collider in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-collider).
+:::
+
 ---
 
 ## Blocked paths and d-separation
@@ -93,6 +113,11 @@ can differ from a causal effect.
 
 {{< include definitions/_exm-blocked-path.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[blocked and open paths in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-blocked-path).
+:::
+
 ---
 
 {{< include definitions/_def-d-separation.qmd >}}
@@ -100,3 +125,9 @@ can differ from a causal effect.
 ---
 
 {{< include definitions/_exm-d-separation.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[d-separation in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-d-separation),
+which also covers two sets of variables.
+:::

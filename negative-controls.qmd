@@ -68,6 +68,12 @@ is an outcome $\Ncout$ that
    [@wikipedia_negative_control; @wiktionary_outcome].
 :::
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[negative outcome control in win](https://morrison-lab.github.io/win/chapters/07-confounders-adjustment.html#def-negative-outcome-control).
+There, the shared source of bias is confounding by unmeasured [causes](intro-causal.qmd#def-cause) only.
+:::
+
 ::: {#exm-nco-dag}
 ### A negative control outcome for screening
 
