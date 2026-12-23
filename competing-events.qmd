@@ -146,7 +146,8 @@ Counterparts in the lab's other notes:
 [cause-specific hazard in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-cause-specific-hazard)
 and [cause-specific hazard function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cause-specific-hazard).
 The one in win also conditions on the [treatment](intro-causal.qmd#def-action) and on being uncensored,
-and has no separate indicator for the competing event.
+and it leaves out people who had the [competing event](#def-competing-event)
+only if that event is coded as [censoring](target-trial-emulation.qmd#def-cloning-censoring-weighting).
 The one in rme is a rate in continuous time, not a monthly probability.
 :::
 
@@ -198,7 +199,10 @@ have died of breast cancer.
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[cumulative incidence function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cumulative-incidence).
+[cumulative incidence function in rme](https://morrison-lab.github.io/rme/chapters/building-cox-models.html#def-cumulative-incidence)
+and [cumulative incidence (risk) in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-survival-risk-hazard-time).
+The one in win is 1 minus the survival for a single event.
+It matches the definition here only if the event time of a woman who has the [competing event](#def-competing-event) first counts as infinite.
 :::
 
 ::: {#exr-survival-from-hazards}
@@ -464,7 +468,7 @@ it is also called the parametric g-formula
 ::: {.notes}
 Counterparts in the lab's other notes:
 [parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula)
-and [G-computation in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-g-computation).
+and [G-computation in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-g-computation), which is for a binary outcome.
 The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
 it averages the true stratum means over the population,
 rather than predictions from fitted models.

@@ -8,6 +8,13 @@
 
 {{< include definitions/_def-potential-outcome.qmd >}}
 
+::: {.notes}
+Counterparts in the lab's other notes:
+[counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome)
+and [potential outcomes in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-potential-outcomes).
+Both are stated for a binary [treatment](#def-action).
+:::
+
 ---
 
 {{< include definitions/_def-counterfactual-outcome.qmd >}}
@@ -24,6 +31,13 @@ Here it means only a potential outcome of an [action](#def-action) that was not 
 ---
 
 {{< include definitions/_def-cause.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[individual causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect),
+which says that a binary [treatment](#def-action) has an [effect](#def-effect) on a person
+if that person's two [potential outcomes](#def-potential-outcome) differ.
+:::
 
 ---
 
@@ -56,8 +70,10 @@ and [consistency in rme](https://morrison-lab.github.io/rme/chapters/causal-infe
 Counterparts in the lab's other notes:
 [exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-exchangeability)
 and [unconditional exchangeability in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-unconditional-exchangeability).
+The definition here is for one [potential outcome](#def-potential-outcome) at a time,
+and the one in win requires the same of every [treatment](#def-action) value.
 The rme definition asks for more:
-the [exposure](#def-action) must be independent of the [potential outcomes](#def-potential-outcome) jointly,
+the [exposure](#def-action) must be independent of the potential outcomes jointly,
 not only of each one separately.
 In win, that joint version is [full exchangeability](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-full-exchangeability).
 :::
@@ -74,8 +90,10 @@ In win, that joint version is [full exchangeability](https://morrison-lab.github
 Counterparts in the lab's other notes:
 [conditional exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-conditional-exchangeability)
 and [exchangeability in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-exchangeability).
+The definition here is for one [potential outcome](#def-potential-outcome) at a time,
+and the one in win requires the same of every [treatment](#def-action) value.
 In rme, "[exchangeability](#def-exch)" without a qualifier means this conditional version,
-and it applies to the [potential outcomes](#def-potential-outcome) jointly.
+and it applies to the potential outcomes jointly.
 :::
 
 ---

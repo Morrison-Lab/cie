@@ -46,6 +46,7 @@ if the [exposure](intro-causal.qmd#def-action) groups are [exchangeable](intro-c
 given that variable but not without it.
 A variable that is not a common [cause](intro-causal.qmd#def-cause) can meet that definition,
 for example one that lies between the common cause and the exposure.
+A common cause can also fail it, for example when another common cause is left out.
 :::
 
 ---

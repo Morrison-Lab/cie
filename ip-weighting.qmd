@@ -381,6 +381,7 @@ Counterparts in the lab's other notes:
 [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek)
 and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw),
 which gives this estimator without calling it the Hájek estimator.
+The one in win is written with the true [treatment](intro-causal.qmd#def-action) probabilities.
 :::
 
 ::: {#def-stabilized-weights}
