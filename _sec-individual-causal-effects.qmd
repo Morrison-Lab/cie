@@ -25,7 +25,8 @@ Counterparts in the lab's other notes:
 [counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome),
 [potential outcomes in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-potential-outcomes),
 and [observed outcome in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-observed-outcome).
-Both sites use "[counterfactual outcome](#def-counterfactual)" as another name for any [potential outcome](#def-potential-outcome).
+Both sites use "[counterfactual outcome](#def-counterfactual)"
+as another name for any [potential outcome](#def-potential-outcome).
 Here it means only a potential outcome of an [action](#def-action) that was not taken.
 :::
 

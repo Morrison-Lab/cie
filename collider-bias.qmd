@@ -69,7 +69,8 @@ Counterparts in the lab's other notes:
 which covers adjusting for a [collider](causal-diagrams.qmd#def-collider) in the analysis but not selecting on one by design,
 and only the bias from a [path](causal-diagrams.qmd#def-path) that the adjustment opens between the [exposure](intro-causal.qmd#def-action) and the outcome.
 The closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias).
-Selection bias there covers design and analysis, and also conditioning on a descendant of a collider,
+Selection bias there covers design and analysis,
+and also conditioning on a descendant of a collider,
 but only when the collider is affected by the [treatment](intro-causal.qmd#def-action) or one of its [causes](intro-causal.qmd#def-cause),
 and by the outcome or one of its causes.
 :::

@@ -39,14 +39,17 @@ This chapter names those variables and says when controlling for them works.
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[confounder in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-confounder), which has the same meaning,
-and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7), which does not.
+[confounder in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-confounder),
+which has the same meaning,
+and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7),
+which does not.
 In win, a variable is a [confounder](#def-confounder)
 if the [exposure](intro-causal.qmd#def-action) groups are [exchangeable](intro-causal.qmd#def-exch)
 given that variable but not without it.
 A variable that is not a common [cause](intro-causal.qmd#def-cause) can meet that definition,
 for example one that lies between the common cause and the exposure.
-A common cause can also fail it, for example when another common cause is left out.
+A common cause can also fail it,
+for example when another common cause is left out.
 :::
 
 ---

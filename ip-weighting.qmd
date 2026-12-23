@@ -251,7 +251,8 @@ Counterparts in the lab's other notes:
 [IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean)
 and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw).
 The definition here names the general method.
-The one in win is a population mean, and the one in rme is a specific estimator.
+The one in win is a population mean,
+and the one in rme is a specific estimator.
 :::
 
 IP weighting also needs [positivity](intro-causal.qmd#def-positivity),
@@ -381,7 +382,7 @@ Counterparts in the lab's other notes:
 [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek)
 and [inverse probability weighting in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-ipw),
 which gives this estimator without calling it the Hájek estimator.
-The one in win is written with the true [treatment](intro-causal.qmd#def-action) probabilities.
+The one in win is defined with the true [treatment](intro-causal.qmd#def-action) probabilities.
 :::
 
 ::: {#def-stabilized-weights}
