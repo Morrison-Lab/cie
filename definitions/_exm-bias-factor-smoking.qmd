@@ -13,9 +13,10 @@ so we treat the hazard ratio as a [risk ratio](intro-causal.qmd#def-causal-rr).
 We take the three [bias parameters](#def-bias-parameter) from other studies.
 
 - In a cohort of women who were cancer-free at the start,
-  the rate ratio for breast cancer death
-  was `r published$rr_smoking`,
+  the rate ratio for breast cancer death was `r published$rr_smoking`,
   comparing current smokers with women who never smoked [@calle1994smoking].
+  Breast cancer death was rare in this cohort too,
+  so we also treat this rate ratio as a risk ratio.
 - In a Maryland survey of women aged 50 and older,
   `r 100 * published$smoking_overall`% smoked
   and `r 100 * published$screened_overall`% had a recent mammogram.
@@ -75,10 +76,7 @@ scenarios$label <- paste0(
   round(100 * scenarios$prev_unexposed), "%",
   c(" (smoking survey)", "", "")
 )
-curves <- merge(
-  scenarios,
-  data.frame(rr_confounder = seq(1, 6, by = 0.05))
-)
+curves <- merge(scenarios, data.frame(rr_confounder = seq(1, 6, by = 0.05)))
 curves$label <- factor(curves$label, levels = scenarios$label)
 curves$corrected <- published$hr / bias_factor(
   curves$prev_exposed, curves$prev_unexposed, curves$rr_confounder

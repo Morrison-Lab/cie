@@ -10,7 +10,7 @@ MacLehose and colleagues take two assumptions from @vanderweele2017evalue.
 Smoking was twice as common
 among formula-feeding mothers as among breastfeeding mothers.
 A mother's smoking multiplies her infant's risk by 4.
-They calculate that 55% of the formula-feeding mothers smoked.
+From other data, they estimate that 55% of the formula-feeding mothers smoked.
 
 What [causal risk ratio](intro-causal.qmd#def-causal-rr) do these values imply?
 

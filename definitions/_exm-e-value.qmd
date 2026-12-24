@@ -6,7 +6,8 @@
 The screening estimate of @exm-bias-factor-smoking is `r published$hr`,
 and the end of its 95% confidence interval nearest to 1 is `r published$hr_high`.
 @vanderweele2017evalue suggest reporting an [E-value](#def-e-value) for each.
-Both estimates are below 1, so the function takes reciprocals first:
+Both estimates are below 1,
+so the function takes reciprocals first:
 
 ```{r}
 #| label: screening-e-values

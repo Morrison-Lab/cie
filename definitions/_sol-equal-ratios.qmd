@@ -9,9 +9,9 @@ Multiply by the denominator and collect terms:
 $$\ubound^2 - 4 \ubound + 2 > 0$$ {#eq-equal-ratios-quadratic}
 
 The roots are $2 \pm \sqrt{2}$.
-Each ratio must be larger than 2, so $\ubound$ must exceed
+Each ratio must be larger than 2,
+so $\ubound$ must exceed
 $2 + \sqrt{2}$, which is about `r round(2 + sqrt(2), 2)`.
 To explain a doubled risk,
-this [confounder](confounding.qmd#def-confounder)
-needs both ratios to be more than 3.
+this [confounder](confounding.qmd#def-confounder) needs both ratios to be more than about 3.4.
 :::

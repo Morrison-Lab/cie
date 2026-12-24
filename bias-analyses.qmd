@@ -105,11 +105,11 @@ and [odds ratios](intro-causal.qmd#def-causal-or).
 
 ---
 
-The correction borrows its [bias parameters](#def-bias-parameter) from other populations,
-and three of its assumptions are doubtful.
+The correction takes its [bias parameters](#def-bias-parameter) from other populations.
+Three of its assumptions are doubtful.
 
-- The Maryland survey covered women aged 50 and older,
-  and it compared women with and without a recent mammogram.
+- The Maryland survey covered women aged 50 and older.
+  It compared women with and without a recent mammogram.
   Every woman in the Medicare study had been screened at the start.
 - The calculation treats the survey's [odds ratio](intro-causal.qmd#def-causal-or) as a crude one,
   although the survey's analysis controlled for other traits.
@@ -119,8 +119,8 @@ and three of its assumptions are doubtful.
   or because they get fewer mammograms and so a later diagnosis [@calle1994smoking].
   The second reason is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
   and removing it would bring the ratio closer to 1.
-  But the cohort compared current smokers with women who never smoked,
-  and former smokers had a lower death rate than those women.
+  But the cohort compared current smokers with women who never smoked.
+  Former smokers had a lower estimated death rate than those women.
   Counting former smokers as nonsmokers would move the ratio further from 1.
 
 # Finding the strength that explains an estimate

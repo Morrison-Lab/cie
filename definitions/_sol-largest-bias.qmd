@@ -1,6 +1,7 @@
 ::: {.solution}
-The [confounder](confounding.qmd#def-confounder) now has a prevalence of 90% in the exposed
-and 30% in the unexposed.
+In @exr-largest-bias,
+the prevalence of the [confounder](confounding.qmd#def-confounder)
+is 90% in the exposed and a third of that, 30%, in the unexposed.
 @thm-bias-factor gives the [bias factor](#def-bias-factor)
 
 $$\factor

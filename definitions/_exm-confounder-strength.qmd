@@ -11,11 +11,10 @@ of this kind [@ding2016sensitivity].
 
 Suppose that smokers have 9 times the lung cancer risk of nonsmokers.
 If smoking had no [effect](intro-causal.qmd#def-effect),
-then $\RR = 1$ and the [bias factor](#def-bias-factor) would be $\factor = \RR_{\text{obs}} = 9$.
+then $\RR = 1$
+and the [bias factor](#def-bias-factor) would be $\factor = \RR_{\text{obs}} = 9$.
 By @thm-confounder-strength, both $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ would be larger than 9:
 the trait would be more than 9 times as common in smokers as in nonsmokers,
 and it would multiply the risk of lung cancer by more than 9.
-So anyone who credits the association to such a trait
-has to claim that a trait this strong exists.
 
 :::

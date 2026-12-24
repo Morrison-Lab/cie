@@ -44,8 +44,8 @@ In the first line the numerator is larger than the denominator,
 because the [confounder](confounding.qmd#def-confounder) is more common in the exposed.
 So the [bias factor](#def-bias-factor) is larger than 1.
 
-In the second line, the subtracted fraction is positive,
-and it shrinks as $\prev_1$ grows.
+In the second line, the subtracted fraction is positive.
+It shrinks as $\prev_1$ grows.
 So, for fixed $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$,
 the bias factor $\factor$ increases with $\prev_1$.
 [Positivity](intro-causal.qmd#def-positivity) also keeps $\prev_1$ below 1.
