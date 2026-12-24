@@ -168,10 +168,9 @@ how strong would a confounder have to be to explain the whole estimate?
 {{< include definitions/_exm-e-value.qmd >}}
 
 ::: {.notes}
-Two R packages,
-[EValue](https://cran.r-project.org/package=EValue)
-and [episensr](https://cran.r-project.org/package=episensr),
-do these calculations and many related ones.
+The [EValue](https://cran.r-project.org/package=EValue)
+and [episensr](https://cran.r-project.org/package=episensr) R packages
+do these calculations.
 This [E-value](#def-e-value) is unrelated to
 [the e-values of hypothesis testing](https://en.wikipedia.org/wiki/E-values),
 which measure evidence against a null hypothesis.

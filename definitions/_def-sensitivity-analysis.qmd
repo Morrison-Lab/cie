@@ -1,14 +1,14 @@
 :::{#def-sensitivity-analysis}
 
-#### sensitivity analysis for bias (bias analysis, quantitative bias analysis)
+#### sensitivity analysis, bias analysis, quantitative bias analysis
 <!-- wiktionary-link: no-entry: sensitivity analysis, bias analysis, quantitative bias analysis -->
+<!-- def-prose-ok: this names a kind of analysis, which has no mathematical form -->
 
-A **sensitivity analysis** for a source of bias
+A **sensitivity analysis** for a source of bias, <!-- check-prose-symbols: allow: any effect estimate, on any scale -->
+also called a **bias analysis** or a **quantitative bias analysis**,
 assumes values for quantities that the study's data cannot reveal,
-and calculates the [effect](intro-causal.qmd#def-effect) estimate
-that those values imply.
-Epidemiologists also call it a **bias analysis**
-or a **quantitative bias analysis**
+and calculates the [effect](intro-causal.qmd#def-effect) estimate <!-- check-prose-symbols: allow: any effect estimate, on any scale -->
+that those values imply
 [@ding2016sensitivity; @LashTimothyL.2022Aqba].
 
 :::

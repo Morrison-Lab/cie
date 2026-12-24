@@ -5,7 +5,7 @@
 An observed [risk ratio](intro-causal.qmd#def-causal-rr) above 1, $\RR_{\text{obs}} > 1$,
 determines its [E-value](#def-e-value) [@vanderweele2017evalue]:
 
-$$\operatorname{E-value} = \RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value}
+$$\text{E-value} = \RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value}
 
 For an observed risk ratio below 1, $\RR_{\text{obs}} < 1$,
 use its reciprocal $1 / \RR_{\text{obs}}$ in place of $\RR_{\text{obs}}$.
@@ -28,9 +28,10 @@ Multiplying by $2 \ubound - 1$, which is positive, and collecting terms gives
 
 $$\ubound^2 - 2 \RR_{\text{obs}} \ubound + \RR_{\text{obs}} \ge 0$$ {#eq-e-value-quadratic}
 
-The left side is zero at
-$\ubound = \RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$
-and negative between these two roots.
+The left side is negative between its two roots, which are
+
+$$\RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value-roots}
+
 By @thm-confounder-strength, $\ubound > \RR_{\text{obs}}$,
 so $\ubound$ is at least the larger root.
 A confounder that has $\prev_1 = 1$,
@@ -38,7 +39,7 @@ and has $\prevratio$ and $\RR_{\Unmconf}$ both equal to the larger root,
 attains it.
 
 If $\RR_{\text{obs}} < 1$, swap the labels of the two exposure groups.
-The observed risk ratio becomes $1 / \RR_{\text{obs}}$, which is above 1.
+The observed [risk ratio](intro-causal.qmd#def-causal-rr) becomes $1 / \RR_{\text{obs}}$, which is above 1.
 
 :::
 

@@ -8,7 +8,7 @@ and that a binary [confounder](confounding.qmd#def-confounder) explains the whol
 Suppose also that its prevalence ratio $\prevratio$
 and its risk ratio $\RR_{\Unmconf}$ are equal.
 
-Use the bound in @thm-confounder-strength
-to find the smallest value that they can have.
+By the bound in @thm-confounder-strength,
+what is the smallest value that they can have?
 
 :::

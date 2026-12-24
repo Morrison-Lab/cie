@@ -4,16 +4,19 @@
 
 Keep the assumptions of @thm-bias-factor.
 Suppose also that the [confounder](confounding.qmd#def-confounder)
-is present in some of the unexposed, $\prev_0 > 0$,
-is more common in the exposed, $\prev_1 > \prev_0$,
-and raises the risk of the outcome, $\RR_{\Unmconf} > 1$.
+is present in some of the unexposed,
+is more common in the exposed,
+and makes the outcome more likely:
+
+$$\prev_0 > 0, \quad \prev_1 > \prev_0, \quad \RR_{\Unmconf} > 1$$ {#eq-strength-conditions}
+
 Let $\prevratio = \prev_1 / \prev_0$ be the ratio of its prevalences.
-Then the [bias factor](#def-bias-factor) is larger than 1, $\factor > 1$,
+Then the [bias factor](#def-bias-factor) is larger than 1,
 and it has an upper bound [@ding2016sensitivity]:
 
-$$\factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
+$$\factor > 1, \quad \factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
 
-Equality holds only when everyone who is exposed has the confounder, $\prev_1 = 1$.
+Equality holds only when everyone who is exposed has the confounder.
 The bound, and with it the bias factor,
 is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
 
@@ -21,9 +24,9 @@ is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
 
 ::: {.proof}
 
-Substitute $\prev_0 = \prev_1 / \prevratio$ in @eq-bias-factor-binary,
-multiply the numerator and the denominator by $\prevratio$,
-and split the fraction:
+Substitute $\prev_0 = \prev_1 / \prevratio$ in @eq-bias-factor-binary.
+Then multiply the top and bottom by $\prevratio$.
+Splitting the fraction gives the second line:
 
 $$
 \begin{aligned}
@@ -34,8 +37,8 @@ $$
 $$ {#eq-bias-factor-split}
 
 In the first line the numerator is larger than the denominator,
-because $\prevratio > 1$.
-So $\factor > 1$.
+because the confounder is more common in the exposed.
+So the bias factor is larger than 1.
 
 In the second line, the subtracted fraction is positive,
 and it shrinks as $\prev_1$ grows.

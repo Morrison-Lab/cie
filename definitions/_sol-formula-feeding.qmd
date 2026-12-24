@@ -2,9 +2,13 @@
 Formula feeding is the [exposure](intro-causal.qmd#def-action).
 The [bias parameters](#def-bias-parameter) are
 
-- the prevalence of smoking with formula feeding, $\prev_1 = 0.55$,
-- the prevalence of smoking with breastfeeding, $\prev_0 = 0.55 / 2 = 0.275$, and
-- the risk multiplier for smoking, $\RR_{\Unmconf} = 4$.
+$$
+\begin{aligned}
+\prev_1 &= 0.55
+\\ \prev_0 &= 0.55 / 2 = 0.275
+\\ \RR_{\Unmconf} &= 4
+\end{aligned}
+$$ {#eq-formula-feeding-inputs}
 
 By @thm-bias-factor, the [bias factor](#def-bias-factor) is
 

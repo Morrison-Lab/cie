@@ -11,7 +11,7 @@ Suppose that
    the [exposure](intro-causal.qmd#def-action) groups are
    [conditionally exchangeable](intro-causal.qmd#def-cond-exch) given $\Unmconf$,
    and [positivity](intro-causal.qmd#def-positivity) holds given $\Unmconf$, and
-2. the confounder multiplies the risk
+2. the [confounder](confounding.qmd#def-confounder) multiplies the risk
    $\Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}$
    by the same number $\RR_{\Unmconf}$ in both exposure groups.
 
