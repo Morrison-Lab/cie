@@ -6,3 +6,5 @@
 # Quarto theorem crossref prefix (#thm-, @thm-): typos splits
 # `thm-ipw-identification` at the hyphens and reads `thm` as "them".
 thm = "thm"
+# Surname of the first author of calle1994smoking (Calle et al. 1994).
+calle = "calle"

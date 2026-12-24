@@ -1,0 +1,17 @@
+:::{#exm-bias-parameter}
+
+#### Three bias parameters for smoking
+<!-- no-figure: a list of three quantities, with no values to plot -->
+
+For the [unmeasured confounder](#def-unmeasured-confounder) in @exm-unmeasured-confounder,
+the [bias parameters](#def-bias-parameter) could be
+
+- the prevalence of smoking among women who continued screening,
+- the prevalence of smoking among women who stopped, and
+- the [risk ratio](intro-causal.qmd#def-causal-rr) for breast cancer death,
+  comparing smokers with nonsmokers who made the same screening choice.
+
+The Medicare data record none of the three.
+Values for them have to come from other studies or from judgment.
+
+:::

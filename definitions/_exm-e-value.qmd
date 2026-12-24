@@ -1,0 +1,39 @@
+:::{#exm-e-value}
+
+#### E-values for the screening estimate
+<!-- no-figure: two numbers from a formula, with nothing to plot -->
+
+The screening estimate of @exm-bias-factor-smoking is `r published$hr`,
+and the end of its 95% confidence interval nearest to 1 is `r published$hr_high`.
+@vanderweele2017evalue suggest reporting an [E-value](#def-e-value) for each.
+Both estimates are below 1,
+so the function takes reciprocals first:
+
+```{r}
+#| label: screening-e-values
+#| collapse: false
+c(
+  estimate = e_value(published$hr),
+  confidence_limit = e_value(published$hr_high)
+) |>
+  round(2)
+```
+
+A [confounder](confounding.qmd#def-confounder) that is associated with both screening and breast cancer death
+by ratios of slightly more than `r sprintf("%.2f", e_value(published$hr))` each
+could explain away the estimate,
+but one with two smaller ratios could not.
+For the end of the confidence interval,
+the same statement holds with `r sprintf("%.2f", e_value(published$hr_high))`.
+@maclehose2021importance warn that an interval corrected in this way
+is not a valid confidence interval for the [causal risk ratio](intro-causal.qmd#def-causal-rr).
+
+Smoking is too weak to explain the estimate,
+even if its prevalences were much further apart than the survey suggests.
+By @thm-confounder-strength,
+both of its ratios would have to be larger than
+$1 / 0.78$, about `r sprintf("%.2f", 1 / published$hr)`.
+The published ratio for smoking and breast cancer death
+is `r published$rr_smoking`.
+
+:::

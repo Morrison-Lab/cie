@@ -1,0 +1,18 @@
+:::{#def-e-value}
+
+#### E-value
+<!-- wiktionary-link: no-entry: E-value -->
+<!-- wiktionary-link: wrong-sense: E-value -->
+<!-- def-prose-ok: the definition is a lower bound over confounders; the formula is a result, stated in the theorem -->
+
+The **E-value** of an [observed risk ratio](#def-observed-rr) $\RR_{\text{obs}}$
+is the value that the strength of an [unmeasured confounder](#def-unmeasured-confounder)
+must exceed to explain $\RR_{\text{obs}}$ completely,
+so that the [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1.
+The strength of a [confounder](confounding.qmd#def-confounder) here is the larger of two ratios,
+each calculated to be at least 1:
+the ratio of its prevalences in the two [exposure](intro-causal.qmd#def-action) groups,
+and the ratio of the outcome risks with and without it
+[@vanderweele2017evalue].
+
+:::

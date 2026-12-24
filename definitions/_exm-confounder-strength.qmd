@@ -1,0 +1,20 @@
+:::{#exm-confounder-strength}
+
+#### Smoking and lung cancer
+<!-- no-figure: one comparison of two ratios, with nothing to plot -->
+
+@cornfield1959smoking considered the objection
+that smoking does not [cause](intro-causal.qmd#def-cause) lung cancer,
+and that an unmeasured trait makes people both smoke and get lung cancer.
+Their answer was an early [sensitivity analysis](#def-sensitivity-analysis)
+of this kind [@ding2016sensitivity].
+
+Suppose that smokers have 9 times the lung cancer risk of nonsmokers.
+If smoking had no [effect](intro-causal.qmd#def-effect),
+then $\RR = 1$
+and the [bias factor](#def-bias-factor) would be $\factor = \RR_{\text{obs}} = 9$.
+By @thm-confounder-strength, both $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ would be larger than 9:
+the trait would be more than 9 times as common in smokers as in nonsmokers,
+and it would multiply the risk of lung cancer by more than 9.
+
+:::

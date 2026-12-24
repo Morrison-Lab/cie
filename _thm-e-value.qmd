@@ -1,0 +1,69 @@
+:::{#thm-e-value}
+
+#### the observed risk ratio determines the E-value
+
+An [observed risk ratio](#def-observed-rr) of at least 1, $\RR_{\text{obs}} \ge 1$,
+determines its [E-value](#def-e-value) [@vanderweele2017evalue]:
+
+$$\text{E-value} = \RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value}
+
+For an observed risk ratio below 1, $\RR_{\text{obs}} < 1$,
+use its reciprocal $1 / \RR_{\text{obs}}$ in place of $\RR_{\text{obs}}$.
+
+:::
+
+---
+
+::: {.proof}
+
+We prove the result for one binary [confounder](confounding.qmd#def-confounder)
+that satisfies the assumptions of @thm-confounder-strength.
+If $\RR_{\text{obs}} = 1$, there is no association to explain.
+The formula then gives 1.
+
+Now let $\RR_{\text{obs}} > 1$.
+Suppose that the [exposure](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect).
+Then $\RR = 1$ and $\factor = \RR_{\text{obs}}$.
+Let $\ubound$ be the larger of $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$.
+The bound in @eq-bias-factor-bound increases with each of these two ratios,
+so replacing both by $\ubound$ gives
+
+$$\RR_{\text{obs}} < \frac{\ubound^2}{2 \ubound - 1}$$ {#eq-e-value-bound}
+
+Multiply by the positive quantity $2 \ubound - 1$.
+Collecting terms gives
+
+$$\ubound^2 - 2 \RR_{\text{obs}} \ubound + \RR_{\text{obs}} > 0$$ {#eq-e-value-quadratic}
+
+The left side is zero or negative from its smaller root to its larger root:
+
+$$\RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value-roots}
+
+By @thm-confounder-strength, $\ubound > \RR_{\text{obs}}$,
+so $\ubound$ is larger than the larger root.
+No larger lower bound holds.
+By @thm-confounder-strength,
+a confounder with $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ both slightly above the larger root
+explains $\RR_{\text{obs}}$
+when its prevalence $\prev_1$ is close enough to 1.
+
+If $\RR_{\text{obs}} < 1$, swap the labels of the two exposure groups.
+The [observed risk ratio](#def-observed-rr) becomes $1 / \RR_{\text{obs}}$,
+which is above 1.
+
+:::
+
+::: {.notes}
+@ding2016sensitivity prove the bound without assuming that the [confounder](confounding.qmd#def-confounder) is binary,
+that there is only one,
+or that it multiplies the risk by the same number in both [exposure](intro-causal.qmd#def-action) groups.
+In that general form,
+the ratios $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ are replaced by
+the largest such ratios over the confounder's levels.
+:::
+
+---
+
+A [confounder](confounding.qmd#def-confounder) that is only slightly stronger than the [E-value](#def-e-value)
+explains the estimate only if almost everyone in the exposed group has it.
+So the E-value describes an extreme case [@maclehose2021importance].

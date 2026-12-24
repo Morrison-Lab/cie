@@ -1,0 +1,11 @@
+:::{#def-bias-parameter}
+
+#### bias parameter, sensitivity parameter
+<!-- def-prose-ok: this names a role that a quantity plays, which has no mathematical form -->
+
+A **bias parameter**, or **sensitivity parameter**,
+is a quantity whose value
+a [sensitivity analysis](#def-sensitivity-analysis) assumes
+[@maclehose2021importance; @wiktionary_bias; @wiktionary_parameter].
+
+:::

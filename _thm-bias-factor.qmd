@@ -1,0 +1,77 @@
+:::{#thm-bias-factor}
+
+#### three bias parameters determine the bias factor of a binary confounder
+
+Let $\Unmconf$ be a binary [unmeasured confounder](#def-unmeasured-confounder).
+Its prevalence is $\prev_1 = \Prf{\Unmconf = 1 \given \Predvar = 1}$ in the exposed
+and $\prev_0 = \Prf{\Unmconf = 1 \given \Predvar = 0}$ in the unexposed.
+Suppose that
+
+1. [consistency](intro-causal.qmd#def-consistency) holds,
+   the [exposure](intro-causal.qmd#def-action) groups are
+   [conditionally exchangeable](intro-causal.qmd#def-cond-exch) given $\Unmconf$,
+   and [positivity](intro-causal.qmd#def-positivity) holds given $\Unmconf$, and
+2. the [confounder](confounding.qmd#def-confounder) multiplies the risk
+   $\Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}$
+   by the same number $\RR_{\Unmconf}$ in both exposure groups.
+
+Then these three [bias parameters](#def-bias-parameter)
+determine the [bias factor](#def-bias-factor)
+[@Schneeweiss2006; @maclehose2021importance]:
+
+$$\factor =
+\frac{1 + \prev_1 \devof{\RR_{\Unmconf}}{1}}{1 + \prev_0 \devof{\RR_{\Unmconf}}{1}}$$ {#eq-bias-factor-binary}
+
+:::
+
+---
+
+::: {.proof}
+
+Take an [exposure](intro-causal.qmd#def-action) level $\predvar$, either 0 or 1.
+By the
+[law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional),
+the observed risk averages over the two values of $\Unmconf$,
+weighted by their prevalences in that exposure group:
+
+$$
+\begin{aligned}
+\Prf{\Outvar = 1 \given \Predvar = \predvar}
+&= \devof{1}{\prev_{\predvar}} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+\\ &\quad + \prev_{\predvar} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 1}
+\\ &= \devof{1}{\prev_{\predvar}} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+\\ &\quad + \prev_{\predvar} \RR_{\Unmconf} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+\\ &= \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  \sb{1 + \prev_{\predvar} \devof{\RR_{\Unmconf}}{1}}
+\end{aligned}
+$$ {#eq-observed-risk-binary}
+
+By assumption 1, the risk if everyone had exposure $\predvar$
+averages the same two conditional risks.
+Its weights use the prevalence $\prev = \Prf{\Unmconf = 1}$ in the whole population:
+
+$$
+\begin{aligned}
+\Prf{\potout{\predvar} = 1}
+&= \devof{1}{\prev} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+\\ &\quad + \prev \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 1}
+\\ &= \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  \sb{1 + \prev \devof{\RR_{\Unmconf}}{1}}
+\end{aligned}
+$$ {#eq-causal-risk-binary}
+
+The last bracket does not depend on $\predvar$,
+so it cancels from the [causal risk ratio](intro-causal.qmd#def-causal-rr):
+
+$$\RR = \frac{\Prf{\Outvar = 1 \given \Predvar = 1, \Unmconf = 0}}{\Prf{\Outvar = 1 \given \Predvar = 0, \Unmconf = 0}}$$ {#eq-causal-rr-binary}
+
+Divide the observed risk in the exposed by the observed risk in the unexposed,
+both from @eq-observed-risk-binary,
+and use @eq-causal-rr-binary:
+
+$$\RR_{\text{obs}} = \RR \cdot
+\frac{1 + \prev_1 \devof{\RR_{\Unmconf}}{1}}{1 + \prev_0 \devof{\RR_{\Unmconf}}{1}}$$ {#eq-observed-rr-binary}
+
+Dividing both sides by $\RR$ gives the result.
+
+:::

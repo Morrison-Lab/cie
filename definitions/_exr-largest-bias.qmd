@@ -1,0 +1,13 @@
+::: {#exr-largest-bias}
+
+#### Making a confounder more common
+
+The [confounder](confounding.qmd#def-confounder) in @exr-bias-by-hand
+is 3 times as common in the exposed as in the unexposed,
+and it multiplies the risk by 5.
+Keep these two ratios,
+but let 90% of the exposed have the confounder.
+
+What is the [bias factor](#def-bias-factor) now?
+
+:::

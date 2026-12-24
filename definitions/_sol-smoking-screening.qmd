@@ -1,0 +1,12 @@
+::: {.solution}
+The study in @exr-smoking-screening compared women who continued annual mammography with women who stopped.
+You would need to know how common smoking was in each of these two groups,
+and how much smoking raises the risk of dying of breast cancer.
+If smoking were equally common in both groups,
+or did not affect breast cancer death,
+it could not explain any of the difference.
+The Medicare data hold none of these numbers.
+Values from other studies can be put in their place,
+and the bias that they would produce can be calculated.
+The answer is then only as good as those values.
+:::

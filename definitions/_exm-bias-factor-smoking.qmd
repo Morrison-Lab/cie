@@ -1,0 +1,117 @@
+:::{#exm-bias-factor-smoking}
+
+#### Correcting the screening estimate for smoking
+
+In women aged 70 to 74 years,
+@garcia2020screening estimated a hazard ratio
+of `r published$hr` (95% CI `r published$hr_low` to `r published$hr_high`)
+for breast cancer death,
+comparing continued annual screening with stopping.
+Breast cancer death was rare over the eight years,
+so we treat the hazard ratio as a [risk ratio](intro-causal.qmd#def-causal-rr).
+
+We take the three [bias parameters](#def-bias-parameter) from other studies.
+
+- In a cohort of women who were cancer-free at the start,
+  the rate ratio for breast cancer death was `r published$rr_smoking`,
+  comparing current smokers with women who never smoked [@calle1994smoking].
+  Breast cancer death was rare in this cohort too,
+  so we also treat this rate ratio as a risk ratio.
+- In a Maryland survey of women aged 50 and older,
+  `r 100 * published$smoking_overall`% smoked
+  and `r 100 * published$screened_overall`% had a recent mammogram.
+  The [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of a recent mammogram among smokers
+  were `r published$or_smoking` times the odds among nonsmokers [@fredman1999smoking].
+  These three numbers imply that
+  `r round(100 * prev_smoking[["first"]])`% of the screened women
+  and `r round(100 * prev_smoking[["second"]])`% of the unscreened women smoked.
+
+Take continued screening as the [exposure](intro-causal.qmd#def-action).
+@thm-bias-factor gives the [bias factor](#def-bias-factor),
+and dividing the [observed risk ratio](#def-observed-rr) by it gives the corrected one:
+
+```{r}
+#| label: smoking-corrected
+#| collapse: false
+bias_smoking <- bias_factor(
+  prev_exposed = prev_smoking[["first"]],
+  prev_unexposed = prev_smoking[["second"]],
+  rr_confounder = published$rr_smoking
+)
+c(
+  bias_factor = bias_smoking,
+  observed = published$hr,
+  corrected = published$hr / bias_smoking
+) |>
+  round(3)
+```
+
+If these values held in the Medicare study,
+adjusting for smoking would move the risk ratio
+only from `r published$hr` to `r sprintf("%.2f", published$hr / bias_smoking)`.
+
+@fig-corrected-rr shows how the answer changes with the assumed values.
+
+```{r}
+#| label: fig-corrected-rr
+#| fig-cap: >-
+#|   Risk ratio for breast cancer death, corrected for a binary confounder,
+#|   by the confounder's own risk ratio and its prevalence
+#|   in women who continued and women who stopped screening.
+#|   The point marks the published values for smoking.
+#| fig-alt: >-
+#|   Three rising curves that all start at 0.78 when the confounder's
+#|   risk ratio is 1. They cross 1 at different confounder risk ratios:
+#|   about 4.9 for the survey's smoking prevalences, about 2.0 for
+#|   prevalences of 10% and 40%, and about 1.6 for 5% and 50%.
+scenarios <- data.frame(
+  prev_exposed = c(prev_smoking[["first"]], 0.10, 0.05),
+  prev_unexposed = c(prev_smoking[["second"]], 0.40, 0.50)
+)
+# Confounder's risk ratio at which the corrected risk ratio is 1.
+scenarios$rr_to_null <- 1 + (1 - published$hr) /
+  (published$hr * scenarios$prev_unexposed - scenarios$prev_exposed)
+scenarios$label <- paste0(
+  round(100 * scenarios$prev_exposed), "% and ",
+  round(100 * scenarios$prev_unexposed), "%",
+  c(" (smoking survey)", "", "")
+)
+curves <- merge(scenarios, data.frame(rr_confounder = seq(1, 6, by = 0.05)))
+curves$label <- factor(curves$label, levels = scenarios$label)
+curves$corrected <- published$hr / bias_factor(
+  curves$prev_exposed, curves$prev_unexposed, curves$rr_confounder
+)
+
+ggplot2::ggplot(curves) +
+  ggplot2::aes(x = rr_confounder, y = corrected) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_line(
+    ggplot2::aes(color = label, linetype = label),
+    linewidth = 1
+  ) +
+  ggplot2::annotate(
+    "point",
+    x = published$rr_smoking, y = published$hr / bias_smoking, size = 3
+  ) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00", "#009E73")) +
+  ggplot2::labs(
+    x = "Risk ratio for the confounder and breast cancer death",
+    y = "Corrected risk ratio",
+    color = "Prevalence (continued and stopped)",
+    linetype = "Prevalence (continued and stopped)"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.direction = "vertical"
+  )
+```
+
+At the survey's prevalences,
+the corrected risk ratio reaches 1
+only if the [confounder](confounding.qmd#def-confounder) multiplies the risk of breast cancer death
+by `r sprintf("%.1f", scenarios$rr_to_null[1])`.
+If instead 5% of the women who continued and 50% of the women who stopped had the confounder,
+a risk ratio of `r sprintf("%.2f", scenarios$rr_to_null[3])` would be enough.
+
+:::

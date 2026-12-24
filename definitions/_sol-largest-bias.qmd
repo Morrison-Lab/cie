@@ -1,0 +1,16 @@
+::: {.solution}
+In @exr-largest-bias,
+the prevalence of the [confounder](confounding.qmd#def-confounder)
+is 90% in the exposed and a third of that, 30%, in the unexposed.
+@thm-bias-factor gives the [bias factor](#def-bias-factor)
+
+$$\factor
+= \frac{1 + 0.9 \cdot 4}{1 + 0.3 \cdot 4}
+= \frac{4.6}{2.2}$$ {#eq-largest-bias}
+
+which is about `r round(4.6 / 2.2, 2)`.
+In @exr-bias-by-hand it was `r round(34 / 18, 2)`.
+Making the confounder more common in both groups
+increased the bias,
+but the bias factor is still smaller than 3 and smaller than 5.
+:::

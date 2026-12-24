@@ -1,0 +1,17 @@
+:::{#def-observed-rr}
+
+#### observed risk ratio
+<!-- wiktionary-link: no-entry: observed risk ratio -->
+
+For a binary [exposure](intro-causal.qmd#def-action) $\Predvar$ and a binary outcome $\Outvar$,
+the **observed risk ratio** $\RR_{\text{obs}}$
+is the ratio of the outcome risks in the exposed and unexposed groups:
+
+$$\RR_{\text{obs}} \eqdef
+\frac{\Prf{\Outvar = 1 \given \Predvar = 1}}{\Prf{\Outvar = 1 \given \Predvar = 0}}$$ {#eq-observed-rr}
+
+It compares two groups of different people,
+so confounding can make it differ from
+the [causal risk ratio](intro-causal.qmd#def-causal-rr).
+
+:::

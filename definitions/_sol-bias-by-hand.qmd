@@ -1,0 +1,13 @@
+::: {.solution}
+Count the expected cases in each group,
+with and without the [confounder](confounding.qmd#def-confounder).
+
+- Exposed: $600 \cdot 0.05 + 400 \cdot 0.01 = 34$ cases.
+- Unexposed: $200 \cdot 0.05 + 800 \cdot 0.01 = 18$ cases.
+
+The groups have the same size,
+so the [observed risk ratio](#def-observed-rr) is $34 / 18$, about `r round(34 / 18, 2)`.
+The [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1,
+so the [bias factor](#def-bias-factor) is also about `r round(34 / 18, 2)`.
+Confounding alone produces the whole association.
+:::

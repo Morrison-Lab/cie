@@ -1,0 +1,11 @@
+::: {#exr-large-e-value}
+
+#### Reading a large E-value
+
+The [E-value](#def-e-value) for the [observed risk ratio](#def-observed-rr) of 3.9 in @exr-formula-feeding
+is `r sprintf("%.1f", e_value(3.9))`.
+A report concludes: "The large E-value rules out confounding."
+
+What is wrong with this conclusion?
+
+:::

@@ -1,0 +1,14 @@
+::: {#exr-equal-ratios}
+
+#### Explaining a doubled risk
+
+A study has an [observed risk ratio](#def-observed-rr) of 2.
+Suppose that the [exposure](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect),
+and that a binary [confounder](confounding.qmd#def-confounder) explains the whole association.
+Suppose also that its prevalence ratio $\RR_{\Predvar \Unmconf}$
+and its ratio $\RR_{\Unmconf}$ of outcome risks are equal.
+
+By the bound in @thm-confounder-strength,
+what value must both ratios exceed?
+
+:::
