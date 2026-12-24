@@ -37,13 +37,13 @@ $$
 $$ {#eq-bias-factor-split}
 
 In the first line the numerator is larger than the denominator,
-because the confounder is more common in the exposed.
-So the bias factor is larger than 1.
+because the [confounder](confounding.qmd#def-confounder) is more common in the exposed.
+So the [bias factor](#def-bias-factor) is larger than 1.
 
 In the second line, the subtracted fraction is positive,
 and it shrinks as $\prev_1$ grows.
 So, for fixed $\prevratio$ and $\RR_{\Unmconf}$,
-the [bias factor](#def-bias-factor) $\factor$ increases with $\prev_1$.
+the bias factor $\factor$ increases with $\prev_1$.
 It is largest at $\prev_1 = 1$,
 where the first line equals the bound in @eq-bias-factor-bound.
 
