@@ -1,0 +1,14 @@
+::: {.solution}
+The prevalences are now 1 in the exposed and $1/3$ in the unexposed.
+@thm-bias-factor gives the [bias factor](#def-bias-factor)
+
+$$\factor
+= \frac{1 + 1 \cdot 4}{1 + \frac{1}{3} \cdot 4}
+= \frac{15}{7}$$ {#eq-largest-bias}
+
+which is about `r round(15 / 7, 2)`.
+In @exr-bias-by-hand it was `r round(34 / 18, 2)`.
+Making the [confounder](confounding.qmd#def-confounder) more common in both groups
+increased the bias,
+but the bias factor is still smaller than 3 and smaller than 5.
+:::

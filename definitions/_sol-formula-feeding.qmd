@@ -1,9 +1,14 @@
 ::: {.solution}
-Formula feeding is the [exposure](intro-causal.qmd#def-action),
-so $\prev_1 = 0.55$, $\prev_0 = 0.55 / 2 = 0.275$, and $\RR_{\Unmconf} = 4$.
+Formula feeding is the [exposure](intro-causal.qmd#def-action).
+The [bias parameters](#def-bias-parameter) are
+
+- the prevalence of smoking with formula feeding, $\prev_1 = 0.55$,
+- the prevalence of smoking with breastfeeding, $\prev_0 = 0.55 / 2 = 0.275$, and
+- the risk multiplier for smoking, $\RR_{\Unmconf} = 4$.
+
 By @thm-bias-factor, the [bias factor](#def-bias-factor) is
 
-$$\factor = \frac{1 + 0.55 \cdot 3}{1 + 0.275 \cdot 3} = \frac{2.65}{1.825}$$
+$$\factor = \frac{1 + 0.55 \cdot 3}{1 + 0.275 \cdot 3} = \frac{2.65}{1.825}$$ {#eq-formula-feeding}
 
 ```{r}
 #| label: formula-feeding
@@ -13,7 +18,7 @@ bias_feeding <- bias_factor(
 round(c(bias_factor = bias_feeding, corrected = 3.9 / bias_feeding), 2)
 ```
 
-The corrected risk ratio is still far above 1.
+The corrected [risk ratio](intro-causal.qmd#def-causal-rr) is still far above 1.
 If these values are right,
 maternal smoking explains part of the association but not all of it.
 :::

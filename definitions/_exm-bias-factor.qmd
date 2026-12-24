@@ -6,7 +6,7 @@
 Suppose a study observes $\RR_{\text{obs}} = 3$
 and the [causal risk ratio](intro-causal.qmd#def-causal-rr) is $\RR = 2$.
 The [bias factor](#def-bias-factor) is $\factor = 3/2$:
-the observed risk ratio is one and a half times the causal one.
+the observed [risk ratio](intro-causal.qmd#def-causal-rr) is one and a half times the causal one.
 A bias factor of 1 means that the two are equal.
 
 :::

@@ -1,47 +1,58 @@
 :::{#thm-e-value}
 
-#### formula for the E-value
+#### the observed risk ratio determines the E-value
 
-If $\RR_{\text{obs}} > 1$, its [E-value](#def-e-value) is
-[@vanderweele2017evalue]
+An observed [risk ratio](intro-causal.qmd#def-causal-rr) above 1, $\RR_{\text{obs}} > 1$,
+determines its [E-value](#def-e-value) [@vanderweele2017evalue]:
 
-$$\RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \paren{\RR_{\text{obs}} - 1}}$$
+$$\operatorname{E-value} = \RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value}
 
-If $\RR_{\text{obs}} < 1$, replace it by $1 / \RR_{\text{obs}}$,
-which swaps the labels of the two exposure groups.
+For an observed risk ratio below 1, $\RR_{\text{obs}} < 1$,
+use its reciprocal $1 / \RR_{\text{obs}}$ in place of $\RR_{\text{obs}}$.
 
-*Proof for one binary confounder.*
-Let $\RR_{\text{obs}} > 1$ and $\RR = 1$, so that $\factor = \RR_{\text{obs}}$.
-Let $e$ be the larger of $\prevratio$ and $\RR_{\Unmconf}$.
-The bound in @thm-confounder-strength increases with each of these two ratios,
-so replacing both by $e$ gives
+:::
 
-$$\RR_{\text{obs}} \le \frac{e^2}{2e - 1}$$
+::: {.proof}
 
-Multiplying by $2e - 1$, which is positive, and collecting terms gives
+We prove the result for one binary [confounder](confounding.qmd#def-confounder)
+that satisfies the assumptions of @thm-confounder-strength.
+Suppose that the [exposure](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect), $\RR = 1$,
+so that $\factor = \RR_{\text{obs}}$.
+Let $\ubound$ be the larger of $\prevratio$ and $\RR_{\Unmconf}$.
+The bound in @eq-bias-factor-bound increases with each of these two ratios,
+so replacing both by $\ubound$ gives
 
-$$e^2 - 2 \RR_{\text{obs}} e + \RR_{\text{obs}} \ge 0$$
+$$\RR_{\text{obs}} \le \frac{\ubound^2}{2 \ubound - 1}$$ {#eq-e-value-bound}
 
-The two roots of this quadratic are
-$\RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \paren{\RR_{\text{obs}} - 1}}$.
-By @thm-confounder-strength, $e > \RR_{\text{obs}}$,
-so $e$ is at least the larger root.
-A confounder with $\prev_1 = 1$ and $\prevratio = \RR_{\Unmconf}$ equal to the larger root
+Multiplying by $2 \ubound - 1$, which is positive, and collecting terms gives
+
+$$\ubound^2 - 2 \RR_{\text{obs}} \ubound + \RR_{\text{obs}} \ge 0$$ {#eq-e-value-quadratic}
+
+The left side is zero at
+$\ubound = \RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$
+and negative between these two roots.
+By @thm-confounder-strength, $\ubound > \RR_{\text{obs}}$,
+so $\ubound$ is at least the larger root.
+A confounder that has $\prev_1 = 1$,
+and has $\prevratio$ and $\RR_{\Unmconf}$ both equal to the larger root,
 attains it.
+
+If $\RR_{\text{obs}} < 1$, swap the labels of the two exposure groups.
+The observed risk ratio becomes $1 / \RR_{\text{obs}}$, which is above 1.
 
 :::
 
 ::: {.notes}
-@ding2016sensitivity prove the bound without assuming that the confounder is binary,
+@ding2016sensitivity prove the bound without assuming that the [confounder](confounding.qmd#def-confounder) is binary,
 that there is only one,
-or that it multiplies the risk by the same number in both exposure groups.
+or that it multiplies the risk by the same number in both [exposure](intro-causal.qmd#def-action) groups.
 In that general form,
 the ratios $\prevratio$ and $\RR_{\Unmconf}$ are replaced by
-the largest risk ratios over the confounder's levels.
+the largest [risk ratios](intro-causal.qmd#def-causal-rr) over the confounder's levels.
 
-The confounder that attains the [E-value](#def-e-value) is present in everyone who is exposed.
-That is an extreme case.
+The confounder that attains the [E-value](#def-e-value) is present in everyone who is exposed,
+which is an extreme case.
 It also breaks [positivity](intro-causal.qmd#def-positivity),
-so it is a limit that confounders with $\prev_1$ just below 1 approach
+so it is a limit that confounders with $\prev_1$ just below 1 approach <!-- check-avoided-words: allow: "just below" is a mathematical position -->
 [@maclehose2021importance].
 :::

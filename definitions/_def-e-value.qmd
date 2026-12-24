@@ -2,14 +2,16 @@
 
 #### E-value
 <!-- wiktionary-link: no-entry: E-value -->
+<!-- wiktionary-link: wrong-sense: E-value -->
+<!-- def-prose-ok: the definition is a minimum over confounders; the formula is a result, stated in the theorem -->
 
-The **E-value** of an observed risk ratio
-is the smallest number $e$ such that
-an [unmeasured confounder](#def-unmeasured-confounder)
-whose risk ratios with the [exposure](intro-causal.qmd#def-action) and with the outcome
-are both at most $e$
-could produce that observed risk ratio
-when the [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1
+The **E-value** of an observed [risk ratio](intro-causal.qmd#def-causal-rr) $\RR_{\text{obs}}$
+is the smallest strength that an [unmeasured confounder](#def-unmeasured-confounder)
+must have to explain $\RR_{\text{obs}}$ completely,
+meaning when the [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1.
+The strength of a confounder here is the larger of two risk ratios:
+the one between the [exposure](intro-causal.qmd#def-action) and the confounder,
+and the one between the confounder and the outcome
 [@vanderweele2017evalue].
 
 :::

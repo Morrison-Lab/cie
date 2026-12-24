@@ -1,6 +1,7 @@
 :::{#def-bias-parameter}
 
-#### bias parameter (sensitivity parameter)
+#### bias parameter, sensitivity parameter
+<!-- def-prose-ok: this names a role that a quantity plays, which has no mathematical form -->
 
 A **bias parameter**, or **sensitivity parameter**,
 is a quantity whose value

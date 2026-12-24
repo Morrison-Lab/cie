@@ -1,37 +1,52 @@
 :::{#thm-confounder-strength}
 
-#### how strong a confounder must be
+#### a confounder is stronger than the bias that it produces
 
-Under the assumptions of @thm-bias-factor,
-suppose also that the confounder is more common in the exposed, $\prev_1 > \prev_0 > 0$,
+Keep the assumptions of @thm-bias-factor.
+Suppose also that the [confounder](confounding.qmd#def-confounder)
+is present in some of the unexposed, $\prev_0 > 0$,
+is more common in the exposed, $\prev_1 > \prev_0$,
 and raises the risk of the outcome, $\RR_{\Unmconf} > 1$.
 Let $\prevratio = \prev_1 / \prev_0$ be the ratio of its prevalences.
-Then the [bias factor](#def-bias-factor) satisfies [@ding2016sensitivity]
+Then the [bias factor](#def-bias-factor) is larger than 1, $\factor > 1$,
+and it has an upper bound [@ding2016sensitivity]:
 
-$$1 < \factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$
+$$\factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
 
-with equality on the right only when $\prev_1 = 1$.
-The right side is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
+Equality holds only when everyone who is exposed has the confounder, $\prev_1 = 1$.
+The bound, and with it the bias factor,
+is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
 
-*Proof.*
-Substitute $\prev_0 = \prev_1 / \prevratio$ in @thm-bias-factor
-and multiply the numerator and the denominator by $\prevratio$:
+:::
 
-$$\factor =
-\frac{\prevratio \sb{1 + \prev_1 \paren{\RR_{\Unmconf} - 1}}}{\prevratio + \prev_1 \paren{\RR_{\Unmconf} - 1}}$$
+::: {.proof}
 
-The numerator is larger than the denominator, because $\prevratio > 1$,
-so $\factor > 1$.
-Write $t = \prev_1 \paren{\RR_{\Unmconf} - 1}$.
-The derivative of $\prevratio \paren{1 + t} / \paren{\prevratio + t}$ in $t$ is
-$\prevratio \paren{\prevratio - 1} / \paren{\prevratio + t}^2$, which is positive.
-So $\factor$ increases with $\prev_1$ when $\prevratio$ and $\RR_{\Unmconf}$ are fixed,
-and it is largest at $\prev_1 = 1$,
-where it equals the right side of the inequality.
+Substitute $\prev_0 = \prev_1 / \prevratio$ in @eq-bias-factor-binary,
+multiply the numerator and the denominator by $\prevratio$,
+and split the fraction:
 
-For the last claim, $\prevratio > 1$ gives $\prevratio + \RR_{\Unmconf} - 1 > \RR_{\Unmconf}$,
-so the right side is smaller than $\prevratio$.
-In the same way, $\RR_{\Unmconf} > 1$ gives $\prevratio + \RR_{\Unmconf} - 1 > \prevratio$,
-so the right side is smaller than $\RR_{\Unmconf}$.
+$$
+\begin{aligned}
+\factor
+&= \frac{\prevratio \sb{1 + \prev_1 \devof{\RR_{\Unmconf}}{1}}}{\prevratio + \prev_1 \devof{\RR_{\Unmconf}}{1}}
+\\ &= \prevratio - \frac{\prevratio \devof{\prevratio}{1}}{\prevratio + \prev_1 \devof{\RR_{\Unmconf}}{1}}
+\end{aligned}
+$$ {#eq-bias-factor-split}
+
+In the first line the numerator is larger than the denominator,
+because $\prevratio > 1$.
+So $\factor > 1$.
+
+In the second line, the subtracted fraction is positive,
+and it shrinks as $\prev_1$ grows.
+So, for fixed $\prevratio$ and $\RR_{\Unmconf}$,
+the [bias factor](#def-bias-factor) $\factor$ increases with $\prev_1$.
+It is largest at $\prev_1 = 1$,
+where the first line equals the bound in @eq-bias-factor-bound.
+
+For the last claim, $\prevratio > 1$ makes the denominator of the bound larger than $\RR_{\Unmconf}$,
+so the bound is smaller than $\prevratio$.
+In the same way, $\RR_{\Unmconf} > 1$ makes the denominator larger than $\prevratio$,
+so the bound is smaller than $\RR_{\Unmconf}$.
 
 :::

@@ -73,7 +73,7 @@ Adjustment removes confounding only by the variables that a study measured.
 
 ---
 
-# How much bias would this confounder produce?
+# Calculating the bias from an assumed confounder
 
 ---
 
@@ -85,14 +85,23 @@ Adjustment removes confounding only by the variables that a study measured.
 
 ---
 
+{{< include definitions/_exr-bias-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_sol-bias-by-hand.qmd >}}
+
+---
+
 {{< include _thm-bias-factor.qmd >}}
 
 ::: {.notes}
 If the study also adjusts for measured covariates,
 read every probability in @thm-bias-factor as conditional on them.
 The result then holds within each level of those covariates.
-@vanderweele2011bias give versions for confounders and outcomes that are not binary,
-and for risk differences and odds ratios.
+@vanderweele2011bias give versions for [confounders](confounding.qmd#def-confounder) and outcomes that are not binary,
+and for [risk differences](intro-causal.qmd#def-causal-rd)
+and [odds ratios](intro-causal.qmd#def-causal-or).
 :::
 
 ---
@@ -104,23 +113,31 @@ The correction borrows its [bias parameters](#def-bias-parameter) from other pop
 The Maryland survey covered women aged 50 and older,
 and it compared women with and without a recent mammogram,
 while every woman in the Medicare study had been screened at the start.
-The calculation also treats the survey's odds ratio as a crude one,
+The calculation also treats the survey's [odds ratio](intro-causal.qmd#def-causal-or) as a crude one,
 although the survey's analysis controlled for other traits.
 The smoking cohort compared current smokers with never smokers rather than with all nonsmokers.
 Its authors suggest that part of the higher death rate in smokers
 comes from their having fewer mammograms [@calle1994smoking].
 That part is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
-so the smoking risk ratio needed here may be closer to 1.
+so the smoking [risk ratio](intro-causal.qmd#def-causal-rr) needed here may be closer to 1.
 :::
 
 ---
 
-# How strong would a confounder have to be?
+# Finding the strength that explains an estimate
 
-If nobody can name the confounder,
+If nobody can name the [confounder](confounding.qmd#def-confounder),
 nobody can look up its prevalence.
 The question can be turned around:
 how strong would a confounder have to be to explain the whole estimate?
+
+---
+
+{{< include definitions/_exr-largest-bias.qmd >}}
+
+---
+
+{{< include definitions/_sol-largest-bias.qmd >}}
 
 ---
 
@@ -136,6 +153,14 @@ how strong would a confounder have to be to explain the whole estimate?
 
 ---
 
+{{< include definitions/_exr-equal-ratios.qmd >}}
+
+---
+
+{{< include definitions/_sol-equal-ratios.qmd >}}
+
+---
+
 {{< include _thm-e-value.qmd >}}
 
 ---
@@ -143,19 +168,22 @@ how strong would a confounder have to be to explain the whole estimate?
 {{< include definitions/_exm-e-value.qmd >}}
 
 ::: {.notes}
-The R packages
+Two R packages,
 [EValue](https://cran.r-project.org/package=EValue)
-and [episensr](https://cran.r-project.org/package=episensr)
+and [episensr](https://cran.r-project.org/package=episensr),
 do these calculations and many related ones.
+This [E-value](#def-e-value) is unrelated to
+[the e-values of hypothesis testing](https://en.wikipedia.org/wiki/E-values),
+which measure evidence against a null hypothesis.
 :::
 
-*Video:* Freidling presents sensitivity analysis with the $R^2$-calculus,
+*Video:* Freidling presents [sensitivity analysis](#def-sensitivity-analysis) with the $R^2$-calculus,
 which measures a confounder's strength
 by the share of variation it explains [@freidling2023r2calculus].
 
 ---
 
-# What a sensitivity analysis can and cannot show
+# Limits of a sensitivity analysis
 
 ---
 

@@ -1,17 +1,18 @@
 ::: {.solution}
-The [E-value](#def-e-value) is calculated from the observed risk ratio alone.
+The [E-value](#def-e-value) is calculated from the observed [risk ratio](intro-causal.qmd#def-causal-rr) alone.
 It says how strong confounding would have to be
 to explain the *whole* association.
 It does not say how strong the confounding is.
 
-A weaker confounder can still bias the estimate:
+A weaker [confounder](confounding.qmd#def-confounder) can still bias the estimate:
 in the solution to @exr-formula-feeding,
 smoking accounts for a [bias factor](#def-bias-factor)
 of `r sprintf("%.2f", bias_factor(0.55, 0.275, 4))`.
-The E-value also says nothing about bias from selection or from measurement error.
+The E-value also says nothing about [collider bias](collider-bias.qmd#def-collider-bias) or measurement error.
 
 A conclusion that the E-value supports is:
-"To explain this association completely, unmeasured confounders would need
+"To explain this association completely,
+[unmeasured confounders](#def-unmeasured-confounder) would need
 risk ratios of at least `r sprintf("%.1f", e_value(3.9))`
 with formula feeding or with respiratory infection,
 and we know of none that strong."

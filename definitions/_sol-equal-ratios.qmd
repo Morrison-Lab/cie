@@ -1,0 +1,17 @@
+::: {.solution}
+Let $\ubound$ be the common value of the two ratios.
+The bound must be at least 2, so
+
+$$\frac{\ubound^2}{2 \ubound - 1} \ge 2$$ {#eq-equal-ratios-bound}
+
+Multiply by the denominator and collect terms:
+
+$$\ubound^2 - 4 \ubound + 2 \ge 0$$ {#eq-equal-ratios-quadratic}
+
+The roots are $2 \pm \sqrt{2}$.
+Each ratio must be larger than 2, so the smallest value is
+$2 + \sqrt{2}$, which is about `r round(2 + sqrt(2), 2)`.
+To explain a doubled risk,
+this [confounder](confounding.qmd#def-confounder)
+needs both ratios to be more than 3.
+:::

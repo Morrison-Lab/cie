@@ -6,7 +6,7 @@ If smoking were equally common in both groups,
 or did not affect breast cancer death,
 it could not explain any of the difference.
 The Medicare data hold none of these numbers.
-This chapter shows how to calculate the bias
-that any assumed values would produce,
-and what that calculation can and cannot tell you.
+Values from other studies can be put in their place,
+and the bias that they would produce can be calculated.
+The answer is then only as good as the borrowed values.
 :::

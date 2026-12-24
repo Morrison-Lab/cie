@@ -2,15 +2,18 @@
 
 #### Four explanations of one estimate
 
-Each row below assumes different [bias parameters](#def-bias-parameter)
-for a binary confounder of the screening comparison.
+Each row of @tbl-same-data assumes different [bias parameters](#def-bias-parameter)
+for a binary [confounder](confounding.qmd#def-confounder) of the screening comparison.
 The last column is the [causal risk ratio](intro-causal.qmd#def-causal-rr)
 that @thm-bias-factor then implies.
 
 ```{r}
-#| label: same-data
+#| label: tbl-same-data
+#| tbl-cap: >-
+#|   Four sets of bias parameters that all imply
+#|   the observed risk ratio for breast cancer death.
 explanations <- data.frame(
-  confounder = c("none", "smoking survey", "strong", "strong, reversed"),
+  confounder = c("None", "Smoking survey", "Strong", "Strong, reversed"),
   prev_continued = c(0, prev_smoking[["first"]], 0.05, 0.50),
   prev_stopped = c(0, prev_smoking[["second"]], 0.50, 0.05),
   rr_confounder = c(1, published$rr_smoking, 1.65, 1.65)
@@ -30,10 +33,43 @@ knitr::kable(
 )
 ```
 
-All four rows imply the same observed risk ratio, `r published$hr`,
+All four rows imply the same observed [risk ratio](intro-causal.qmd#def-causal-rr),
+`r published$hr`,
 so the study's data fit them equally well.
-In the third row screening has almost no [effect](intro-causal.qmd#def-effect),
-and in the fourth it has a larger effect than the study observed.
+@fig-same-data shows how far apart the implied causal risk ratios are.
+
+```{r}
+#| label: fig-same-data
+#| fig-cap: >-
+#|   Causal risk ratio for continued screening
+#|   under four assumptions about an unmeasured confounder.
+#|   The solid line marks the observed risk ratio,
+#|   and the dashed line marks no effect.
+#| fig-alt: >-
+#|   Four points on a horizontal axis. With no confounder the causal risk
+#|   ratio equals the observed 0.78. With the smoking survey's values it is
+#|   0.80, with a strong confounder 1.00, and with the reversed strong
+#|   confounder 0.61.
+explanations$confounder <- factor(
+  explanations$confounder,
+  levels = rev(explanations$confounder)
+)
+ggplot2::ggplot(explanations) +
+  ggplot2::aes(x = causal_rr, y = confounder) +
+  ggplot2::geom_vline(xintercept = published$hr) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = sprintf("%.2f", causal_rr)),
+    nudge_y = 0.25
+  ) +
+  ggplot2::labs(x = "Causal risk ratio", y = "Assumed confounder") +
+  ggplot2::theme_bw()
+```
+
+With the strong confounder, screening has almost no [effect](intro-causal.qmd#def-effect).
+With the same confounder reversed,
+screening has a larger effect than the study observed.
 Only information from outside the study can favor one row over another.
 
 :::

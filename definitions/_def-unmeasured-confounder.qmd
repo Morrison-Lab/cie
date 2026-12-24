@@ -1,6 +1,7 @@
 :::{#def-unmeasured-confounder}
 
 #### unmeasured confounder
+<!-- def-prose-ok: whether the data record a variable has no mathematical form -->
 
 An **unmeasured confounder** of a study
 is a [confounder](confounding.qmd#def-confounder)

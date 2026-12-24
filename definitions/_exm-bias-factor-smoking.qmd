@@ -8,7 +8,7 @@ of `r published$hr` (95% CI `r published$hr_low` to `r published$hr_high`)
 for breast cancer death,
 comparing continued annual screening with stopping.
 Breast cancer death was rare over the eight years,
-so we treat the hazard ratio as a risk ratio.
+so we treat the hazard ratio as a [risk ratio](intro-causal.qmd#def-causal-rr).
 
 We take the three [bias parameters](#def-bias-parameter) from other studies.
 
@@ -19,14 +19,15 @@ We take the three [bias parameters](#def-bias-parameter) from other studies.
 - In a Maryland survey of women aged 50 and older,
   `r 100 * published$smoking_overall`% smoked
   and `r 100 * published$screened_overall`% had a recent mammogram.
-  The odds of a recent mammogram among smokers
+  The [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of a recent mammogram among smokers
   were `r published$or_smoking` times the odds among nonsmokers [@fredman1999smoking].
   These three numbers imply that
   `r round(100 * prev_smoking[["first"]])`% of the screened women
   and `r round(100 * prev_smoking[["second"]])`% of the unscreened women smoked.
 
-By @thm-bias-factor, with continued screening as the exposure,
-the [bias factor](#def-bias-factor) and the corrected risk ratio are:
+Take continued screening as the [exposure](intro-causal.qmd#def-action).
+@thm-bias-factor gives the [bias factor](#def-bias-factor),
+and dividing the observed risk ratio by it gives the corrected one:
 
 ```{r}
 #| label: smoking-corrected
@@ -48,7 +49,7 @@ adjusting for smoking would move the risk ratio
 only from `r published$hr` to `r sprintf("%.2f", published$hr / bias_smoking)`.
 
 @fig-corrected-rr shows how the answer changes with the assumed values.
-The confounder needs prevalences much further apart than the survey suggests,
+The [confounder](confounding.qmd#def-confounder) needs prevalences much further apart than the survey suggests,
 as well as a stronger relation to breast cancer death,
 before the corrected risk ratio reaches 1.
 

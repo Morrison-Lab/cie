@@ -1,6 +1,6 @@
 ::: {#exr-smoking-screening}
 
-#### Could smoking explain the screening result?
+#### Smoking and the screening result
 
 In a study of Medicare data,
 women aged 70 to 74 years who continued annual mammography

@@ -2,7 +2,7 @@
 
 #### Reading a large E-value
 
-The [E-value](#def-e-value) for the risk ratio of 3.9 in @exr-formula-feeding
+The [E-value](#def-e-value) for the [risk ratio](intro-causal.qmd#def-causal-rr) of 3.9 in @exr-formula-feeding
 is `r sprintf("%.1f", e_value(3.9))`.
 A report concludes: "The E-value is large, so the estimate is not confounded."
 

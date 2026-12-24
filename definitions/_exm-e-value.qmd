@@ -17,8 +17,8 @@ c(
   round(2)
 ```
 
-A confounder that is associated with both screening and breast cancer death
-by risk ratios of `r sprintf("%.2f", e_value(published$hr))` each
+A [confounder](confounding.qmd#def-confounder) that is associated with both screening and breast cancer death
+by [risk ratios](intro-causal.qmd#def-causal-rr) of `r sprintf("%.2f", e_value(published$hr))` each
 could explain away the estimate,
 but one with two smaller risk ratios could not.
 Two risk ratios of `r sprintf("%.2f", e_value(published$hr_high))`

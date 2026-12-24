@@ -1,6 +1,6 @@
 A [sensitivity analysis](#def-sensitivity-analysis) for unmeasured confounding **can** show
 
-- how far a confounder with stated prevalences and a stated risk ratio would move the estimate, and
+- how far a [confounder](confounding.qmd#def-confounder) with stated prevalences and a stated [risk ratio](intro-causal.qmd#def-causal-rr) would move the estimate, and
 - how strong a confounder would have to be to explain the whole estimate.
 
 It **cannot** show
@@ -8,7 +8,7 @@ It **cannot** show
 - how much unmeasured confounding there is,
 - that there is none, or
 - anything about a source of bias that it does not model,
-  such as [selection](collider-bias.qmd#def-collider-bias) or measurement error.
+  such as [collider bias](collider-bias.qmd#def-collider-bias) or measurement error.
 
 ---
 
@@ -39,14 +39,16 @@ time-fixed, and
 unassociated with all measured variables that were adjusted for in the analysis
 [@LashTimothyL.2009Aqba; @Schneeweiss2006].
 
+See also @LashTimothyL.2022Aqba for an updated reference.
+
 ---
 
 Not everyone agrees that an analysis without such information is uninformative.
 @vanderweele2017evalue propose that every observational study of a causal question
 report an [E-value](#def-e-value) or another sensitivity analysis.
-@maclehose2021importance reply that when the confounder is known but unmeasured,
-E-values are not needed and may mislead,
-because they assume the most extreme prevalence.
+@maclehose2021importance reply that E-values assume the most extreme prevalence.
+They conclude that E-values are not needed, and may mislead,
+for a confounder that is known but unmeasured.
 
 The last assumption in the quotation matters in practice.
 An unmeasured confounder is often correlated with covariates that the study did adjust for,

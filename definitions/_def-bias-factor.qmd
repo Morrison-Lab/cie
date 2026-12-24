@@ -1,18 +1,19 @@
 :::{#def-bias-factor}
 
 #### bias factor
+<!-- wiktionary-link: wrong-sense: bias factor -->
 
 For a binary [exposure](intro-causal.qmd#def-action) $\Predvar$ and a binary outcome $\Outvar$,
 let $\RR_{\text{obs}}$ be the ratio of the outcome risks
 in the two observed exposure groups:
 
 $$\RR_{\text{obs}} \eqdef
-\frac{\Prf{\Outvar = 1 \given \Predvar = 1}}{\Prf{\Outvar = 1 \given \Predvar = 0}}$$
+\frac{\Prf{\Outvar = 1 \given \Predvar = 1}}{\Prf{\Outvar = 1 \given \Predvar = 0}}$$ {#eq-observed-rr}
 
 The **bias factor** $\factor$ is $\RR_{\text{obs}}$
 divided by the [causal risk ratio](intro-causal.qmd#def-causal-rr) $\RR$
 [@maclehose2021importance; @wiktionary_bias; @wiktionary_factor]:
 
-$$\factor \eqdef \frac{\RR_{\text{obs}}}{\RR}$$
+$$\factor \eqdef \frac{\RR_{\text{obs}}}{\RR}$$ {#eq-bias-factor}
 
 :::

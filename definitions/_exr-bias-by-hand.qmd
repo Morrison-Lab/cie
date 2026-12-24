@@ -1,0 +1,14 @@
+::: {#exr-bias-by-hand}
+
+#### Counting cases by hand
+
+A study has 1000 exposed and 1000 unexposed people,
+and the [exposure](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect).
+A [confounder](confounding.qmd#def-confounder) is present
+in 600 of the exposed people and in 200 of the unexposed.
+The risk of the outcome is 5% with the confounder and 1% without it.
+
+What [risk ratio](intro-causal.qmd#def-causal-rr) comparing exposed with unexposed people
+do you expect the study to observe?
+
+:::
