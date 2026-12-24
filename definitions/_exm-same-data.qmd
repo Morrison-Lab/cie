@@ -33,7 +33,7 @@ knitr::kable(
 )
 ```
 
-All four rows imply the same observed [risk ratio](intro-causal.qmd#def-causal-rr),
+All four rows imply the same [observed risk ratio](#def-observed-rr),
 `r published$hr`,
 so the study's data fit them equally well.
 @fig-same-data shows how far apart the implied causal risk ratios are.

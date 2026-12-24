@@ -43,7 +43,8 @@ prev_smoking <- group_prevalences(
 
 # Unmeasured confounding
 
-Adjustment removes confounding only by the variables that a study measured.
+Adjusting for the variables that a study measured
+can leave confounding by variables that it did not measure.
 
 ---
 
@@ -68,6 +69,10 @@ Adjustment removes confounding only by the variables that a study measured.
 {{< include definitions/_exm-bias-parameter.qmd >}}
 
 # Calculating the bias from an assumed confounder
+
+---
+
+{{< include definitions/_def-observed-rr.qmd >}}
 
 ---
 
@@ -102,19 +107,25 @@ and [odds ratios](intro-causal.qmd#def-causal-or).
 
 {{< include definitions/_exm-bias-factor-smoking.qmd >}}
 
-::: {.notes}
-The correction borrows its [bias parameters](#def-bias-parameter) from other populations.
-The Maryland survey covered women aged 50 and older,
-and it compared women with and without a recent mammogram,
-while every woman in the Medicare study had been screened at the start.
-The calculation also treats the survey's [odds ratio](intro-causal.qmd#def-causal-or) as a crude one,
-although the survey's analysis controlled for other traits.
-The smoking cohort compared current smokers with never smokers rather than with all nonsmokers.
-Its authors suggest that part of the higher death rate in smokers
-comes from their having fewer mammograms [@calle1994smoking].
-That part is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
-so the smoking [risk ratio](intro-causal.qmd#def-causal-rr) needed here may be closer to 1.
-:::
+---
+
+The correction borrows its [bias parameters](#def-bias-parameter) from other populations,
+and three of its assumptions are doubtful.
+
+- The Maryland survey covered women aged 50 and older,
+  and it compared women with and without a recent mammogram.
+  Every woman in the Medicare study had been screened at the start.
+- The calculation treats the survey's [odds ratio](intro-causal.qmd#def-causal-or) as a crude one,
+  although the survey's analysis controlled for other traits.
+- The [risk ratio](intro-causal.qmd#def-causal-rr) for smoking could be too large or too small.
+  The cohort's authors suggest that current smokers die more often of breast cancer
+  because they have a poorer prognosis,
+  or because they get fewer mammograms and so a later diagnosis [@calle1994smoking].
+  The second reason is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
+  and removing it would bring the ratio closer to 1.
+  But the cohort compared current smokers with women who never smoked,
+  and former smokers had a lower death rate than those women.
+  Counting former smokers as nonsmokers would move the ratio further from 1.
 
 # Finding the strength that explains an estimate
 

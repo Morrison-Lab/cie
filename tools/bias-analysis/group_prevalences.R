@@ -2,6 +2,11 @@
 # prevalence, the share of people in the first group, and the odds ratio
 # comparing the first group with the second.
 group_prevalences <- function(overall, share_first, odds_ratio) {
+  stopifnot(
+    overall > 0, overall < 1,
+    share_first > 0, share_first < 1,
+    odds_ratio > 0
+  )
   first_from_second <- function(second) {
     stats::plogis(stats::qlogis(second) + log(odds_ratio))
   }

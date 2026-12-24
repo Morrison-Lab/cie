@@ -27,7 +27,7 @@ We take the three [bias parameters](#def-bias-parameter) from other studies.
 
 Take continued screening as the [exposure](intro-causal.qmd#def-action).
 @thm-bias-factor gives the [bias factor](#def-bias-factor),
-and dividing the observed risk ratio by it gives the corrected one:
+and dividing the [observed risk ratio](#def-observed-rr) by it gives the corrected one:
 
 ```{r}
 #| label: smoking-corrected
@@ -50,9 +50,6 @@ adjusting for smoking would move the risk ratio
 only from `r published$hr` to `r sprintf("%.2f", published$hr / bias_smoking)`.
 
 @fig-corrected-rr shows how the answer changes with the assumed values.
-The [confounder](confounding.qmd#def-confounder) needs prevalences much further apart than the survey suggests,
-as well as a stronger relation to breast cancer death,
-before the corrected risk ratio reaches 1.
 
 ```{r}
 #| label: fig-corrected-rr
@@ -63,14 +60,16 @@ before the corrected risk ratio reaches 1.
 #|   The point marks the published values for smoking.
 #| fig-alt: >-
 #|   Three rising curves that all start at 0.78 when the confounder's
-#|   risk ratio is 1. The curve for the survey's smoking prevalences
-#|   stays below 1 over the whole range, up to a confounder risk ratio of 4.
-#|   The curves for prevalences of 10% and 40%, and of 5% and 50%,
-#|   cross 1.
+#|   risk ratio is 1. They cross 1 at different confounder risk ratios:
+#|   about 4.9 for the survey's smoking prevalences, about 2.0 for
+#|   prevalences of 10% and 40%, and about 1.6 for 5% and 50%.
 scenarios <- data.frame(
   prev_exposed = c(prev_smoking[["first"]], 0.10, 0.05),
   prev_unexposed = c(prev_smoking[["second"]], 0.40, 0.50)
 )
+# Confounder's risk ratio at which the corrected risk ratio is 1.
+scenarios$rr_to_null <- 1 + (1 - published$hr) /
+  (published$hr * scenarios$prev_unexposed - scenarios$prev_exposed)
 scenarios$label <- paste0(
   round(100 * scenarios$prev_exposed), "% and ",
   round(100 * scenarios$prev_unexposed), "%",
@@ -78,7 +77,7 @@ scenarios$label <- paste0(
 )
 curves <- merge(
   scenarios,
-  data.frame(rr_confounder = seq(1, 4, by = 0.05))
+  data.frame(rr_confounder = seq(1, 6, by = 0.05))
 )
 curves$label <- factor(curves$label, levels = scenarios$label)
 curves$corrected <- published$hr / bias_factor(
@@ -109,5 +108,12 @@ ggplot2::ggplot(curves) +
     legend.direction = "vertical"
   )
 ```
+
+At the survey's prevalences,
+the corrected risk ratio reaches 1
+only if the [confounder](confounding.qmd#def-confounder) multiplies the risk of breast cancer death
+by `r sprintf("%.1f", scenarios$rr_to_null[1])`.
+If instead 5% of the women who continued and 50% of the women who stopped had the confounder,
+a risk ratio of `r sprintf("%.2f", scenarios$rr_to_null[3])` would be enough.
 
 :::

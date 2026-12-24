@@ -6,7 +6,7 @@ with and without the [confounder](confounding.qmd#def-confounder).
 - Unexposed: $200 \cdot 0.05 + 800 \cdot 0.01 = 18$ cases.
 
 The groups have the same size,
-so the observed [risk ratio](intro-causal.qmd#def-causal-rr) is
+so the [observed risk ratio](#def-observed-rr) is
 $34 / 18$, which is about `r round(34 / 18, 2)`.
 The [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1,
 so confounding alone produces the whole association.

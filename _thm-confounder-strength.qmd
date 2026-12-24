@@ -4,19 +4,20 @@
 
 Keep the assumptions of @thm-bias-factor.
 Suppose also that the [confounder](confounding.qmd#def-confounder)
-is present in some of the unexposed,
-is more common in the exposed,
+is more common in the exposed than in the unexposed,
 and makes the outcome more likely:
 
-$$\prev_0 > 0, \quad \prev_1 > \prev_0, \quad \RR_{\Unmconf} > 1$$ {#eq-strength-conditions}
+$$\prev_1 > \prev_0, \quad \RR_{\Unmconf} > 1$$ {#eq-strength-conditions}
 
-Let $\RR_{\Predvar \Unmconf} = \prev_1 / \prev_0$ be the ratio of its prevalences.
+Let $\RR_{\Predvar \Unmconf} = \prev_1 / \prev_0$ be the ratio of its prevalences,
+where [positivity](intro-causal.qmd#def-positivity) makes $\prev_0$ larger than 0.
 Then the [bias factor](#def-bias-factor) is larger than 1,
 and it has an upper bound [@ding2016sensitivity]:
 
 $$\factor > 1, \quad \factor < \frac{\RR_{\Predvar \Unmconf} \cdot \RR_{\Unmconf}}{\RR_{\Predvar \Unmconf} + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
 
-The bias factor approaches this bound
+For fixed values of the two ratios,
+the bias factor approaches this bound
 as the prevalence of the confounder in the exposed approaches 1.
 The bound, and with it the bias factor,
 is smaller than $\RR_{\Predvar \Unmconf}$ and smaller than $\RR_{\Unmconf}$.
@@ -47,7 +48,7 @@ In the second line, the subtracted fraction is positive,
 and it shrinks as $\prev_1$ grows.
 So, for fixed $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$,
 the bias factor $\factor$ increases with $\prev_1$.
-[Positivity](intro-causal.qmd#def-positivity) keeps $\prev_1$ below 1.
+[Positivity](intro-causal.qmd#def-positivity) also keeps $\prev_1$ below 1.
 As $\prev_1$ approaches 1,
 the first line increases to the bound in @eq-bias-factor-bound.
 

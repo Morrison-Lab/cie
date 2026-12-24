@@ -2,7 +2,7 @@
 
 #### the observed risk ratio determines the E-value
 
-An observed [risk ratio](intro-causal.qmd#def-causal-rr) above 1, $\RR_{\text{obs}} > 1$,
+An [observed risk ratio](#def-observed-rr) of at least 1, $\RR_{\text{obs}} \ge 1$,
 determines its [E-value](#def-e-value) [@vanderweele2017evalue]:
 
 $$\text{E-value} = \RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \devof{\RR_{\text{obs}}}{1}}$$ {#eq-e-value}
@@ -18,6 +18,9 @@ use its reciprocal $1 / \RR_{\text{obs}}$ in place of $\RR_{\text{obs}}$.
 
 We prove the result for one binary [confounder](confounding.qmd#def-confounder)
 that satisfies the assumptions of @thm-confounder-strength.
+If $\RR_{\text{obs}} = 1$, there is no association to explain, and the formula gives 1.
+
+Now let $\RR_{\text{obs}} > 1$.
 Suppose that the [exposure](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect), $\RR = 1$,
 so that $\factor = \RR_{\text{obs}}$.
 Let $\ubound$ be the larger of $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$.
@@ -42,7 +45,7 @@ a confounder with $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ both slightly a
 explains $\RR_{\text{obs}}$ when its prevalence $\prev_1$ is close enough to 1.
 
 If $\RR_{\text{obs}} < 1$, swap the labels of the two exposure groups.
-The observed [risk ratio](intro-causal.qmd#def-causal-rr) becomes $1 / \RR_{\text{obs}}$, which is above 1.
+The [observed risk ratio](#def-observed-rr) becomes $1 / \RR_{\text{obs}}$, which is above 1.
 
 :::
 
@@ -52,10 +55,11 @@ that there is only one,
 or that it multiplies the risk by the same number in both [exposure](intro-causal.qmd#def-action) groups.
 In that general form,
 the ratios $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$ are replaced by
-the largest [risk ratios](intro-causal.qmd#def-causal-rr) over the confounder's levels.
-
-A confounder this weak explains the estimate only if
-almost everyone who is exposed has it,
-so the [E-value](#def-e-value) describes an extreme case
-[@maclehose2021importance].
+the largest such ratios over the confounder's levels.
 :::
+
+---
+
+A [confounder](confounding.qmd#def-confounder) that is only slightly stronger than the [E-value](#def-e-value)
+explains the estimate only if almost everyone who is exposed has it.
+So the E-value describes an extreme case [@maclehose2021importance].

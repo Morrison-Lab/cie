@@ -6,9 +6,10 @@
 
 A **sensitivity analysis** for a source of bias, <!-- check-prose-symbols: allow: any effect estimate, on any scale -->
 also called a **bias analysis** or a **quantitative bias analysis**,
-assumes values for quantities that the study's data cannot reveal,
-and calculates the [effect](intro-causal.qmd#def-effect) estimate <!-- check-prose-symbols: allow: any effect estimate, on any scale -->
-that those values imply
+relates assumed values of quantities that the study's data cannot reveal
+to the [effect](intro-causal.qmd#def-effect) estimate. <!-- check-prose-symbols: allow: any effect estimate, on any scale -->
+It calculates the effect that the assumed values imply,
+or the values that a stated effect would require
 [@ding2016sensitivity; @LashTimothyL.2022Aqba].
 
 :::

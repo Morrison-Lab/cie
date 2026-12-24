@@ -8,7 +8,6 @@ A [confounder](confounding.qmd#def-confounder) is present
 in 600 of the exposed people and in 200 of the unexposed.
 The risk of the outcome is 5% with the confounder and 1% without it.
 
-What [risk ratio](intro-causal.qmd#def-causal-rr) comparing exposed with unexposed people
-do you expect the study to observe?
+What [observed risk ratio](#def-observed-rr) do you expect?
 
 :::

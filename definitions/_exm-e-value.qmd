@@ -19,18 +19,20 @@ c(
 ```
 
 A [confounder](confounding.qmd#def-confounder) that is associated with both screening and breast cancer death
-by [risk ratios](intro-causal.qmd#def-causal-rr) of `r sprintf("%.2f", e_value(published$hr))` each
+by ratios of slightly more than `r sprintf("%.2f", e_value(published$hr))` each
 could explain away the estimate,
-but one with two smaller risk ratios could not.
-Two risk ratios of `r sprintf("%.2f", e_value(published$hr_high))`
-could be enough to move the confidence interval to include 1.
+but one with two smaller ratios could not.
+For the end of the confidence interval,
+the same statement holds with `r sprintf("%.2f", e_value(published$hr_high))`.
+@maclehose2021importance warn that an interval corrected in this way
+is not a valid confidence interval for the [causal risk ratio](intro-causal.qmd#def-causal-rr).
 
-For smoking, the published values give
-a prevalence ratio of
-`r sprintf("%.2f", prev_smoking[["second"]] / prev_smoking[["first"]])`
-(unscreened to screened)
-and a risk ratio of `r published$rr_smoking` for breast cancer death.
-Both are below the E-value of the estimate,
-so smoking of this strength could not explain the estimate away.
+Smoking is too weak to explain the estimate,
+even if its prevalences were much further apart than the survey suggests.
+By @thm-confounder-strength,
+both of its ratios would have to be larger than
+$1 / 0.78$, which is `r sprintf("%.2f", 1 / published$hr)`.
+The published ratio for smoking and breast cancer death
+is `r published$rr_smoking`.
 
 :::

@@ -1,5 +1,5 @@
 ::: {.solution}
-The [E-value](#def-e-value) is calculated from the observed [risk ratio](intro-causal.qmd#def-causal-rr) alone.
+The [E-value](#def-e-value) is calculated from the [observed risk ratio](#def-observed-rr) alone.
 It says how strong confounding would have to be
 to explain the *whole* association.
 It does not say how strong the confounding is.
@@ -13,7 +13,7 @@ The E-value also says nothing about [collider bias](collider-bias.qmd#def-collid
 A conclusion that the E-value supports is:
 "To explain this association completely,
 [unmeasured confounders](#def-unmeasured-confounder) would need
-risk ratios of at least `r sprintf("%.1f", e_value(3.9))`
+ratios of about `r sprintf("%.1f", e_value(3.9))` or more
 with formula feeding or with respiratory infection,
 and we know of none that strong."
 The second half of that sentence comes from knowledge of the subject, not from the E-value.

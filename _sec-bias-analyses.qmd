@@ -1,6 +1,6 @@
 A [sensitivity analysis](#def-sensitivity-analysis) for unmeasured confounding **can** show
 
-- how far a [confounder](confounding.qmd#def-confounder) with stated prevalences and a stated [risk ratio](intro-causal.qmd#def-causal-rr) would move the estimate, and
+- how far a [confounder](confounding.qmd#def-confounder) with stated prevalences and a stated relation to the outcome would move the estimate, and
 - how strong a confounder would have to be to explain the whole estimate.
 
 It **cannot** show

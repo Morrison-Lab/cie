@@ -30,7 +30,7 @@ $$\factor =
 
 Take an [exposure](intro-causal.qmd#def-action) level $\predvar$, either 0 or 1.
 By the
-[law of total probability](https://en.wikipedia.org/wiki/Law_of_total_probability),
+[law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional),
 the observed risk averages over the two values of $\Unmconf$,
 weighted by their prevalences in that exposure group:
 
