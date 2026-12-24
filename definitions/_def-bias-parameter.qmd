@@ -1,0 +1,10 @@
+:::{#def-bias-parameter}
+
+#### bias parameter (sensitivity parameter)
+
+A **bias parameter**, or **sensitivity parameter**,
+is a quantity whose value
+a [sensitivity analysis](#def-sensitivity-analysis) assumes
+[@maclehose2021importance; @wiktionary_bias; @wiktionary_parameter].
+
+:::

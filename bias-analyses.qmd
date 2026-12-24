@@ -14,6 +14,173 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| label: setup-bias
+#| include: false
+for (f in list.files("tools/bias-analysis", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Published inputs, each from the abstract of the cited paper.
+published <- list(
+  hr = 0.78, hr_low = 0.63, hr_high = 0.95, # garcia2020screening, ages 70-74
+  rr_smoking = 1.26, # calle1994smoking, current smokers vs never smokers
+  smoking_overall = 0.15, # fredman1999smoking
+  screened_overall = 0.78, # fredman1999smoking
+  or_smoking = 0.47 # fredman1999smoking, recent mammogram by smoking
+)
+prev_smoking <- group_prevalences(
+  overall = published$smoking_overall,
+  share_first = published$screened_overall,
+  odds_ratio = published$or_smoking
+)
+```
+
+{{< include definitions/_exr-smoking-screening.qmd >}}
+
+---
+
+{{< include definitions/_sol-smoking-screening.qmd >}}
+
+---
+
+# Unmeasured confounding
+
+Adjustment removes confounding only by the variables that a study measured.
+
+---
+
+{{< include definitions/_def-unmeasured-confounder.qmd >}}
+
+---
+
+{{< include definitions/_exm-unmeasured-confounder.qmd >}}
+
+---
+
+# Assuming what the data cannot show
+
+---
+
+{{< include definitions/_def-sensitivity-analysis.qmd >}}
+
+---
+
+{{< include definitions/_def-bias-parameter.qmd >}}
+
+---
+
+{{< include definitions/_exm-bias-parameter.qmd >}}
+
+---
+
+# How much bias would this confounder produce?
+
+---
+
+{{< include definitions/_def-bias-factor.qmd >}}
+
+---
+
+{{< include definitions/_exm-bias-factor.qmd >}}
+
+---
+
+{{< include _thm-bias-factor.qmd >}}
+
+::: {.notes}
+If the study also adjusts for measured covariates,
+read every probability in @thm-bias-factor as conditional on them.
+The result then holds within each level of those covariates.
+@vanderweele2011bias give versions for confounders and outcomes that are not binary,
+and for risk differences and odds ratios.
+:::
+
+---
+
+{{< include definitions/_exm-bias-factor-smoking.qmd >}}
+
+::: {.notes}
+The correction borrows its [bias parameters](#def-bias-parameter) from other populations.
+The Maryland survey covered women aged 50 and older,
+and it compared women with and without a recent mammogram,
+while every woman in the Medicare study had been screened at the start.
+The calculation also treats the survey's odds ratio as a crude one,
+although the survey's analysis controlled for other traits.
+The smoking cohort compared current smokers with never smokers rather than with all nonsmokers.
+Its authors suggest that part of the higher death rate in smokers
+comes from their having fewer mammograms [@calle1994smoking].
+That part is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
+so the smoking risk ratio needed here may be closer to 1.
+:::
+
+---
+
+# How strong would a confounder have to be?
+
+If nobody can name the confounder,
+nobody can look up its prevalence.
+The question can be turned around:
+how strong would a confounder have to be to explain the whole estimate?
+
+---
+
+{{< include _thm-confounder-strength.qmd >}}
+
+---
+
+{{< include definitions/_exm-confounder-strength.qmd >}}
+
+---
+
+{{< include definitions/_def-e-value.qmd >}}
+
+---
+
+{{< include _thm-e-value.qmd >}}
+
+---
+
+{{< include definitions/_exm-e-value.qmd >}}
+
+::: {.notes}
+The R packages
+[EValue](https://cran.r-project.org/package=EValue)
+and [episensr](https://cran.r-project.org/package=episensr)
+do these calculations and many related ones.
+:::
+
+*Video:* Freidling presents sensitivity analysis with the $R^2$-calculus,
+which measures a confounder's strength
+by the share of variation it explains [@freidling2023r2calculus].
+
+---
+
+# What a sensitivity analysis can and cannot show
+
+---
+
+{{< include definitions/_exm-same-data.qmd >}}
+
+---
+
 {{< include _sec-bias-analyses.qmd >}}
 
-*Video:* Freidling presents sensitivity analysis with the $R^2$-calculus [@freidling2023r2calculus].
+---
+
+# Exercises
+
+---
+
+{{< include definitions/_exr-formula-feeding.qmd >}}
+
+---
+
+{{< include definitions/_sol-formula-feeding.qmd >}}
+
+---
+
+{{< include definitions/_exr-large-e-value.qmd >}}
+
+---
+
+{{< include definitions/_sol-large-e-value.qmd >}}

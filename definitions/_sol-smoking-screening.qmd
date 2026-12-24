@@ -1,0 +1,12 @@
+::: {.solution}
+You would need to know how common smoking was
+among the women who continued screening and among the women who stopped,
+and how much smoking raises the risk of dying of breast cancer.
+If smoking were equally common in both groups,
+or did not affect breast cancer death,
+it could not explain any of the difference.
+The Medicare data hold none of these numbers.
+This chapter shows how to calculate the bias
+that any assumed values would produce,
+and what that calculation can and cannot tell you.
+:::

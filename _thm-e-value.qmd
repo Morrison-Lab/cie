@@ -1,0 +1,47 @@
+:::{#thm-e-value}
+
+#### formula for the E-value
+
+If $\RR_{\text{obs}} > 1$, its [E-value](#def-e-value) is
+[@vanderweele2017evalue]
+
+$$\RR_{\text{obs}} + \sqrt{\RR_{\text{obs}} \paren{\RR_{\text{obs}} - 1}}$$
+
+If $\RR_{\text{obs}} < 1$, replace it by $1 / \RR_{\text{obs}}$,
+which swaps the labels of the two exposure groups.
+
+*Proof for one binary confounder.*
+Let $\RR_{\text{obs}} > 1$ and $\RR = 1$, so that $\factor = \RR_{\text{obs}}$.
+Let $e$ be the larger of $\prevratio$ and $\RR_{\Unmconf}$.
+The bound in @thm-confounder-strength increases with each of these two ratios,
+so replacing both by $e$ gives
+
+$$\RR_{\text{obs}} \le \frac{e^2}{2e - 1}$$
+
+Multiplying by $2e - 1$, which is positive, and collecting terms gives
+
+$$e^2 - 2 \RR_{\text{obs}} e + \RR_{\text{obs}} \ge 0$$
+
+The two roots of this quadratic are
+$\RR_{\text{obs}} \pm \sqrt{\RR_{\text{obs}} \paren{\RR_{\text{obs}} - 1}}$.
+By @thm-confounder-strength, $e > \RR_{\text{obs}}$,
+so $e$ is at least the larger root.
+A confounder with $\prev_1 = 1$ and $\prevratio = \RR_{\Unmconf}$ equal to the larger root
+attains it.
+
+:::
+
+::: {.notes}
+@ding2016sensitivity prove the bound without assuming that the confounder is binary,
+that there is only one,
+or that it multiplies the risk by the same number in both exposure groups.
+In that general form,
+the ratios $\prevratio$ and $\RR_{\Unmconf}$ are replaced by
+the largest risk ratios over the confounder's levels.
+
+The confounder that attains the [E-value](#def-e-value) is present in everyone who is exposed.
+That is an extreme case.
+It also breaks [positivity](intro-causal.qmd#def-positivity),
+so it is a limit that confounders with $\prev_1$ just below 1 approach
+[@maclehose2021importance].
+:::

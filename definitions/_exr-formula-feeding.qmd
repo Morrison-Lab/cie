@@ -1,0 +1,15 @@
+::: {#exr-formula-feeding}
+
+#### Correcting for maternal smoking
+
+@maclehose2021importance discuss a case-control study in Brazil,
+which found that formula-fed infants
+had 3.9 times the risk of respiratory infection of breastfed infants.
+The study did not record whether the mothers smoked.
+MacLehose and colleagues estimate that 55% of the formula-feeding mothers smoked,
+twice the prevalence among breastfeeding mothers,
+and assume that a mother's smoking multiplies her infant's risk by 4.
+
+What [causal risk ratio](intro-causal.qmd#def-causal-rr) do these values imply?
+
+:::

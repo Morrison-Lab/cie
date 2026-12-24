@@ -1,0 +1,39 @@
+:::{#exm-same-data}
+
+#### Four explanations of one estimate
+
+Each row below assumes different [bias parameters](#def-bias-parameter)
+for a binary confounder of the screening comparison.
+The last column is the [causal risk ratio](intro-causal.qmd#def-causal-rr)
+that @thm-bias-factor then implies.
+
+```{r}
+#| label: same-data
+explanations <- data.frame(
+  confounder = c("none", "smoking survey", "strong", "strong, reversed"),
+  prev_continued = c(0, prev_smoking[["first"]], 0.05, 0.50),
+  prev_stopped = c(0, prev_smoking[["second"]], 0.50, 0.05),
+  rr_confounder = c(1, published$rr_smoking, 1.65, 1.65)
+)
+explanations$causal_rr <- published$hr / bias_factor(
+  explanations$prev_continued,
+  explanations$prev_stopped,
+  explanations$rr_confounder
+)
+knitr::kable(
+  explanations,
+  digits = 2,
+  col.names = c(
+    "Confounder", "Prevalence, continued", "Prevalence, stopped",
+    "Confounder's risk ratio", "Causal risk ratio"
+  )
+)
+```
+
+All four rows imply the same observed risk ratio, `r published$hr`,
+so the study's data fit them equally well.
+In the third row screening has almost no [effect](intro-causal.qmd#def-effect),
+and in the fourth it has a larger effect than the study observed.
+Only information from outside the study can favor one row over another.
+
+:::

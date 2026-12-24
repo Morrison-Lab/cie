@@ -1,0 +1,43 @@
+:::{#exm-unmeasured-confounder}
+
+#### Smoking in the Medicare screening study
+
+@garcia2020screening used Medicare data to compare
+continuing annual mammography with stopping it
+in women aged 70 to 84 years.
+Their analysis did not adjust for smoking.
+Smokers are less likely to get mammograms [@rakowski2005smoking],
+and current smokers have a higher risk of dying of breast cancer
+[@calle1994smoking].
+If smoking [causes](intro-causal.qmd#def-cause) both differences,
+as in @fig-unmeasured-confounder,
+then it is an [unmeasured confounder](#def-unmeasured-confounder) of this study.
+
+```{r}
+#| label: fig-unmeasured-confounder
+#| fig-cap: >-
+#|   Smoking as an unmeasured confounder
+#|   of the effect of continued screening on breast cancer death.
+#| fig-alt: >-
+#|   A DAG with arrows from Smoking to Screening and to Death,
+#|   and from Screening to Death.
+library(ggdag)
+
+dag_smoking <- dagify(
+  Death ~ Screening + Smoking,
+  Screening ~ Smoking,
+  exposure = "Screening",
+  outcome = "Death",
+  latent = "Smoking",
+  coords = list(
+    x = c(Screening = 0, Smoking = 1, Death = 2),
+    y = c(Screening = 0, Smoking = 1, Death = 0)
+  )
+)
+
+ggdag_status(dag_smoking, text_size = 2.2) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

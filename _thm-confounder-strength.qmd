@@ -1,0 +1,37 @@
+:::{#thm-confounder-strength}
+
+#### how strong a confounder must be
+
+Under the assumptions of @thm-bias-factor,
+suppose also that the confounder is more common in the exposed, $\prev_1 > \prev_0 > 0$,
+and raises the risk of the outcome, $\RR_{\Unmconf} > 1$.
+Let $\prevratio = \prev_1 / \prev_0$ be the ratio of its prevalences.
+Then the [bias factor](#def-bias-factor) satisfies [@ding2016sensitivity]
+
+$$1 < \factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$
+
+with equality on the right only when $\prev_1 = 1$.
+The right side is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
+
+*Proof.*
+Substitute $\prev_0 = \prev_1 / \prevratio$ in @thm-bias-factor
+and multiply the numerator and the denominator by $\prevratio$:
+
+$$\factor =
+\frac{\prevratio \sb{1 + \prev_1 \paren{\RR_{\Unmconf} - 1}}}{\prevratio + \prev_1 \paren{\RR_{\Unmconf} - 1}}$$
+
+The numerator is larger than the denominator, because $\prevratio > 1$,
+so $\factor > 1$.
+Write $t = \prev_1 \paren{\RR_{\Unmconf} - 1}$.
+The derivative of $\prevratio \paren{1 + t} / \paren{\prevratio + t}$ in $t$ is
+$\prevratio \paren{\prevratio - 1} / \paren{\prevratio + t}^2$, which is positive.
+So $\factor$ increases with $\prev_1$ when $\prevratio$ and $\RR_{\Unmconf}$ are fixed,
+and it is largest at $\prev_1 = 1$,
+where it equals the right side of the inequality.
+
+For the last claim, $\prevratio > 1$ gives $\prevratio + \RR_{\Unmconf} - 1 > \RR_{\Unmconf}$,
+so the right side is smaller than $\prevratio$.
+In the same way, $\RR_{\Unmconf} > 1$ gives $\prevratio + \RR_{\Unmconf} - 1 > \prevratio$,
+so the right side is smaller than $\RR_{\Unmconf}$.
+
+:::

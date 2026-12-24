@@ -1,0 +1,10 @@
+:::{#def-unmeasured-confounder}
+
+#### unmeasured confounder
+
+An **unmeasured confounder** of a study
+is a [confounder](confounding.qmd#def-confounder)
+that the study's data do not record
+[@wiktionary_unmeasured; @wiktionary_confounder].
+
+:::

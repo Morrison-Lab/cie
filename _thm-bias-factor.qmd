@@ -1,0 +1,67 @@
+:::{#thm-bias-factor}
+
+#### bias factor for one binary confounder
+
+Let $\Unmconf$ be a binary [unmeasured confounder](#def-unmeasured-confounder)
+with prevalence $\prev_1 = \Prf{\Unmconf = 1 \given \Predvar = 1}$ in the exposed
+and $\prev_0 = \Prf{\Unmconf = 1 \given \Predvar = 0}$ in the unexposed.
+Suppose that
+
+1. [consistency](intro-causal.qmd#def-consistency) holds,
+   the exposure groups are [conditionally exchangeable](intro-causal.qmd#def-cond-exch) given $\Unmconf$,
+   and [positivity](intro-causal.qmd#def-positivity) holds given $\Unmconf$, and
+2. $\Unmconf = 1$ multiplies the risk of the outcome
+   by the same number $\RR_{\Unmconf}$ in both exposure groups.
+
+Then the [bias factor](#def-bias-factor) is
+[@Schneeweiss2006; @maclehose2021importance]
+
+$$\factor =
+\frac{1 + \prev_1 \paren{\RR_{\Unmconf} - 1}}{1 + \prev_0 \paren{\RR_{\Unmconf} - 1}}$$
+
+*Proof.*
+Take an exposure level $\predvar$, either 0 or 1.
+By the
+[law of total probability](https://en.wikipedia.org/wiki/Law_of_total_probability),
+the observed risk averages over the two values of $\Unmconf$,
+weighted by their prevalences in that exposure group:
+
+$$
+\begin{aligned}
+\Prf{\Outvar = 1 \given \Predvar = \predvar}
+&= \paren{1 - \prev_{\predvar}} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  + \prev_{\predvar} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 1}
+\\ &= \paren{1 - \prev_{\predvar}} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  + \prev_{\predvar} \RR_{\Unmconf} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+\\ &= \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  \sb{1 + \prev_{\predvar} \paren{\RR_{\Unmconf} - 1}}
+\end{aligned}
+$$
+
+By assumption 1, the risk if everyone had exposure $\predvar$
+averages the same two conditional risks,
+but weighted by the prevalence $\prev = \Prf{\Unmconf = 1}$ in the whole population:
+
+$$
+\begin{aligned}
+\Prf{\potout{\predvar} = 1}
+&= \paren{1 - \prev} \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  + \prev \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 1}
+\\ &= \Prf{\Outvar = 1 \given \Predvar = \predvar, \Unmconf = 0}
+  \sb{1 + \prev \paren{\RR_{\Unmconf} - 1}}
+\end{aligned}
+$$
+
+The last bracket does not depend on $\predvar$,
+so it cancels from the [causal risk ratio](intro-causal.qmd#def-causal-rr):
+
+$$\RR = \frac{\Prf{\Outvar = 1 \given \Predvar = 1, \Unmconf = 0}}{\Prf{\Outvar = 1 \given \Predvar = 0, \Unmconf = 0}}$$
+
+Dividing the observed risk at $\predvar = 1$ by the one at $\predvar = 0$ gives
+
+$$\RR_{\text{obs}} = \RR \cdot
+\frac{1 + \prev_1 \paren{\RR_{\Unmconf} - 1}}{1 + \prev_0 \paren{\RR_{\Unmconf} - 1}}$$
+
+and dividing both sides by $\RR$ gives the result.
+
+:::

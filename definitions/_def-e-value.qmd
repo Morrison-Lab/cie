@@ -1,0 +1,15 @@
+:::{#def-e-value}
+
+#### E-value
+<!-- wiktionary-link: no-entry: E-value -->
+
+The **E-value** of an observed risk ratio
+is the smallest number $e$ such that
+an [unmeasured confounder](#def-unmeasured-confounder)
+whose risk ratios with the [exposure](intro-causal.qmd#def-action) and with the outcome
+are both at most $e$
+could produce that observed risk ratio
+when the [causal risk ratio](intro-causal.qmd#def-causal-rr) is 1
+[@vanderweele2017evalue].
+
+:::
