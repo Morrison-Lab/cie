@@ -10,4 +10,6 @@ divided by the [causal risk ratio](intro-causal.qmd#def-causal-rr) $\RR$
 
 $$\factor \eqdef \frac{\RR_{\text{obs}}}{\RR}$$ {#eq-bias-factor}
 
+A bias factor of 1 means that the two risk ratios are equal.
+
 :::

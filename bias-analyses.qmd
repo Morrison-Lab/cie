@@ -80,10 +80,6 @@ can leave confounding by variables that it did not measure.
 
 ---
 
-{{< include definitions/_exm-bias-factor.qmd >}}
-
----
-
 {{< include definitions/_exr-bias-by-hand.qmd >}}
 
 ---
