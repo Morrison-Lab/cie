@@ -41,8 +41,6 @@ prev_smoking <- group_prevalences(
 
 {{< include definitions/_sol-smoking-screening.qmd >}}
 
----
-
 # Unmeasured confounding
 
 Adjustment removes confounding only by the variables that a study measured.
@@ -54,8 +52,6 @@ Adjustment removes confounding only by the variables that a study measured.
 ---
 
 {{< include definitions/_exm-unmeasured-confounder.qmd >}}
-
----
 
 # Assuming what the data cannot show
 
@@ -70,8 +66,6 @@ Adjustment removes confounding only by the variables that a study measured.
 ---
 
 {{< include definitions/_exm-bias-parameter.qmd >}}
-
----
 
 # Calculating the bias from an assumed confounder
 
@@ -121,8 +115,6 @@ comes from their having fewer mammograms [@calle1994smoking].
 That part is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
 so the smoking [risk ratio](intro-causal.qmd#def-causal-rr) needed here may be closer to 1.
 :::
-
----
 
 # Finding the strength that explains an estimate
 
@@ -180,8 +172,6 @@ which measure evidence against a null hypothesis.
 which measures a confounder's strength
 by the share of variation it explains [@freidling2023r2calculus].
 
----
-
 # Limits of a sensitivity analysis
 
 ---
@@ -191,8 +181,6 @@ by the share of variation it explains [@freidling2023r2calculus].
 ---
 
 {{< include _sec-bias-analyses.qmd >}}
-
----
 
 # Exercises
 

@@ -40,6 +40,7 @@ so the study's data fit them equally well.
 
 ```{r}
 #| label: fig-same-data
+#| fig-height: 3
 #| fig-cap: >-
 #|   Causal risk ratio for continued screening
 #|   under four assumptions about an unmeasured confounder.
@@ -61,8 +62,10 @@ ggplot2::ggplot(explanations) +
   ggplot2::geom_point(size = 3) +
   ggplot2::geom_text(
     ggplot2::aes(label = sprintf("%.2f", causal_rr)),
-    nudge_y = 0.25
+    hjust = 0,
+    nudge_x = 0.01
   ) +
+  ggplot2::expand_limits(x = 1.05) +
   ggplot2::labs(x = "Causal risk ratio", y = "Assumed confounder") +
   ggplot2::theme_bw()
 ```

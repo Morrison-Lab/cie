@@ -24,6 +24,8 @@ $$\factor =
 
 :::
 
+---
+
 ::: {.proof}
 
 Take an [exposure](intro-causal.qmd#def-action) level $\predvar$, either 0 or 1.

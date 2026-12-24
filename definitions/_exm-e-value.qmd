@@ -10,6 +10,7 @@ Both estimates are below 1, so the function takes reciprocals first:
 
 ```{r}
 #| label: screening-e-values
+#| collapse: false
 c(
   estimate = e_value(published$hr),
   confidence_limit = e_value(published$hr_high)

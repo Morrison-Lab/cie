@@ -15,6 +15,7 @@ then it is an [unmeasured confounder](#def-unmeasured-confounder) of this study.
 
 ```{r}
 #| label: fig-unmeasured-confounder
+#| fig-height: 3.5
 #| fig-cap: >-
 #|   Smoking as an unmeasured confounder
 #|   of the effect of continued screening on breast cancer death.
@@ -35,7 +36,8 @@ dag_smoking <- dagify(
   )
 )
 
-ggdag_status(dag_smoking, text_size = 2.2) +
+ggdag_status(dag_smoking, node_size = 20, text_size = 2.8) +
+  ggplot2::expand_limits(x = c(-0.2, 2.2), y = c(-0.3, 1.3)) +
   theme_dag() +
   ggplot2::theme(legend.position = "bottom")
 ```

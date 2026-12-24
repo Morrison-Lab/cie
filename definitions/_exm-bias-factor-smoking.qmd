@@ -31,6 +31,7 @@ and dividing the observed risk ratio by it gives the corrected one:
 
 ```{r}
 #| label: smoking-corrected
+#| collapse: false
 bias_smoking <- bias_factor(
   prev_exposed = prev_smoking[["first"]],
   prev_unexposed = prev_smoking[["second"]],
@@ -98,7 +99,7 @@ ggplot2::ggplot(curves) +
   ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00", "#009E73")) +
   ggplot2::labs(
     x = "Risk ratio for the confounder and breast cancer death",
-    y = "Corrected risk ratio for screening",
+    y = "Corrected risk ratio",
     color = "Prevalence (continued and stopped)",
     linetype = "Prevalence (continued and stopped)"
   ) +

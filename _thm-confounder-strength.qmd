@@ -10,29 +10,32 @@ and makes the outcome more likely:
 
 $$\prev_0 > 0, \quad \prev_1 > \prev_0, \quad \RR_{\Unmconf} > 1$$ {#eq-strength-conditions}
 
-Let $\prevratio = \prev_1 / \prev_0$ be the ratio of its prevalences.
+Let $\RR_{\Predvar \Unmconf} = \prev_1 / \prev_0$ be the ratio of its prevalences.
 Then the [bias factor](#def-bias-factor) is larger than 1,
 and it has an upper bound [@ding2016sensitivity]:
 
-$$\factor > 1, \quad \factor \le \frac{\prevratio \RR_{\Unmconf}}{\prevratio + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
+$$\factor > 1, \quad \factor < \frac{\RR_{\Predvar \Unmconf} \cdot \RR_{\Unmconf}}{\RR_{\Predvar \Unmconf} + \RR_{\Unmconf} - 1}$$ {#eq-bias-factor-bound}
 
-Equality holds only when everyone who is exposed has the confounder.
+The bias factor approaches this bound
+as the prevalence of the confounder in the exposed approaches 1.
 The bound, and with it the bias factor,
-is smaller than $\prevratio$ and smaller than $\RR_{\Unmconf}$.
+is smaller than $\RR_{\Predvar \Unmconf}$ and smaller than $\RR_{\Unmconf}$.
 
 :::
 
+---
+
 ::: {.proof}
 
-Substitute $\prev_0 = \prev_1 / \prevratio$ in @eq-bias-factor-binary.
-Then multiply the top and bottom by $\prevratio$.
+Substitute $\prev_0 = \prev_1 / \RR_{\Predvar \Unmconf}$ in @eq-bias-factor-binary.
+Then multiply the top and bottom by $\RR_{\Predvar \Unmconf}$.
 Splitting the fraction gives the second line:
 
 $$
 \begin{aligned}
 \factor
-&= \frac{\prevratio \sb{1 + \prev_1 \devof{\RR_{\Unmconf}}{1}}}{\prevratio + \prev_1 \devof{\RR_{\Unmconf}}{1}}
-\\ &= \prevratio - \frac{\prevratio \devof{\prevratio}{1}}{\prevratio + \prev_1 \devof{\RR_{\Unmconf}}{1}}
+&= \frac{\RR_{\Predvar \Unmconf} \sb{1 + \prev_1 \devof{\RR_{\Unmconf}}{1}}}{\RR_{\Predvar \Unmconf} + \prev_1 \devof{\RR_{\Unmconf}}{1}}
+\\ &= \RR_{\Predvar \Unmconf} - \frac{\RR_{\Predvar \Unmconf} \devof{\RR_{\Predvar \Unmconf}}{1}}{\RR_{\Predvar \Unmconf} + \prev_1 \devof{\RR_{\Unmconf}}{1}}
 \end{aligned}
 $$ {#eq-bias-factor-split}
 
@@ -42,14 +45,15 @@ So the [bias factor](#def-bias-factor) is larger than 1.
 
 In the second line, the subtracted fraction is positive,
 and it shrinks as $\prev_1$ grows.
-So, for fixed $\prevratio$ and $\RR_{\Unmconf}$,
+So, for fixed $\RR_{\Predvar \Unmconf}$ and $\RR_{\Unmconf}$,
 the bias factor $\factor$ increases with $\prev_1$.
-It is largest at $\prev_1 = 1$,
-where the first line equals the bound in @eq-bias-factor-bound.
+[Positivity](intro-causal.qmd#def-positivity) keeps $\prev_1$ below 1.
+As $\prev_1$ approaches 1,
+the first line increases to the bound in @eq-bias-factor-bound.
 
-For the last claim, $\prevratio > 1$ makes the denominator of the bound larger than $\RR_{\Unmconf}$,
-so the bound is smaller than $\prevratio$.
-In the same way, $\RR_{\Unmconf} > 1$ makes the denominator larger than $\prevratio$,
+For the last claim, $\RR_{\Predvar \Unmconf} > 1$ makes the denominator of the bound larger than $\RR_{\Unmconf}$,
+so the bound is smaller than $\RR_{\Predvar \Unmconf}$.
+In the same way, $\RR_{\Unmconf} > 1$ makes the denominator larger than $\RR_{\Predvar \Unmconf}$,
 so the bound is smaller than $\RR_{\Unmconf}$.
 
 :::
