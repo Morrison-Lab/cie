@@ -116,7 +116,7 @@ Three of its assumptions are doubtful.
 - The [risk ratio](intro-causal.qmd#def-causal-rr) for smoking could be too large or too small.
   The cohort's authors suggest that current smokers die more often of breast cancer
   because they have a poorer prognosis,
-  or because they get fewer mammograms and so a later diagnosis [@calle1994smoking].
+  or because they get fewer mammograms and a later diagnosis [@calle1994smoking].
   The second reason is an [effect](intro-causal.qmd#def-effect) of screening, not of smoking itself,
   and removing it would bring the ratio closer to 1.
   But the cohort compared current smokers with women who never smoked.

@@ -32,7 +32,7 @@ Smoking is too weak to explain the estimate,
 even if its prevalences were much further apart than the survey suggests.
 By @thm-confounder-strength,
 both of its ratios would have to be larger than
-$1 / 0.78$, which is `r sprintf("%.2f", 1 / published$hr)`.
+$1 / 0.78$, about `r sprintf("%.2f", 1 / published$hr)`.
 The published ratio for smoking and breast cancer death
 is `r published$rr_smoking`.
 

@@ -30,7 +30,7 @@ so replacing both by $\ubound$ gives
 
 $$\RR_{\text{obs}} < \frac{\ubound^2}{2 \ubound - 1}$$ {#eq-e-value-bound}
 
-Multiply by $2 \ubound - 1$, which is positive.
+Multiply by the positive quantity $2 \ubound - 1$.
 Collecting terms gives
 
 $$\ubound^2 - 2 \RR_{\text{obs}} \ubound + \RR_{\text{obs}} > 0$$ {#eq-e-value-quadratic}
@@ -65,5 +65,5 @@ the largest such ratios over the confounder's levels.
 ---
 
 A [confounder](confounding.qmd#def-confounder) that is only slightly stronger than the [E-value](#def-e-value)
-explains the estimate only if almost everyone who is exposed has it.
+explains the estimate only if almost everyone in the exposed group has it.
 So the E-value describes an extreme case [@maclehose2021importance].
