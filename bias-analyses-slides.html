@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
+<link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Douglas Ezra Morrison">
+  <title>Causal Inference in Epidemiology – Bias analyses</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-1ddb21c2f84686f497aff9e1fdc170fd.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <script type="application/json" class="js-hypothesis-config">
+  {
+    "theme": "clean",
+    "openSidebar": false,
+    "enableExperimentalNewNoteButton": true
+  }
+  </script>
+  <script async="" src="https://hypothes.is/embed.js"></script>
+  <script>
+    window.document.addEventListener("DOMContentLoaded", function (_event) {
+      document.body.classList.add('hypothesis-enabled');
+    });
+  </script>
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+  <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  <style>
+  .reveal div.callout-def.callout {
+    border-left-color: #1B5E20;
+  }
+  .reveal div.callout-def.callout-style-default .callout-title {
+    background-color: rgba(27, 94, 32, 0.13);
+  }
+  .reveal div.callout-def.callout-style-default .callout-icon::before, .reveal div.callout-def.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-cor.callout {
+    border-left-color: #00838F;
+  }
+  .reveal div.callout-cor.callout-style-default .callout-title {
+    background-color: rgba(0, 131, 143, 0.13);
+  }
+  .reveal div.callout-cor.callout-style-default .callout-icon::before, .reveal div.callout-cor.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-lem.callout {
+    border-left-color: #1565C0;
+  }
+  .reveal div.callout-lem.callout-style-default .callout-title {
+    background-color: rgba(21, 101, 192, 0.13);
+  }
+  .reveal div.callout-lem.callout-style-default .callout-icon::before, .reveal div.callout-lem.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-proof.callout {
+    border-left-color: #37474F;
+  }
+  .reveal div.callout-proof.callout-style-default .callout-title {
+    background-color: rgba(55, 71, 79, 0.13);
+  }
+  .reveal div.callout-proof.callout-style-default .callout-icon::before, .reveal div.callout-proof.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-exr.callout {
+    border-left-color: #FFA500;
+  }
+  .reveal div.callout-exr.callout-style-default .callout-title {
+    background-color: rgba(255, 165, 0, 0.13);
+  }
+  .reveal div.callout-exr.callout-style-default .callout-icon::before, .reveal div.callout-exr.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-solution.callout {
+    border-left-color: #4E342E;
+  }
+  .reveal div.callout-solution.callout-style-default .callout-title {
+    background-color: rgba(78, 52, 46, 0.13);
+  }
+  .reveal div.callout-solution.callout-style-default .callout-icon::before, .reveal div.callout-solution.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-prp.callout {
+    border-left-color: #827717;
+  }
+  .reveal div.callout-prp.callout-style-default .callout-title {
+    background-color: rgba(130, 119, 23, 0.13);
+  }
+  .reveal div.callout-prp.callout-style-default .callout-icon::before, .reveal div.callout-prp.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-remark.callout {
+    border-left-color: #AD1457;
+  }
+  .reveal div.callout-remark.callout-style-default .callout-title {
+    background-color: rgba(173, 20, 87, 0.13);
+  }
+  .reveal div.callout-remark.callout-style-default .callout-icon::before, .reveal div.callout-remark.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-exm.callout {
+    border-left-color: #6A1B9A;
+  }
+  .reveal div.callout-exm.callout-style-default .callout-title {
+    background-color: rgba(106, 27, 154, 0.13);
+  }
+  .reveal div.callout-exm.callout-style-default .callout-icon::before, .reveal div.callout-exm.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-cnj.callout {
+    border-left-color: #558B2F;
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-title {
+    background-color: rgba(85, 139, 47, 0.13);
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-icon::before, .reveal div.callout-cnj.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Bias analyses</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+<a href="https://d-morrison.github.io/">Douglas Ezra Morrison</a>
+</div>
+        <p class="quarto-title-affiliation">
+            Department of Public Health Sciences, School of Medicine, University of California, Davis
+          </p>
+    </div>
+</div>
+
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-smoking-screening" class="quarto-xref">Exercise&nbsp;1</a> (Smoking and the screening result)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-smoking-screening" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Smoking and the screening result)</strong></span> In a study of Medicare data, women aged 70 to 74 years who continued annual mammography had 0.78 times the rate of breast cancer death of women who stopped <span class="citation" data-cites="garcia2020screening">(<a href="#/references" role="doc-biblioref" onclick="">García-Albéniz et al. 2020</a>)</span>. The study did not adjust for smoking.</p>
+<p>What would you need to know about smoking to judge whether it explains this result?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>The study in <a href="#/exr-smoking-screening" class="quarto-xref">Exercise&nbsp;1</a> compared women who continued annual mammography with women who stopped. You would need to know how common smoking was in each of these two groups, and how much smoking raises the risk of dying of breast cancer. If smoking were equally common in both groups, or did not affect breast cancer death, it could not explain any of the difference. The Medicare data hold none of these numbers. Values from other studies can be put in their place, and the bias that they would produce can be calculated. The answer is then only as good as those values.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<section id="unmeasured-confounding" class="title-slide slide level1 center" data-number="1">
+<h1><span class="header-section-number">1</span> Unmeasured confounding</h1>
+<p>Adjusting for the variables that a study measured can leave confounding by variables that it did not measure.</p>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-unmeasured-confounder" class="quarto-xref">Definition&nbsp;1</a> (unmeasured confounder)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-unmeasured-confounder" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (unmeasured confounder)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: whether the data record a variable has no mathematical form -->
+<p>An <strong>unmeasured confounder</strong> of a study is a <a href="./confounding.html#def-confounder">confounder</a> that the study’s data do not record <span class="citation" data-cites="wiktionary_unmeasured wiktionary_confounder">(<a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026e</a>, <a href="#/references" role="doc-biblioref" onclick="">2026b</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-unmeasured-confounder" class="quarto-xref">Example&nbsp;1</a> (Smoking in the Medicare screening study)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-unmeasured-confounder" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Smoking in the Medicare screening study)</strong></span> <span class="citation" data-cites="garcia2020screening">García-Albéniz et al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span> used Medicare data to compare continuing annual mammography with stopping it in women aged 70 to 84 years. Their analysis did not adjust for smoking. Smokers are less likely to get mammograms <span class="citation" data-cites="rakowski2005smoking">(<a href="#/references" role="doc-biblioref" onclick="">Rakowski et al. 2005</a>)</span>, and current smokers have a higher risk of dying of breast cancer <span class="citation" data-cites="calle1994smoking">(<a href="#/references" role="doc-biblioref" onclick="">Calle et al. 1994</a>)</span>. If smoking <a href="./intro-causal.html#def-cause">causes</a> both differences, as in <a href="#/fig-unmeasured-confounder" class="quarto-xref">Figure&nbsp;1</a>, then it is an <a href="#/def-unmeasured-confounder">unmeasured confounder</a> of this study.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(ggdag)</span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a>dag_smoking <span class="ot">&lt;-</span> <span class="fu">dagify</span>(</span>
+<span id="cb1-4"><a aria-label="4"></a>  Death <span class="sc">~</span> Screening <span class="sc">+</span> Smoking,</span>
+<span id="cb1-5"><a aria-label="5"></a>  Screening <span class="sc">~</span> Smoking,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="at">exposure =</span> <span class="st">"Screening"</span>,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="at">outcome =</span> <span class="st">"Death"</span>,</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="at">latent =</span> <span class="st">"Smoking"</span>,</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="at">coords =</span> <span class="fu">list</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="fu">c</span>(<span class="at">Screening =</span> <span class="dv">0</span>, <span class="at">Smoking =</span> <span class="dv">1</span>, <span class="at">Death =</span> <span class="dv">2</span>),</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="fu">c</span>(<span class="at">Screening =</span> <span class="dv">0</span>, <span class="at">Smoking =</span> <span class="dv">1</span>, <span class="at">Death =</span> <span class="dv">0</span>)</span>
+<span id="cb1-12"><a aria-label="12"></a>  )</span>
+<span id="cb1-13"><a aria-label="13"></a>)</span>
+<span id="cb1-14"><a aria-label="14"></a></span>
+<span id="cb1-15"><a aria-label="15"></a><span class="fu">ggdag_status</span>(dag_smoking, <span class="at">node_size =</span> <span class="dv">20</span>, <span class="at">text_size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.2</span>, <span class="fl">2.2</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.3</span>, <span class="fl">1.3</span>)) <span class="sc">+</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  <span class="fu">theme_dag</span>() <span class="sc">+</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-unmeasured-confounder" class="quarto-float quarto-figure quarto-figure-center" alt="A DAG with arrows from Smoking to Screening and to Death, and from Screening to Death.">
+<figure class="quarto-float quarto-float-fig">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-unmeasured-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Smoking as an unmeasured confounder of the effect of continued screening on breast cancer death.
+</figcaption>
+<div aria-describedby="fig-unmeasured-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="bias-analyses_files/figure-html/fig-unmeasured-confounder-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Smoking as an unmeasured confounder of the effect of continued screening on breast cancer death."><img data-src="bias-analyses_files/figure-html/fig-unmeasured-confounder-1.png" alt="A DAG with arrows from Smoking to Screening and to Death, and from Screening to Death." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="assuming-what-the-data-cannot-show" class="title-slide slide level1 center" data-number="2">
+<h1><span class="header-section-number">2</span> Assuming what the data cannot show</h1>
+
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-sensitivity-analysis" class="quarto-xref">Definition&nbsp;2</a> (sensitivity analysis, bias analysis, quantitative bias analysis)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-sensitivity-analysis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (sensitivity analysis, bias analysis, quantitative bias analysis)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: sensitivity analysis, bias analysis, quantitative bias analysis -->
+<!-- def-prose-ok: this names a kind of analysis, which has no mathematical form -->
+<p>A <strong>sensitivity analysis</strong> for a source of bias, <!-- check-prose-symbols: allow: any effect estimate, on any scale --> also called a <strong>bias analysis</strong> or a <strong>quantitative bias analysis</strong>, relates assumed values of quantities that the study’s data cannot reveal to the <a href="./intro-causal.html#def-effect">effect</a> estimate. <!-- check-prose-symbols: allow: any effect estimate, on any scale --> It calculates the effect that the assumed values imply, or the values that a stated effect would require <span class="citation" data-cites="ding2016sensitivity LashTimothyL.2022Aqba">(<a href="#/references" role="doc-biblioref" onclick="">Ding and VanderWeele 2016</a>; <a href="#/references" role="doc-biblioref" onclick="">Fox et al. 2022</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-bias-parameter" class="quarto-xref">Definition&nbsp;3</a> (bias parameter, sensitivity parameter)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-bias-parameter" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (bias parameter, sensitivity parameter)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: this names a role that a quantity plays, which has no mathematical form -->
+<p>A <strong>bias parameter</strong>, or <strong>sensitivity parameter</strong>, is a quantity whose value a <a href="#/def-sensitivity-analysis">sensitivity analysis</a> assumes <span class="citation" data-cites="maclehose2021importance wiktionary_bias wiktionary_parameter">(<a href="#/references" role="doc-biblioref" onclick="">MacLehose et al. 2021</a>; <a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026a</a>, <a href="#/references" role="doc-biblioref" onclick="">2026d</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-bias-parameter" class="quarto-xref">Example&nbsp;2</a> (Three bias parameters for smoking)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-bias-parameter" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Three bias parameters for smoking)</strong></span> &nbsp;</p>
+<!-- no-figure: a list of three quantities, with no values to plot -->
+<p>For the <a href="#/def-unmeasured-confounder">unmeasured confounder</a> in <a href="#/exm-unmeasured-confounder" class="quarto-xref">Example&nbsp;1</a>, the <a href="#/def-bias-parameter">bias parameters</a> could be</p>
+<ul>
+<li>the prevalence of smoking among women who continued screening,</li>
+<li>the prevalence of smoking among women who stopped, and</li>
+<li>the <a href="./intro-causal.html#def-causal-rr">risk ratio</a> for breast cancer death, comparing smokers with nonsmokers who made the same screening choice.</li>
+</ul>
+<p>The Medicare data record none of the three. Values for them have to come from other studies or from judgment.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="calculating-the-bias-from-an-assumed-confounder" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Calculating the bias from an assumed confounder</h1>
+
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-observed-rr" class="quarto-xref">Definition&nbsp;4</a> (observed risk ratio)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-observed-rr" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (observed risk ratio)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: observed risk ratio -->
+<p>For a binary <a href="./intro-causal.html#def-action">exposure</a> <span class="math inline">\(X\)</span> and a binary outcome <span class="math inline">\(Y\)</span>, the <strong>observed risk ratio</strong> <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span> is the ratio of the outcome risks in the exposed and unexposed groups:</p>
+<p><span id="eq-observed-rr"><span class="math display">\[\operatorname{RR}_{\text{obs}} \stackrel{\text{def}}{=}
+\frac{{\Pr\mathopen{}\left(Y= 1 \mid X= 1\right)\mathclose{}}}{{\Pr\mathopen{}\left(Y= 1 \mid X= 0\right)\mathclose{}}} \tag{1}\]</span></span></p>
+<p>It compares two groups of different people, so confounding can make it differ from the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-bias-factor" class="quarto-xref">Definition&nbsp;5</a> (bias factor)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-bias-factor" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (bias factor)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: bias factor -->
+<p>The <strong>bias factor</strong> <span class="math inline">\(\theta\)</span> is the <a href="#/def-observed-rr">observed risk ratio</a> <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span> divided by the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a> <span class="math inline">\(\operatorname{RR}\)</span> <span class="citation" data-cites="maclehose2021importance wiktionary_bias wiktionary_factor">(<a href="#/references" role="doc-biblioref" onclick="">MacLehose et al. 2021</a>; <a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026a</a>, <a href="#/references" role="doc-biblioref" onclick="">2026c</a>)</span>:</p>
+<p><span id="eq-bias-factor"><span class="math display">\[\theta\stackrel{\text{def}}{=}\frac{\operatorname{RR}_{\text{obs}}}{\operatorname{RR}} \tag{2}\]</span></span></p>
+<p>A bias factor of 1 means no bias.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-bias-by-hand" class="quarto-xref">Exercise&nbsp;2</a> (Counting cases by hand)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-bias-by-hand" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Counting cases by hand)</strong></span> A study has 1000 exposed and 1000 unexposed people, and the <a href="./intro-causal.html#def-action">exposure</a> has no <a href="./intro-causal.html#def-effect">effect</a>. A <a href="./confounding.html#def-confounder">confounder</a> is present in 600 of the exposed people and in 200 of the unexposed. The risk of the outcome is 5% with the confounder and 1% without it.</p>
+<p>What <a href="#/def-observed-rr">observed risk ratio</a> do you expect?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>Count the expected cases in each group, with and without the <a href="./confounding.html#def-confounder">confounder</a>.</p>
+<ul>
+<li>Exposed: <span class="math inline">\(600 \cdot 0.05 + 400 \cdot 0.01 = 34\)</span> cases.</li>
+<li>Unexposed: <span class="math inline">\(200 \cdot 0.05 + 800 \cdot 0.01 = 18\)</span> cases.</li>
+</ul>
+<p>The groups have the same size, so the <a href="#/def-observed-rr">observed risk ratio</a> is <span class="math inline">\(34 / 18\)</span>, about 1.89. The <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a> is 1, so the <a href="#/def-bias-factor">bias factor</a> is also about 1.89. Confounding alone produces the whole association.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+
+<div class="callouty-titled">
+<div class="callout callout-lem callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a> (three bias parameters determine the bias factor of a binary confounder)</strong></p>
+</div>
+<div class="callout-content">
+<div id="thm-bias-factor" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (three bias parameters determine the bias factor of a binary confounder)</strong></span> Let <span class="math inline">\(U\)</span> be a binary <a href="#/def-unmeasured-confounder">unmeasured confounder</a>. Its prevalence is <span class="math inline">\(\pi_1 = {\Pr\mathopen{}\left(U= 1 \mid X= 1\right)\mathclose{}}\)</span> in the exposed and <span class="math inline">\(\pi_0 = {\Pr\mathopen{}\left(U= 1 \mid X= 0\right)\mathclose{}}\)</span> in the unexposed. Suppose that</p>
+<ol type="1">
+<li><a href="./intro-causal.html#def-consistency">consistency</a> holds, the <a href="./intro-causal.html#def-action">exposure</a> groups are <a href="./intro-causal.html#def-cond-exch">conditionally exchangeable</a> given <span class="math inline">\(U\)</span>, and <a href="./intro-causal.html#def-positivity">positivity</a> holds given <span class="math inline">\(U\)</span>, and</li>
+<li>the <a href="./confounding.html#def-confounder">confounder</a> multiplies the risk <span class="math inline">\({\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}\)</span> by the same number <span class="math inline">\(\operatorname{RR}_{U}\)</span> in both exposure groups.</li>
+</ol>
+<p>Then these three <a href="#/def-bias-parameter">bias parameters</a> determine the <a href="#/def-bias-factor">bias factor</a> <span class="citation" data-cites="Schneeweiss2006 maclehose2021importance">(<a href="#/references" role="doc-biblioref" onclick="">Schneeweiss 2006</a>; <a href="#/references" role="doc-biblioref" onclick="">MacLehose et al. 2021</a>)</span>:</p>
+<p><span id="eq-bias-factor-binary"><span class="math display">\[\theta=
+\frac{1 + \pi_1 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}}{1 + \pi_0 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}} \tag{3}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-proof callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Proof</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take an <a href="./intro-causal.html#def-action">exposure</a> level <span class="math inline">\(x\)</span>, either 0 or 1. By the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional">law of total probability</a>, the observed risk averages over the two values of <span class="math inline">\(U\)</span>, weighted by their prevalences in that exposure group:</p>
+<p><span id="eq-observed-risk-binary"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}
+&amp;= {\mathopen{}\left(1 - \pi_{x}\right)\mathclose{}} {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+\\ &amp;\quad + \pi_{x} {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 1\right)\mathclose{}}
+\\ &amp;= {\mathopen{}\left(1 - \pi_{x}\right)\mathclose{}} {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+\\ &amp;\quad + \pi_{x} \operatorname{RR}_{U} {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+\\ &amp;= {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+  \mathopen{}\left[1 + \pi_{x} {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}\right]\mathclose{}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>By assumption 1, the risk if everyone had exposure <span class="math inline">\(x\)</span> averages the same two conditional risks. Its weights use the prevalence <span class="math inline">\(\pi= {\Pr\mathopen{}\left(U= 1\right)\mathclose{}}\)</span> in the whole population:</p>
+<p><span id="eq-causal-risk-binary"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(Y_{x} = 1\right)\mathclose{}}
+&amp;= {\mathopen{}\left(1 - \pi\right)\mathclose{}} {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+\\ &amp;\quad + \pi{\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 1\right)\mathclose{}}
+\\ &amp;= {\Pr\mathopen{}\left(Y= 1 \mid X= x, U= 0\right)\mathclose{}}
+  \mathopen{}\left[1 + \pi{\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}\right]\mathclose{}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The last bracket does not depend on <span class="math inline">\(x\)</span>, so it cancels from the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a>:</p>
+<p><span id="eq-causal-rr-binary"><span class="math display">\[\operatorname{RR}= \frac{{\Pr\mathopen{}\left(Y= 1 \mid X= 1, U= 0\right)\mathclose{}}}{{\Pr\mathopen{}\left(Y= 1 \mid X= 0, U= 0\right)\mathclose{}}} \tag{6}\]</span></span></p>
+<p>Divide the observed risk in the exposed by the observed risk in the unexposed, both from <a href="#/eq-observed-risk-binary" class="quarto-xref">Equation&nbsp;4</a>, and use <a href="#/eq-causal-rr-binary" class="quarto-xref">Equation&nbsp;6</a>:</p>
+<p><span id="eq-observed-rr-binary"><span class="math display">\[\operatorname{RR}_{\text{obs}} = \operatorname{RR}\cdot
+\frac{1 + \pi_1 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}}{1 + \pi_0 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}} \tag{7}\]</span></span></p>
+<p>Dividing both sides by <span class="math inline">\(\operatorname{RR}\)</span> gives the result.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>If the study also adjusts for measured covariates, read every probability in <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a> as conditional on them. The result then holds within each level of those covariates. <span class="citation" data-cites="vanderweele2011bias">VanderWeele and Arah (<a href="#/references" role="doc-biblioref" onclick="">2011</a>)</span> give versions for <a href="./confounding.html#def-confounder">confounders</a> and outcomes that are not binary, and for <a href="./intro-causal.html#def-causal-rd">risk differences</a> and <a href="./intro-causal.html#def-causal-or">odds ratios</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-bias-factor-smoking" class="quarto-xref">Example&nbsp;3</a> (Correcting the screening estimate for smoking)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-bias-factor-smoking" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Correcting the screening estimate for smoking)</strong></span> In women aged 70 to 74 years, <span class="citation" data-cites="garcia2020screening">García-Albéniz et al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span> estimated a hazard ratio of 0.78 (95% CI 0.63 to 0.95) for breast cancer death, comparing continued annual screening with stopping. Breast cancer death was rare over the eight years, so we treat the hazard ratio as a <a href="./intro-causal.html#def-causal-rr">risk ratio</a>.</p>
+<p>We take the three <a href="#/def-bias-parameter">bias parameters</a> from other studies.</p>
+<ul>
+<li>In a cohort of women who were cancer-free at the start, the rate ratio for breast cancer death was 1.26, comparing current smokers with women who never smoked <span class="citation" data-cites="calle1994smoking">(<a href="#/references" role="doc-biblioref" onclick="">Calle et al. 1994</a>)</span>. Breast cancer death was rare in this cohort too, so we also treat this rate ratio as a risk ratio.</li>
+<li>In a Maryland survey of women aged 50 and older, 15% smoked and 78% had a recent mammogram. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds">odds</a> of a recent mammogram among smokers were 0.47 times the odds among nonsmokers <span class="citation" data-cites="fredman1999smoking">(<a href="#/references" role="doc-biblioref" onclick="">Fredman et al. 1999</a>)</span>. These three numbers imply that 13% of the screened women and 23% of the unscreened women smoked.</li>
+</ul>
+<p>Take continued screening as the <a href="./intro-causal.html#def-action">exposure</a>. <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="#/def-bias-factor">bias factor</a>, and dividing the <a href="#/def-observed-rr">observed risk ratio</a> by it gives the corrected one:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>bias_smoking <span class="ot">&lt;-</span> <span class="fu">bias_factor</span>(</span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="at">prev_exposed =</span> prev_smoking[[<span class="st">"first"</span>]],</span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="at">prev_unexposed =</span> prev_smoking[[<span class="st">"second"</span>]],</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="at">rr_confounder =</span> published<span class="sc">$</span>rr_smoking</span>
+<span id="cb2-5"><a aria-label="5"></a>)</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="fu">c</span>(</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="at">bias_factor =</span> bias_smoking,</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">observed =</span> published<span class="sc">$</span>hr,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="at">corrected =</span> published<span class="sc">$</span>hr <span class="sc">/</span> bias_smoking</span>
+<span id="cb2-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; bias_factor    observed   corrected 
+#&gt;       0.973       0.780       0.801</code></pre>
+</div>
+</div>
+<p>If these values held in the Medicare study, adjusting for smoking would move the risk ratio only from 0.78 to 0.80.</p>
+<p><a href="#/fig-corrected-rr" class="quarto-xref">Figure&nbsp;2</a> shows how the answer changes with the assumed values.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>scenarios <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="at">prev_exposed =</span> <span class="fu">c</span>(prev_smoking[[<span class="st">"first"</span>]], <span class="fl">0.10</span>, <span class="fl">0.05</span>),</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="at">prev_unexposed =</span> <span class="fu">c</span>(prev_smoking[[<span class="st">"second"</span>]], <span class="fl">0.40</span>, <span class="fl">0.50</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>)</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co"># Confounder's risk ratio at which the corrected risk ratio is 1.</span></span>
+<span id="cb4-6"><a aria-label="6"></a>scenarios<span class="sc">$</span>rr_to_null <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> published<span class="sc">$</span>hr) <span class="sc">/</span></span>
+<span id="cb4-7"><a aria-label="7"></a>  (published<span class="sc">$</span>hr <span class="sc">*</span> scenarios<span class="sc">$</span>prev_unexposed <span class="sc">-</span> scenarios<span class="sc">$</span>prev_exposed)</span>
+<span id="cb4-8"><a aria-label="8"></a>scenarios<span class="sc">$</span>label <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> scenarios<span class="sc">$</span>prev_exposed), <span class="st">"% and "</span>,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> scenarios<span class="sc">$</span>prev_unexposed), <span class="st">"%"</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="fu">c</span>(<span class="st">" (smoking survey)"</span>, <span class="st">""</span>, <span class="st">""</span>)</span>
+<span id="cb4-12"><a aria-label="12"></a>)</span>
+<span id="cb4-13"><a aria-label="13"></a>curves <span class="ot">&lt;-</span> <span class="fu">merge</span>(scenarios, <span class="fu">data.frame</span>(<span class="at">rr_confounder =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.05</span>)))</span>
+<span id="cb4-14"><a aria-label="14"></a>curves<span class="sc">$</span>label <span class="ot">&lt;-</span> <span class="fu">factor</span>(curves<span class="sc">$</span>label, <span class="at">levels =</span> scenarios<span class="sc">$</span>label)</span>
+<span id="cb4-15"><a aria-label="15"></a>curves<span class="sc">$</span>corrected <span class="ot">&lt;-</span> published<span class="sc">$</span>hr <span class="sc">/</span> <span class="fu">bias_factor</span>(</span>
+<span id="cb4-16"><a aria-label="16"></a>  curves<span class="sc">$</span>prev_exposed, curves<span class="sc">$</span>prev_unexposed, curves<span class="sc">$</span>rr_confounder</span>
+<span id="cb4-17"><a aria-label="17"></a>)</span>
+<span id="cb4-18"><a aria-label="18"></a></span>
+<span id="cb4-19"><a aria-label="19"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(curves) <span class="sc">+</span></span>
+<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> rr_confounder, <span class="at">y =</span> corrected) <span class="sc">+</span></span>
+<span id="cb4-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb4-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> label, <span class="at">linetype =</span> label),</span>
+<span id="cb4-24"><a aria-label="24"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="st">"point"</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">x =</span> published<span class="sc">$</span>rr_smoking, <span class="at">y =</span> published<span class="sc">$</span>hr <span class="sc">/</span> bias_smoking, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb4-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)) <span class="sc">+</span></span>
+<span id="cb4-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb4-32"><a aria-label="32"></a>    <span class="at">x =</span> <span class="st">"Risk ratio for the confounder and breast cancer death"</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>    <span class="at">y =</span> <span class="st">"Corrected risk ratio"</span>,</span>
+<span id="cb4-34"><a aria-label="34"></a>    <span class="at">color =</span> <span class="st">"Prevalence (continued and stopped)"</span>,</span>
+<span id="cb4-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"Prevalence (continued and stopped)"</span></span>
+<span id="cb4-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb4-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb4-39"><a aria-label="39"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb4-40"><a aria-label="40"></a>    <span class="at">legend.direction =</span> <span class="st">"vertical"</span></span>
+<span id="cb4-41"><a aria-label="41"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-corrected-rr" class="quarto-float quarto-figure quarto-figure-center" alt="Three rising curves that all start at 0.78 when the confounder's risk ratio is 1. They cross 1 at different confounder risk ratios: about 4.9 for the survey's smoking prevalences, about 2.0 for prevalences of 10% and 40%, and about 1.6 for 5% and 50%.">
+<figure class="quarto-float quarto-float-fig">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-corrected-rr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Risk ratio for breast cancer death, corrected for a binary confounder, by the confounder’s own risk ratio and its prevalence in women who continued and women who stopped screening. The point marks the published values for smoking.
+</figcaption>
+<div aria-describedby="fig-corrected-rr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="bias-analyses_files/figure-html/fig-corrected-rr-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Risk ratio for breast cancer death, corrected for a binary confounder, by the confounder’s own risk ratio and its prevalence in women who continued and women who stopped screening. The point marks the published values for smoking."><img data-src="bias-analyses_files/figure-html/fig-corrected-rr-1.png" alt="Three rising curves that all start at 0.78 when the confounder's risk ratio is 1. They cross 1 at different confounder risk ratios: about 4.9 for the survey's smoking prevalences, about 2.0 for prevalences of 10% and 40%, and about 1.6 for 5% and 50%." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>At the survey’s prevalences, the corrected risk ratio reaches 1 only if the <a href="./confounding.html#def-confounder">confounder</a> multiplies the risk of breast cancer death by 4.9. If instead 5% of the women who continued and 50% of the women who stopped had the confounder, a risk ratio of 1.65 would be enough.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<p>The correction takes its <a href="#/def-bias-parameter">bias parameters</a> from other populations. Three of its assumptions are doubtful.</p>
+<ul>
+<li>The Maryland survey covered women aged 50 and older. It compared women with and without a recent mammogram. Every woman in the Medicare study had been screened at the start.</li>
+<li>The calculation treats the survey’s <a href="./intro-causal.html#def-causal-or">odds ratio</a> as a crude one, although the survey’s analysis controlled for other traits.</li>
+<li>The <a href="./intro-causal.html#def-causal-rr">risk ratio</a> for smoking could be too large or too small. The cohort’s authors suggest that current smokers die more often of breast cancer because they have a poorer prognosis, or because they get fewer mammograms and a later diagnosis <span class="citation" data-cites="calle1994smoking">(<a href="#/references" role="doc-biblioref" onclick="">Calle et al. 1994</a>)</span>. The second reason is an <a href="./intro-causal.html#def-effect">effect</a> of screening, not of smoking itself, and removing it would bring the ratio closer to 1. But the cohort compared current smokers with women who never smoked. Former smokers had a lower estimated death rate than those women. Counting former smokers as nonsmokers would move the ratio further from 1.</li>
+</ul>
+</section></section>
+<section>
+<section id="finding-the-strength-that-explains-an-estimate" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Finding the strength that explains an estimate</h1>
+<p>If nobody can name the <a href="./confounding.html#def-confounder">confounder</a>, nobody can look up its prevalence. The question can be turned around: how strong would a confounder have to be to explain the whole estimate?</p>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-largest-bias" class="quarto-xref">Exercise&nbsp;3</a> (Making a confounder more common)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-largest-bias" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Making a confounder more common)</strong></span> The <a href="./confounding.html#def-confounder">confounder</a> in <a href="#/exr-bias-by-hand" class="quarto-xref">Exercise&nbsp;2</a> is 3 times as common in the exposed as in the unexposed, and it multiplies the risk by 5. Keep these two ratios, but let 90% of the exposed have the confounder.</p>
+<p>What is the <a href="#/def-bias-factor">bias factor</a> now?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>In <a href="#/exr-largest-bias" class="quarto-xref">Exercise&nbsp;3</a>, the prevalence of the <a href="./confounding.html#def-confounder">confounder</a> is 90% in the exposed and a third of that, 30%, in the unexposed. <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="#/def-bias-factor">bias factor</a></p>
+<p><span id="eq-largest-bias"><span class="math display">\[\theta
+= \frac{1 + 0.9 \cdot 4}{1 + 0.3 \cdot 4}
+= \frac{4.6}{2.2} \tag{8}\]</span></span></p>
+<p>which is about 2.09. In <a href="#/exr-bias-by-hand" class="quarto-xref">Exercise&nbsp;2</a> it was 1.89. Making the confounder more common in both groups increased the bias, but the bias factor is still smaller than 3 and smaller than 5.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-lem callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a> (a confounder is stronger than the bias that it produces)</strong></p>
+</div>
+<div class="callout-content">
+<div id="thm-confounder-strength" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (a confounder is stronger than the bias that it produces)</strong></span> Keep the assumptions of <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a>. Suppose also that the <a href="./confounding.html#def-confounder">confounder</a> is more common in the exposed than in the unexposed, and makes the outcome more likely:</p>
+<p><span id="eq-strength-conditions"><span class="math display">\[\pi_1 &gt; \pi_0, \quad \operatorname{RR}_{U} &gt; 1 \tag{9}\]</span></span></p>
+<p>Let <span class="math inline">\(\operatorname{RR}_{XU} = \pi_1 / \pi_0\)</span> be the ratio of its prevalences, where <a href="./intro-causal.html#def-positivity">positivity</a> makes <span class="math inline">\(\pi_0\)</span> larger than 0. Then the <a href="#/def-bias-factor">bias factor</a> is larger than 1, and it has an upper bound <span class="citation" data-cites="ding2016sensitivity">(<a href="#/references" role="doc-biblioref" onclick="">Ding and VanderWeele 2016</a>)</span>:</p>
+<p><span id="eq-bias-factor-bound"><span class="math display">\[\theta&gt; 1, \quad \theta&lt; \frac{\operatorname{RR}_{XU} \cdot \operatorname{RR}_{U}}{\operatorname{RR}_{XU} + \operatorname{RR}_{U} - 1} \tag{10}\]</span></span></p>
+<p>For fixed values of the two ratios, the bias factor approaches this bound as the prevalence of the confounder in the exposed approaches 1. The bound, and with it the bias factor, is smaller than <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and smaller than <span class="math inline">\(\operatorname{RR}_{U}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-proof callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Proof</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Substitute <span class="math inline">\(\pi_0 = \pi_1 / \operatorname{RR}_{XU}\)</span> in <a href="#/eq-bias-factor-binary" class="quarto-xref">Equation&nbsp;3</a>. Then multiply the top and bottom by <span class="math inline">\(\operatorname{RR}_{XU}\)</span>. Splitting the fraction gives the second line:</p>
+<p><span id="eq-bias-factor-split"><span class="math display">\[
+\begin{aligned}
+\theta
+&amp;= \frac{\operatorname{RR}_{XU} \mathopen{}\left[1 + \pi_1 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}\right]\mathclose{}}{\operatorname{RR}_{XU} + \pi_1 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}}
+\\ &amp;= \operatorname{RR}_{XU} - \frac{\operatorname{RR}_{XU} {\mathopen{}\left(\operatorname{RR}_{XU} - 1\right)\mathclose{}}}{\operatorname{RR}_{XU} + \pi_1 {\mathopen{}\left(\operatorname{RR}_{U} - 1\right)\mathclose{}}}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>In the first line the numerator is larger than the denominator, because the <a href="./confounding.html#def-confounder">confounder</a> is more common in the exposed. So the <a href="#/def-bias-factor">bias factor</a> is larger than 1.</p>
+<p>In the second line, the subtracted fraction is positive. It shrinks as <span class="math inline">\(\pi_1\)</span> grows. So, for fixed <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and <span class="math inline">\(\operatorname{RR}_{U}\)</span>, the bias factor <span class="math inline">\(\theta\)</span> increases with <span class="math inline">\(\pi_1\)</span>. <a href="./intro-causal.html#def-positivity">Positivity</a> also keeps <span class="math inline">\(\pi_1\)</span> below 1. As <span class="math inline">\(\pi_1\)</span> approaches 1, the first line increases to the bound in <a href="#/eq-bias-factor-bound" class="quarto-xref">Equation&nbsp;10</a>.</p>
+<p>For the last claim, <span class="math inline">\(\operatorname{RR}_{XU} &gt; 1\)</span> makes the denominator of the bound larger than <span class="math inline">\(\operatorname{RR}_{U}\)</span>, so the bound is smaller than <span class="math inline">\(\operatorname{RR}_{XU}\)</span>. In the same way, <span class="math inline">\(\operatorname{RR}_{U} &gt; 1\)</span> makes the denominator larger than <span class="math inline">\(\operatorname{RR}_{XU}\)</span>, so the bound is smaller than <span class="math inline">\(\operatorname{RR}_{U}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-confounder-strength" class="quarto-xref">Example&nbsp;4</a> (Smoking and lung cancer)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-confounder-strength" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Smoking and lung cancer)</strong></span> &nbsp;</p>
+<!-- no-figure: one comparison of two ratios, with nothing to plot -->
+<p><span class="citation" data-cites="cornfield1959smoking">Cornfield et al. (<a href="#/references" role="doc-biblioref" onclick="">1959</a>)</span> considered the objection that smoking does not <a href="./intro-causal.html#def-cause">cause</a> lung cancer, and that an unmeasured trait makes people both smoke and get lung cancer. Their answer was an early <a href="#/def-sensitivity-analysis">sensitivity analysis</a> of this kind <span class="citation" data-cites="ding2016sensitivity">(<a href="#/references" role="doc-biblioref" onclick="">Ding and VanderWeele 2016</a>)</span>.</p>
+<p>Suppose that smokers have 9 times the lung cancer risk of nonsmokers. If smoking had no <a href="./intro-causal.html#def-effect">effect</a>, then <span class="math inline">\(\operatorname{RR}= 1\)</span> and the <a href="#/def-bias-factor">bias factor</a> would be <span class="math inline">\(\theta= \operatorname{RR}_{\text{obs}} = 9\)</span>. By <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>, both <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and <span class="math inline">\(\operatorname{RR}_{U}\)</span> would be larger than 9: the trait would be more than 9 times as common in smokers as in nonsmokers, and it would multiply the risk of lung cancer by more than 9.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-def callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/def-e-value" class="quarto-xref">Definition&nbsp;6</a> (E-value)</strong></p>
+</div>
+<div class="callout-content">
+<div id="def-e-value" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (E-value)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: E-value -->
+<!-- wiktionary-link: wrong-sense: E-value -->
+<!-- def-prose-ok: the definition is a lower bound over confounders; the formula is a result, stated in the theorem -->
+<p>The <strong>E-value</strong> of an <a href="#/def-observed-rr">observed risk ratio</a> <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span> is the value that the strength of an <a href="#/def-unmeasured-confounder">unmeasured confounder</a> must exceed to explain <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span> completely, so that the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a> is 1. The strength of a <a href="./confounding.html#def-confounder">confounder</a> here is the larger of two ratios, each calculated to be at least 1: the ratio of its prevalences in the two <a href="./intro-causal.html#def-action">exposure</a> groups, and the ratio of the outcome risks with and without it <span class="citation" data-cites="vanderweele2017evalue">(<a href="#/references" role="doc-biblioref" onclick="">VanderWeele and Ding 2017</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-equal-ratios" class="quarto-xref">Exercise&nbsp;4</a> (Explaining a doubled risk)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-equal-ratios" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Explaining a doubled risk)</strong></span> A study has an <a href="#/def-observed-rr">observed risk ratio</a> of 2. Suppose that the <a href="./intro-causal.html#def-action">exposure</a> has no <a href="./intro-causal.html#def-effect">effect</a>, and that a binary <a href="./confounding.html#def-confounder">confounder</a> explains the whole association. Suppose also that its prevalence ratio <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and its ratio <span class="math inline">\(\operatorname{RR}_{U}\)</span> of outcome risks are equal.</p>
+<p>By the bound in <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>, what value must both ratios exceed?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>Let <span class="math inline">\(u\)</span> be the common value of the two ratios. The bound must be larger than 2, so</p>
+<p><span id="eq-equal-ratios-bound"><span class="math display">\[\frac{u^2}{2 u- 1} &gt; 2 \tag{12}\]</span></span></p>
+<p>Multiply by the denominator and collect terms:</p>
+<p><span id="eq-equal-ratios-quadratic"><span class="math display">\[u^2 - 4 u+ 2 &gt; 0 \tag{13}\]</span></span></p>
+<p>The roots are <span class="math inline">\(2 \pm \sqrt{2}\)</span>. Each ratio must be larger than 2, so <span class="math inline">\(u\)</span> must exceed <span class="math inline">\(2 + \sqrt{2}\)</span>, about 3.41. To explain a doubled risk, this <a href="./confounding.html#def-confounder">confounder</a> needs both ratios to be more than about 3.4.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-lem callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/thm-e-value" class="quarto-xref">Theorem&nbsp;3</a> (the observed risk ratio determines the E-value)</strong></p>
+</div>
+<div class="callout-content">
+<div id="thm-e-value" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (the observed risk ratio determines the E-value)</strong></span> An <a href="#/def-observed-rr">observed risk ratio</a> of at least 1, <span class="math inline">\(\operatorname{RR}_{\text{obs}} \ge 1\)</span>, determines its <a href="#/def-e-value">E-value</a> <span class="citation" data-cites="vanderweele2017evalue">(<a href="#/references" role="doc-biblioref" onclick="">VanderWeele and Ding 2017</a>)</span>:</p>
+<p><span id="eq-e-value"><span class="math display">\[\text{E-value} = \operatorname{RR}_{\text{obs}} + \sqrt{\operatorname{RR}_{\text{obs}} {\mathopen{}\left(\operatorname{RR}_{\text{obs}} - 1\right)\mathclose{}}} \tag{14}\]</span></span></p>
+<p>For an observed risk ratio below 1, <span class="math inline">\(\operatorname{RR}_{\text{obs}} &lt; 1\)</span>, use its reciprocal <span class="math inline">\(1 / \operatorname{RR}_{\text{obs}}\)</span> in place of <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-proof callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Proof</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We prove the result for one binary <a href="./confounding.html#def-confounder">confounder</a> that satisfies the assumptions of <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>. If <span class="math inline">\(\operatorname{RR}_{\text{obs}} = 1\)</span>, there is no association to explain. The formula then gives 1.</p>
+<p>Now let <span class="math inline">\(\operatorname{RR}_{\text{obs}} &gt; 1\)</span>. Suppose that the <a href="./intro-causal.html#def-action">exposure</a> has no <a href="./intro-causal.html#def-effect">effect</a>. Then <span class="math inline">\(\operatorname{RR}= 1\)</span> and <span class="math inline">\(\theta= \operatorname{RR}_{\text{obs}}\)</span>. Let <span class="math inline">\(u\)</span> be the larger of <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and <span class="math inline">\(\operatorname{RR}_{U}\)</span>. The bound in <a href="#/eq-bias-factor-bound" class="quarto-xref">Equation&nbsp;10</a> increases with each of these two ratios, so replacing both by <span class="math inline">\(u\)</span> gives</p>
+<p><span id="eq-e-value-bound"><span class="math display">\[\operatorname{RR}_{\text{obs}} &lt; \frac{u^2}{2 u- 1} \tag{15}\]</span></span></p>
+<p>Multiply by the positive quantity <span class="math inline">\(2 u- 1\)</span>. Collecting terms gives</p>
+<p><span id="eq-e-value-quadratic"><span class="math display">\[u^2 - 2 \operatorname{RR}_{\text{obs}} u+ \operatorname{RR}_{\text{obs}} &gt; 0 \tag{16}\]</span></span></p>
+<p>The left side is zero or negative from its smaller root to its larger root:</p>
+<p><span id="eq-e-value-roots"><span class="math display">\[\operatorname{RR}_{\text{obs}} \pm \sqrt{\operatorname{RR}_{\text{obs}} {\mathopen{}\left(\operatorname{RR}_{\text{obs}} - 1\right)\mathclose{}}} \tag{17}\]</span></span></p>
+<p>By <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(u&gt; \operatorname{RR}_{\text{obs}}\)</span>, so <span class="math inline">\(u\)</span> is larger than the larger root. No larger lower bound holds. By <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>, a confounder with <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and <span class="math inline">\(\operatorname{RR}_{U}\)</span> both slightly above the larger root explains <span class="math inline">\(\operatorname{RR}_{\text{obs}}\)</span> when its prevalence <span class="math inline">\(\pi_1\)</span> is close enough to 1.</p>
+<p>If <span class="math inline">\(\operatorname{RR}_{\text{obs}} &lt; 1\)</span>, swap the labels of the two exposure groups. The <a href="#/def-observed-rr">observed risk ratio</a> becomes <span class="math inline">\(1 / \operatorname{RR}_{\text{obs}}\)</span>, which is above 1.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p><span class="citation" data-cites="ding2016sensitivity">Ding and VanderWeele (<a href="#/references" role="doc-biblioref" onclick="">2016</a>)</span> prove the bound without assuming that the <a href="./confounding.html#def-confounder">confounder</a> is binary, that there is only one, or that it multiplies the risk by the same number in both <a href="./intro-causal.html#def-action">exposure</a> groups. In that general form, the ratios <span class="math inline">\(\operatorname{RR}_{XU}\)</span> and <span class="math inline">\(\operatorname{RR}_{U}\)</span> are replaced by the largest such ratios over the confounder’s levels.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<p>A <a href="./confounding.html#def-confounder">confounder</a> that is only slightly stronger than the <a href="#/def-e-value">E-value</a> explains the estimate only if almost everyone in the exposed group has it. So the E-value describes an extreme case <span class="citation" data-cites="maclehose2021importance">(<a href="#/references" role="doc-biblioref" onclick="">MacLehose et al. 2021</a>)</span>.</p>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-e-value" class="quarto-xref">Example&nbsp;5</a> (E-values for the screening estimate)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-e-value" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (E-values for the screening estimate)</strong></span> &nbsp;</p>
+<!-- no-figure: two numbers from a formula, with nothing to plot -->
+<p>The screening estimate of <a href="#/exm-bias-factor-smoking" class="quarto-xref">Example&nbsp;3</a> is 0.78, and the end of its 95% confidence interval nearest to 1 is 0.95. <span class="citation" data-cites="vanderweele2017evalue">VanderWeele and Ding (<a href="#/references" role="doc-biblioref" onclick="">2017</a>)</span> suggest reporting an <a href="#/def-e-value">E-value</a> for each. Both estimates are below 1, so the function takes reciprocals first:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">c</span>(</span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="at">estimate =</span> <span class="fu">e_value</span>(published<span class="sc">$</span>hr),</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="at">confidence_limit =</span> <span class="fu">e_value</span>(published<span class="sc">$</span>hr_high)</span>
+<span id="cb5-4"><a aria-label="4"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         estimate confidence_limit 
+#&gt;             1.88             1.29</code></pre>
+</div>
+</div>
+<p>A <a href="./confounding.html#def-confounder">confounder</a> that is associated with both screening and breast cancer death by ratios of slightly more than 1.88 each could explain away the estimate, but one with two smaller ratios could not. For the end of the confidence interval, the same statement holds with 1.29. <span class="citation" data-cites="maclehose2021importance">MacLehose et al. (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span> warn that an interval corrected in this way is not a valid confidence interval for the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a>.</p>
+<p>Smoking is too weak to explain the estimate, even if its prevalences were much further apart than the survey suggests. By <a href="#/thm-confounder-strength" class="quarto-xref">Theorem&nbsp;2</a>, both of its ratios would have to be larger than <span class="math inline">\(1 / 0.78\)</span>, about 1.28. The published ratio for smoking and breast cancer death is 1.26.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The <a href="https://cran.r-project.org/package=EValue">EValue</a> and <a href="https://cran.r-project.org/package=episensr">episensr</a> R packages do these calculations. This <a href="#/def-e-value">E-value</a> is unrelated to <a href="https://en.wikipedia.org/wiki/E-values">the e-values of hypothesis testing</a>, which measure evidence against a null hypothesis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<p><em>Video:</em> Freidling presents <a href="#/def-sensitivity-analysis">sensitivity analysis</a> with the <span class="math inline">\(R^2\)</span>-calculus, which measures a confounder’s strength by the share of variation it explains <span class="citation" data-cites="freidling2023r2calculus">(<a href="#/references" role="doc-biblioref" onclick="">Freidling 2023</a>)</span>.</p>
+</section></section>
+<section>
+<section id="limits-of-a-sensitivity-analysis" class="title-slide slide level1 center" data-number="5">
+<h1><span class="header-section-number">5</span> Limits of a sensitivity analysis</h1>
+
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exm no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong><a href="#/exm-same-data" class="quarto-xref">Example&nbsp;6</a> (Four explanations of one estimate)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exm-same-data" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Four explanations of one estimate)</strong></span> Each row of <a href="#/tbl-same-data" class="quarto-xref">Table&nbsp;1</a> assumes different <a href="#/def-bias-parameter">bias parameters</a> for a binary <a href="./confounding.html#def-confounder">confounder</a> of the screening comparison. The last column is the <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a> that <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a> then implies.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>explanations <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="at">confounder =</span> <span class="fu">c</span>(<span class="st">"None"</span>, <span class="st">"Smoking survey"</span>, <span class="st">"Strong"</span>, <span class="st">"Strong, reversed"</span>),</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="at">prev_continued =</span> <span class="fu">c</span>(<span class="dv">0</span>, prev_smoking[[<span class="st">"first"</span>]], <span class="fl">0.05</span>, <span class="fl">0.50</span>),</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="at">prev_stopped =</span> <span class="fu">c</span>(<span class="dv">0</span>, prev_smoking[[<span class="st">"second"</span>]], <span class="fl">0.50</span>, <span class="fl">0.05</span>),</span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="at">rr_confounder =</span> <span class="fu">c</span>(<span class="dv">1</span>, published<span class="sc">$</span>rr_smoking, <span class="fl">1.65</span>, <span class="fl">1.65</span>)</span>
+<span id="cb7-6"><a aria-label="6"></a>)</span>
+<span id="cb7-7"><a aria-label="7"></a>explanations<span class="sc">$</span>causal_rr <span class="ot">&lt;-</span> published<span class="sc">$</span>hr <span class="sc">/</span> <span class="fu">bias_factor</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>  explanations<span class="sc">$</span>prev_continued,</span>
+<span id="cb7-9"><a aria-label="9"></a>  explanations<span class="sc">$</span>prev_stopped,</span>
+<span id="cb7-10"><a aria-label="10"></a>  explanations<span class="sc">$</span>rr_confounder</span>
+<span id="cb7-11"><a aria-label="11"></a>)</span>
+<span id="cb7-12"><a aria-label="12"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb7-13"><a aria-label="13"></a>  explanations,</span>
+<span id="cb7-14"><a aria-label="14"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb7-15"><a aria-label="15"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="st">"Confounder"</span>, <span class="st">"Prevalence, continued"</span>, <span class="st">"Prevalence, stopped"</span>,</span>
+<span id="cb7-17"><a aria-label="17"></a>    <span class="st">"Confounder's risk ratio"</span>, <span class="st">"Causal risk ratio"</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  )</span>
+<span id="cb7-19"><a aria-label="19"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-same-data" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-same-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Four sets of bias parameters that all imply the observed risk ratio for breast cancer death.
+</figcaption>
+<div aria-describedby="tbl-same-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 21%">
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Confounder</th>
+<th style="text-align: right;">Prevalence, continued</th>
+<th style="text-align: right;">Prevalence, stopped</th>
+<th style="text-align: right;">Confounder’s risk ratio</th>
+<th style="text-align: right;">Causal risk ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Smoking survey</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Strong</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">1.65</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strong, reversed</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.65</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>All four rows imply the same <a href="#/def-observed-rr">observed risk ratio</a>, 0.78, so the study’s data fit them equally well. <a href="#/fig-same-data" class="quarto-xref">Figure&nbsp;3</a> shows how far apart the implied causal risk ratios are.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>explanations<span class="sc">$</span>confounder <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb8-2"><a aria-label="2"></a>  explanations<span class="sc">$</span>confounder,</span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="at">levels =</span> <span class="fu">rev</span>(explanations<span class="sc">$</span>confounder)</span>
+<span id="cb8-4"><a aria-label="4"></a>)</span>
+<span id="cb8-5"><a aria-label="5"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(explanations) <span class="sc">+</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> causal_rr, <span class="at">y =</span> confounder) <span class="sc">+</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> published<span class="sc">$</span>hr) <span class="sc">+</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb8-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, causal_rr)),</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="at">nudge_x =</span> <span class="fl">0.01</span></span>
+<span id="cb8-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fl">1.05</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Causal risk ratio"</span>, <span class="at">y =</span> <span class="st">"Assumed confounder"</span>) <span class="sc">+</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-same-data" class="quarto-float quarto-figure quarto-figure-center" alt="Four points on a horizontal axis. With no confounder the causal risk ratio equals the observed 0.78. With the smoking survey's values it is 0.80, with a strong confounder 1.00, and with the reversed strong confounder 0.61.">
+<figure class="quarto-float quarto-float-fig">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-same-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Causal risk ratio for continued screening under four assumptions about an unmeasured confounder. The solid line marks the observed risk ratio, and the dashed line marks no effect.
+</figcaption>
+<div aria-describedby="fig-same-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="bias-analyses_files/figure-html/fig-same-data-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Causal risk ratio for continued screening under four assumptions about an unmeasured confounder. The solid line marks the observed risk ratio, and the dashed line marks no effect."><img data-src="bias-analyses_files/figure-html/fig-same-data-1.png" alt="Four points on a horizontal axis. With no confounder the causal risk ratio equals the observed 0.78. With the smoking survey's values it is 0.80, with a strong confounder 1.00, and with the reversed strong confounder 0.61." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>With the strong confounder, screening has almost no <a href="./intro-causal.html#def-effect">effect</a>. With the same confounder reversed, screening has a larger effect than the study observed. Only information from outside the study can favor one row over another.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<p>A <a href="#/def-sensitivity-analysis">sensitivity analysis</a> for unmeasured confounding <strong>can</strong> show</p>
+<ul>
+<li>how far a <a href="./confounding.html#def-confounder">confounder</a> with stated prevalences and a stated relation to the outcome would move the estimate, and</li>
+<li>how strong a confounder would have to be to explain the whole estimate.</li>
+</ul>
+<p>It <strong>cannot</strong> show</p>
+<ul>
+<li>how much unmeasured confounding there is,</li>
+<li>that there is none, or</li>
+<li>anything about a source of bias that it does not model, such as <a href="./collider-bias.html#def-collider-bias">collider bias</a> or measurement error.</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p><span class="citation" data-cites="garcia2020screening">García-Albéniz et al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span>, supplementary materials p16:</p>
+<blockquote>
+<p>A sensitivity analysis for unmeasured confounding can only conclude that, if there is much unmeasured confounding, there will be much bias in the estimates and, conversely, if there is little unmeasured confounding, there will be little bias in the estimates. But, if the magnitude of unmeasured confounding is unknown (as it often is), then the magnitude of confounding bias is also unknown. That is, sensitivity analysis for unmeasured confounding is, by definition, uninformative. The situation is different when investigators have some information about the unmeasured confounder(s). For example, our analysis did not adjust for cigarette smoking, which may be associated with both breast cancer screening (because smokers are less likely to use preventive services) and breast cancer death. If we knew the prevalence of smoking in screening-defined groups and the association between smoking and breast cancer death, then we could use published methods to correct the confounded effect estimates.</p>
+</blockquote>
+<blockquote>
+<p>Unfortunately, these methods assume that the residual confounding can be summarized by a single variable that happens to be dichotomous, time-fixed, and unassociated with all measured variables that were adjusted for in the analysis <span class="citation" data-cites="LashTimothyL.2009Aqba Schneeweiss2006">(<a href="#/references" role="doc-biblioref" onclick="">Lash et al. 2009</a>; <a href="#/references" role="doc-biblioref" onclick="">Schneeweiss 2006</a>)</span>.</p>
+</blockquote>
+<p>See also <span class="citation" data-cites="LashTimothyL.2022Aqba">Fox et al. (<a href="#/references" role="doc-biblioref" onclick="">2022</a>)</span> for an updated reference.</p>
+</section>
+<section class="slide level2">
+
+<p>Not everyone agrees that an analysis without such information is uninformative. <span class="citation" data-cites="vanderweele2017evalue">VanderWeele and Ding (<a href="#/references" role="doc-biblioref" onclick="">2017</a>)</span> propose that every observational study of a causal question report an <a href="#/def-e-value">E-value</a> or another sensitivity analysis. <span class="citation" data-cites="maclehose2021importance">MacLehose et al. (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span> reply that E-values assume the most extreme prevalence. They conclude that E-values are not needed, and may mislead, for a confounder that is known but unmeasured.</p>
+<p>The last assumption in the quotation matters in practice. An unmeasured confounder is often correlated with covariates that the study did adjust for, and that adjustment already removes part of its bias. When <span class="citation" data-cites="armidie2026bias">Armidie et al. (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> left a measured confounder out of an analysis on purpose and then corrected for it without allowing for such correlations, the correction often overstated the bias.</p>
+</section></section>
+<section>
+<section id="exercises" class="title-slide slide level1 center" data-number="6">
+<h1><span class="header-section-number">6</span> Exercises</h1>
+
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-formula-feeding" class="quarto-xref">Exercise&nbsp;5</a> (Correcting for maternal smoking)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-formula-feeding" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Correcting for maternal smoking)</strong></span> <span class="citation" data-cites="maclehose2021importance">MacLehose et al. (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span> discuss a case-control study in Brazil, which found that formula-fed infants had 3.9 times the risk of respiratory infection of breastfed infants. The study did not record whether the mothers smoked. MacLehose and colleagues take two assumptions from <span class="citation" data-cites="vanderweele2017evalue">VanderWeele and Ding (<a href="#/references" role="doc-biblioref" onclick="">2017</a>)</span>. Smoking was twice as common among formula-feeding mothers as among breastfeeding mothers. A mother’s smoking multiplies her infant’s risk by 4. From other data, they estimate that 55% of the formula-feeding mothers smoked.</p>
+<p>What <a href="./intro-causal.html#def-causal-rr">causal risk ratio</a> do these values imply?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>Formula feeding is the <a href="./intro-causal.html#def-action">exposure</a>. The <a href="#/def-bias-parameter">bias parameters</a> are</p>
+<p><span id="eq-formula-feeding-inputs"><span class="math display">\[
+\begin{aligned}
+\pi_1 &amp;= 0.55
+\\ \pi_0 &amp;= 0.55 / 2 = 0.275
+\\ \operatorname{RR}_{U} &amp;= 4
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>By <a href="#/thm-bias-factor" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="#/def-bias-factor">bias factor</a> is</p>
+<p><span id="eq-formula-feeding"><span class="math display">\[\theta= \frac{1 + 0.55 \cdot 3}{1 + 0.275 \cdot 3} = \frac{2.65}{1.825} \tag{19}\]</span></span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>[R code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>bias_feeding <span class="ot">&lt;-</span> <span class="fu">bias_factor</span>(</span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="at">prev_exposed =</span> <span class="fl">0.55</span>, <span class="at">prev_unexposed =</span> <span class="fl">0.275</span>, <span class="at">rr_confounder =</span> <span class="dv">4</span></span>
+<span id="cb9-3"><a aria-label="3"></a>)</span>
+<span id="cb9-4"><a aria-label="4"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">bias_factor =</span> bias_feeding, <span class="at">corrected =</span> <span class="fl">3.9</span> <span class="sc">/</span> bias_feeding), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; bias_factor   corrected 
+#&gt;        1.45        2.69</code></pre>
+</div>
+</div>
+<p>The corrected <a href="./intro-causal.html#def-causal-rr">risk ratio</a> is still far above 1. If these values are right, maternal smoking explains part of the association but not all of it.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="callouty-titled">
+<div class="callout callout-exr callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><a href="#/exr-large-e-value" class="quarto-xref">Exercise&nbsp;6</a> (Reading a large E-value)</strong></p>
+</div>
+<div class="callout-content">
+<div id="exr-large-e-value" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Reading a large E-value)</strong></span> The <a href="#/def-e-value">E-value</a> for the <a href="#/def-observed-rr">observed risk ratio</a> of 3.9 in <a href="#/exr-formula-feeding" class="quarto-xref">Exercise&nbsp;5</a> is 7.3. A report concludes: “The large E-value rules out confounding.”</p>
+<p>What is wrong with this conclusion?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2 smaller scrollable" id="references">
+
+<div class="callouty-titled">
+<div class="callout callout-solution no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="#/def-e-value">E-value</a> is calculated from the <a href="#/def-observed-rr">observed risk ratio</a> alone. It says how strong confounding would have to be to explain the <em>whole</em> association. It does not say how strong the confounding is.</p>
+<p>A weaker <a href="./confounding.html#def-confounder">confounder</a> can still bias the estimate: in the solution to <a href="#/exr-formula-feeding" class="quarto-xref">Exercise&nbsp;5</a>, smoking accounts for a <a href="#/def-bias-factor">bias factor</a> of 1.45. The E-value also says nothing about <a href="./collider-bias.html#def-collider-bias">collider bias</a> or measurement error.</p>
+<p>A conclusion that the E-value supports is: “To explain this association completely, <a href="#/def-unmeasured-confounder">unmeasured confounders</a> would need ratios of about 7.3 or more with formula feeding or with respiratory infection, and we know of none that strong.” The second half of that sentence comes from knowledge of the subject, not from the E-value.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-armidie2026bias" class="csl-entry" role="listitem">
+Armidie, Tsion A., Lindsay J. Collin, Richard F. MacLehose, Thomas P. Ahern, and Timothy L. Lash. 2026. <span>“Do Quantitative Bias Analyses Accurately Characterize Bias Due to Uncontrolled Confounding?”</span> <em>Annals of Epidemiology</em> 123: 110270. <a href="https://doi.org/10.1016/j.annepidem.2026.110270">https://doi.org/10.1016/j.annepidem.2026.110270</a>.
+</div>
+<div id="ref-calle1994smoking" class="csl-entry" role="listitem">
+Calle, Eugenia E., Heidi L. Miracle-McMahill, Michael J. Thun, and Clark W. Heath. 1994. <span>“Cigarette Smoking and Risk of Fatal Breast Cancer.”</span> <em>American Journal of Epidemiology</em> 139 (10): 1001–7. <a href="https://doi.org/10.1093/oxfordjournals.aje.a116939">https://doi.org/10.1093/oxfordjournals.aje.a116939</a>.
+</div>
+<div id="ref-cornfield1959smoking" class="csl-entry" role="listitem">
+Cornfield, Jerome, William Haenszel, E. Cuyler Hammond, Abraham M. Lilienfeld, Michael B. Shimkin, and Ernst L. Wynder. 1959. <span>“Smoking and Lung Cancer: Recent Evidence and a Discussion of Some Questions.”</span> <em>Journal of the National Cancer Institute</em> 22 (1): 173–203.
+</div>
+<div id="ref-ding2016sensitivity" class="csl-entry" role="listitem">
+Ding, Peng, and Tyler J. VanderWeele. 2016. <span>“Sensitivity Analysis Without Assumptions.”</span> <em>Epidemiology</em> 27 (3): 368–77. <a href="https://doi.org/10.1097/EDE.0000000000000457">https://doi.org/10.1097/EDE.0000000000000457</a>.
+</div>
+<div id="ref-LashTimothyL.2022Aqba" class="csl-entry" role="listitem">
+Fox, Matthew P., Richard F. MacLehose, and Timothy L. Lash. 2022. <em>Applying Quantitative Bias Analysis to Epidemiologic Data</em>. Second edition. Statistics for Biology and Health. Springer. <a href="https://doi.org/10.1007/978-3-030-82673-4">https://doi.org/10.1007/978-3-030-82673-4</a>.
+</div>
+<div id="ref-fredman1999smoking" class="csl-entry" role="listitem">
+Fredman, Lisa, Mary Sexton, Yadong Cui, et al. 1999. <span>“Cigarette Smoking, Alcohol Consumption, and Screening Mammography Among Women Ages 50 and Older.”</span> <em>Preventive Medicine</em> 28 (4): 407–17. <a href="https://doi.org/10.1006/pmed.1998.0445">https://doi.org/10.1006/pmed.1998.0445</a>.
+</div>
+<div id="ref-freidling2023r2calculus" class="csl-entry" role="listitem">
+Freidling, Tobias. 2023. <em>Sensitivity Analysis with the <span>R</span><span class="math inline">\(^2\)</span>-Calculus</em>. <a href="https://www.youtube.com/watch?v=j_nKU3hU-wc">https://www.youtube.com/watch?v=j_nKU3hU-wc</a>.
+</div>
+<div id="ref-garcia2020screening" class="csl-entry" role="listitem">
+García-Albéniz, Xabier, Miguel A. Hernán, Roger W. Logan, Mary Price, Katrina Armstrong, and John Hsu. 2020. <span>“Continuation of Annual Screening Mammography and Breast Cancer Mortality in Women Older Than 70 Years.”</span> <em>Annals of Internal Medicine</em> 172 (6): 381–89. <a href="https://doi.org/10.7326/M18-1199">https://doi.org/10.7326/M18-1199</a>.
+</div>
+<div id="ref-LashTimothyL.2009Aqba" class="csl-entry" role="listitem">
+Lash, Timothy L., Matthew P. Fox, and Aliza K. Fink. 2009. <em>Applying Quantitative Bias Analysis to Epidemiologic Data</em>. 1st ed. Statistics for Biology and Health. Springer. <a href="https://doi.org/10.1007/978-0-387-87959-8">https://doi.org/10.1007/978-0-387-87959-8</a>.
+</div>
+<div id="ref-maclehose2021importance" class="csl-entry" role="listitem">
+MacLehose, Richard F., Thomas P. Ahern, Timothy L. Lash, Charles Poole, and Sander Greenland. 2021. <span>“The Importance of Making Assumptions in Bias Analysis.”</span> <em>Epidemiology</em> 32 (5): 617–24. <a href="https://doi.org/10.1097/EDE.0000000000001381">https://doi.org/10.1097/EDE.0000000000001381</a>.
+</div>
+<div id="ref-rakowski2005smoking" class="csl-entry" role="listitem">
+Rakowski, William, Melissa A. Clark, Rachael Truchil, Karen Schneider, and Stephen Meersman. 2005. <span>“Smoking Status and Mammography Among Women Aged 50–75 in the 2002 Behavioral Risk Factor Surveillance System.”</span> <em>Women &amp; Health</em> 41 (4): 1–21. <a href="https://doi.org/10.1300/J013v41n04_01">https://doi.org/10.1300/J013v41n04_01</a>.
+</div>
+<div id="ref-Schneeweiss2006" class="csl-entry" role="listitem">
+Schneeweiss, Sebastian. 2006. <span>“Sensitivity Analysis and External Adjustment for Unmeasured Confounders in Epidemiologic Database Studies of Therapeutics.”</span> <em>Pharmacoepidemiology and Drug Safety</em> 15 (5): 291–303. <a href="https://doi.org/10.1002/pds.1200">https://doi.org/10.1002/pds.1200</a>.
+</div>
+<div id="ref-vanderweele2011bias" class="csl-entry" role="listitem">
+VanderWeele, Tyler J., and Onyebuchi A. Arah. 2011. <span>“Bias Formulas for Sensitivity Analysis of Unmeasured Confounding for General Outcomes, Treatments, and Confounders.”</span> <em>Epidemiology</em> 22 (1): 42–52. <a href="https://doi.org/10.1097/EDE.0b013e3181f74493">https://doi.org/10.1097/EDE.0b013e3181f74493</a>.
+</div>
+<div id="ref-vanderweele2017evalue" class="csl-entry" role="listitem">
+VanderWeele, Tyler J., and Peng Ding. 2017. <span>“Sensitivity Analysis in Observational Research: Introducing the <span>E</span>-Value.”</span> <em>Annals of Internal Medicine</em> 167 (4): 268–74. <a href="https://doi.org/10.7326/M16-2607">https://doi.org/10.7326/M16-2607</a>.
+</div>
+<div id="ref-wiktionary_bias" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026a. <em>Bias — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/bias">https://en.wiktionary.org/wiki/bias</a>.
+</div>
+<div id="ref-wiktionary_confounder" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026b. <em>Confounder — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/confounder">https://en.wiktionary.org/wiki/confounder</a>.
+</div>
+<div id="ref-wiktionary_factor" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026c. <em>Factor — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/factor">https://en.wiktionary.org/wiki/factor</a>.
+</div>
+<div id="ref-wiktionary_parameter" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026d. <em>Parameter — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/parameter">https://en.wiktionary.org/wiki/parameter</a>.
+</div>
+<div id="ref-wiktionary_unmeasured" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026e. <em>Unmeasured — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/unmeasured">https://en.wiktionary.org/wiki/unmeasured</a>.
+</div>
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': true,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/cie\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+    
+
+</body></html>
