@@ -60,6 +60,7 @@ trained_1975 <- format(round(means_1975[["1"]], -2), big.mark = ",")
 #|   The estimates are 0 at the 0.1 and 0.2 quantiles
 #|   and rise steadily to about 7,700 dollars at the 0.9 quantile.
 #|   A dashed line marks the average effect, about 4,400 dollars.
+par(mar = c(4, 4, 0.5, 0.5))
 plot(
   qtt_curve$probs, qtt_curve$qtt,
   pch = 19, col = "steelblue",

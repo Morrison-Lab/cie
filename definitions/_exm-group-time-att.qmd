@@ -24,7 +24,8 @@ and @fig-group-time-att plots the results.
 ```{r}
 #| label: fig-group-time-att
 #| code-fold: true
-#| fig-height: 3.5
+#| fig-height: 3
+#| fig-width: 8
 #| fig-cap: >-
 #|   Estimated group-time effects of a minimum wage rise
 #|   on log teen employment,
@@ -44,7 +45,7 @@ wage_effects <- att_gt(
   data = mpdta,
   est_method = "reg"
 )
-ggdid(wage_effects)
+ggdid(wage_effects, ncol = 3)
 ```
 
 :::

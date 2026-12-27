@@ -14,7 +14,7 @@ The outcome is the logarithm of teen employment.
 ```{r}
 #| label: fig-staggered
 #| code-fold: true
-#| fig-height: 4
+#| fig-height: 3.5
 #| fig-cap: >-
 #|   Mean log teen employment by the year in which
 #|   the minimum wage first rose.
@@ -36,6 +36,7 @@ group_means <- tapply(
 study_years <- 2003:2007
 group_colors <- c("gray40", "steelblue", "darkorange", "purple")
 first_years <- c(Inf, 2004, 2006, 2007)
+par(mar = c(4, 4, 0.5, 0.5))
 matplot(
   study_years, t(group_means),
   type = "l", lty = 1, lwd = 2, col = group_colors,
