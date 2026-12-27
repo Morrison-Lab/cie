@@ -3,14 +3,14 @@
 #### quantile treatment effect on the treated, QTT
 <!-- wiktionary-link: no-entry: QTT -->
 
-For $0 < \tau < 1$,
-let $Q_1(\tau)$ and $Q_0(\tau)$ be the $\tau$ quantiles,
+For $\quantlevel \in (0, 1)$,
+let $\Q_1\paren{\quantlevel}$ and $\Q_0\paren{\quantlevel}$ be the $\quantlevel$ quantiles,
 in the treated group,
 of the [potential outcomes](intro-causal.qmd#def-potential-outcome)
 $\potout{1,\text{after}}$ and $\potout{0,\text{after}}$.
-The **quantile treatment effect on the treated** (QTT)
+The **quantile [treatment](intro-causal.qmd#def-action) [effect](intro-causal.qmd#def-effect) on the treated** (QTT)
 is the difference between them [@atheyimbens2006; @bcallaway_cic]:
 
-$$\text{QTT}(\tau) = Q_1(\tau) - Q_0(\tau)$$ {#eq-qtt}
+$$\text{QTT}\paren{\quantlevel} = \Q_1\paren{\quantlevel} - \Q_0\paren{\quantlevel}$$ {#eq-qtt}
 
 :::

@@ -14,10 +14,10 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-## Introduction
+# Introduction
 
 [Adjusting for confounders](confounding.qmd#def-adjustment-set) needs measurements of them.
-When a policy or program starts at a known time in some places and not in others,
+When a [policy](intro-causal.qmd#def-action) or program starts at a known time in some places and not in others,
 there is another route:
 compare how the outcome changed in the two sets of places.
 The groups may differ in ways that nobody measured,
@@ -28,7 +28,7 @@ with applications such as expansions of insurance coverage.
 @caniglia2020cholera introduce it for epidemiologists,
 with the example of this chapter.
 
-## Two groups and two times
+# Two groups and two times
 
 ---
 
@@ -38,7 +38,7 @@ with the example of this chapter.
 
 {{< include definitions/_exm-did-cholera.qmd >}}
 
-## Parallel trends
+# Parallel trends
 
 ---
 
@@ -64,7 +64,7 @@ with the example of this chapter.
 
 {{< include definitions/_exm-no-anticipation.qmd >}}
 
-## The effect that the design identifies
+# The effect that the design identifies
 
 ---
 
@@ -92,22 +92,22 @@ with the example of this chapter.
 
 ---
 
-### Judging the assumptions
+# Judging the assumptions
 
 - [Parallel trends](#def-parallel-trends) cannot be tested,
   because it is about a mean that nobody observes.
-- With several times before the treatment,
+- With several times before the [treatment](intro-causal.qmd#def-action),
   a study can check whether the two groups moved together then.
   Similar earlier trends make the assumption more believable,
   and do not prove it [@caniglia2020cholera].
 - Something else that changes in only one group at the same time as the treatment
   breaks the assumption.
 - A treatment that spreads to the comparison group,
-  such as a policy whose effects cross a state border,
+  such as a [policy](intro-causal.qmd#def-action) whose [effects](intro-causal.qmd#def-effect) cross a state border,
   makes the comparison group a poor stand-in.
   @clarke2017spillovers extends the design to such spillovers.
 
-## More than two times
+# More than two times
 
 ---
 
@@ -135,7 +135,7 @@ with the example of this chapter.
 
 ---
 
-### Averaging the group-time effects
+# Averaging the group-time effects
 
 The twelve estimates in @fig-group-time-att can be averaged into one number.
 The function `aggte()` first averages over the years after each group's rise,
@@ -143,19 +143,19 @@ and then over the groups, weighted by their sizes:
 
 ```{r}
 overall_effect <- aggte(wage_effects, type = "group")
+overall_effect$overall.att
 ```
 
-The result is `r sprintf("%.3f", overall_effect$overall.att)`,
-with standard error `r sprintf("%.3f", overall_effect$overall.se)`.
+The overall estimate has standard error `r sprintf("%.3f", overall_effect$overall.se)`.
 
 A common alternative regresses the outcome on indicators
 for each unit, each time, and being treated.
 With [staggered adoption](#def-staggered-adoption),
 the coefficient of that regression mixes in comparisons
 that use already-treated groups as the comparison group.
-If effects change over time, those comparisons are biased [@goodmanbacon2021did].
+If [effects](intro-causal.qmd#def-effect) change over time, those comparisons are biased [@goodmanbacon2021did].
 
-## Effects on the whole distribution
+# Effects on the whole distribution
 
 ---
 
@@ -163,12 +163,10 @@ If effects change over time, those comparisons are biased [@goodmanbacon2021did]
 
 ---
 
-### Change in changes
-
 [Parallel trends](#def-parallel-trends) is about means,
 so it cannot say what the quantiles of the treated group's outcome
-would have been without the treatment.
-The change in changes model of @atheyimbens2006 replaces it
+would have been without the [treatment](intro-causal.qmd#def-action).
+The change in changes model of @atheyimbens2006 replaces parallel trends
 with an assumption about whole distributions:
 
 - without the treatment, a person's outcome at each time is
@@ -188,7 +186,7 @@ What it compares is the change in distributions rather than in means.
 
 {{< include definitions/_exm-cic.qmd >}}
 
-## Further resources
+# Further resources
 
 Video talks on difference in differences from the Online Causal Inference Seminar:
 

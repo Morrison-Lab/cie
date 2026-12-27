@@ -21,7 +21,6 @@ says which site comes before which.
 
 - The chapters are the `.qmd` files at the root that `_quarto-website.yml` lists under `render:`.
   Add a new chapter there, to the navbar's "Chapters" menu, and to the sidebar.
-  `dnd.qmd` and `adnd.qmd` are drafts that the site does not include.
 - `definitions/` holds one unit per file, each a single definition, example, exercise, or solution,
   named `_def-<term>.qmd`, `_exm-<term>.qmd`, `_exr-<slug>.qmd`, or `_sol-<slug>.qmd`.
   Theorems and longer sections are in `_thm-*.qmd` and `_sec-*.qmd` at the root.

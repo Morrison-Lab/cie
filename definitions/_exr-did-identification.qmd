@@ -1,14 +1,15 @@
 ::: {#exr-did-identification}
 
-#### From the difference in differences to a causal effect
+#### Causal meaning of the difference in differences
 
 Suppose that [consistency](intro-causal.qmd#def-consistency),
 [no anticipation](#def-no-anticipation),
 and [parallel trends](#def-parallel-trends) hold.
 Let $\potout{1,\text{after}}$ be a person's
-[potential outcome](intro-causal.qmd#def-potential-outcome) after the treatment time if they are treated.
+[potential outcome](intro-causal.qmd#def-potential-outcome) after the [treatment](intro-causal.qmd#def-action) time if they are treated.
 
-Show that the [difference in differences](#def-did) $\delta$ in @eq-did
-equals $\Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}$.
+Show that the [difference in differences](#def-did) in @eq-did
+equals the average causal
+[effect](intro-causal.qmd#def-effect) in the treated group, $\Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}$.
 
 :::

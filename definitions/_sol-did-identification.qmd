@@ -12,7 +12,7 @@ Therefore:
 
 $$
 \begin{aligned}
-\delta
+\text{DiD}
 &= \Expf{\potout{1,\text{after}} - \potout{0,\text{before}} \given \Predvar = 1}
 - \Expf{\potout{0,\text{after}} - \potout{0,\text{before}} \given \Predvar = 0}
 && \text{(the four equalities)}

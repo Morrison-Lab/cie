@@ -4,7 +4,7 @@
 
 Compare the counties with a rise in 2004 with the counties without a rise,
 from 2003, the last year before the rise, to 2005.
-This is a [difference in differences](#def-did) with two groups and two times:
+The comparison is a [difference in differences](#def-did) with two groups and two times:
 
 ```{r}
 change_2004 <- group_means["2004", "2005"] - group_means["2004", "2003"]
@@ -14,7 +14,7 @@ change_2004 - change_none
 
 Under [parallel trends](#def-parallel-trends) and [no anticipation](#def-no-anticipation)
 for these two groups,
-it estimates the [group-time average treatment effect](#def-group-time-att)
+the result estimates the [group-time average treatment effect](#def-group-time-att)
 $\ATTf{2004, 2005}$.
 The function `att_gt()` repeats the comparison for every group and year,
 and @fig-group-time-att plots the results.

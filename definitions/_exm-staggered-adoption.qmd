@@ -2,8 +2,8 @@
 
 #### Minimum wages and teen employment
 
-The `mpdta` data in the `did` package follow 500 United States counties from 2003 to 2007
-[@callaway2021did].
+@callaway2021did follow 500 United States counties from 2003 to 2007,
+in data that their `did` package contains as `mpdta`.
 Some counties are in states that raised their minimum wage
 in 2004, in 2006, or in 2007,
 and the others are in states that did not raise it in these years,

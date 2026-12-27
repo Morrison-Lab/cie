@@ -17,10 +17,11 @@ $$ {#eq-exch-both-times}
 Subtracting the second line from the first gives @eq-parallel-trends.
 
 The converse fails.
-Parallel trends asks only that the two differences agree,
+[Parallel trends](#def-parallel-trends) asks only that the two differences agree,
 so the groups may differ at both times, by the same amount.
 In @tbl-did-cholera the two groups had rates of 847 and 1349 in 1849,
-when both companies took their water from the same polluted stretch of the river,
-so they do not look exchangeable,
+when both companies took their water from nearly the same stretch of the Thames,
+downstream of the city's sewage [@caniglia2020cholera],
+so they do not look [exchangeable](intro-causal.qmd#def-exch),
 and parallel trends can still hold.
 :::

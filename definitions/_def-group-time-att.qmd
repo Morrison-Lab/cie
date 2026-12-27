@@ -3,14 +3,15 @@
 #### group-time average treatment effect
 
 With [staggered adoption](#def-staggered-adoption),
-let $G$ be the time at which a person's group is first treated.
-Let $\potout{g,t}$ be the [potential outcome](intro-causal.qmd#def-potential-outcome) at time $t$
-if the group is first treated at time $g$,
-and $\potout{\infty,t}$ the one if the group is never treated.
+let $\potout{\tidxalt,\tidx}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome) at time $\tidx$
+if their group is first treated at time $\tidxalt$,
+and $\potout{\infty,\tidx}$ the one if the group is never treated.
 The **group-time average treatment effect**
-is the [ATT](intro-causal.qmd#def-att) at time $t$
-in the group first treated at time $g$ [@callaway2021did]:
+is the [ATT](intro-causal.qmd#def-att) at time $\tidx$
+in the group first treated at time $\tidxalt$ [@callaway2021did]:
 
-$$\ATTf{g,t} = \Expf{\potout{g,t} - \potout{\infty,t} \given G = g}$$ {#eq-group-time-att}
+$$\ATTf{\tidxalt,\tidx}
+= \Expf{\potout{\tidxalt,\tidx} - \potout{\infty,\tidx}
+\given \text{first treated at } \tidxalt}$$ {#eq-group-time-att}
 
 :::
