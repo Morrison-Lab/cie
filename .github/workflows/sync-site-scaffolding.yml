@@ -1,0 +1,35 @@
+# Keep the files this site shares with the lab's other sites the same as their
+# originals in Morrison-Lab/gha and Morrison-Lab/qwt.
+# The weekly run (or a manual dispatch) copies each file at its upstream commit,
+# records the commits and sha256 hashes in the manifest,
+# and opens a pull request only when something changed.
+# Do not edit these files here; edit them in the repository that owns them.
+#
+# `bundles` names a list kept in gha (vendor-shared-files/bundles/), so a file
+# added to the list arrives here with no edit to this workflow (gha#3009).
+# `dest-files` holds the theme files. This site does not use the rest of the
+# `notes-site` bundle, which holds anchor redirects and the slides' theme menu.
+name: Sync site scaffolding
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'  # Weekly on Monday at 07:00 UTC
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
+    with:
+      bundles: |
+        dependency-graph
+      source-repo: Morrison-Lab/qwt
+      dest-files: |
+        offwhite.scss=offwhite.scss
+        theme-picker.html=theme-picker.html
+      manifest-path: .github/site-scaffolding.json
+      pr-branch: automated/sync-site-scaffolding
+    secrets:
+      WORKFLOW_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
