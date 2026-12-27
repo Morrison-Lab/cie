@@ -10,7 +10,7 @@ The checkup itself affects neither statin use nor heart attack.
 
 ```{r}
 #| label: fig-checkup
-#| fig-height: 3
+#| fig-height: 2.8
 #| fig-cap: >-
 #|   Health concern and family history both cause a checkup,
 #|   and each also causes one of statin use and heart attack.

@@ -21,7 +21,8 @@ It contains one [collider](causal-diagrams.qmd#def-collider), the checkup.
   [fork](causal-diagrams.qmd#def-fork)
   $\text{Checkup} \leftarrow \text{History} \to \text{MI}$.
 
-A checkup comes before the statin and is associated with both statin use and heart attack.
+The checkup can come before the statin,
+and it is associated with both statin use and heart attack.
 A study that adjusts for every such variable
 would adjust for the checkup,
 and would add a bias that was not there before.
