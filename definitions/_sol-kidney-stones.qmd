@@ -1,0 +1,69 @@
+::: {.solution}
+```{r}
+#| include: false
+small_open <- 81 / 87
+large_open <- 192 / 263
+small_perc <- 234 / 270
+large_perc <- 55 / 80
+all_open <- 273 / 350
+all_perc <- 289 / 350
+small_share <- (87 + 270) / 700
+large_share <- 1 - small_share
+adjusted_open <- small_open * small_share + large_open * large_share
+adjusted_perc <- small_perc * small_share + large_perc * large_share
+```
+
+Stone size is a [confounder](#def-confounder),
+as @fig-kidney-stones draws:
+the treatment that patients received varied with it [@julious1994],
+and it affects whether a treatment works.
+
+- Large stones usually got open surgery:
+  263 of the 350 patients who had open surgery had a large stone,
+  against 80 of the 350 who had the other treatment.
+- Large stones are harder to treat:
+  both treatments succeed less often on them.
+
+So the overall proportion for open surgery comes mostly from hard cases,
+and the one for percutaneous nephrolithotomy mostly from easy cases.
+
+| Stone size | Open surgery | Percutaneous nephrolithotomy |
+|:------|---:|---:|
+| Small | `r round(100 * small_open)`% | `r round(100 * small_perc)`% |
+| Large | `r round(100 * large_open)`% | `r round(100 * large_perc)`% |
+| Both, as treated | `r round(100 * all_open)`% | `r round(100 * all_perc)`% |
+| Both, same mix of sizes | `r round(100 * adjusted_open)`% | `r round(100 * adjusted_perc)`% |
+
+: Success proportions by stone size, overall,
+and with both treatments given the stone sizes of all 700 patients. {#tbl-kidney-proportions}
+
+The last row of @tbl-kidney-proportions averages each treatment's two proportions
+with the same weights, the share of each stone size among all 700 patients.
+With the same mix of stone sizes, open surgery again does better.
+
+```{r}
+#| label: fig-kidney-stones
+#| fig-height: 3
+#| fig-cap: >-
+#|   Stone size confounds the effect of the treatment on success.
+#| fig-alt: >-
+#|   A DAG with arrows from Size to Treatment and to Success,
+#|   and from Treatment to Success.
+library(ggdag)
+
+positions <- list(
+  x = c(Treatment = 0, Size = 1, Success = 2),
+  y = c(Treatment = 0, Size = 1, Success = 0)
+)
+
+dag_stones <- dagify(
+  Success ~ Treatment + Size,
+  Treatment ~ Size,
+  coords = positions
+)
+
+ggdag(dag_stones, text_size = 2.3) +
+  theme_dag() +
+  ggplot2::ylim(-0.3, 1.3)
+```
+:::

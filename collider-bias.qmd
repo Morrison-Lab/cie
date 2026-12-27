@@ -124,6 +124,14 @@ ggdag_dseparated(
   ggplot2::expand_limits(y = c(-0.4, 1.4))
 ```
 
+---
+
+{{< include definitions/_exr-independent-diseases.qmd >}}
+
+---
+
+{{< include definitions/_sol-independent-diseases.qmd >}}
+
 ## Modern example: The obesity paradox
 
 A more recent example can be seen in the "obesity paradox"---

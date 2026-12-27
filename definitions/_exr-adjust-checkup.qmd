@@ -1,0 +1,48 @@
+::: {#exr-adjust-checkup}
+
+#### Adjusting for a routine checkup
+
+In @fig-checkup,
+health concern makes people more likely to take a statin and to have a routine checkup,
+and a family history of heart disease makes people more likely
+to have a checkup and to have a heart attack (MI).
+The checkup itself affects neither statin use nor heart attack.
+
+```{r}
+#| label: fig-checkup
+#| fig-height: 3
+#| fig-cap: >-
+#|   Health concern and family history both cause a checkup,
+#|   and each also causes one of statin use and heart attack.
+#| fig-alt: >-
+#|   A DAG with arrows from Concern to Statin and to Checkup,
+#|   from History to Checkup and to MI, and from Statin to MI.
+library(ggdag)
+
+checkup_positions <- list(
+  x = c(Statin = 0, Concern = 0, Checkup = 1, History = 2, MI = 2),
+  y = c(Statin = 0, Concern = 1, Checkup = 0.5, History = 1, MI = 0)
+)
+
+dag_checkup <- dagify(
+  Statin ~ Concern,
+  Checkup ~ Concern + History,
+  MI ~ Statin + History,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = checkup_positions
+)
+
+ggdag(dag_checkup, text_size = 2.3) +
+  theme_dag() +
+  ggplot2::ylim(-0.3, 1.3)
+```
+
+Decide which of these three sets are [adjustment sets](#def-adjustment-set)
+for the [effect](intro-causal.qmd#def-effect) of statin use on heart attack:
+
+- the empty set
+- $\{\text{Checkup}\}$
+- $\{\text{Checkup}, \text{History}\}$
+
+:::

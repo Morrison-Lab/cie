@@ -1,0 +1,28 @@
+::: {.solution}
+<!-- no-figure: the solution reads @fig-checkup -->
+The empty set and $\{\text{Checkup}, \text{History}\}$ are [adjustment sets](#def-adjustment-set),
+and $\{\text{Checkup}\}$ is not.
+
+Statin use causes only heart attack in @fig-checkup,
+so none of the three sets contains a descendant of statin use.
+The only [backdoor path](#def-backdoor-path) is
+
+$$\text{Statin} \leftarrow \text{Concern} \to \text{Checkup}
+\leftarrow \text{History} \to \text{MI}$$ {#eq-checkup-path}
+
+It contains one [collider](causal-diagrams.qmd#def-collider), the checkup.
+
+- **The empty set** [blocks](causal-diagrams.qmd#def-blocked-path) the path,
+  because it leaves the collider alone.
+- **Checkup alone** opens the path,
+  because it contains the collider and no other variable on the path.
+- **Checkup and history** blocks the path again,
+  because history is the middle variable of the
+  [fork](causal-diagrams.qmd#def-fork)
+  $\text{Checkup} \leftarrow \text{History} \to \text{MI}$.
+
+A checkup comes before the statin and is associated with both statin use and heart attack.
+A study that adjusts for every such variable
+would adjust for the checkup,
+and would add a bias that was not there before.
+:::
