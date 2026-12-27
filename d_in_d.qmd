@@ -150,7 +150,8 @@ overall_effect <- aggte(wage_effects, type = "group")
 overall_effect$overall.att
 ```
 
-The overall estimate has standard error `r sprintf("%.3f", overall_effect$overall.se)`.
+The overall estimate is `r sprintf("%.3f", overall_effect$overall.att)`,
+with standard error `r sprintf("%.3f", overall_effect$overall.se)`.
 
 A common alternative regresses the outcome on indicators
 for each unit, each time, and being treated.

@@ -39,7 +39,7 @@ first_years <- c(Inf, 2004, 2006, 2007)
 matplot(
   study_years, t(group_means),
   type = "l", lty = 1, lwd = 2, col = group_colors,
-  xlim = c(2003, 2008), ylim = c(5.5, 6.7),
+  xlim = c(2003, 2007.8), ylim = c(5.5, 6.7),
   xlab = "Year", ylab = "Mean log teen employment"
 )
 for (i in seq_along(first_years)) {

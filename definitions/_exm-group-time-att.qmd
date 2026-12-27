@@ -9,12 +9,14 @@ The comparison is a [difference in differences](#def-did) with two groups and tw
 ```{r}
 change_2004 <- group_means["2004", "2005"] - group_means["2004", "2003"]
 change_none <- group_means["0", "2005"] - group_means["0", "2003"]
-change_2004 - change_none
+att_2005 <- change_2004 - change_none
+att_2005
 ```
 
 Under [parallel trends](#def-parallel-trends) and [no anticipation](#def-no-anticipation)
 for these two groups,
-the result estimates the [group-time average treatment effect](#def-group-time-att)
+the result, `r sprintf("%.3f", att_2005)`,
+estimates the [group-time average treatment effect](#def-group-time-att)
 $\ATTf{2004, 2005}$.
 The function `att_gt()` repeats the comparison for every group and year,
 and @fig-group-time-att plots the results.

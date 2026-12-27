@@ -48,7 +48,7 @@ In @fig-did-cholera it is the difference between the changes along the two lines
 #|   The rate for Lambeth falls from 847 to 193 per 100,000.
 #|   The rate for Southwark and Vauxhall rises from 1349 to 1466.
 years <- c(1849, 1854)
-plot_cholera <- function(ylim = c(0, 1600)) {
+plot_cholera <- function(ylim = c(0, 1900)) {
   plot(
     years, southwark,
     type = "b", pch = 19, lwd = 2, col = "darkorange",

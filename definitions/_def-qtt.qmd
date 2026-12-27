@@ -1,7 +1,6 @@
 ::: {#def-qtt}
 
 #### quantile treatment effect on the treated, QTT
-<!-- wiktionary-link: no-entry: QTT -->
 
 For $\quantlevel \in (0, 1)$,
 let $\Q_1\paren{\quantlevel}$ and $\Q_0\paren{\quantlevel}$ be the $\quantlevel$ quantiles,
@@ -9,9 +8,10 @@ in the treated group,
 of the [potential outcomes](intro-causal.qmd#def-potential-outcome)
 $\potout{1,\text{after}}$ and $\potout{0,\text{after}}$.
 The **quantile [treatment](intro-causal.qmd#def-action) [effect](intro-causal.qmd#def-effect) on the treated** (QTT)
-<!-- check-macro-expansions: allow: a difference of two quantiles, not a deviation -->
 is the difference between them [@atheyimbens2006; @bcallaway_cic]:
 
-$$\text{QTT}\paren{\quantlevel} = \Q_1\paren{\quantlevel} - \Q_0\paren{\quantlevel}$$ {#eq-qtt}
+$$\text{QTT}\paren{\quantlevel} = \Q_1\paren{\quantlevel} - \Q_0\paren{\quantlevel}$$ {#eq-qtt} <!-- check-macro-expansions: allow: a difference of two quantiles, not a deviation -->
+
+<!-- wiktionary-link: no-entry: QTT -->
 
 :::
