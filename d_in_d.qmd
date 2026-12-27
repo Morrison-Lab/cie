@@ -14,16 +14,181 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-Many approaches to causal inference assume
-[exchangeability](intro-causal.qmd#def-cond-exch)
-and exploit [its consequence](intro-causal.qmd#thm-exch):
+## Introduction
 
-$$\Expf{\potout{x} \given X = x'} = \Expf{\potout{x} \given X = x}$$
+[Adjusting for confounders](confounding.qmd#def-adjustment-set) needs measurements of them.
+When a policy or program starts at a known time in some places and not in others,
+there is another route:
+compare how the outcome changed in the two sets of places.
+The groups may differ in ways that nobody measured,
+as long as those differences would have stayed the same over time.
 
-Write $\potout{0,t}$ for the potential outcome at time $t$ without treatment.
-Difference-in-differences makes a weaker exchangeability assumption:
+@feng2025dnd review how health policy studies use this design,
+with applications such as expansions of insurance coverage.
+@caniglia2020cholera introduce it for epidemiologists,
+with the example of this chapter.
 
-$$\Expf{\potout{0,t} - \potout{0,t'} \given X = 1} = \Expf{\potout{0,t} - \potout{0,t'} \given X = 0}$$
+## Two groups and two times
+
+---
+
+{{< include definitions/_def-did.qmd >}}
+
+---
+
+{{< include definitions/_exm-did-cholera.qmd >}}
+
+## Parallel trends
+
+---
+
+{{< include definitions/_def-parallel-trends.qmd >}}
+
+---
+
+{{< include definitions/_exm-parallel-trends.qmd >}}
+
+---
+
+{{< include definitions/_exr-parallel-trends-exch.qmd >}}
+
+---
+
+{{< include definitions/_sol-parallel-trends-exch.qmd >}}
+
+---
+
+{{< include definitions/_def-no-anticipation.qmd >}}
+
+---
+
+{{< include definitions/_exm-no-anticipation.qmd >}}
+
+## The effect that the design identifies
+
+---
+
+{{< include definitions/_exr-did-identification.qmd >}}
+
+---
+
+{{< include definitions/_sol-did-identification.qmd >}}
+
+---
+
+{{< include _thm-did-identification.qmd >}}
+
+---
+
+{{< include definitions/_exm-did-att.qmd >}}
+
+---
+
+{{< include definitions/_exr-trend-scale.qmd >}}
+
+---
+
+{{< include definitions/_sol-trend-scale.qmd >}}
+
+---
+
+### Judging the assumptions
+
+- [Parallel trends](#def-parallel-trends) cannot be tested,
+  because it is about a mean that nobody observes.
+- With several times before the treatment,
+  a study can check whether the two groups moved together then.
+  Similar earlier trends make the assumption more believable,
+  and do not prove it [@caniglia2020cholera].
+- Something else that changes in only one group at the same time as the treatment
+  breaks the assumption.
+- A treatment that spreads to the comparison group,
+  such as a policy whose effects cross a state border,
+  makes the comparison group a poor stand-in.
+  @clarke2017spillovers extends the design to such spillovers.
+
+## More than two times
+
+---
+
+{{< include definitions/_def-staggered-adoption.qmd >}}
+
+---
+
+{{< include definitions/_exm-staggered-adoption.qmd >}}
+
+---
+
+{{< include definitions/_def-group-time-att.qmd >}}
+
+---
+
+{{< include definitions/_exm-group-time-att.qmd >}}
+
+---
+
+{{< include definitions/_exr-group-time.qmd >}}
+
+---
+
+{{< include definitions/_sol-group-time.qmd >}}
+
+---
+
+### Averaging the group-time effects
+
+The twelve estimates in @fig-group-time-att can be averaged into one number.
+The function `aggte()` first averages over the years after each group's rise,
+and then over the groups, weighted by their sizes:
+
+```{r}
+overall_effect <- aggte(wage_effects, type = "group")
+```
+
+The result is `r sprintf("%.3f", overall_effect$overall.att)`,
+with standard error `r sprintf("%.3f", overall_effect$overall.se)`.
+
+A common alternative regresses the outcome on indicators
+for each unit, each time, and being treated.
+With [staggered adoption](#def-staggered-adoption),
+the coefficient of that regression mixes in comparisons
+that use already-treated groups as the comparison group.
+If effects change over time, those comparisons are biased [@goodmanbacon2021did].
+
+## Effects on the whole distribution
+
+---
+
+{{< include definitions/_def-qtt.qmd >}}
+
+---
+
+### Change in changes
+
+[Parallel trends](#def-parallel-trends) is about means,
+so it cannot say what the quantiles of the treated group's outcome
+would have been without the treatment.
+The change in changes model of @atheyimbens2006 replaces it
+with an assumption about whole distributions:
+
+- without the treatment, a person's outcome at each time is
+  an increasing function of a characteristic that nobody observes,
+  and that function is the same in both groups;
+- within each group, the distribution of that characteristic does not change over time.
+
+So the comparison group shows how each outcome level would have changed over time,
+and the same change applies to people in the treated group who started at that level.
+
+The name can suggest three times or more,
+and the model needs only two,
+as the [difference in differences](#def-did) does.
+What it compares is the change in distributions rather than in means.
+
+---
+
+{{< include definitions/_exm-cic.qmd >}}
+
+## Further resources
 
 Video talks on difference in differences from the Online Causal Inference Seminar:
 
@@ -31,59 +196,3 @@ Video talks on difference in differences from the Online Causal Inference Semina
 - Gelman's talk is titled "Better than difference-in-differences" [@gelman2023betterdid].
 - Miratrix's talk is titled "A devil's bargain? Repairing a Diff-in-Diff parallel trends assumption with matching" [@miratrix2022devilsbargain].
 - Xu presents factorial difference in differences [@xu2024factorialdid].
-
-## Change in Changes
-
-The **Change in Changes (CiC)** model [@atheyimbens2006] is a DiD-type method that estimates the **Quantile Treatment Effect on the Treated (QTET)** — that is, treatment effects across the full distribution of outcomes, not just the mean [@bcallaway_cic].
-
-CiC requires two periods of data (a pre-treatment and a post-treatment period). The data can be either repeated cross-sections or panel data [@bcallaway_cic].
-
-### Assumption
-
-Rather than the standard parallel trends assumption (that average outcomes would have followed parallel paths absent treatment), CiC assumes that the *distribution* of untreated potential outcomes evolves over time in the same way for both treated and control groups [@atheyimbens2006].
-
-### Covariate adjustment
-
-CiC can condition on covariates by first fitting a linear model for outcomes conditional on group–time indicators and covariates, then residualizing (removing predicted values), and finally applying the CiC estimator to these quasi-residuals [@atheyimbens2006; @bcallaway_cic].
-
-### R implementation
-
-The `CiC()` function in the `qte` R package [@bcallaway_cic] implements this estimator. Key arguments are (note: `formla` and `xformla` are the actual argument names in the package):
-
-| Argument  | Description |
-|-----------|-------------|
-| `formla`  | `y ~ d` where `y` is the outcome and `d` is a binary treatment indicator |
-| `xformla` | Optional one-sided formula for additional covariates (e.g., `~ age + education`) |
-| `t`       | Post-treatment time period |
-| `tmin1`   | Pre-treatment time period |
-| `tname`   | Name of the column containing the time variable |
-| `data`    | Data frame containing all variables |
-| `panel`   | `TRUE` if the dataset is panel data |
-| `probs`   | Vector of quantile levels at which to estimate the QTET |
-| `iters`   | Number of bootstrap iterations for standard errors |
-
-The function returns a `QTE` object with QTET estimates and (optionally) bootstrap confidence intervals at each quantile in `probs`.
-
-### Example
-
-The following example from @bcallaway_cic estimates the QTET for the National Supported Work Demonstration job-training program using the `lalonde.psid.panel` dataset, conditioning on several pre-treatment characteristics:
-
-```{r}
-library(qte)
-data(lalonde)
-
-c1 <- CiC(
-  re ~ treat,
-  t = 1978, tmin1 = 1975, tname = "year",
-  xformla = ~ age + I(age^2) + education + black + hispanic + married +
-    nodegree,
-  data = lalonde.psid.panel, idname = "id",
-  se = FALSE, probs = seq(0.05, 0.95, 0.05)
-)
-
-summary(c1)
-```
-
-The resulting QTET estimates suggest that the treatment had no measurable effect on the lower quantiles of the earnings distribution but large positive effects at higher quantiles, with an estimated average treatment effect of roughly $4,600 [@bcallaway_cic].
-
-

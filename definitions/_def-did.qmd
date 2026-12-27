@@ -1,0 +1,18 @@
+::: {#def-did}
+
+#### difference in differences
+
+Observe the outcome of a treated group ($\Predvar = 1$)
+and a comparison group ($\Predvar = 0$) at two times:
+before and after the treated group receives a [treatment](intro-causal.qmd#def-action).
+The comparison group never receives it.
+The **difference in differences** (DiD)
+is the change in the mean outcome of the treated group
+minus the change in the mean outcome of the comparison group
+[@feng2025dnd; @wikipedia_difference_in_differences]:
+
+$$\delta
+= \Expf{\Outvar_{\text{after}} - \Outvar_{\text{before}} \given \Predvar = 1}
+- \Expf{\Outvar_{\text{after}} - \Outvar_{\text{before}} \given \Predvar = 0}$$ {#eq-did}
+
+:::

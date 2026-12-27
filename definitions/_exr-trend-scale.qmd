@@ -1,0 +1,13 @@
+::: {#exr-trend-scale}
+
+#### Parallel trends on another scale
+
+Suppose that, without the move,
+the Lambeth rate in @tbl-did-cholera would have changed
+by the same *factor* as the rate for Southwark and Vauxhall,
+instead of by the same amount.
+
+Compute the number of cholera deaths per 100,000 people
+that the move prevented in 1854 under that assumption.
+
+:::

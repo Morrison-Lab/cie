@@ -1,0 +1,21 @@
+::: {#exr-group-time}
+
+#### Three years after the 2004 rises
+
+@tbl-group-time gives two rows of the group means that @fig-staggered plots.
+
+::: {#tbl-group-time}
+
+| Counties | 2003 | 2007 |
+|:------|---:|---:|
+| Rise in 2004 | `r sprintf("%.3f", group_means["2004", "2003"])` | `r sprintf("%.3f", group_means["2004", "2007"])` |
+| No rise | `r sprintf("%.3f", group_means["0", "2003"])` | `r sprintf("%.3f", group_means["0", "2007"])` |
+
+Mean log teen employment in two groups of counties.
+
+:::
+
+Estimate the [group-time average treatment effect](#def-group-time-att)
+$\ATTf{2004, 2007}$.
+
+:::

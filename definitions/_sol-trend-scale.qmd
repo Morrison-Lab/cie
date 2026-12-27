@@ -1,0 +1,23 @@
+::: {.solution}
+<!-- no-figure: arithmetic on one table, whose lines @fig-parallel-trends draws -->
+```{r}
+#| include: false
+trend_factor <- southwark[2] / southwark[1]
+counterfactual_factor <- lambeth[1] * trend_factor
+prevented_factor <- counterfactual_factor - lambeth[2]
+```
+
+The rate for Southwark and Vauxhall was multiplied by
+$1466 / 1349$, about `r round(trend_factor, 3)`.
+Without the move, the Lambeth rate in 1854 would have been
+$847 \cdot 1466 / 1349$, about `r round(counterfactual_factor)`.
+So the move prevented about
+$`r round(counterfactual_factor)` - 193 = `r round(prevented_factor)`$
+deaths per 100,000 people, instead of `r -did_cholera`.
+
+The two answers differ because the two groups started at different rates.
+[Parallel trends](#def-parallel-trends) in the rate
+and parallel trends in the logarithm of the rate are different assumptions,
+and in general at most one of them holds.
+A study has to argue for the scale it uses.
+:::

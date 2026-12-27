@@ -1,0 +1,13 @@
+::: {#def-no-anticipation}
+
+#### no anticipation
+
+Let $\potout{0,\text{before}}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome)
+before the treatment time if they are never treated.
+**No anticipation** holds when a treatment that is still to come
+does not change the outcome of the treated group [@callaway2021did]:
+
+$$\Outvar_{\text{before}} = \potout{0,\text{before}}
+\quad \text{for everyone with } \Predvar = 1$$ {#eq-no-anticipation}
+
+:::

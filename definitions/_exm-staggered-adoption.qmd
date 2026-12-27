@@ -1,0 +1,59 @@
+::: {#exm-staggered-adoption}
+
+#### Minimum wages and teen employment
+
+The `mpdta` data in the `did` package follow 500 United States counties from 2003 to 2007
+[@callaway2021did].
+Some counties are in states that raised their minimum wage
+in 2004, in 2006, or in 2007,
+and the others are in states that did not raise it in these years,
+so the counties have [staggered adoption](#def-staggered-adoption).
+The outcome is the logarithm of teen employment.
+@fig-staggered shows its mean in each group.
+
+```{r}
+#| label: fig-staggered
+#| code-fold: true
+#| fig-height: 4
+#| fig-cap: >-
+#|   Mean log teen employment by the year in which
+#|   the minimum wage first rose.
+#|   Filled points are years at or after the rise.
+#| fig-alt: >-
+#|   Four lines from 2003 to 2007.
+#|   The line for counties without a rise dips in 2004 and then rises
+#|   to slightly above its 2003 level.
+#|   The lines for counties with a rise in 2004, 2006 and 2007
+#|   end at or below their 2003 levels.
+library(did)
+data(mpdta)
+
+group_means <- tapply(
+  mpdta$lemp,
+  list(mpdta$first.treat, mpdta$year),
+  mean
+)
+study_years <- 2003:2007
+group_colors <- c("gray40", "steelblue", "darkorange", "purple")
+first_years <- c(Inf, 2004, 2006, 2007)
+matplot(
+  study_years, t(group_means),
+  type = "l", lty = 1, lwd = 2, col = group_colors,
+  xlim = c(2003, 2008), ylim = c(5.5, 6.7),
+  xlab = "Year", ylab = "Mean log teen employment"
+)
+for (i in seq_along(first_years)) {
+  points(
+    study_years, group_means[i, ],
+    pch = ifelse(study_years >= first_years[i], 19, 1),
+    col = group_colors[i]
+  )
+}
+text(
+  2007.1, group_means[, "2007"],
+  c("no rise", "2004", "2006", "2007"),
+  pos = 4, col = group_colors
+)
+```
+
+:::

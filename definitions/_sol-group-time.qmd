@@ -1,0 +1,22 @@
+::: {.solution}
+<!-- no-figure: arithmetic on one table, whose rows @fig-staggered plots -->
+```{r}
+#| include: false
+change_2004_long <- group_means["2004", "2007"] - group_means["2004", "2003"]
+change_none_long <- group_means["0", "2007"] - group_means["0", "2003"]
+att_long <- change_2004_long - change_none_long
+```
+
+The mean changed by `r sprintf("%.3f", change_2004_long)` in the counties with a rise in 2004
+and by `r sprintf("%.3f", change_none_long)` in the counties without one,
+so the estimate is
+$`r sprintf("%.3f", change_2004_long)` - `r sprintf("%.3f", change_none_long)`
+= `r sprintf("%.3f", att_long)`$.
+
+The outcome is a logarithm,
+so $\exp(`r sprintf("%.3f", att_long)`)$, about `r round(exp(att_long), 2)`,
+is the factor by which the rise multiplied teen employment
+in these counties by 2007,
+if [parallel trends](#def-parallel-trends)
+and [no anticipation](#def-no-anticipation) hold.
+:::

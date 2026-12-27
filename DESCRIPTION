@@ -15,4 +15,4 @@ Imports:
     did,
     ggdag,
     plotly,
-    qte
+    qte (>= 2.1.0)

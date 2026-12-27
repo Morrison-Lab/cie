@@ -1,0 +1,10 @@
+::: {#def-staggered-adoption}
+
+#### staggered adoption
+<!-- def-prose-ok: a design, which has no formula -->
+
+A study has **staggered adoption**
+when groups first receive the [treatment](intro-causal.qmd#def-action) at different times,
+and each group stays treated once it is [@callaway2021did].
+
+:::

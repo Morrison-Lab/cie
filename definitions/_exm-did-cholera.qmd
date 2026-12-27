@@ -1,0 +1,67 @@
+::: {#exm-did-cholera}
+
+#### John Snow's comparison of two water companies
+
+Two companies supplied water to the same districts of London
+during the cholera epidemic of 1849.
+Before the next epidemic, in 1854,
+the Lambeth company moved its intake upstream of the city's sewage,
+and the Southwark and Vauxhall company did not.
+@tbl-did-cholera gives the cholera death rates in districts that
+only one of the companies supplied,
+from Snow's data [@caniglia2020cholera, table 1].
+
+::: {#tbl-did-cholera}
+
+| Company | 1849 | 1854 | Change |
+|:------|---:|---:|---:|
+| Lambeth (moved its intake) | 847 | 193 | -654 |
+| Southwark and Vauxhall | 1349 | 1466 | 117 |
+
+Cholera deaths per 100,000 people, by water company and year.
+
+:::
+
+```{r}
+#| include: false
+lambeth <- c(847, 193)
+southwark <- c(1349, 1466)
+lambeth_change <- lambeth[2] - lambeth[1]
+southwark_change <- southwark[2] - southwark[1]
+did_cholera <- lambeth_change - southwark_change
+counterfactual <- lambeth[1] + southwark_change
+```
+
+The [difference in differences](#def-did) is
+$-654 - 117 = `r did_cholera`$ deaths per 100,000 people.
+In @fig-did-cholera it is the difference between the changes along the two lines.
+
+```{r}
+#| label: fig-did-cholera
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Cholera death rates fell where the water intake moved
+#|   and rose slightly where it did not.
+#| fig-alt: >-
+#|   Two lines from 1849 to 1854.
+#|   The rate for Lambeth falls from 847 to 193 per 100,000.
+#|   The rate for Southwark and Vauxhall rises from 1349 to 1466.
+years <- c(1849, 1854)
+plot_cholera <- function(ylim = c(0, 1600)) {
+  plot(
+    years, southwark,
+    type = "b", pch = 19, lwd = 2, col = "darkorange",
+    xaxt = "n", xlim = c(1848, 1857), ylim = ylim,
+    xlab = "Epidemic year", ylab = "Cholera deaths per 100,000"
+  )
+  axis(1, at = years)
+  lines(years, lambeth, type = "b", pch = 19, lwd = 2, col = "steelblue")
+  text(1854.2, southwark[2], "Southwark and\nVauxhall",
+       pos = 4, col = "darkorange")
+  text(1854.2, lambeth[2], "Lambeth", pos = 4, col = "steelblue")
+}
+plot_cholera()
+```
+
+:::

@@ -1,0 +1,78 @@
+::: {#exm-cic}
+
+#### Job training and earnings
+
+The `lalonde.psid.panel` data in the `qte` package
+combine 185 men who took part in the National Supported Work job training program
+with 2490 men from a national survey who did not.
+The outcome is yearly earnings in dollars,
+in 1975, before the training, and in 1978, after it.
+The function `cic()` estimates the [QTT](#def-qtt) by change in changes,
+adjusting for age, education, and four indicators:
+
+```{r}
+#| warning: false
+library(qte)
+data(lalonde)
+
+training <- subset(lalonde.psid.panel, year %in% c(1975, 1978))
+training$first_trained <- ifelse(training$treat == 1, 1978, 0)
+
+set.seed(1)
+training_effects <- cic(
+  yname = "re",
+  gname = "first_trained",
+  tname = "year",
+  idname = "id",
+  data = training,
+  xformula = ~ age + education + black + hispanic + married + nodegree,
+  gt_type = "qtt",
+  probs = seq(0.1, 0.9, 0.1),
+  biters = 10 # only the point estimates are used here
+)
+```
+
+```{r}
+#| include: false
+qtt_curve <- training_effects$overall
+att_cic <- training_effects$att$overall$att
+trial <- lalonde.exp
+trial_means <- tapply(trial$re78, trial$treat, mean)
+att_trial <- trial_means[["1"]] - trial_means[["0"]]
+share_zero <- mean(training$re == 0)
+```
+
+```{r}
+#| label: fig-cic
+#| code-fold: true
+#| fig-height: 4
+#| fig-cap: >-
+#|   Estimated effect of job training on each decile of 1978 earnings.
+#|   The dashed line is the estimated average effect.
+#| fig-alt: >-
+#|   Nine points.
+#|   The estimates are 0 at the 0.1 and 0.2 quantiles
+#|   and rise steadily to about 7,700 dollars at the 0.9 quantile.
+#|   A dashed line marks the average effect, about 4,400 dollars.
+plot(
+  qtt_curve$probs, qtt_curve$qtt,
+  pch = 19, col = "steelblue",
+  xlab = "Quantile", ylab = "Effect on earnings (dollars)"
+)
+abline(h = att_cic, lty = 2)
+```
+
+In @fig-cic the estimates grow with the quantile.
+The two zeros are not evidence that training did nothing for men with low earnings:
+`r round(100 * share_zero)`% of the earnings in these data are 0,
+and an effect on a quantile inside such a block of equal values is 0 by construction.
+
+The estimated average effect is about `r round(att_cic, -2)` dollars.
+The same 185 men were also part of a randomized trial,
+where the difference in mean 1978 earnings was
+about `r round(att_trial, -2)` dollars.
+The two estimates disagree because the survey men are a poor comparison group:
+in 1975 they earned `r round(mean(training$re[training$treat == 0 & training$year == 1975]), -2)` dollars on average,
+and the men who later took the training earned `r round(mean(training$re[training$treat == 1 & training$year == 1975]), -2)`.
+
+:::
