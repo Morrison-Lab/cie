@@ -1,0 +1,37 @@
+::: {.solution}
+<!-- no-figure: three summaries of a two-by-two table, nothing to plot -->
+```{r}
+#| include: false
+aspirin_risk <- 139 / 11037
+placebo_risk <- 239 / 11034
+aspirin_odds <- 139 / 10898
+placebo_odds <- 239 / 10795
+aspirin_rd <- aspirin_risk - placebo_risk
+aspirin_rr <- aspirin_risk / placebo_risk
+aspirin_or <- aspirin_odds / placebo_odds
+```
+
+Random assignment makes the two groups [exchangeable](#def-exch).
+So, with [consistency](#def-consistency),
+@thm-ace-identification lets us estimate each risk
+$\Prf{\potout{\predvar} = 1}$
+by the proportion of group $\predvar$ who had a heart attack.
+Let $\Predvar = 1$ for aspirin and $\Predvar = 0$ for placebo.
+
+- The estimated risks are
+  $139/11037$, about `r round(100 * aspirin_risk, 2)`%, with aspirin
+  and $239/11034$, about `r round(100 * placebo_risk, 2)`%, with placebo.
+- The risk difference is about
+  `r round(100 * aspirin_rd, 2)` percentage points:
+  aspirin prevented about
+  `r round(-1000 * aspirin_rd)` first heart attacks per 1000 physicians.
+- The risk ratio is about `r round(aspirin_rr, 2)`:
+  aspirin multiplied the risk by that number.
+- The odds ratio is
+  $\frac{139/10898}{239/10795}$, about `r round(aspirin_or, 2)`.
+
+The odds ratio is close to the risk ratio here,
+because a heart attack was rare in both groups.
+In @exm-causal-or the risks are large,
+and the odds ratio of 9 is far from the risk ratio of 3.
+:::

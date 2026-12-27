@@ -1,0 +1,15 @@
+::: {#exr-which-sets-separate}
+
+#### Sets that separate statin use from heart attack
+<!-- no-figure: the exercise is about @fig-exr-paths -->
+
+Consider three sets of variables in @fig-exr-paths:
+
+- $\{\text{Age}, \text{LDL}\}$
+- $\{\text{Age}, \text{LDL}, \text{Admission}\}$
+- $\{\text{Age}, \text{LDL}, \text{Bill}\}$
+
+Decide which of the three sets
+[d-separate](#def-d-separation) statin use from heart attack.
+
+:::

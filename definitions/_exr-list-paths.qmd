@@ -1,0 +1,42 @@
+::: {#exr-list-paths}
+
+#### Paths in a diagram with five variables
+
+In @fig-exr-paths,
+a statin lowers the risk of a heart attack (MI) only through LDL cholesterol,
+age affects both statin use and the risk of a heart attack,
+and both statin side effects and a heart attack can lead to a hospital admission.
+An admission leads to a hospital bill.
+
+```{r}
+#| label: fig-exr-paths
+#| fig-cap: >-
+#|   A causal DAG with a mediator (LDL),
+#|   a common cause (Age),
+#|   and a collider (Admission) that causes a hospital bill.
+#| fig-alt: >-
+#|   Six nodes labeled Age, Statin, LDL, MI, Admission and Bill.
+#|   Arrows point from Age to Statin and MI, from Statin to LDL,
+#|   from LDL to MI, from Statin and MI to Admission,
+#|   and from Admission to Bill.
+dag_five_paths <- dagify(
+  Statin ~ Age,
+  LDL ~ Statin,
+  MI ~ LDL + Age,
+  Admission ~ Statin + MI,
+  Bill ~ Admission,
+  exposure = "Statin",
+  outcome = "MI",
+  coords = list(
+    x = c(Statin = 0, Age = 1, LDL = 1, MI = 2, Admission = 1, Bill = 2),
+    y = c(Statin = 0, Age = 1, LDL = 0, MI = 0, Admission = -1, Bill = -1)
+  )
+)
+
+ggdag(dag_five_paths, text_size = 2.3) + theme_dag()
+```
+
+List every [path](#def-path) between statin use and heart attack,
+and classify each one as a [causal path](#def-causal-path) or a noncausal path.
+
+:::

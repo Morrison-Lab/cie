@@ -1,0 +1,17 @@
+::: {#exr-metformin-positivity}
+
+#### Metformin and severe kidney disease
+
+Metformin is a drug for type 2 diabetes.
+It is contraindicated in patients whose estimated glomerular filtration rate (eGFR),
+a measure of kidney function,
+is below 30 mL/min/1.73 m² [@lipska2016metformin].
+Suppose that every clinician follows that rule,
+and that patients with an eGFR of 30 or more
+sometimes receive metformin and sometimes do not.
+A study compares metformin with no metformin in adults with type 2 diabetes,
+and its covariate $\vZ$ is the eGFR.
+
+Find the values of $\vZ$ at which [positivity](#def-positivity) fails.
+
+:::
