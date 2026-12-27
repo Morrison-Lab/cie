@@ -173,6 +173,8 @@ with an assumption about whole distributions:
   and that function is the same in both groups;
 - within each group, the distribution of that characteristic does not change over time.
 
+---
+
 So the comparison group shows how each outcome level would have changed over time,
 and the same change applies to people in the treated group who started at that level.
 
@@ -188,6 +190,10 @@ What it compares is the change in distributions rather than in means.
 ---
 
 {{< include definitions/_exm-cic.qmd >}}
+
+---
+
+{{< include definitions/_exm-cic-trial.qmd >}}
 
 # Further resources
 

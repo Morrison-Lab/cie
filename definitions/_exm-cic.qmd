@@ -51,7 +51,7 @@ trained_1975 <- format(round(means_1975[["1"]], -2), big.mark = ",")
 ```{r}
 #| label: fig-cic
 #| code-fold: true
-#| fig-height: 4
+#| fig-height: 3
 #| fig-cap: >-
 #|   Estimated effect of job training on each decile of 1978 earnings.
 #|   The dashed line is the estimated average effect.
@@ -72,13 +72,5 @@ In @fig-cic the estimates grow with the quantile.
 The two zeros are not evidence that training did nothing for men with low earnings:
 `r round(100 * share_zero)`% of the earnings in these data are 0,
 and an [effect](intro-causal.qmd#def-effect) on a quantile inside such a block of equal values is 0 by construction.
-
-The estimated average effect is about `r format(round(att_cic, -2), big.mark = ",")` dollars.
-The same 185 men were also part of a randomized trial,
-where the difference in mean 1978 earnings was
-about `r format(round(att_trial, -2), big.mark = ",")` dollars.
-The two estimates disagree because the survey men are a poor comparison group:
-in 1975 they earned `r survey_1975` dollars on average,
-and the men who later took the training earned `r trained_1975`.
 
 :::

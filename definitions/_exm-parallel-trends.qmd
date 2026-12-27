@@ -14,7 +14,7 @@ the data cannot show what the 1854 rate would have been without the move.
 ```{r}
 #| label: fig-parallel-trends
 #| code-fold: true
-#| fig-height: 3.5
+#| fig-height: 3
 #| fig-cap: >-
 #|   Under parallel trends, the Lambeth rate without the move
 #|   follows the dashed line, parallel to the comparison group's line.

@@ -14,7 +14,7 @@ $`r sprintf("%.3f", change_2004_long)` - `r sprintf("%.3f", change_none_long)`
 = `r sprintf("%.3f", att_long)`$.
 
 The outcome is a logarithm,
-so $\exp(`r sprintf("%.3f", att_long)`)$, about `r round(exp(att_long), 2)`,
+so $\expf{`r sprintf("%.3f", att_long)`}$, about `r round(exp(att_long), 2)`,
 is the factor by which the rise multiplied teen employment
 in these counties by 2007,
 if [parallel trends](#def-parallel-trends)

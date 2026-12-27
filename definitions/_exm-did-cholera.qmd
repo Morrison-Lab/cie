@@ -39,7 +39,7 @@ In @fig-did-cholera it is the difference between the changes along the two lines
 ```{r}
 #| label: fig-did-cholera
 #| code-fold: true
-#| fig-height: 3.5
+#| fig-height: 2.8
 #| fig-cap: >-
 #|   Cholera death rates fell where the water intake moved
 #|   and rose slightly where it did not.
@@ -57,7 +57,7 @@ plot_cholera <- function(ylim = c(0, 1900)) {
   )
   axis(1, at = years)
   lines(years, lambeth, type = "b", pch = 19, lwd = 2, col = "steelblue")
-  text(1854.2, southwark[2], "Southwark and\nVauxhall",
+  text(1854.2, southwark[2] + 120, "Southwark and\nVauxhall",
        pos = 4, col = "darkorange")
   text(1854.2, lambeth[2], "Lambeth", pos = 4, col = "steelblue")
 }
