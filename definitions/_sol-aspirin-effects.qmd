@@ -30,8 +30,8 @@ Let $\Predvar = 1$ for aspirin and $\Predvar = 0$ for placebo.
 - The [causal odds ratio](#def-causal-or) is
   $\frac{139/10898}{239/10795}$, about `r round(aspirin_or, 2)`.
 
-The odds ratio is close to the risk ratio here,
+The causal odds ratio is close to the causal risk ratio here,
 because a heart attack was rare in both groups.
 In @exm-causal-or the risks are large,
-and the odds ratio of 9 is far from the risk ratio of 3.
+and the causal odds ratio of 9 is far from the causal risk ratio of 3.
 :::

@@ -29,11 +29,13 @@ although nobody conditioned on admission itself.
 #|   The six-node diagram with Age, LDL and Bill marked
 #|   as conditioned on, and the nodes Statin and MI
 #|   shown as d-connected.
+third_set <- c("Age", "LDL", "Bill")
+
 ggdag_dseparated(
   dag_five_paths,
   from = "Statin",
   to = "MI",
-  controlling_for = c("Age", "LDL", "Bill"),
+  controlling_for = third_set,
   collider_lines = FALSE,
   text_size = 2.3
 ) +

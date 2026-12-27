@@ -19,6 +19,24 @@ An admission leads to a hospital bill.
 #|   Arrows point from Age to Statin and MI, from Statin to LDL,
 #|   from LDL to MI, from Statin and MI to Admission,
 #|   and from Admission to Bill.
+x_positions <- c(
+  Statin = 0,
+  Age = 1,
+  LDL = 1,
+  MI = 2,
+  Admission = 1,
+  Bill = 2
+)
+y_positions <- c(
+  Statin = 0,
+  Age = 1,
+  LDL = 0,
+  MI = 0,
+  Admission = -1,
+  Bill = -1
+)
+positions <- list(x = x_positions, y = y_positions)
+
 dag_five_paths <- dagify(
   Statin ~ Age,
   LDL ~ Statin,
@@ -27,10 +45,7 @@ dag_five_paths <- dagify(
   Bill ~ Admission,
   exposure = "Statin",
   outcome = "MI",
-  coords = list(
-    x = c(Statin = 0, Age = 1, LDL = 1, MI = 2, Admission = 1, Bill = 2),
-    y = c(Statin = 0, Age = 1, LDL = 0, MI = 0, Admission = -1, Bill = -1)
-  )
+  coords = positions
 )
 
 ggdag(dag_five_paths, text_size = 2.3) + theme_dag()
