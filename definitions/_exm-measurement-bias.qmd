@@ -1,0 +1,58 @@
+:::{#exm-measurement-bias}
+
+#### Smoking during pregnancy: reports against blood tests
+
+```{r}
+#| label: pregnancy-ratios
+#| include: false
+smoking_reported <- c(
+  pregnant = pregnancy$smoking_pregnant * (1 - pregnancy$denied_pregnant),
+  nonpregnant =
+    pregnancy$smoking_nonpregnant * (1 - pregnancy$denied_nonpregnant)
+)
+rr_active <- pregnancy$smoking_pregnant / pregnancy$smoking_nonpregnant
+rr_reported <-
+  smoking_reported[["pregnant"]] / smoking_reported[["nonpregnant"]]
+```
+
+In the survey of @exm-misclassification,
+`r 100 * pregnancy$smoking_pregnant`% of the pregnant women
+and `r 100 * pregnancy$smoking_nonpregnant`% of the nonpregnant women
+were active smokers [@dietz2011nondisclosure].
+Their [risk ratio](bias-analyses.qmd#def-observed-rr) is
+$`r sprintf("%.1f", 100 * pregnancy$smoking_pregnant)` / `r sprintf("%.1f", 100 * pregnancy$smoking_nonpregnant)` = `r sprintf("%.2f", rr_active)`$.
+
+The nondisclosure percentages imply that
+`r sprintf("%.1f", 100 * smoking_reported[["pregnant"]])`% of the pregnant women
+and `r sprintf("%.1f", 100 * smoking_reported[["nonpregnant"]])`% of the nonpregnant women reported smoking.
+From the reports alone, the risk ratio is `r sprintf("%.2f", rr_reported)`.
+So the [measurement bias](#def-measurement-bias) is
+$`r sprintf("%.3f", rr_reported)` / `r sprintf("%.3f", rr_active)` = `r sprintf("%.2f", rr_reported / rr_active)`$.
+@fig-measurement-bias shows that the reports make pregnancy look
+more strongly associated with not smoking than it was.
+
+```{r}
+#| label: fig-measurement-bias
+#| fig-cap: >-
+#|   Risk ratio for smoking, comparing pregnant with nonpregnant women,
+#|   from active smoking and from reported smoking.
+#|   The dashed line marks a risk ratio of 1.
+#| fig-alt: >-
+#|   Two points on a risk ratio axis: 0.44 for active smoking and 0.37 for
+#|   reported smoking. Both are left of the dashed line at 1, and the
+#|   reported one is farther from it.
+#| fig-height: 2.2
+ratio_points <- data.frame(
+  version = c("Active smoking", "Reported smoking"),
+  ratio = c(rr_active, rr_reported)
+)
+ggplot2::ggplot(ratio_points) +
+  ggplot2::aes(x = ratio, y = version) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(size = 3, color = "#0072B2") +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::labs(x = "Risk ratio", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+:::

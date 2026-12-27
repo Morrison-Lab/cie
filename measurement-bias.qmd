@@ -1,0 +1,214 @@
+---
+title: "Measurement bias"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: measurement-bias-slides.html
+  pdf:
+    output-file: measurement-bias-handout.pdf
+  docx:
+    output-file: measurement-bias-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-measurement
+#| include: false
+folders <- c("tools/bias-analysis", "tools/measurement-bias")
+for (f in list.files(folders, full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Published inputs, each from the abstract of the cited paper.
+pregnancy <- list( # dietz2011nondisclosure
+  smoking_pregnant = 0.130,
+  smoking_nonpregnant = 0.297,
+  denied_pregnant = 0.229,
+  denied_nonpregnant = 0.092
+)
+mammogram <- list(
+  sensitivity = 0.95, specificity = 0.61, # rauscher2008accuracy
+  overall = 0.78, smoking = 0.15, odds_ratio = 0.47 # fredman1999smoking
+)
+# Women who reported a recent mammogram, among smokers and nonsmokers.
+reported <- group_prevalences(
+  overall = mammogram$overall,
+  share_first = mammogram$smoking,
+  odds_ratio = mammogram$odds_ratio
+)
+corrected <- corrected_risk(
+  reported, mammogram$sensitivity, mammogram$specificity
+)
+```
+
+# True and measured values
+
+A study analyzes what it recorded,
+which can differ from what happened.
+
+---
+
+{{< include definitions/_def-misclassification.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[measurement error in win](https://morrison-lab.github.io/win/chapters/09-measurement-bias.html#def-measurement-error),
+which covers variables of every kind
+and calls the error of a discrete variable [misclassification](#def-misclassification),
+and [classical measurement error in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-classical-error),
+which is about a continuous variable.
+:::
+
+---
+
+{{< include definitions/_exm-misclassification.qmd >}}
+
+---
+
+{{< include definitions/_def-measurement-bias.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[measurement bias in win](https://morrison-lab.github.io/win/chapters/09-measurement-bias.html#def-measurement-bias).
+The definition there also covers a [confounder](confounding.qmd#def-confounder) that is measured with error,
+and measures of association other than the [risk ratio](bias-analyses.qmd#def-observed-rr).
+:::
+
+---
+
+{{< include definitions/_exm-measurement-bias.qmd >}}
+
+# Errors in a causal diagram
+
+A [causal diagram](causal-diagrams.qmd#def-dag) can show a measured value as a node of its own.
+The true value is one of its [causes](intro-causal.qmd#def-cause).
+The question is what else is.
+
+---
+
+{{< include definitions/_def-nondifferential-misclassification.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[nondifferential measurement error in win](https://morrison-lab.github.io/win/chapters/09-measurement-bias.html#def-nondifferential-measurement-error),
+which asks that the difference between the measured and the true value be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the other variable.
+A binary variable seldom meets that condition,
+so the definition here conditions on the true value instead.
+:::
+
+---
+
+{{< include definitions/_exm-nondifferential-misclassification.qmd >}}
+
+---
+
+{{< include definitions/_def-differential-misclassification.qmd >}}
+
+---
+
+{{< include definitions/_exm-differential-misclassification.qmd >}}
+
+---
+
+{{< include definitions/_def-recall-bias.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[recall bias in win](https://morrison-lab.github.io/win/chapters/09-measurement-bias.html#def-recall-bias),
+which defines it by an arrow into the node for the error,
+where the diagram here draws the arrow into the measured value.
+:::
+
+---
+
+{{< include definitions/_exm-recall-bias.qmd >}}
+
+# Bias from an imperfect measurement
+
+Two numbers describe how well a study measures a binary variable:
+the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
+and the [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity)
+of the measurement.
+
+---
+
+{{< include definitions/_exr-count-reports.qmd >}}
+
+---
+
+{{< include definitions/_sol-count-reports.qmd >}}
+
+---
+
+{{< include _thm-measured-risk.qmd >}}
+
+---
+
+{{< include definitions/_exm-measured-risk.qmd >}}
+
+---
+
+{{< include definitions/_exr-measured-difference.qmd >}}
+
+---
+
+{{< include definitions/_sol-measured-difference.qmd >}}
+
+---
+
+{{< include _thm-measured-difference.qmd >}}
+
+---
+
+{{< include definitions/_exm-measured-difference.qmd >}}
+
+---
+
+{{< include _sec-toward-the-null.qmd >}}
+
+# Correcting the estimate
+
+The [bias analyses](bias-analyses.qmd) chapter corrects an estimate for a [confounder](confounding.qmd#def-confounder) that nobody measured.
+The same approach works for [misclassification](#def-misclassification):
+assume values for what the data cannot show,
+and calculate what the study would have found without the error.
+
+---
+
+{{< include definitions/_exr-correct-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_sol-correct-by-hand.qmd >}}
+
+---
+
+{{< include _thm-corrected-risk.qmd >}}
+
+---
+
+{{< include definitions/_exm-corrected-risk.qmd >}}
+
+---
+
+{{< include _sec-correction-limits.qmd >}}
+
+# Exercises
+
+---
+
+{{< include definitions/_exr-unblinded-assessor.qmd >}}
+
+---
+
+{{< include definitions/_sol-unblinded-assessor.qmd >}}
+
+---
+
+{{< include definitions/_exr-equal-nondisclosure.qmd >}}
+
+---
+
+{{< include definitions/_sol-equal-nondisclosure.qmd >}}

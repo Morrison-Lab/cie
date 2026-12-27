@@ -1,0 +1,14 @@
+:::{#def-misclassification}
+
+#### misclassification
+
+Let $\Outvar$ be a binary [random variable](intro-causal.qmd#def-random-variable),
+and let $\measured{\Outvar}$ be its measured version,
+the value that a study records.
+The **misclassification** of $\Outvar$ is the event that the two values differ
+[@hernan2020causal, {Section 9.1}; @wiktionary_misclassification]:
+
+$$\measured{\Outvar} \neq \Outvar$$ {#eq-misclassification}
+<!-- def-prose-ok: the definition names an event, which is an inequality -->
+
+:::

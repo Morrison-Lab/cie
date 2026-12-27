@@ -1,0 +1,36 @@
+:::{#thm-corrected-risk}
+
+#### sensitivity and specificity determine the true risk from the measured risk
+
+Let the [misclassification](#def-misclassification) of a binary outcome $\Outvar$ be
+[nondifferential](#def-nondifferential-misclassification),
+with [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) $\sens$
+and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) $\spec$,
+and suppose that $\sens + \spec \neq 1$.
+Then in each [exposure](intro-causal.qmd#def-action) group $\predvar$,
+the measured risk, the sensitivity, and the specificity determine the true risk
+[@rogan1978estimating]:
+
+$$
+\Prf{\Outvar = 1 \given \Predvar = \predvar}
+= \frac{\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar} + \spec - 1}{\sens + \spec - 1}
+$$ {#eq-corrected-risk}
+
+:::
+
+---
+
+::: {.proof}
+
+As in the solution to @exr-correct-by-hand,
+subtract $1 - \spec$ from both sides of @eq-measured-risk:
+
+$$
+\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar} + \spec - 1
+= \paren{\sens + \spec - 1} \Prf{\Outvar = 1 \given \Predvar = \predvar}
+$$ {#eq-corrected-risk-proof}
+
+The multiplier on the right is not 0, because $\sens + \spec \neq 1$.
+Dividing both sides by it gives @eq-corrected-risk.
+
+:::

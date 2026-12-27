@@ -1,0 +1,20 @@
+:::{#def-measurement-bias}
+
+#### measurement bias
+
+Let $\Predvar$ be a binary [exposure](intro-causal.qmd#def-action) and $\Outvar$ a binary outcome,
+and let $\measured{\Predvar}$ and $\measured{\Outvar}$ be their measured versions.
+The **measurement bias** of a [risk ratio](bias-analyses.qmd#def-observed-rr)
+is the ratio of its value in the measured data to its value in the true data
+[@hernan2020causal, {Section 9.1}; @wikipedia_information_bias]:
+
+$$
+\factor_{\text{meas}} \eqdef
+\frac{\Prf{\measured{\Outvar} = 1 \given \measured{\Predvar} = 1} / \Prf{\measured{\Outvar} = 1 \given \measured{\Predvar} = 0}}
+{\Prf{\Outvar = 1 \given \Predvar = 1} / \Prf{\Outvar = 1 \given \Predvar = 0}}
+$$ {#eq-measurement-bias}
+
+Another name for it is information bias.
+A value of 1 means no bias from measurement.
+
+:::

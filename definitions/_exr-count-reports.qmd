@@ -1,0 +1,12 @@
+::: {#exr-count-reports}
+
+#### Counting the reports
+
+A survey asks 1000 women whether they had a recent mammogram,
+and 600 of them had one.
+A woman who had one reports it with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.95.
+A woman who had none reports one anyway with probability 0.39.
+
+Compute the percentage of the 1000 women who report a recent mammogram.
+
+:::

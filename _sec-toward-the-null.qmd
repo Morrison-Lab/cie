@@ -1,0 +1,13 @@
+@thm-measured-difference does not say
+that every measurement error makes an [effect](intro-causal.qmd#def-effect) look smaller.
+
+- **The error can be [differential](#def-differential-misclassification).**
+  In @exm-measurement-bias, the reported [risk ratio](bias-analyses.qmd#def-observed-rr) is farther from 1 than the true one.
+- **The variable can have more than two values.**
+  [Nondifferential](#def-nondifferential-misclassification) error in an [exposure](intro-causal.qmd#def-action) with several levels
+  can move some of the comparisons away from the null [@vansmeden2020myths].
+- **One study is not the average study.**
+  The theorem is about [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+  Chance can push the estimate of a single study the other way,
+  so the estimate can be too large
+  even when the bias is toward the null [@jurek2005proper].

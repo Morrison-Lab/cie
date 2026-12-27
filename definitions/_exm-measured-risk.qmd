@@ -1,0 +1,47 @@
+:::{#exm-measured-risk}
+
+#### Accuracy of reported mammograms
+
+A meta-analysis compared women's reports of mammograms with their records
+[@rauscher2008accuracy].
+The pooled [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) was `r mammogram$sensitivity`,
+and the pooled [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) was `r mammogram$specificity`.
+By @thm-measured-risk, the line that turns a true percentage into a reported one
+starts at $1 - `r mammogram$specificity` = `r 1 - mammogram$specificity`$
+and has slope $`r mammogram$sensitivity` + `r mammogram$specificity` - 1 = `r mammogram$sensitivity + mammogram$specificity - 1`$.
+
+@fig-measured-risk draws this line.
+Where 20% of women had a mammogram,
+`r round(100 * measured_risk(0.2, mammogram$sensitivity, mammogram$specificity))`% report one.
+Where 80% had one,
+`r round(100 * measured_risk(0.8, mammogram$sensitivity, mammogram$specificity))`% report one.
+
+```{r}
+#| label: fig-measured-risk
+#| fig-cap: >-
+#|   Percentage of women who report a recent mammogram,
+#|   by the percentage who had one,
+#|   at the sensitivity and specificity of a meta-analysis.
+#|   The dashed line is where reports equal records.
+#| fig-alt: >-
+#|   A solid line rises from 39% reported when nobody had a mammogram to
+#|   95% reported when everyone had one. It is above the dashed diagonal
+#|   until about 89% and below it after that.
+#| fig-height: 3.1
+risk_line <- data.frame(true = seq(0, 1, by = 0.01))
+risk_line$measured <- measured_risk(
+  risk_line$true, mammogram$sensitivity, mammogram$specificity
+)
+ggplot2::ggplot(risk_line) +
+  ggplot2::aes(x = 100 * true, y = 100 * measured) +
+  ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 1, color = "#0072B2") +
+  ggplot2::coord_cartesian(ylim = c(0, 100)) +
+  ggplot2::labs(
+    x = "Women who had a recent mammogram (%)",
+    y = "Women who report one (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+:::

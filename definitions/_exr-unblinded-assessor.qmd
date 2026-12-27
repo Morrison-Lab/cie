@@ -1,0 +1,12 @@
+::: {#exr-unblinded-assessor}
+
+#### An unblinded assessor
+
+In a trial of a drug for back pain, patients are assigned to the drug or to no [treatment](intro-causal.qmd#def-action).
+A doctor who knows each patient's treatment records whether the pain improved.
+For the same true pain, the doctor records an improvement more often in treated patients.
+
+Classify the [misclassification](#def-misclassification) of the outcome
+as [differential](#def-differential-misclassification) or [nondifferential](#def-nondifferential-misclassification).
+
+:::

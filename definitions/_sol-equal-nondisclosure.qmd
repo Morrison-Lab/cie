@@ -1,0 +1,16 @@
+::: {.solution}
+<!-- no-figure: one ratio of two numbers, with nothing to plot -->
+The [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) is 1,
+so by @thm-measured-risk each reported risk is the
+[sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity), 0.908, times the true risk: <!-- check-hardcoded-values: allow: 1 minus the 9.2% that the exercise gives -->
+
+- Pregnant: $0.908 \cdot 13.0 = `r sprintf("%.1f", 0.908 * 13)`$%.
+- Nonpregnant: $0.908 \cdot 29.7 = `r sprintf("%.1f", 0.908 * 29.7)`$%.
+
+Their ratio is $0.908 \cdot 13.0 / \paren{0.908 \cdot 29.7} = `r sprintf("%.2f", 13 / 29.7)`$.
+This ratio is the true [risk ratio](bias-analyses.qmd#def-observed-rr), because the same factor multiplies both risks.
+So [nondifferential misclassification](#def-nondifferential-misclassification) with a specificity of 1
+shrinks the [risk difference](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference)
+and leaves the risk ratio alone.
+The bias in @exm-measurement-bias therefore comes only from the unequal nondisclosure.
+:::

@@ -1,0 +1,13 @@
+::: {.solution}
+<!-- no-figure: one count from two products, with nothing to plot -->
+Count the expected reports in each group.
+
+- Women who had a mammogram: $600 \cdot 0.95 = 570$ reports.
+- Women who had none: $400 \cdot 0.39 = 156$ reports.
+
+So `r 600 * 0.95 + 400 * 0.39` of the 1000 women report one,
+or `r (600 * 0.95 + 400 * 0.39) / 10`%,
+although 60% had one.
+More women over-report than under-report,
+because the [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), 0.61, is far from 1.
+:::

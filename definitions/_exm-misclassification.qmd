@@ -1,0 +1,54 @@
+:::{#exm-misclassification}
+
+#### Women who smoke and say that they do not
+
+A national survey asked women aged 20 to 44 years whether they smoked,
+and also measured cotinine, a product of nicotine, in their blood.
+@dietz2011nondisclosure counted a woman as an active smoker
+if she said that she smoked or if her cotinine was above a cut point.
+
+Among active smokers,
+`r 100 * pregnancy$denied_pregnant`% of the pregnant women
+and `r 100 * pregnancy$denied_nonpregnant`% of the nonpregnant women
+had not reported smoking.
+Let $\Outvar$ be active smoking and $\measured{\Outvar}$ be reported smoking.
+For each of these women, $\Outvar = 1$ and $\measured{\Outvar} = 0$,
+which is [misclassification](#def-misclassification).
+@fig-misclassification shows them as a part of each group.
+
+```{r}
+#| label: fig-misclassification
+#| fig-cap: >-
+#|   Active smoking among pregnant and nonpregnant women
+#|   in a national survey, split by whether the woman reported it.
+#| fig-alt: >-
+#|   Two stacked bars. Among pregnant women, 10.0% reported smoking and
+#|   3.0% smoked without reporting it. Among nonpregnant women, 27.0%
+#|   reported smoking and 2.7% smoked without reporting it.
+#| fig-height: 3
+smoking_true <- 100 * c(
+  pregnancy$smoking_pregnant, pregnancy$smoking_nonpregnant
+)
+smoking_denied <- c(pregnancy$denied_pregnant, pregnancy$denied_nonpregnant)
+smoking_bars <- data.frame(
+  group = rep(c("Pregnant", "Nonpregnant"), times = 2),
+  report = rep(c("Reported", "Not reported"), each = 2),
+  percent = c(
+    smoking_true * (1 - smoking_denied),
+    smoking_true * smoking_denied
+  )
+)
+ggplot2::ggplot(smoking_bars) +
+  ggplot2::aes(x = percent, y = group, fill = report) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::scale_fill_manual(
+    values = c("Reported" = "#0072B2", "Not reported" = "#D55E00")
+  ) +
+  ggplot2::labs(
+    x = "Active smokers (% of women)", y = NULL, fill = "Smoking"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
