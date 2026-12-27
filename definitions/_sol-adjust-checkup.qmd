@@ -3,7 +3,7 @@
 The empty set and $\{\text{Checkup}, \text{History}\}$ are [adjustment sets](#def-adjustment-set),
 and $\{\text{Checkup}\}$ is not.
 
-Statin use causes only heart attack in @fig-checkup,
+Statin use [causes](intro-causal.qmd#def-cause) only heart attack in @fig-checkup,
 so none of the three sets contains a descendant of statin use.
 The only [backdoor path](#def-backdoor-path) is
 
@@ -12,11 +12,11 @@ $$\text{Statin} \leftarrow \text{Concern} \to \text{Checkup}
 
 It contains one [collider](causal-diagrams.qmd#def-collider), the checkup.
 
-- **The empty set** [blocks](causal-diagrams.qmd#def-blocked-path) the path,
+- The empty set [blocks](causal-diagrams.qmd#def-blocked-path) the [path](causal-diagrams.qmd#def-path),
   because it leaves the collider alone.
-- **Checkup alone** opens the path,
+- $\{\text{Checkup}\}$ opens the path,
   because it contains the collider and no other variable on the path.
-- **Checkup and history** blocks the path again,
+- $\{\text{Checkup}, \text{History}\}$ blocks the path again,
   because history is the middle variable of the
   [fork](causal-diagrams.qmd#def-fork)
   $\text{Checkup} \leftarrow \text{History} \to \text{MI}$.

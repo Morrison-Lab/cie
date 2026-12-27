@@ -2,7 +2,7 @@
 
 #### Two treatments for kidney stones
 
-@charig1986 compared treatments for kidney stones
+@charig1986 compared [treatments](intro-causal.qmd#def-action) for kidney stones
 without assigning them at random.
 @tbl-kidney-stones counts the successes with open surgery
 and with percutaneous nephrolithotomy,
@@ -17,7 +17,7 @@ split by stone size as in @julious1994.
 | Large | 192 of 263 | 55 of 80 |
 | Both | 273 of 350 | 289 of 350 |
 
-Successful treatments out of all patients treated,
+Successes out of all patients in each group,
 by stone size.
 
 :::

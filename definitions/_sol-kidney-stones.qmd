@@ -15,7 +15,7 @@ adjusted_perc <- small_perc * small_share + large_perc * large_share
 
 Stone size is a [confounder](#def-confounder),
 as @fig-kidney-stones draws:
-the treatment that patients received varied with it [@julious1994],
+the [treatment](intro-causal.qmd#def-action) that patients received varied with it [@julious1994],
 and it affects whether a treatment works.
 
 - Large stones usually got open surgery:
@@ -24,8 +24,8 @@ and it affects whether a treatment works.
 - Large stones are harder to treat:
   both treatments succeed less often on them.
 
-So the overall proportion for open surgery comes mostly from hard cases,
-and the one for percutaneous nephrolithotomy mostly from easy cases.
+So the overall proportion for open surgery comes mostly from large stones,
+and the one for percutaneous nephrolithotomy mostly from small ones.
 
 | Stone size | Open surgery | Percutaneous nephrolithotomy |
 |:------|---:|---:|
