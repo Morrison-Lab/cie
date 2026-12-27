@@ -36,5 +36,3 @@ jobs:
     permissions:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/lint-workflows.yml@v3
-    with:
-      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}

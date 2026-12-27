@@ -10,3 +10,10 @@ before starting work, and follow it alongside this file.
 This file's own instructions add to those rules, and win only where they are
 more specific.
 <!-- ai-config:end -->
+
+## Shared files
+
+`dependency-graph.js`, `tools/build_dependency_graph.py`, its test, `offwhite.scss`, and `theme-picker.html`
+are copies of files that Morrison-Lab/gha and Morrison-Lab/qwt own.
+Edit them there, not here:
+`.github/workflows/sync-site-scaffolding.yml` brings each change in by pull request.

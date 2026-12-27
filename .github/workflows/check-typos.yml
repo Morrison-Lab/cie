@@ -38,7 +38,6 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-typos.yml@v3
     with:
-      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
       globs: '*.md *.qmd *.R'
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
       # `latex-macros/` is a submodule and `_freeze/` is generated output.

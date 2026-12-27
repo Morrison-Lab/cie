@@ -30,7 +30,6 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-ai-tells.yml@v3
     with:
-      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
       # Scan only the lines this PR adds. The upstream default is a whole-repo
       # scan. Empty on `workflow_dispatch`, which scans the whole tree.
       base-ref: ${{ github.event.pull_request.base.sha }}
