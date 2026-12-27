@@ -36,7 +36,6 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-junk-files.yml@v3
     with:
-      runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
       # The upstream default plus rme's `*-tmp.yml`, which matches the
       # temporary profile files a Quarto render can leave behind.
       patterns: ".DS_Store, ._*, .Rproj.user, .Rhistory, .RData, .httr-oauth, .quarto, Thumbs.db, desktop.ini, *-tmp.yml"
