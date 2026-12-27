@@ -7,6 +7,6 @@ In @exm-did-cholera,
 the Lambeth company's later move did not change who died of cholera in 1849.
 It would fail if, for example, people had moved to Lambeth houses in 1849
 because they expected cleaner water there.
-<!-- no-figure: a verbal statement about one of the points in @fig-did-cholera -->
+<!-- no-figure: Snow's data do not record who moved house, so there is nothing to plot -->
 
 :::

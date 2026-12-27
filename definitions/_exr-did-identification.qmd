@@ -9,7 +9,6 @@ Let $\potout{1,\text{after}}$ be a person's
 [potential outcome](intro-causal.qmd#def-potential-outcome) after the [treatment](intro-causal.qmd#def-action) time if they are treated.
 
 Show that the [difference in differences](#def-did) in @eq-did
-equals the average causal
-[effect](intro-causal.qmd#def-effect) in the treated group, $\Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}$.
+equals the [ATT](intro-causal.qmd#def-att), $\Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}$.
 
 :::
