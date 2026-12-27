@@ -1,5 +1,8 @@
 # GitHub Copilot Instructions
 
+Follow [`AGENTS.md`](../AGENTS.md), which describes this repository and links the lab's rules for lecture notes.
+This file adds the citation rules.
+
 ## Citation Requirements
 
 **Always cite sources explicitly** when adding content to the book:
