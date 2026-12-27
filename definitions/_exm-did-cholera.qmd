@@ -48,12 +48,12 @@ In @fig-did-cholera it is the difference between the changes along the two lines
 #|   The rate for Lambeth falls from 847 to 193 per 100,000.
 #|   The rate for Southwark and Vauxhall rises from 1349 to 1466.
 years <- c(1849, 1854)
-par(mar = c(4, 4, 0.5, 0.5)) # leave no empty band above the plot
+par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
 plot_cholera <- function() {
   plot(
     years, southwark,
     type = "b", pch = 19, lwd = 2, col = "darkorange",
-    xaxt = "n", xlim = c(1848, 1859), ylim = c(0, 1600),
+    xaxt = "n", xlim = c(1848, 1862), ylim = c(0, 1600),
     xlab = "Epidemic year", ylab = "Cholera deaths per 100,000"
   )
   axis(1, at = years)
