@@ -8,9 +8,3 @@ defaults:
 checks:
   # Runs in its own caller, check-duplicate-definitions.yml.
   check-duplicate-definitions: false
-  # The files that sync-site-scaffolding.yml copies in are written and reviewed
-  # in Morrison-Lab/gha and Morrison-Lab/qwt, so they do not count toward the
-  # size of a pull request here. Every other check still reads them.
-  # This list replaces the one under `defaults`, so it repeats those paths.
-  check-pr-size:
-    paths-ignore: '_extensions/**,latex-macros/**,_freeze/**,.github/site-scaffolding.json,dependency-graph.js,tools/build_dependency_graph.py,tools/tests/test_build_dependency_graph.py,offwhite.scss,theme-picker.html'
