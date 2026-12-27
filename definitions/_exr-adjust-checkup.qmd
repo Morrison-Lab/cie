@@ -19,10 +19,21 @@ The checkup itself affects neither statin use nor heart attack.
 #|   from History to Checkup and to MI, and from Statin to MI.
 library(ggdag)
 
-checkup_positions <- list(
-  x = c(Statin = 0, Concern = 0, Checkup = 1, History = 2, MI = 2),
-  y = c(Statin = 0, Concern = 1, Checkup = 0.5, History = 1, MI = 0)
+checkup_x <- c(
+  Statin = 0,
+  Concern = 0,
+  Checkup = 1,
+  History = 2,
+  MI = 2
 )
+checkup_y <- c(
+  Statin = 0,
+  Concern = 1,
+  Checkup = 0.5,
+  History = 1,
+  MI = 0
+)
+checkup_positions <- list(x = checkup_x, y = checkup_y)
 
 dag_checkup <- dagify(
   Statin ~ Concern,
