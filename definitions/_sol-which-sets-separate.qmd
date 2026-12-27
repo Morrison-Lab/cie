@@ -22,6 +22,7 @@ although nobody conditioned on admission itself.
 
 ```{r}
 #| label: fig-sol-bill
+#| fig-height: 3
 #| fig-cap: >-
 #|   Conditioning on the hospital bill, which admission causes,
 #|   opens the path through admission.
@@ -32,13 +33,14 @@ although nobody conditioned on admission itself.
 third_set <- c("Age", "LDL", "Bill")
 
 ggdag_dseparated(
-  dag_five_paths,
+  dag_six,
   from = "Statin",
   to = "MI",
   controlling_for = third_set,
   collider_lines = FALSE,
   text_size = 2.3
 ) +
-  theme_dag()
+  theme_dag() +
+  ggplot2::ylim(-1.3, 1.3)
 ```
 :::

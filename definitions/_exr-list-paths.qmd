@@ -1,6 +1,6 @@
 ::: {#exr-list-paths}
 
-#### Paths in a diagram with five variables
+#### Paths in a diagram with six variables
 
 In @fig-exr-paths,
 a statin lowers the risk of a heart attack (MI) only through LDL cholesterol,
@@ -10,6 +10,7 @@ An admission leads to a hospital bill.
 
 ```{r}
 #| label: fig-exr-paths
+#| fig-height: 3
 #| fig-cap: >-
 #|   A causal DAG with a mediator (LDL),
 #|   a common cause (Age),
@@ -37,7 +38,7 @@ y_positions <- c(
 )
 positions <- list(x = x_positions, y = y_positions)
 
-dag_five_paths <- dagify(
+dag_six <- dagify(
   Statin ~ Age,
   LDL ~ Statin,
   MI ~ LDL + Age,
@@ -48,7 +49,9 @@ dag_five_paths <- dagify(
   coords = positions
 )
 
-ggdag(dag_five_paths, text_size = 2.3) + theme_dag()
+ggdag(dag_six, text_size = 2.3) +
+  theme_dag() +
+  ggplot2::ylim(-1.3, 1.3)
 ```
 
 Classify each [path](#def-path) between statin use and heart attack

@@ -24,7 +24,7 @@ Let $\Predvar = 1$ for aspirin and $\Predvar = 0$ for placebo.
 - The [causal risk difference](#def-causal-rd) is about
   `r round(100 * aspirin_rd, 2)` percentage points:
   aspirin prevented about
-  `r round(-1000 * aspirin_rd)` first heart attacks per 1000 physicians.
+  `r round(-1000 * aspirin_rd)` first heart attacks per 1000 physicians during the trial.
 - The [causal risk ratio](#def-causal-rr) is about `r round(aspirin_rr, 2)`:
   aspirin multiplied the risk by that number.
 - The [causal odds ratio](#def-causal-or) is

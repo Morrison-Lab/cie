@@ -14,6 +14,7 @@ so a path that reached the bill could not go on to heart attack.
 
 ```{r}
 #| label: fig-sol-paths
+#| fig-height: 3
 #| fig-cap: >-
 #|   The three paths between statin use and heart attack,
 #|   one per panel.
@@ -23,7 +24,7 @@ so a path that reached the bill could not go on to heart attack.
 #|   the second highlights Statin to LDL to MI,
 #|   and the third highlights Age to Statin and Age to MI.
 ggdag_paths(
-  dag_five_paths,
+  dag_six,
   from = "Statin",
   to = "MI",
   adjust_for = "Admission",
@@ -31,6 +32,7 @@ ggdag_paths(
   text_size = 2
 ) +
   theme_dag() +
+  ggplot2::ylim(-1.3, 1.3) +
   ggplot2::theme(legend.position = "none")
 ```
 :::
