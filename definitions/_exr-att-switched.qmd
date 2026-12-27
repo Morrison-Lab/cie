@@ -6,7 +6,6 @@ Keep the [potential outcomes](#def-potential-outcome) of the four people in @tbl
 but suppose that persons C and D took the drug
 and persons A and B did not.
 
-Compute the [ATT](#def-att),
-and compare it with its value of 9 mmHg in @exm-att.
+Compute the [ATT](#def-att) in this version of the population.
 
 :::

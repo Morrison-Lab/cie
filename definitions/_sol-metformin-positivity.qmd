@@ -9,7 +9,7 @@ $$\Prf{\Predvar = 1 \given \vZ = \vz} = 0
 [Positivity](#def-positivity) requires that probability to be positive,
 so it fails at every eGFR below 30 that occurs in the population.
 It holds at 30 or more,
-where patients at each eGFR have a positive probability of either exposure level.
+where patients at each eGFR have a positive probability of either [exposure](#def-action) level.
 
 More data would not help,
 because the rule keeps every patient with an eGFR below 30 off metformin.

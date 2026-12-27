@@ -10,7 +10,7 @@ Take the three [paths](#def-path) from the solution to @exr-list-paths in turn.
   $\text{Statin} \leftarrow \text{Age} \to \text{MI}$.
 - Admission is a [collider](#def-collider) on
   $\text{Statin} \to \text{Admission} \leftarrow \text{MI}$.
-  The first set contains neither admission nor anything that admission causes,
+  The first set contains neither admission nor anything that admission [causes](intro-causal.qmd#def-cause),
   so it blocks this path.
   The second set contains the collider,
   and the third contains the bill, which the collider causes,
@@ -34,6 +34,7 @@ ggdag_dseparated(
   from = "Statin",
   to = "MI",
   controlling_for = c("Age", "LDL", "Bill"),
+  collider_lines = FALSE,
   text_size = 2.3
 ) +
   theme_dag()

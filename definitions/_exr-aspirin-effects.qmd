@@ -2,8 +2,8 @@
 
 #### Aspirin and heart attack in the Physicians' Health Study
 
-The Physicians' Health Study assigned 22,071 male physicians at random
-to aspirin or placebo [@phs1989aspirin].
+A randomized trial, the Physicians' Health Study,
+assigned 22,071 male physicians to aspirin or placebo [@phs1989aspirin].
 @tbl-aspirin counts the physicians who had a first heart attack
 during about five years of follow-up [@kurth2003inhibition].
 
@@ -19,8 +19,8 @@ of the Physicians' Health Study.
 
 :::
 
-Estimate the causal [risk difference](#def-causal-rd),
-[risk ratio](#def-causal-rr), and [odds ratio](#def-causal-or)
+Estimate the [causal risk difference](#def-causal-rd),
+[causal risk ratio](#def-causal-rr), and [causal odds ratio](#def-causal-or)
 of aspirin compared with placebo.
 
 :::
