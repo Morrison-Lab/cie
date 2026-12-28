@@ -1,0 +1,67 @@
+:::{#exm-measured-difference}
+
+#### Smokers and nonsmokers in Maryland
+
+In the Maryland survey of @exm-nondifferential-misclassification,
+`r 100 * mammogram$overall`% of women reported a mammogram in the past two years,
+and the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of reporting one were `r mammogram$odds_ratio` times as high in smokers as in nonsmokers
+[@fredman1999smoking].
+As in the [smoking example of the bias analyses chapter](bias-analyses.qmd#exm-bias-factor-smoking),
+these numbers imply that
+`r sprintf("%.1f", 100 * reported[["first"]])`% of the smokers
+and `r sprintf("%.1f", 100 * reported[["second"]])`% of the nonsmokers reported one,
+a difference of `r sprintf("%.1f", 100 * diff(reported))` percentage points.
+
+Suppose that the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
+and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) of the meta-analysis hold in both groups.
+Then @thm-measured-difference says that the reported difference is
+`r mammogram$sensitivity + mammogram$specificity - 1` times the true one.
+The true difference is
+`r sprintf("%.1f", 100 * diff(reported))` divided by `r mammogram$sensitivity + mammogram$specificity - 1`,
+about `r round(100 * diff(corrected))` percentage points.
+@fig-measured-difference shows both.
+
+```{r}
+#| label: fig-measured-difference
+#| fig-cap: >-
+#|   Recent mammograms among smokers and nonsmokers in Maryland,
+#|   as reported, and as they would be
+#|   at the sensitivity and specificity of a meta-analysis.
+#| fig-alt: >-
+#|   Two horizontal segments. The upper one, for the reports, runs from 66%
+#|   for smokers to 80% for nonsmokers. The lower one, for the calculated
+#|   true percentages, runs from 47% to 74%, so it is longer and farther
+#|   left.
+#| fig-height: 2.8
+segments <- data.frame(
+  version = factor(
+    c("Calculated truth", "Reported"),
+    levels = c("Calculated truth", "Reported")
+  ),
+  smokers = 100 * c(corrected[["first"]], reported[["first"]]),
+  nonsmokers = 100 * c(corrected[["second"]], reported[["second"]])
+)
+segment_points <- data.frame(
+  version = rep(segments$version, times = 2),
+  group = rep(c("Smokers", "Nonsmokers"), each = 2),
+  percent = c(segments$smokers, segments$nonsmokers)
+)
+ggplot2::ggplot(segment_points) +
+  ggplot2::aes(x = percent, y = version) +
+  ggplot2::geom_line(ggplot2::aes(group = version)) +
+  ggplot2::geom_point(
+    ggplot2::aes(color = group, shape = group),
+    size = 3
+  ) +
+  ggplot2::scale_color_manual(
+    values = c("Smokers" = "#D55E00", "Nonsmokers" = "#0072B2")
+  ) +
+  ggplot2::labs(
+    x = "Women with a recent mammogram (%)", y = NULL,
+    color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

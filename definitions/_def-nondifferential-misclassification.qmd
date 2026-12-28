@@ -1,0 +1,20 @@
+:::{#def-nondifferential-misclassification}
+
+#### nondifferential misclassification
+
+The **nondifferential misclassification** of a binary outcome $\Outvar$
+is [misclassification](#def-misclassification)
+in which the measured outcome is
+[conditionally independent](https://morrison-lab.github.io/pds/independence.html#sec-conditional-independence)
+of the [exposure](intro-causal.qmd#def-action) $\Predvar$ given the true outcome
+[@hernan2009measurement]:
+
+$$
+\condPr{\measured{\Outvar} = 1}{\Outvar = \outvar, \Predvar = \predvar}
+= \condPr{\measured{\Outvar} = 1}{\Outvar = \outvar},
+\quad \forall \outvar, \predvar
+$$ {#eq-nondifferential}
+
+For a misclassified exposure, @eq-nondifferential applies with the roles of the exposure and the outcome exchanged.
+
+:::

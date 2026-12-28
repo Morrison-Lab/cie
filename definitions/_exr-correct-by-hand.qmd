@@ -1,0 +1,10 @@
+::: {#exr-correct-by-hand}
+
+#### Working back from the reports
+
+In a group of women, 67% report a recent mammogram.
+The reports have [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) 0.95 and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) 0.61.
+
+Compute the percentage of the women who had a recent mammogram.
+
+:::

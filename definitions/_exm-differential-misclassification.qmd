@@ -1,0 +1,62 @@
+:::{#exm-differential-misclassification}
+
+#### Pregnant women who hide smoking
+
+In the survey of @exm-misclassification,
+the outcome is active smoking and the [exposure](intro-causal.qmd#def-action) is pregnancy.
+Among active smokers,
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of reporting smoking was
+$\condPr{\measured{\Outvar} = 1}{\Outvar = 1, \Predvar = 1} = `r 1 - pregnancy$denied_pregnant`$
+for pregnant women and
+$\condPr{\measured{\Outvar} = 1}{\Outvar = 1, \Predvar = 0} = `r 1 - pregnancy$denied_nonpregnant`$
+for nonpregnant women [@dietz2011nondisclosure].
+The two differ,
+so this error is [differential misclassification](#def-differential-misclassification).
+In @fig-differential, pregnancy has its own arrow into the reported smoking.
+
+```{r}
+#| label: fig-differential
+#| fig-cap: >-
+#|   Differential misclassification of an outcome:
+#|   pregnancy affects the report directly,
+#|   and not only through active smoking.
+#| fig-alt: >-
+#|   Arrows from Pregnancy to Active smoking, from Active smoking to
+#|   Reported smoking, and a curved arrow from Pregnancy to Reported
+#|   smoking that passes above Active smoking.
+#| fig-height: 2.6
+dag_differential <- dagify(
+  Report ~ Active + Pregnancy,
+  Active ~ Pregnancy,
+  labels = c(
+    Pregnancy = "Pregnancy", Active = "Active\nsmoking",
+    Report = "Reported\nsmoking"
+  ),
+  coords = list(
+    x = c(Pregnancy = 0, Active = 1, Report = 2),
+    y = c(Pregnancy = 0, Active = 0, Report = 0)
+  )
+)
+edges_differential <- tidy_dagitty(dag_differential) |>
+  tibble::as_tibble()
+direct <- edges_differential$name == "Pregnancy" &
+  edges_differential$to == "Report"
+
+ggplot2::ggplot(edges_differential) +
+  ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+  geom_dag_edges_link(
+    data = subset(edges_differential, !direct),
+    start_cap = ggraph::circle(13, "mm"), end_cap = ggraph::circle(13, "mm")
+  ) +
+  ggplot2::geom_curve(
+    data = subset(edges_differential, direct),
+    ggplot2::aes(x = 0.05, y = 0.12, xend = 1.95, yend = 0.16),
+    curvature = -0.3,
+    arrow = grid::arrow(length = grid::unit(8, "pt"), type = "closed")
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label), size = 4) +
+  ggplot2::expand_limits(x = c(-0.3, 2.3), y = c(-0.2, 0.75)) +
+  theme_dag()
+```
+
+:::

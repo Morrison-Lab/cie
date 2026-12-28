@@ -1,0 +1,11 @@
+::: {#exr-equal-nondisclosure}
+
+#### Equal nondisclosure
+
+In @exm-measurement-bias, 13.0% of the pregnant women and 29.7% of the nonpregnant women were active smokers. <!-- check-hardcoded-values: allow: percentages given to the reader, from the cited example -->
+Suppose that 9.2% of the smokers in each group had not reported smoking,
+and that no nonsmoker reported smoking.
+
+Compute the [risk ratio](bias-analyses.qmd#def-observed-rr) for reported smoking under equal nondisclosure.
+
+:::

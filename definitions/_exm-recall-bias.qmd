@@ -1,0 +1,45 @@
+:::{#exm-recall-bias}
+
+#### Alcohol in pregnancy, asked after the birth
+
+A study asks mothers after the birth how much alcohol they drank while pregnant.
+A mother whose child has a birth defect may search her memory harder
+than a mother whose child has none.
+Then the outcome changes the reported [exposure](intro-causal.qmd#def-action),
+which gives [recall bias](#def-recall-bias)
+[@hernan2009measurement].
+In @fig-recall-bias, the arrow into the reported alcohol comes from the outcome.
+A study that asks before the birth removes this arrow.
+
+```{r}
+#| label: fig-recall-bias
+#| fig-cap: >-
+#|   Recall bias: the outcome affects the report of the exposure.
+#| fig-alt: >-
+#|   Arrows from Alcohol to Birth defect, from Alcohol to Reported alcohol,
+#|   and from Birth defect to Reported alcohol.
+#| fig-height: 3
+dag_recall <- dagify(
+  Defect ~ Alcohol,
+  Report ~ Alcohol + Defect,
+  labels = c(
+    Alcohol = "Alcohol", Defect = "Birth\ndefect",
+    Report = "Reported\nalcohol"
+  ),
+  coords = list(
+    x = c(Alcohol = 0, Defect = 2, Report = 1),
+    y = c(Alcohol = 0, Defect = 0, Report = 1)
+  )
+)
+
+ggplot2::ggplot(tidy_dagitty(dag_recall)) +
+  ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+  geom_dag_edges(
+    start_cap = ggraph::circle(11, "mm"), end_cap = ggraph::circle(11, "mm")
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label), size = 4) +
+  ggplot2::expand_limits(x = c(-0.3, 2.3), y = c(-0.2, 1.2)) +
+  theme_dag()
+```
+
+:::

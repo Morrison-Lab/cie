@@ -1,0 +1,49 @@
+:::{#exm-nondifferential-misclassification}
+
+#### Remembering a mammogram
+
+A 1995 survey in Maryland asked women about smoking
+and about recent mammograms [@fredman1999smoking].
+A woman can misremember when her last mammogram was.
+Suppose that smokers and nonsmokers with the same true history
+are equally likely to report a recent mammogram.
+Then the [misclassification](#def-misclassification) of the mammogram is
+[nondifferential](#def-nondifferential-misclassification).
+@fig-nondifferential draws this assumption:
+no arrow goes from smoking to the reported mammogram.
+
+```{r}
+#| label: fig-nondifferential
+#| fig-cap: >-
+#|   Nondifferential misclassification of an outcome:
+#|   smoking affects the report only through the true mammogram.
+#| fig-alt: >-
+#|   A chain with an arrow from Smoking to Mammogram and an arrow from
+#|   Mammogram to Reported mammogram.
+#| fig-height: 2.2
+library(ggdag)
+
+dag_nondifferential <- dagify(
+  Report ~ Mammogram,
+  Mammogram ~ Smoking,
+  labels = c(
+    Smoking = "Smoking", Mammogram = "Mammogram",
+    Report = "Reported\nmammogram"
+  ),
+  coords = list(
+    x = c(Smoking = 0, Mammogram = 1, Report = 2),
+    y = c(Smoking = 0, Mammogram = 0, Report = 0)
+  )
+)
+
+ggplot2::ggplot(tidy_dagitty(dag_nondifferential)) +
+  ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+  geom_dag_edges(
+    start_cap = ggraph::circle(13, "mm"), end_cap = ggraph::circle(13, "mm")
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label), size = 4) +
+  ggplot2::expand_limits(x = c(-0.3, 2.3), y = c(-0.3, 0.3)) +
+  theme_dag()
+```
+
+:::

@@ -1,0 +1,11 @@
+::: {.solution}
+<!-- no-figure: two numbers from one formula, with nothing to plot -->
+The two reported percentages come from @thm-measured-risk:
+
+- $39 + 0.56 \cdot 70 = `r 39 + 0.56 * 70`$ in the first group, and
+- $39 + 0.56 \cdot 50 = `r 39 + 0.56 * 50`$ in the second.
+
+The reports differ by `r 0.56 * 20` percentage points, and the true percentages differ by 20.
+The 39 is in both groups, so it drops out of the difference.
+The multiplier 0.56 scales what is left.
+:::

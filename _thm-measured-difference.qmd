@@ -1,0 +1,37 @@
+:::{#thm-measured-difference}
+
+#### nondifferential misclassification shrinks a risk difference
+
+Let the [misclassification](#def-misclassification) of a binary outcome $\Outvar$ be
+[nondifferential](#def-nondifferential-misclassification),
+with [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) $\sens$
+and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) $\spec$.
+Then the measured [risk difference](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference)
+is the true one times $\sens + \spec - 1$:
+
+$$
+\begin{aligned}
+&\condPr{\measured{\Outvar} = 1}{\Predvar = 1} - \condPr{\measured{\Outvar} = 1}{\Predvar = 0}
+\\ &\quad = \paren{\sens + \spec - 1}
+\sb{\condPr{\Outvar = 1}{\Predvar = 1} - \condPr{\Outvar = 1}{\Predvar = 0}}
+\end{aligned}
+$$ {#eq-measured-difference}
+
+If $\sens + \spec$ is larger than 1 and smaller than 2,
+then the measured risk difference is closer to 0 than the true one is,
+unless both are 0.
+
+:::
+
+---
+
+::: {.proof}
+
+Apply @eq-measured-risk to $\Predvar = 1$ and to $\Predvar = 0$, and subtract.
+The term $1 - \spec$ is the same in both groups, so it drops out,
+which gives @eq-measured-difference.
+If $1 < \sens + \spec$ and $\sens + \spec < 2$,
+the multiplier is larger than 0 and smaller than 1,
+so it keeps the sign of the difference and makes it smaller.
+
+:::

@@ -1,0 +1,18 @@
+:::{#def-differential-misclassification}
+
+#### differential misclassification
+
+The **differential misclassification** of a binary outcome $\Outvar$
+is [misclassification](#def-misclassification) that is not
+[nondifferential](#def-nondifferential-misclassification):
+for some value $\outvar$ of the true outcome,
+the measured outcome depends on the [exposure](intro-causal.qmd#def-action) $\Predvar$
+[@hernan2009measurement]:
+
+$$
+\condPr{\measured{\Outvar} = 1}{\Outvar = \outvar, \Predvar = 1}
+\neq \condPr{\measured{\Outvar} = 1}{\Outvar = \outvar, \Predvar = 0}
+$$ {#eq-differential}
+<!-- def-prose-ok: the definition is that two probabilities differ, which is an inequality -->
+
+:::

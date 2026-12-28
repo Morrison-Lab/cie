@@ -1,0 +1,16 @@
+:::{#def-recall-bias}
+
+#### recall bias
+
+The **recall bias** of a study that asks people about a past [exposure](intro-causal.qmd#def-action) $\Predvar$
+is the [measurement bias](#def-measurement-bias) that arises
+when the outcome $\Outvar$ changes how well they remember or report it
+[@wikipedia_recall_bias; @hernan2020causal, {Section 9.2}]:
+
+$$
+\condPr{\measured{\Predvar} = 1}{\Predvar = \predvar, \Outvar = 1}
+\neq \condPr{\measured{\Predvar} = 1}{\Predvar = \predvar, \Outvar = 0}
+$$ {#eq-recall-bias}
+<!-- def-prose-ok: recall that depends on the outcome is an inequality between two probabilities -->
+
+:::

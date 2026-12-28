@@ -1,0 +1,32 @@
+The correction in @exm-corrected-risk is a
+[sensitivity analysis](bias-analyses.qmd#def-sensitivity-analysis),
+and it can be wrong in several ways.
+
+- The [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
+  and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity)
+  come from other populations.
+  In the meta-analysis, both tended to be lower
+  in samples of mostly Black or Hispanic women [@rauscher2008accuracy].
+- The [misclassification](#def-misclassification) may be [differential](#def-differential-misclassification).
+  If smokers over-report mammograms more often than nonsmokers do,
+  one specificity cannot serve both groups.
+- The calculation treats the survey's [odds ratio](intro-causal.qmd#def-causal-or) as a crude one,
+  although the survey's analysis controlled for other traits [@fredman1999smoking].
+- Some assumed values are impossible.
+  @eq-corrected-risk gives a risk below 0
+  when the specificity is lower than the measured share without the outcome.
+
+---
+
+Better measurement beats correction.
+A study can check a sample of its reports against records,
+which gives the two [bias parameters](bias-analyses.qmd#def-bias-parameter) in its own population.
+
+::: {.notes}
+The [episensr](https://cran.r-project.org/package=episensr) R package
+does these calculations for a two-by-two table,
+also with a different [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
+and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) in each group,
+and also with a distribution for each in place of a single value.
+@LashTimothyL.2022Aqba cover the methods in depth.
+:::

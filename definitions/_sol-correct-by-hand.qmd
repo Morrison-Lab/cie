@@ -1,0 +1,8 @@
+::: {.solution}
+<!-- no-figure: one linear equation solved for one number -->
+@thm-measured-risk makes the reported percentage 39 plus 0.56 times the true percentage.
+Undo the two steps in reverse order:
+subtract 39, which leaves $67 - 39 = `r 67 - 39`$,
+and divide by 0.56, which gives $`r 67 - 39` / 0.56 = `r (67 - 39) / 0.56`$.
+So 50% of the women had a recent mammogram.
+:::

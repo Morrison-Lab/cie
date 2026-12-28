@@ -1,0 +1,12 @@
+::: {.solution}
+<!-- no-figure: a classification in words, with nothing to plot -->
+This error is [differential misclassification](#def-differential-misclassification).
+Among patients with the same true outcome,
+the recorded outcome depends on the [treatment](intro-causal.qmd#def-action),
+because the doctor knows who was treated.
+In a [causal diagram](causal-diagrams.qmd#def-dag),
+the treatment has an arrow into the recorded outcome
+beside the one that goes through the true outcome.
+Random assignment does not remove this arrow.
+Hiding the treatment from the doctor does.
+:::

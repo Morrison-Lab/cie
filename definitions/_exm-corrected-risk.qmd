@@ -1,0 +1,80 @@
+:::{#exm-corrected-risk}
+
+#### Correcting the Maryland odds ratio
+
+```{r}
+#| label: corrected-odds-ratio
+#| include: false
+odds_ratio <- function(first, second) {
+  exp(stats::qlogis(first) - stats::qlogis(second))
+}
+or_corrected <- odds_ratio(corrected[["first"]], corrected[["second"]])
+```
+
+The [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
+and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) are
+[bias parameters](bias-analyses.qmd#def-bias-parameter):
+the Maryland survey did not check its reports against records,
+so its data say nothing about them.
+We assume the values of the meta-analysis [@rauscher2008accuracy]
+and use @thm-corrected-risk in each group.
+
+- Smokers: $\paren{`r sprintf("%.3f", reported[["first"]])` + `r mammogram$specificity` - 1} / `r mammogram$sensitivity + mammogram$specificity - 1` = `r sprintf("%.2f", corrected[["first"]])`$.
+- Nonsmokers: $\paren{`r sprintf("%.3f", reported[["second"]])` + `r mammogram$specificity` - 1} / `r mammogram$sensitivity + mammogram$specificity - 1` = `r sprintf("%.2f", corrected[["second"]])`$.
+
+The [odds ratio](intro-causal.qmd#def-causal-or) moves
+from `r mammogram$odds_ratio` in the reports to `r sprintf("%.2f", or_corrected)`.
+If these values held in Maryland,
+smokers fell further behind in screening than the survey showed.
+@fig-corrected-or shows how much the answer depends on the assumed specificity.
+
+```{r}
+#| label: fig-corrected-or
+#| fig-cap: >-
+#|   Odds ratio for a recent mammogram, smokers against nonsmokers,
+#|   corrected for misclassified reports,
+#|   by the assumed specificity and sensitivity of a report.
+#|   The point marks the values of the meta-analysis,
+#|   and the dashed line marks the odds ratio of the reports.
+#| fig-alt: >-
+#|   Three rising curves, for sensitivities 0.90, 0.95 and 1. At a
+#|   specificity of 0.5 the corrected odds ratio is between 0.2 and 0.3. The
+#|   curves rise as the specificity grows. At a specificity of 1, the curve
+#|   for sensitivity 1 reaches the dashed line at 0.47, and the other two
+#|   end below it.
+#| fig-height: 2.7
+or_grid <- expand.grid(
+  specificity = seq(0.5, 1, by = 0.01),
+  sensitivity = c(0.90, 0.95, 1)
+)
+or_grid$odds_ratio <- odds_ratio(
+  corrected_risk(
+    reported[["first"]], or_grid$sensitivity, or_grid$specificity
+  ),
+  corrected_risk(
+    reported[["second"]], or_grid$sensitivity, or_grid$specificity
+  )
+)
+or_grid$label <- factor(sprintf("%.2f", or_grid$sensitivity))
+ggplot2::ggplot(or_grid) +
+  ggplot2::aes(x = specificity, y = odds_ratio) +
+  ggplot2::geom_hline(
+    yintercept = mammogram$odds_ratio, linetype = "dashed"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(color = label, linetype = label),
+    linewidth = 1
+  ) +
+  ggplot2::annotate(
+    "point",
+    x = mammogram$specificity, y = or_corrected, size = 3
+  ) +
+  ggplot2::scale_color_manual(values = c("#009E73", "#0072B2", "#D55E00")) +
+  ggplot2::labs(
+    x = "Assumed specificity", y = "Corrected odds ratio",
+    color = "Assumed\nsensitivity", linetype = "Assumed\nsensitivity"
+  ) +
+  ggplot2::theme_bw()
+```
+
+:::
