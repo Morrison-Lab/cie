@@ -162,26 +162,26 @@ Hill's list was written for such exposures.
 
 ---
 
+{{< include definitions/_exm-bradford-hill-viewpoints.qmd >}}
+
+---
+
 @tbl-bradford-hill gives the question behind each viewpoint,
 and a reason why its answer does not settle the matter.
 
 | Viewpoint | Question | Limit |
 |---|---|---|
 | Strength | Is the association large? | Some [effects](intro-causal.qmd#def-effect) are small, and [confounding](#def-confounder) can be strong |
-| Consistency | Do studies of different people and designs agree? | The studies can share a bias |
-| Specificity | Is the exposure linked to one disease only? | One exposure can cause many diseases |
+| Consistency <!-- check-term-links: allow: Hill's name for agreement between studies, not the consistency assumption --> | Do studies of different people and designs agree? | The studies can share a bias |
+| Specificity <!-- check-term-links: allow: Hill's name for one exposure going with one disease, not the specificity of a test --> | Is the exposure linked to one disease only? | One exposure can [cause](intro-causal.qmd#def-cause) many diseases |
 | Temporality | Did the exposure come first? | Much that comes first is not a cause |
-| Biological gradient | Does the risk rise with the dose? | A confounder can rise with the dose |
+| Biological gradient | Does the risk rise with the dose? | A [confounder](#def-confounder) can rise with the dose |
 | Plausibility | Can current biology explain the effect? | Current biology can be wrong |
 | Coherence | Does the effect fit what is known of the disease? | A false claim can fit too |
 | Experiment | Does the disease decline after the exposure is removed? | Other causes can change at the same time |
 | Analogy | Does a similar exposure have a similar effect? | A missing analogy shows little |
 
 : The nine [Bradford Hill viewpoints](#def-bradford-hill-viewpoints), with a limit of each one [@lash2021modern, {Chapter 2}]. {#tbl-bradford-hill}
-
----
-
-{{< include definitions/_exm-bradford-hill-viewpoints.qmd >}}
 
 ---
 
@@ -194,8 +194,7 @@ a use that @phillips2004missed criticize.
 Temporality is the exception.
 A [cause](intro-causal.qmd#def-cause) comes before its [effect](intro-causal.qmd#def-effect),
 so this viewpoint is necessary.
-The other eight describe what a causal association tends to look like
-[@lash2021modern, {Chapter 2}].
+The other eight describe what a [causal](intro-causal.qmd#def-cause) association tends to look like.
 @exr-coffee-gradient shows an association that has a gradient
 and is probably not causal.
 
