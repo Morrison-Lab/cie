@@ -5,16 +5,16 @@
 Let the [misclassification](#def-misclassification) of a binary outcome $\Outvar$ be
 [nondifferential](#def-nondifferential-misclassification),
 with [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity)
-$\sens = \Prf{\measured{\Outvar} = 1 \given \Outvar = 1}$
+$\sens = \condPr{\measured{\Outvar} = 1}{\Outvar = 1}$
 and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity)
-$\spec = \Prf{\measured{\Outvar} = 0 \given \Outvar = 0}$.
+$\spec = \condPr{\measured{\Outvar} = 0}{\Outvar = 0}$.
 Then in each [exposure](intro-causal.qmd#def-action) group $\predvar$,
 the risk of the measured outcome is a linear function of the true risk
 [@rogan1978estimating]:
 
 $$
-\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar}
-= 1 - \spec + \paren{\sens + \spec - 1} \Prf{\Outvar = 1 \given \Predvar = \predvar}
+\condPr{\measured{\Outvar} = 1}{\Predvar = \predvar}
+= 1 - \spec + \paren{\sens + \spec - 1} \condPr{\Outvar = 1}{\Predvar = \predvar}
 $$ {#eq-measured-risk}
 
 :::
@@ -28,21 +28,21 @@ as the solution to @exr-count-reports does.
 The [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional)
 gives the first step,
 and [nondifferential misclassification](#def-nondifferential-misclassification) gives the second,
-where the [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) rate $\FPR = \Prf{\measured{\Outvar} = 1 \given \Outvar = 0}$ equals $1 - \spec$:
+where $\FPR = \condPr{\measured{\Outvar} = 1}{\Outvar = 0} = 1 - \spec$ is the [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) rate:
 
 $$
 \begin{aligned}
-&\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar}
-\\ &= \Prf{\measured{\Outvar} = 1 \given \Outvar = 1, \Predvar = \predvar} \Prf{\Outvar = 1 \given \Predvar = \predvar}
-\\ &\quad + \Prf{\measured{\Outvar} = 1 \given \Outvar = 0, \Predvar = \predvar} \Prf{\Outvar = 0 \given \Predvar = \predvar}
+&\condPr{\measured{\Outvar} = 1}{\Predvar = \predvar}
+\\ &= \condPr{\measured{\Outvar} = 1}{\Outvar = 1, \Predvar = \predvar} \condPr{\Outvar = 1}{\Predvar = \predvar}
+\\ &\quad + \condPr{\measured{\Outvar} = 1}{\Outvar = 0, \Predvar = \predvar} \condPr{\Outvar = 0}{\Predvar = \predvar}
 && \text{(total probability)}
-\\ &= \sens \, \Prf{\Outvar = 1 \given \Predvar = \predvar}
-  + \FPR \, \Prf{\Outvar = 0 \given \Predvar = \predvar}
+\\ &= \sens \, \condPr{\Outvar = 1}{\Predvar = \predvar}
+  + \FPR \, \condPr{\Outvar = 0}{\Predvar = \predvar}
 && \text{(nondifferential)}
-\\ &= \sens \, \Prf{\Outvar = 1 \given \Predvar = \predvar}
-  + \FPR \sb{1 - \Prf{\Outvar = 1 \given \Predvar = \predvar}}
+\\ &= \sens \, \condPr{\Outvar = 1}{\Predvar = \predvar}
+  + \FPR \sb{1 - \condPr{\Outvar = 1}{\Predvar = \predvar}}
 && \text{(complement)}
-\\ &= 1 - \spec + \paren{\sens + \spec - 1} \Prf{\Outvar = 1 \given \Predvar = \predvar}
+\\ &= 1 - \spec + \paren{\sens + \spec - 1} \condPr{\Outvar = 1}{\Predvar = \predvar}
 && \text{(collect terms)}
 \end{aligned}
 $$ {#eq-measured-risk-proof}

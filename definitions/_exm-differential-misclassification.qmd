@@ -6,9 +6,9 @@ In the survey of @exm-misclassification,
 the outcome is active smoking and the [exposure](intro-causal.qmd#def-action) is pregnancy.
 Among active smokers,
 the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of reporting smoking was
-$\Prf{\measured{\Outvar} = 1 \given \Outvar = 1, \Predvar = 1} = `r 1 - pregnancy$denied_pregnant`$
+$\condPr{\measured{\Outvar} = 1}{\Outvar = 1, \Predvar = 1} = `r 1 - pregnancy$denied_pregnant`$
 for pregnant women and
-$\Prf{\measured{\Outvar} = 1 \given \Outvar = 1, \Predvar = 0} = `r 1 - pregnancy$denied_nonpregnant`$
+$\condPr{\measured{\Outvar} = 1}{\Outvar = 1, \Predvar = 0} = `r 1 - pregnancy$denied_nonpregnant`$
 for nonpregnant women [@dietz2011nondisclosure].
 The two differ,
 so this error is [differential misclassification](#def-differential-misclassification).

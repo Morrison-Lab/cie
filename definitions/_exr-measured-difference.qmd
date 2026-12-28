@@ -4,7 +4,7 @@
 
 In one group, 70% of the women had a recent mammogram.
 In another group, 50% had one.
-In both groups, the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of a woman's report is 0.95 and its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) is 0.61.
+In both groups, the reports have [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) 0.95 and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) 0.61.
 
 Compute the difference between the two groups in the percentage who report a mammogram.
 

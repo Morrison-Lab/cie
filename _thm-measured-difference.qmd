@@ -11,9 +11,9 @@ is the true one times $\sens + \spec - 1$:
 
 $$
 \begin{aligned}
-&\Prf{\measured{\Outvar} = 1 \given \Predvar = 1} - \Prf{\measured{\Outvar} = 1 \given \Predvar = 0}
+&\condPr{\measured{\Outvar} = 1}{\Predvar = 1} - \condPr{\measured{\Outvar} = 1}{\Predvar = 0}
 \\ &\quad = \paren{\sens + \spec - 1}
-\sb{\Prf{\Outvar = 1 \given \Predvar = 1} - \Prf{\Outvar = 1 \given \Predvar = 0}}
+\sb{\condPr{\Outvar = 1}{\Predvar = 1} - \condPr{\Outvar = 1}{\Predvar = 0}}
 \end{aligned}
 $$ {#eq-measured-difference}
 

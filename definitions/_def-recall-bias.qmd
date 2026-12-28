@@ -8,8 +8,8 @@ when the outcome $\Outvar$ changes how well they remember or report it
 [@wikipedia_recall_bias; @hernan2020causal, {Section 9.2}]:
 
 $$
-\Prf{\measured{\Predvar} = 1 \given \Predvar = \predvar, \Outvar = 1}
-\neq \Prf{\measured{\Predvar} = 1 \given \Predvar = \predvar, \Outvar = 0}
+\condPr{\measured{\Predvar} = 1}{\Predvar = \predvar, \Outvar = 1}
+\neq \condPr{\measured{\Predvar} = 1}{\Predvar = \predvar, \Outvar = 0}
 $$ {#eq-recall-bias}
 <!-- def-prose-ok: recall that depends on the outcome is an inequality between two probabilities -->
 

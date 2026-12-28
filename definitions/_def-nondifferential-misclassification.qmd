@@ -10,11 +10,11 @@ of the [exposure](intro-causal.qmd#def-action) $\Predvar$ given the true outcome
 [@hernan2009measurement]:
 
 $$
-\Prf{\measured{\Outvar} = 1 \given \Outvar = \outvar, \Predvar = \predvar}
-= \Prf{\measured{\Outvar} = 1 \given \Outvar = \outvar},
+\condPr{\measured{\Outvar} = 1}{\Outvar = \outvar, \Predvar = \predvar}
+= \condPr{\measured{\Outvar} = 1}{\Outvar = \outvar},
 \quad \forall \outvar, \predvar
 $$ {#eq-nondifferential}
 
-For a misclassified exposure, the exposure and the outcome trade places.
+For a misclassified exposure, @eq-nondifferential applies with the roles of the exposure and the outcome exchanged.
 
 :::

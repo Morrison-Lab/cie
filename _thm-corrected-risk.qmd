@@ -12,8 +12,8 @@ the measured risk, the sensitivity, and the specificity determine the true risk
 [@rogan1978estimating]:
 
 $$
-\Prf{\Outvar = 1 \given \Predvar = \predvar}
-= \frac{\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar} + \spec - 1}{\sens + \spec - 1}
+\condPr{\Outvar = 1}{\Predvar = \predvar}
+= \frac{\condPr{\measured{\Outvar} = 1}{\Predvar = \predvar} + \spec - 1}{\sens + \spec - 1}
 $$ {#eq-corrected-risk}
 
 :::
@@ -26,8 +26,8 @@ As in the solution to @exr-correct-by-hand,
 subtract $1 - \spec$ from both sides of @eq-measured-risk:
 
 $$
-\Prf{\measured{\Outvar} = 1 \given \Predvar = \predvar} + \spec - 1
-= \paren{\sens + \spec - 1} \Prf{\Outvar = 1 \given \Predvar = \predvar}
+\condPr{\measured{\Outvar} = 1}{\Predvar = \predvar} + \spec - 1
+= \paren{\sens + \spec - 1} \condPr{\Outvar = 1}{\Predvar = \predvar}
 $$ {#eq-corrected-risk-proof}
 
 The multiplier on the right is not 0, because $\sens + \spec \neq 1$.
