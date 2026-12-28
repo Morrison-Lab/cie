@@ -1,0 +1,18 @@
+::: {.solution}
+<!-- no-figure: @fig-att already plots the four individual effects that this solution averages -->
+Persons C and D are now the ones who took the drug,
+so the [ATT](#def-att) averages their two differences:
+$(2 + 4)/2 = 3$ mmHg, instead of the 9 mmHg in @exm-att.
+
+The [average causal effect](#def-ace) is still
+$(10 + 8 + 2 + 4)/4 = 6$ mmHg,
+because it averages over all four people,
+whoever took the drug.
+The ATT depends on who took the drug,
+because it averages only over them.
+
+The difference in observed means also changes,
+from 8 mmHg in @exm-atu to
+$(8 + 9)/2 - (5 + 4)/2 = 8.5 - 4.5 = 4$ mmHg.
+It still equals none of the three averages.
+:::

@@ -69,6 +69,14 @@ Here, the arrows must lead from the [exposure](intro-causal.qmd#def-action) to t
 
 ---
 
+{{< include definitions/_exr-list-paths.qmd >}}
+
+---
+
+{{< include definitions/_sol-list-paths.qmd >}}
+
+---
+
 ## Chains, forks, and colliders
 
 ---
@@ -131,3 +139,11 @@ Counterparts in the lab's other notes:
 [d-separation in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-d-separation),
 which also covers two sets of variables.
 :::
+
+---
+
+{{< include definitions/_exr-which-sets-separate.qmd >}}
+
+---
+
+{{< include definitions/_sol-which-sets-separate.qmd >}}

@@ -1,0 +1,38 @@
+::: {.solution}
+@fig-sol-paths draws the three [paths](#def-path), in this order.
+
+- $\text{Statin} \to \text{Admission} \leftarrow \text{MI}$ is a [noncausal path](#def-causal-path),
+  because its second arrow points away from heart attack.
+- $\text{Statin} \to \text{LDL} \to \text{MI}$ is a [causal path](#def-causal-path),
+  because every arrow points away from statin use and toward heart attack.
+- $\text{Statin} \leftarrow \text{Age} \to \text{MI}$ is a noncausal path,
+  because its first arrow points toward statin use.
+
+The hospital bill is on none of them:
+its only arrow comes from admission,
+so a path that reached the bill could not go on to heart attack.
+
+```{r}
+#| label: fig-sol-paths
+#| fig-height: 3
+#| fig-cap: >-
+#|   The three paths between statin use and heart attack,
+#|   one per panel.
+#| fig-alt: >-
+#|   Three panels of the six-node diagram.
+#|   The first highlights Statin to Admission and MI to Admission,
+#|   the second highlights Statin to LDL to MI,
+#|   and the third highlights Age to Statin and Age to MI.
+ggdag_paths(
+  dag_six,
+  from = "Statin",
+  to = "MI",
+  adjust_for = "Admission",
+  shadow = TRUE,
+  text_size = 2
+) +
+  theme_dag() +
+  ggplot2::ylim(-1.3, 1.3) +
+  ggplot2::theme(legend.position = "none")
+```
+:::

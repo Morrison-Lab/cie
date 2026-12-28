@@ -1,0 +1,11 @@
+::: {#exr-att-switched}
+
+#### The same drug, taken by different people
+
+Keep the [potential outcomes](#def-potential-outcome) of the four people in @tbl-att,
+but suppose that persons C and D took the drug
+and persons A and B did not.
+
+Compute the [ATT](#def-att) in this version of the population.
+
+:::

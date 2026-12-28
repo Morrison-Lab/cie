@@ -1,0 +1,20 @@
+::: {.solution}
+<!-- no-figure: the argument is one inequality, nothing to plot -->
+Let $\Predvar = 1$ for patients who receive metformin.
+No patient with an eGFR below 30 receives it, so
+
+$$\Prf{\Predvar = 1 \given \vZ = \vz} = 0
+\quad \text{for every } \vz < 30$$ {#eq-metformin-positivity}
+
+[Positivity](#def-positivity) requires that probability to be positive,
+so it fails at every eGFR below 30 that occurs in the population.
+It holds at 30 or more,
+where patients at each eGFR have a positive probability of either [exposure](#def-action) level.
+
+More data would not help,
+because the rule keeps every patient with an eGFR below 30 off metformin.
+The study can instead restrict its population
+to adults with an eGFR of 30 or more.
+It then estimates the [average causal effect](#def-ace) in that population,
+and says nothing about patients with severe kidney disease.
+:::

@@ -1,0 +1,46 @@
+::: {.solution}
+Only $\{\text{Age}, \text{LDL}\}$ does.
+Take the three [paths](#def-path) from the solution to @exr-list-paths in turn.
+
+- LDL is the middle variable of a [chain](#def-chain) and is in all three sets,
+  so each set [blocks](#def-blocked-path)
+  $\text{Statin} \to \text{LDL} \to \text{MI}$.
+- Age is the middle variable of a [fork](#def-fork) and is in all three sets,
+  so each set blocks
+  $\text{Statin} \leftarrow \text{Age} \to \text{MI}$.
+- Admission is a [collider](#def-collider) on
+  $\text{Statin} \to \text{Admission} \leftarrow \text{MI}$.
+  The first set contains neither admission nor anything that admission [causes](intro-causal.qmd#def-cause),
+  so it blocks this path.
+  The second set contains the collider,
+  and the third contains the bill, which the collider causes,
+  so both leave the path open.
+
+@fig-sol-bill shows the third set:
+statin use and heart attack are d-connected,
+although nobody conditioned on admission itself.
+
+```{r}
+#| label: fig-sol-bill
+#| fig-height: 3
+#| fig-cap: >-
+#|   Conditioning on the hospital bill, which admission causes,
+#|   opens the path through admission.
+#| fig-alt: >-
+#|   The six-node diagram with Age, LDL and Bill marked
+#|   as conditioned on, and the nodes Statin and MI
+#|   shown as d-connected.
+third_set <- c("Age", "LDL", "Bill")
+
+ggdag_dseparated(
+  dag_six,
+  from = "Statin",
+  to = "MI",
+  controlling_for = third_set,
+  collider_lines = FALSE,
+  text_size = 2.3
+) +
+  theme_dag() +
+  ggplot2::ylim(-1.3, 1.3)
+```
+:::
