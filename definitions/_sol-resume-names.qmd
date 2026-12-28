@@ -1,0 +1,10 @@
+::: {.solution}
+<!-- no-figure: an explanation in words, with nothing to plot -->
+In @exr-resume-names, the [action](intro-causal.qmd#def-action) is the choice of a name to print on the résumé.
+The researchers could make that choice for every résumé,
+so both [potential outcomes](intro-causal.qmd#def-potential-outcome) of a résumé are well defined.
+
+The experiment does not assign the race of a person.
+It assigns a signal that changes the race an employer perceives,
+so it measures how employers respond to perceived race.
+:::

@@ -1,0 +1,12 @@
+::: {#exr-resume-names}
+
+#### Names on résumés
+
+Bertrand and Mullainathan sent fictitious résumés to employers who advertised jobs in Boston and Chicago newspapers
+[-@bertrand2004emily].
+They assigned each résumé at random a name that sounded African-American or a name that sounded White.
+The résumés with White-sounding names received 50 percent more callbacks for interviews. <!-- check-hardcoded-values: allow: a result given to the reader, from the abstract of the cited paper -->
+
+Explain which [action](intro-causal.qmd#def-action) this experiment measures the [effect](intro-causal.qmd#def-effect) of.
+
+:::

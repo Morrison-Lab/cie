@@ -1,0 +1,16 @@
+:::{#exm-neyman-rubin-model}
+
+#### Crop varieties in a field experiment
+<!-- no-figure: a historical example with no data to plot -->
+
+Neyman studied field experiments that compare crop varieties
+[@neyman1990].
+In his [model](#def-neyman-rubin-model), each plot of land has one unknown potential yield for every variety.
+A plot is sown with one variety,
+and the yield of that variety is the only one observed.
+Sowing variety $a$ rather than variety $a'$ changes the plot's yield from $\potout{a'}$ to $\potout{a}$,
+and at least one of those two yields is never observed.
+
+<!-- check-literal-math-letters: ignore-file: a is this book's letter for an action, as in its definition of an effect -->
+
+:::
