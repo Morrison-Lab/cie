@@ -1,0 +1,15 @@
+::: {.solution}
+<!-- no-figure: an explanation in words, with nothing to plot -->
+The unadjusted result supports a biological gradient,
+because the risk rises with each cup.
+It does not support strength,
+because a relative risk of 1.04 is close to 1.
+
+Smoking is a [confounder](confounding.qmd#def-confounder) here.
+It causes lung cancer,
+and smokers who drink more coffee also tend to smoke more.
+The risk then rises with the number of cups
+even if coffee has no effect.
+The estimate among nonsmokers agrees with this explanation:
+the gradient disappears once smoking cannot vary.
+:::

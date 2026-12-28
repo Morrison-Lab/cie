@@ -1,0 +1,56 @@
+:::{#exm-bradford-hill-viewpoints}
+
+#### Smoking and lung cancer
+
+Hill illustrated two of his viewpoints, strength and biological gradient,
+with the yearly death rates from lung cancer among British doctors
+[@hill1965environment].
+@fig-hill-smoking shows the rates.
+
+```{r}
+#| label: fig-hill-smoking
+#| fig-cap: >-
+#|   Deaths from lung cancer per 1,000 doctors per year,
+#|   by the number of cigarettes smoked a day.
+#|   The label of each group of smokers is the ratio of its rate
+#|   to the rate of nonsmokers.
+#| fig-alt: >-
+#|   Four bars that rise from left to right. The bar for nonsmokers is
+#|   barely visible, and the bar for 25 or more cigarettes a day is the
+#|   tallest.
+#| fig-height: 3.2
+# death rates per 1,000 per year, from hill1965environment
+doctors <- data.frame(
+  cigarettes = factor(
+    c("None", "1 to 14", "15 to 24", "25 or more"),
+    levels = c("None", "1 to 14", "15 to 24", "25 or more")
+  ),
+  rate = c(0.07, 0.57, 1.39, 2.27)
+)
+doctors$ratio <- doctors$rate / doctors$rate[1]
+doctors$ratio_label <- ifelse(
+  doctors$cigarettes == "None", "", sprintf("%.0f times", doctors$ratio)
+)
+ggplot2::ggplot(doctors) +
+  ggplot2::aes(x = cigarettes, y = rate) +
+  ggplot2::geom_col(fill = "#0072B2", width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = ratio_label), vjust = -0.5) +
+  ggplot2::scale_y_continuous(limits = c(0, 2.6)) +
+  ggplot2::labs(
+    x = "Cigarettes smoked a day",
+    y = "Lung cancer deaths\nper 1,000 per year"
+  ) +
+  ggplot2::theme_bw()
+```
+
+The association is strong:
+doctors who smoked 25 or more cigarettes a day died of lung cancer
+at `r round(doctors$ratio[4])` times the rate of nonsmokers.
+It also has a gradient,
+because the rate rises with every step in the number of cigarettes.
+It is not specific,
+because smoking raises the risk of many other diseases
+[@lash2021modern, {Chapter 2}].
+The missing specificity did not make the conclusion wrong.
+
+:::

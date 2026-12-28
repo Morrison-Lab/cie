@@ -1,0 +1,11 @@
+:::{#def-bradford-hill-viewpoints}
+
+#### Bradford Hill viewpoints, Bradford Hill criteria
+
+The **Bradford Hill viewpoints**,
+also called the **Bradford Hill criteria**,
+are the nine features of an association in @tbl-bradford-hill,
+which Hill proposed to weigh when judging whether the association is causal
+[@hill1965environment].
+
+:::
