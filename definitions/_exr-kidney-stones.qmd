@@ -1,0 +1,28 @@
+::: {#exr-kidney-stones}
+
+#### Two treatments for kidney stones
+
+@charig1986 compared [treatments](intro-causal.qmd#def-action) for kidney stones
+without assigning them at random.
+@tbl-kidney-stones counts the successes with open surgery
+and with percutaneous nephrolithotomy,
+which removes the stone through a small puncture,
+split by stone size as in @julious1994.
+
+::: {#tbl-kidney-stones}
+
+| Stone size | Open surgery | Percutaneous nephrolithotomy |
+|:------|---:|---:|
+| Small | 81 of 87 | 234 of 270 |
+| Large | 192 of 263 | 55 of 80 |
+| Both | 273 of 350 | 289 of 350 |
+
+Successes out of all patients in each group,
+by stone size.
+
+:::
+
+Explain why percutaneous nephrolithotomy has the higher success proportion overall,
+although open surgery has the higher one at each stone size.
+
+:::

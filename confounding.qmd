@@ -54,6 +54,14 @@ for example when another common cause is left out.
 
 ---
 
+{{< include definitions/_exr-kidney-stones.qmd >}}
+
+---
+
+{{< include definitions/_sol-kidney-stones.qmd >}}
+
+---
+
 # Backdoor paths
 
 ---
@@ -100,3 +108,11 @@ Counterparts in the lab's other notes:
 [sufficient set for confounding adjustment in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-sufficient-set),
 which must consist of measured variables.
 :::
+
+---
+
+{{< include definitions/_exr-adjust-checkup.qmd >}}
+
+---
+
+{{< include definitions/_sol-adjust-checkup.qmd >}}

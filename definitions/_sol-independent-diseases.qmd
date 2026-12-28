@@ -1,0 +1,25 @@
+::: {.solution}
+<!-- no-figure: @fig-sackett draws the same DAG, with two diseases that both cause admission -->
+Among admitted patients with disease A,
+10% also have disease B.
+Everyone with disease A is admitted,
+so admission does not change that proportion.
+
+Among admitted patients without disease A,
+100% have disease B,
+because disease B is the only other reason to be admitted.
+
+In the whole population the proportion with disease B is 10%
+with or without disease A.
+Among admitted patients, having disease A goes with
+a much lower proportion with disease B.
+Neither disease affects the other:
+admission is a [collider](causal-diagrams.qmd#def-collider),
+and a study of admitted patients conditions on it,
+so the association is [collider bias](#def-collider-bias).
+
+This association is negative.
+In Sackett's hospital sample it was positive,
+so the direction of the bias depends on
+how the two diseases combine to lead to admission.
+:::

@@ -1,0 +1,16 @@
+::: {#exr-independent-diseases}
+
+#### Two independent diseases in a hospital
+
+Suppose that 10% of a population has disease A,
+that 10% has disease B,
+and that the two diseases are
+[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+A hospital admits everyone who has at least one of the two diseases,
+and nobody else.
+
+Compute the proportion of admitted patients with disease A who also have disease B,
+and the same proportion among admitted patients without disease A.
+<!-- single-ask-ok: the two proportions are the two halves of one comparison -->
+
+:::
