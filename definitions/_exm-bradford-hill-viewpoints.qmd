@@ -2,7 +2,7 @@
 
 #### Smoking and lung cancer
 
-Hill illustrated two of his viewpoints, strength and biological gradient,
+Hill illustrated the strength of an association
 with the yearly death rates from lung cancer among British doctors
 [@hill1965environment].
 @fig-hill-smoking shows the rates.
@@ -48,9 +48,9 @@ doctors who smoked 25 or more cigarettes a day died of lung cancer
 at `r round(doctors$ratio[4])` times the rate of nonsmokers.
 It also has a gradient,
 because the rate rises with every step in the number of cigarettes.
-It is not specific,
+It is not specific, <!-- check-term-links: allow: specific to one disease, not the specificity of a test -->
 because smoking raises the risk of many other diseases
 [@lash2021modern, {Chapter 2}].
-The missing specificity did not make the conclusion wrong.
+Smoking still [causes](intro-causal.qmd#def-cause) lung cancer.
 
 :::

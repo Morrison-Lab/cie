@@ -116,3 +116,93 @@ which must consist of measured variables.
 ---
 
 {{< include definitions/_sol-adjust-checkup.qmd >}}
+
+---
+
+# Judging the evidence for causation {#sec-judging-causation}
+
+An [adjustment set](#def-adjustment-set) says which variables to control for,
+if the diagram is right.
+Epidemiologists also use two well-known lists
+to judge whether a body of evidence shows that an [exposure](intro-causal.qmd#def-action) [causes](intro-causal.qmd#def-cause) a disease.
+[Confounding](#def-confounder) limits both.
+
+---
+
+## Koch's postulates {#sec-kochs-postulates}
+
+{{< include definitions/_def-kochs-postulates.qmd >}}
+
+---
+
+{{< include definitions/_exm-kochs-postulates.qmd >}}
+
+---
+
+The first and third of [Koch's postulates](#def-kochs-postulates) ask for the strict pattern
+of the [regularity view](philosophy-of-causality.qmd#def-regularity-view):
+the disease never occurs without the microbe,
+and the microbe always brings the disease.
+A microbe that meets all four conditions is a well-supported [cause](intro-causal.qmd#def-cause),
+but a microbe that fails one can still be a cause.
+@fredricks1996sequence propose guidelines for microbes
+that are detected by their genetic sequence and cannot be grown.
+
+---
+
+## The Bradford Hill viewpoints {#sec-bradford-hill}
+
+Most [exposures](intro-causal.qmd#def-action) that epidemiologists study are not microbes,
+and few of them are followed by disease every time.
+Hill's list was written for such exposures.
+
+---
+
+{{< include definitions/_def-bradford-hill-viewpoints.qmd >}}
+
+---
+
+@tbl-bradford-hill gives the question behind each viewpoint,
+and a reason why its answer does not settle the matter.
+
+| Viewpoint | Question | Limit |
+|---|---|---|
+| Strength | Is the association large? | Some [effects](intro-causal.qmd#def-effect) are small, and [confounding](#def-confounder) can be strong |
+| Consistency | Do studies of different people and designs agree? | The studies can share a bias |
+| Specificity | Is the exposure linked to one disease only? | One exposure can cause many diseases |
+| Temporality | Did the exposure come first? | Much that comes first is not a cause |
+| Biological gradient | Does the risk rise with the dose? | A confounder can rise with the dose |
+| Plausibility | Can current biology explain the effect? | Current biology can be wrong |
+| Coherence | Does the effect fit what is known of the disease? | A false claim can fit too |
+| Experiment | Does the disease decline after the exposure is removed? | Other causes can change at the same time |
+| Analogy | Does a similar exposure have a similar effect? | A missing analogy shows little |
+
+: The nine [Bradford Hill viewpoints](#def-bradford-hill-viewpoints), with a limit of each one [@lash2021modern, {Chapter 2}]. {#tbl-bradford-hill}
+
+---
+
+{{< include definitions/_exm-bradford-hill-viewpoints.qmd >}}
+
+---
+
+Hill called his points viewpoints,
+and he wrote that none of them can be required
+[@hill1965environment].
+Later authors often turned them into a checklist,
+a use that @phillips2004missed criticize.
+
+Temporality is the exception.
+A [cause](intro-causal.qmd#def-cause) comes before its [effect](intro-causal.qmd#def-effect),
+so this viewpoint is necessary.
+The other eight describe what a causal association tends to look like
+[@lash2021modern, {Chapter 2}].
+@exr-coffee-gradient shows an association that has a gradient
+and is probably not causal.
+
+---
+
+{{< include definitions/_exr-coffee-gradient.qmd >}}
+
+---
+
+{{< include definitions/_sol-coffee-gradient.qmd >}}

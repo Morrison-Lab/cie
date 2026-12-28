@@ -3,12 +3,12 @@
 #### Cholera and its healthy carriers
 <!-- no-figure: a historical example with no data to plot -->
 
-Koch concluded that a bacterium causes cholera,
+Koch concluded that a bacterium [causes](intro-causal.qmd#def-cause) cholera,
 and he also found that bacterium in healthy people
 [@wikipedia_kochs_postulates].
-These carriers break the first postulate,
+These carriers break the first of [Koch's postulates](#def-kochs-postulates),
 although the bacterium does cause cholera.
-Viruses break the second postulate,
+Viruses break the second one,
 because they grow only inside the cells of a host.
 
 :::
