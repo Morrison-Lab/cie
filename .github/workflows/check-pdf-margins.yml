@@ -1,0 +1,28 @@
+# Part of the PR-preview family, delegated to the reusable workflow in
+# Morrison-Lab/gha. Triggered when the build workflow finishes, it downloads the
+# build artifact, reads every PDF handout in it, and comments on the pull
+# request with the text that the edge of a page newly cuts off, such as the
+# caption of a figure taller than the page (Morrison-Lab/qwx#50).
+#
+# NOTE: the `workflows:` value below MUST match the `name:` of the build
+# workflow (preview.yml). `workflow_run` triggers only fire when this file
+# lives on the default branch.
+name: Check PDF Margins
+
+# `workflow_run` is deliberate: the build runs in the (possibly fork) PR
+# context with no secrets, and this check runs in the base-repo context on
+# its artifact.
+on:  # zizmor: ignore[dangerous-triggers] -- build and check are split on purpose; see header
+  workflow_run:
+    workflows: ["Quarto Preview Build"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      actions: read  # download the build artifact
+      pull-requests: write  # comment the findings
+    uses: Morrison-Lab/gha/.github/workflows/check-pdf-margins.yml@v3
