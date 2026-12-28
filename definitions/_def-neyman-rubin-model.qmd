@@ -1,0 +1,19 @@
+:::{#def-neyman-rubin-model}
+
+#### Neyman--Rubin causal model, Rubin causal model
+
+The **Neyman--Rubin causal model** (also called the **Rubin causal model**)
+is the framework that defines the [effect](intro-causal.qmd#def-effect) of one [action](intro-causal.qmd#def-action) relative to another
+as a contrast between the [potential outcomes](intro-causal.qmd#def-potential-outcome) of the two actions
+[@wikipedia_rubin_causal_model]:
+
+$$
+\potout{a} \text{ versus } \potout{a'}
+$$ {#eq-neyman-rubin-model}
+
+<!-- wiktionary-link: no-entry: Neyman--Rubin causal model -->
+<!-- def-lhs-ok: the contrast can be a difference, a ratio or another comparison, so it equals no single formula -->
+
+<!-- check-literal-math-letters: ignore-file: a is this book's letter for an action, as in its definition of an effect -->
+
+:::

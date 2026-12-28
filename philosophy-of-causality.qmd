@@ -150,6 +150,20 @@ to define an effect.
 It defines the effect of an action on an outcome
 without describing how the action works.
 
+## The Neyman--Rubin causal model {#sec-neyman-rubin}
+
+The [potential-outcomes](intro-causal.qmd#def-potential-outcome) framework is also named after two of the statisticians who built it.
+
+{{< include definitions/_def-neyman-rubin-model.qmd >}}
+
+{{< include definitions/_exm-neyman-rubin-model.qmd >}}
+
+Three papers mark the steps from Neyman's experiments to the framework in this book:
+
+- Neyman introduced potential yields in 1923, for field experiments [@neyman1990].
+- Rubin used potential outcomes to define [effects](intro-causal.qmd#def-effect) in nonrandomized studies too [@rubin1974].
+- Holland gave the framework the name "Rubin's model" [@holland1986].
+
 ## What the potential-outcomes framework takes from these accounts
 
 @tbl-accounts summarizes how each account relates to this book.
@@ -188,18 +202,57 @@ come straight from the counterfactual and manipulability accounts:
 
 {{< include definitions/_exm-interventions.qmd >}}
 
-## Not everyone agrees
+<!-- check-page-figures: allow: the page compares verbal definitions of a cause, and has no data to plot -->
 
-The manipulability requirement is contested.
-Some authors hold that causal questions about attributes
-such as race or sex are meaningful without a specified intervention.
-Others reply that
-such questions can only mean something
-once they are tied to an intervention on a related, manipulable variable.
-This book follows the potential-outcomes tradition
-and requires a specified intervention.
+## Causes that nobody can manipulate {#not-everyone-agrees}
+
+Holland's slogan (@sec-manipulability) rules out questions about the [effect](intro-causal.qmd#def-effect) of an attribute,
+such as a person's race or sex.
+Those attributes still matter for health and for law,
+and authors have answered the slogan in three ways.
+
+### Study the perception of the attribute
+
+Greiner and Rubin shift the question from an attribute to how other people perceive it
+[-@greiner2011perceived].
+A researcher often cannot assign a trait
+but can assign what a decision maker is told about it.
+That assignment is an [action](intro-causal.qmd#def-action),
+and it has a clear time at which it happens.
+
+{{< include definitions/_exr-resume-names.qmd >}}
+
+{{< include definitions/_sol-resume-names.qmd >}}
+
+### Study an intervention on a related variable
+
+VanderWeele and Robinson keep the attribute but change the question
+[-@vanderweele2014race].
+They ask how much of a racial inequality would remain
+if an [intervention](intro-causal.qmd#def-action) gave the groups the same distribution of socioeconomic status.
+Socioeconomic status is easier to intervene on than race,
+so the question names an [action](intro-causal.qmd#def-action).
+
+### Define the effect inside a model
+
+Pearl rejects the requirement itself
+[-@pearl2015manipulation; -@pearl2018obesity].
+On this account, a structural [causal](intro-causal.qmd#def-cause) model has one equation for each variable.
+Setting an attribute to a value means replacing the equation for the attribute with that value
+and leaving the other equations as they are.
+The model then gives the outcome,
+whether or not anyone could carry out that change.
+Building the model takes knowledge of what each variable responds to.
+It takes no manipulation.
+
+### The choice in this book
+
+This book follows the [potential-outcomes](intro-causal.qmd#def-potential-outcome) tradition
+and requires a specified [intervention](intro-causal.qmd#def-action).
 That choice is a design decision for the course,
-and the other accounts above remain legitimate frameworks.
+and the other accounts remain legitimate frameworks.
+For a question about race or sex,
+the first two answers show how to state one that fits the requirement.
 
 ## Further reading
 
@@ -208,3 +261,4 @@ and the other accounts above remain legitimate frameworks.
 - @woodward2003making develops the interventionist (manipulability) account in detail.
 - @holland1986 connects the philosophical discussion to statistical causal inference.
 - @hernan2016water gives an epidemiologist's argument for well-defined interventions.
+- @pearl2018obesity argues that [causes](intro-causal.qmd#def-cause) need not be manipulable, with obesity as its example.

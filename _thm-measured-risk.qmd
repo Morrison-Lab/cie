@@ -28,7 +28,7 @@ as the solution to @exr-count-reports does.
 The [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional)
 gives the first step,
 and [nondifferential misclassification](#def-nondifferential-misclassification) gives the second,
-where $\FPR = \condPr{\measured{\Outvar} = 1}{\Outvar = 0} = 1 - \spec$ is the [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) rate:
+where $\FPR = 1 - \spec$ is the [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) rate:
 
 $$
 \begin{aligned}
