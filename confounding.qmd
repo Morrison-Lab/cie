@@ -117,8 +117,6 @@ which must consist of measured variables.
 
 {{< include definitions/_sol-adjust-checkup.qmd >}}
 
----
-
 # Judging the evidence for causation {#sec-judging-causation}
 
 An [adjustment set](#def-adjustment-set) says which variables to control for,
