@@ -1,0 +1,51 @@
+::: {#exm-group-time-att}
+
+#### One year after the 2004 rises
+
+Compare the counties with a rise in 2004 with the counties without a rise,
+from 2003, the last year before the rise, to 2005.
+The comparison is a [difference in differences](#def-did) with two groups and two times:
+
+```{r}
+change_2004 <- group_means["2004", "2005"] - group_means["2004", "2003"]
+change_none <- group_means["0", "2005"] - group_means["0", "2003"]
+att_2005 <- change_2004 - change_none
+att_2005
+```
+
+Under [parallel trends](#def-parallel-trends) and [no anticipation](#def-no-anticipation)
+for these two groups,
+the result, `r sprintf("%.3f", att_2005)`,
+estimates the [group-time average treatment effect](#def-group-time-att)
+$\ATTf{2004, 2005}$.
+The function `att_gt()` repeats the comparison for every group and year,
+and @fig-group-time-att plots the results.
+
+```{r}
+#| label: fig-group-time-att
+#| code-fold: true
+#| fig-height: 3
+#| fig-width: 8
+#| fig-cap: >-
+#|   Estimated group-time effects of a minimum wage rise
+#|   on log teen employment,
+#|   with simultaneous 95% confidence bands.
+#| fig-alt: >-
+#|   Three panels, for counties with a rise in 2004, 2006 and 2007.
+#|   Estimates before the rise are near zero.
+#|   Estimates after it are at or below zero,
+#|   and the lowest is about -0.14, for the 2004 group in 2006.
+set.seed(1)
+wage_effects <- att_gt(
+  yname = "lemp",
+  gname = "first.treat",
+  idname = "countyreal",
+  tname = "year",
+  xformla = ~1,
+  data = mpdta,
+  est_method = "reg"
+)
+ggdid(wage_effects, ncol = 3)
+```
+
+:::

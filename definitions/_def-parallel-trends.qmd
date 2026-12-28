@@ -1,0 +1,17 @@
+::: {#def-parallel-trends}
+
+#### parallel trends
+
+Let $\potout{0,\text{before}}$ and $\potout{0,\text{after}}$
+be a person's [potential outcomes](intro-causal.qmd#def-potential-outcome) at the two times
+without the [treatment](intro-causal.qmd#def-action).
+**Parallel trends** holds when,
+without the treatment,
+the mean outcome of the treated group and of the comparison group
+would have changed by the same amount
+[@feng2025dnd; @wikipedia_difference_in_differences]:
+
+$$\Expf{\potout{0,\text{after}} - \potout{0,\text{before}} \given \Predvar = 1}
+= \Expf{\potout{0,\text{after}} - \potout{0,\text{before}} \given \Predvar = 0}$$ {#eq-parallel-trends}
+
+:::

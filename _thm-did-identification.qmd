@@ -1,0 +1,17 @@
+::: {#thm-did-identification}
+
+#### The difference in differences equals the ATT under parallel trends
+
+If [consistency](intro-causal.qmd#def-consistency),
+[no anticipation](#def-no-anticipation),
+and [parallel trends](#def-parallel-trends) hold,
+the [difference in differences](#def-did) equals
+the [ATT](intro-causal.qmd#def-att) after the [treatment](intro-causal.qmd#def-action) time:
+
+$$\text{DiD}
+= \Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}$$ {#eq-did-att}
+
+*Proof.*
+By the solution to @exr-did-identification.
+
+:::

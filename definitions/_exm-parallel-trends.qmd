@@ -1,0 +1,36 @@
+::: {#exm-parallel-trends}
+
+#### The Lambeth rate without the move
+
+In @tbl-did-cholera the rate for Southwark and Vauxhall
+rose by 117 deaths per 100,000 people.
+Under [parallel trends](#def-parallel-trends),
+the Lambeth rate would have risen by the same amount without the move,
+from 847 to $847 + 117 = `r counterfactual`$.
+The dashed line in @fig-parallel-trends draws that change.
+Nobody observed it:
+the data cannot show what the 1854 rate would have been without the move.
+
+```{r}
+#| label: fig-parallel-trends
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   Under parallel trends, the Lambeth rate without the move
+#|   follows the dashed line, parallel to the comparison group's line.
+#|   The arrow is the difference in differences.
+#| fig-alt: >-
+#|   The two lines of the previous figure,
+#|   with a dashed line from the Lambeth rate in 1849
+#|   up to 964 in 1854, parallel to the Southwark and Vauxhall line.
+#|   An arrow points down from 964 to the observed Lambeth rate of 193.
+par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
+plot_cholera()
+lines(years, c(lambeth[1], counterfactual),
+      type = "b", lty = 2, lwd = 2, col = "steelblue")
+arrows(1854, counterfactual - 50, 1854, lambeth[2] + 50, length = 0.1)
+text(1854.2, counterfactual, "Lambeth without the move",
+     pos = 4, col = "steelblue")
+```
+
+:::

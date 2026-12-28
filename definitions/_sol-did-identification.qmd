@@ -1,0 +1,28 @@
+::: {.solution}
+<!-- no-figure: a derivation, which @fig-parallel-trends draws for one data set -->
+In the treated group,
+$\Outvar_{\text{after}} = \potout{1,\text{after}}$
+by [consistency](intro-causal.qmd#def-consistency),
+and $\Outvar_{\text{before}} = \potout{0,\text{before}}$
+by [no anticipation](#def-no-anticipation).
+In the comparison group,
+consistency gives $\Outvar_{\text{after}} = \potout{0,\text{after}}$
+and $\Outvar_{\text{before}} = \potout{0,\text{before}}$.
+Therefore:
+
+$$
+\begin{aligned}
+\text{DiD}
+&= \Expf{\potout{1,\text{after}} - \potout{0,\text{before}} \given \Predvar = 1}
+- \Expf{\potout{0,\text{after}} - \potout{0,\text{before}} \given \Predvar = 0}
+&& \text{(the four equalities)}
+\\
+&= \Expf{\potout{1,\text{after}} - \potout{0,\text{before}} \given \Predvar = 1}
+- \Expf{\potout{0,\text{after}} - \potout{0,\text{before}} \given \Predvar = 1}
+&& \text{(parallel trends)}
+\\
+&= \Expf{\potout{1,\text{after}} - \potout{0,\text{after}} \given \Predvar = 1}
+&& \text{(linearity)}
+\end{aligned}
+$$ {#eq-did-derivation}
+:::

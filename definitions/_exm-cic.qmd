@@ -1,0 +1,77 @@
+::: {#exm-cic}
+
+#### Job training and earnings
+
+Did a job training program raise the earnings of the 185 men who took part in it?
+The `lalonde.psid.panel` data in the `qte` package [@bcallaway_cic]
+combine those men, from the National Supported Work program,
+with 2490 men from a national survey who did not take part.
+The outcome is yearly earnings in dollars,
+in 1975, before the training, and in 1978, after it.
+The function `cic()` estimates the [QTT](#def-qtt) by change in changes,
+adjusting for age, education, and four indicators:
+
+```{r}
+#| warning: false
+library(qte)
+data(lalonde)
+
+training <- subset(lalonde.psid.panel, year %in% c(1975, 1978))
+training$first_trained <- ifelse(training$treat == 1, 1978, 0)
+
+set.seed(1)
+training_effects <- cic(
+  yname = "re",
+  gname = "first_trained",
+  tname = "year",
+  idname = "id",
+  data = training,
+  xformula = ~ age + education + black + hispanic + married + nodegree,
+  gt_type = "qtt",
+  probs = seq(0.1, 0.9, 0.1),
+  biters = 10 # only the point estimates are used here
+)
+training_effects$att$overall$att
+```
+
+```{r}
+#| include: false
+qtt_curve <- training_effects$overall
+att_cic <- training_effects$att$overall$att
+trial <- lalonde.exp
+trial_means <- tapply(trial$re78, trial$treat, mean)
+att_trial <- trial_means[["1"]] - trial_means[["0"]]
+share_zero <- mean(training$re == 0)
+before <- subset(training, year == 1975)
+means_1975 <- tapply(before$re, before$treat, mean)
+survey_1975 <- format(round(means_1975[["0"]], -2), big.mark = ",")
+trained_1975 <- format(round(means_1975[["1"]], -2), big.mark = ",")
+```
+
+```{r}
+#| label: fig-cic
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   Estimated effect of job training on each decile of 1978 earnings.
+#|   The dashed line is the estimated average effect.
+#| fig-alt: >-
+#|   Nine points.
+#|   The estimates are 0 at the 0.1 and 0.2 quantiles
+#|   and rise steadily to about 7,700 dollars at the 0.9 quantile.
+#|   A dashed line marks the average effect, about 4,400 dollars.
+par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
+plot(
+  qtt_curve$probs, qtt_curve$qtt,
+  pch = 19, col = "steelblue",
+  xlab = "Quantile", ylab = "Effect on earnings (dollars)"
+)
+abline(h = att_cic, lty = 2)
+```
+
+In @fig-cic the estimates grow with the quantile.
+The two zeros are not evidence that training did nothing for men with low earnings:
+`r round(100 * share_zero)`% of the earnings in these data are 0,
+and an [effect](intro-causal.qmd#def-effect) on a quantile inside such a block of equal values is 0 by construction.
+
+:::

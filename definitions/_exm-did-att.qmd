@@ -1,0 +1,15 @@
+::: {#exm-did-att}
+
+#### The effect of moving the Lambeth intake
+
+If the three conditions of @thm-did-identification hold in @exm-did-cholera,
+moving the intake prevented `r -did_cholera` cholera deaths
+per 100,000 people in the districts that the Lambeth company supplied in 1854:
+the arrow in @fig-parallel-trends.
+
+That number is an [ATT](intro-causal.qmd#def-att).
+It is the [effect](intro-causal.qmd#def-effect) in the districts whose supplier moved its intake,
+and it need not be the effect that the same move would have had
+in the districts of the Southwark and Vauxhall company [@caniglia2020cholera].
+
+:::

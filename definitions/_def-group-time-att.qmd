@@ -1,0 +1,17 @@
+::: {#def-group-time-att}
+
+#### group-time average treatment effect
+
+With [staggered adoption](#def-staggered-adoption),
+let $\potout{\tidxalt,\tidx}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome) at time $\tidx$
+if their group is first treated at time $\tidxalt$,
+and $\potout{\infty,\tidx}$ the one if the group is never treated.
+The **group-time average treatment effect**
+is the [ATT](intro-causal.qmd#def-att) at time $\tidx$
+in the group first treated at time $\tidxalt$ [@callaway2021did]:
+
+$$\ATTf{\tidxalt,\tidx}
+= \Expf{\potout{\tidxalt,\tidx} - \potout{\infty,\tidx}
+\given \text{first treated at } \tidxalt}$$ {#eq-group-time-att}
+
+:::

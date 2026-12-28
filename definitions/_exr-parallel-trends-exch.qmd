@@ -1,0 +1,10 @@
+::: {#exr-parallel-trends-exch}
+
+#### Parallel trends without exchangeability
+
+Suppose the treated and comparison groups are [exchangeable](intro-causal.qmd#def-exch)
+with respect to both $\potout{0,\text{before}}$ and $\potout{0,\text{after}}$.
+
+Show that [parallel trends](#def-parallel-trends) holds.
+
+:::

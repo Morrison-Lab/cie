@@ -1,0 +1,15 @@
+::: {#exm-cic-trial}
+
+#### Comparison with the randomized trial
+
+In @exm-cic the estimated average [effect](intro-causal.qmd#def-effect),
+the [ATT](intro-causal.qmd#def-att), is about `r format(round(att_cic, -2), big.mark = ",")` dollars.
+The same 185 men were also part of a randomized trial,
+where the difference in mean 1978 earnings was
+about `r format(round(att_trial, -2), big.mark = ",")` dollars.
+The two estimates disagree because the survey men are a poor comparison group:
+in 1975 they earned `r survey_1975` dollars on average,
+and the men who later took the training earned `r trained_1975`.
+<!-- no-figure: a comparison of two estimates, both stated in the text -->
+
+:::
