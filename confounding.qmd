@@ -137,8 +137,7 @@ to judge whether a body of evidence shows that an [exposure](intro-causal.qmd#de
 
 ---
 
-The first and third of [Koch's postulates](#def-kochs-postulates) ask for the strict pattern
-of the [regularity view](philosophy-of-causality.qmd#def-regularity-view):
+The first and third of [Koch's postulates](#def-kochs-postulates) resemble the [regularity view](philosophy-of-causality.qmd#def-regularity-view):
 the disease never occurs without the microbe,
 and the microbe always brings the disease.
 A microbe that meets all four conditions is a well-supported [cause](intro-causal.qmd#def-cause),
@@ -193,8 +192,8 @@ Temporality is the exception.
 A [cause](intro-causal.qmd#def-cause) comes before its [effect](intro-causal.qmd#def-effect),
 so this viewpoint is necessary.
 The other eight describe what a [causal](intro-causal.qmd#def-cause) association tends to look like.
-@exr-coffee-gradient shows an association that has a gradient
-and is probably not causal.
+The exercises on coffee and lung cancer show an association
+that has a gradient and is probably not causal.
 
 ---
 
@@ -203,3 +202,11 @@ and is probably not causal.
 ---
 
 {{< include definitions/_sol-coffee-gradient.qmd >}}
+
+---
+
+{{< include definitions/_exr-coffee-confounding.qmd >}}
+
+---
+
+{{< include definitions/_sol-coffee-confounding.qmd >}}

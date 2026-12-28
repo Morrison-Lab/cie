@@ -1,0 +1,10 @@
+::: {.solution}
+<!-- no-figure: an explanation in words, with nothing to plot -->
+Smoking is a likely [confounder](#def-confounder) in @exr-coffee-confounding.
+It [causes](intro-causal.qmd#def-cause) lung cancer.
+If people who drink more coffee also smoke more,
+the risk rises with the number of cups
+even when coffee has no [effect](intro-causal.qmd#def-effect).
+The estimate among nonsmokers agrees with this explanation:
+the gradient disappears when nobody in the comparison smokes.
+:::

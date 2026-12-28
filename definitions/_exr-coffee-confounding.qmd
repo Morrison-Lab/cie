@@ -1,0 +1,7 @@
+::: {#exr-coffee-confounding}
+
+#### A gradient that is not causal
+
+Explain why the gradient in @exr-coffee-gradient is weak evidence that coffee [causes](intro-causal.qmd#def-cause) lung cancer.
+
+:::
