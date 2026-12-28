@@ -1,0 +1,15 @@
+:::{#def-kochs-postulates}
+
+#### Koch's postulates
+
+**Koch's postulates** are four conditions for concluding that a microbe [causes](intro-causal.qmd#def-cause) a disease
+[@wikipedia_kochs_postulates; @wiktionary_koch_s_postulates]:
+
+1. The microbe is abundant in every organism that has the disease, and it is absent from healthy ones.
+2. The microbe can be isolated from a diseased organism and grown on its own.
+3. A healthy organism develops the disease when the grown microbe is introduced into it.
+4. The microbe can be isolated again from that organism, and it matches the original one.
+
+<!-- def-prose-ok: a list of conditions on evidence, which has no mathematical form -->
+
+:::

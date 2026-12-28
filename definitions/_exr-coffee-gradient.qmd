@@ -1,0 +1,13 @@
+::: {#exr-coffee-gradient}
+
+#### Coffee and lung cancer
+
+A meta-analysis combined 21 studies of coffee and lung cancer
+[@galarraga2016coffee].
+Without adjustment for smoking,
+each extra cup a day went with a relative risk of 1.04 (95% confidence interval 1.03 to 1.05). <!-- check-hardcoded-values: allow: results given to the reader, from the abstract of the cited paper -->
+Among nonsmokers, the relative risk per cup was 0.95 (0.83 to 1.09). <!-- check-hardcoded-values: allow: results given to the reader, from the abstract of the cited paper -->
+
+Which of the [Bradford Hill viewpoints](#def-bradford-hill-viewpoints) does the relative risk without adjustment support?
+
+:::

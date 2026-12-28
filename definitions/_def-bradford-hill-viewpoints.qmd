@@ -1,0 +1,14 @@
+:::{#def-bradford-hill-viewpoints}
+
+#### Bradford Hill viewpoints, Bradford Hill criteria
+
+The **Bradford Hill viewpoints**,
+also called the **Bradford Hill criteria**,
+are nine features of an association to weigh when judging whether it is [causal](intro-causal.qmd#def-cause):
+strength, consistency, specificity, temporality, biological gradient, plausibility, coherence, experiment, and analogy <!-- check-term-links: allow: consistency and specificity are Hill's names for features of an association, not the defined terms -->
+[@hill1965environment; @wiktionary_bradford_hill_criteria].
+
+<!-- def-prose-ok: a list of features to weigh, which has no mathematical form -->
+<!-- wiktionary-link: no-entry: Bradford Hill viewpoints -->
+
+:::
