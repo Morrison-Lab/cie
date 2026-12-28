@@ -21,9 +21,8 @@ It contains one [collider](causal-diagrams.qmd#def-collider), the checkup.
   [fork](causal-diagrams.qmd#def-fork)
   $\text{Checkup} \leftarrow \text{History} \to \text{MI}$.
 
-The checkup can come before the statin,
-and it is associated with both statin use and heart attack.
-A study that adjusts for every such variable
-would adjust for the checkup,
-and would add a bias that was not there before.
+The checkup is associated with both statin use and heart attack,
+and neither of them affects it.
+A variable can have both of these properties and still be a collider,
+so adjusting for it can open a backdoor path.
 :::
