@@ -1,6 +1,6 @@
 ::: {.solution}
 <!-- no-figure: two numbers from one formula, with nothing to plot -->
-By @thm-measured-risk, the reported percentages are
+The two reported percentages come from @thm-measured-risk:
 
 - $39 + 0.56 \cdot 70 = `r 39 + 0.56 * 70`$ in the first group, and
 - $39 + 0.56 \cdot 50 = `r 39 + 0.56 * 50`$ in the second.

@@ -2,7 +2,7 @@
 
 #### misclassification
 
-Let $\Outvar$ be a binary [random variable](intro-causal.qmd#def-random-variable),
+Let $\Outvar$ be a binary [random variable](intro-causal.qmd#def-rv),
 and let $\measured{\Outvar}$ be its measured version,
 the value that a study records.
 The **misclassification** of $\Outvar$ is the event that the two values differ

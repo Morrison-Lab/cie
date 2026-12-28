@@ -6,8 +6,8 @@ A meta-analysis compared women's reports of mammograms with their records
 [@rauscher2008accuracy].
 The pooled [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) was `r mammogram$sensitivity`,
 and the pooled [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) was `r mammogram$specificity`.
-By @thm-measured-risk, the line that turns a true percentage into a reported one
-starts at $1 - `r mammogram$specificity` = `r 1 - mammogram$specificity`$
+@thm-measured-risk gives the line that turns a true percentage into a reported one:
+it starts at $1 - `r mammogram$specificity` = `r 1 - mammogram$specificity`$
 and has slope $`r mammogram$sensitivity` + `r mammogram$specificity` - 1 = `r mammogram$sensitivity + mammogram$specificity - 1`$.
 
 @fig-measured-risk draws this line.
