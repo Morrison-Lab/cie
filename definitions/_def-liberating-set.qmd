@@ -1,0 +1,18 @@
+:::{#def-liberating-set}
+
+#### liberating set, sufficient adjustment set
+
+A set of covariates $\vZ$ is a **liberating set**
+(also called a **sufficient adjustment set**)
+for the [effect](intro-causal.qmd#def-effect)
+of the [exposure](intro-causal.qmd#def-action) $\Predvar$ on the outcome
+if every [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{\predvar}$
+is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the observed exposure, given $\vZ$:
+
+$$\potout{\predvar} \ind \Predvar \given \vZ \quad \text{for every } \predvar$$ {#eq-liberating-set}
+
+<!-- def-lhs-ok: a liberating set is defined by a condition on it, not by a formula for it -->
+<!-- wiktionary-link: no-entry: liberating set -->
+<!-- wiktionary-link: no-entry: sufficient adjustment set -->
+
+:::

@@ -111,6 +111,30 @@ which must consist of measured variables.
 
 {{< include definitions/_sol-adjust-checkup.qmd >}}
 
+# Liberating sets
+
+---
+
+{{< include definitions/_def-liberating-set.qmd >}}
+
+---
+
+{{< include definitions/_exm-liberating-set.qmd >}}
+
+---
+
+The [potential outcomes](intro-causal.qmd#def-potential-outcome)
+can depend on the observed [exposure](intro-causal.qmd#def-action),
+because the two can share [causes](intro-causal.qmd#def-cause).
+Conditioning on a [liberating set](#def-liberating-set)
+frees, or liberates, the potential outcomes from that dependence.
+
+The arrows of a diagram define an [adjustment set](#def-adjustment-set).
+The potential outcomes define a liberating set.
+If the diagram is right,
+every adjustment set is a liberating set
+[@hernan2020causal, technical point 7.1].
+
 # Judging the evidence for causation {#sec-judging-causation}
 
 An [adjustment set](#def-adjustment-set) says which variables to control for,
