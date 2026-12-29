@@ -1,0 +1,14 @@
+::: {.solution}
+<!-- no-figure: the solution is about @fig-did-dag -->
+Two [backdoor paths](confounding.qmd#def-backdoor-path) lead from the intake to deaths:
+
+- $\text{Intake} \leftarrow \text{Company} \to \text{Deaths}$
+- $\text{Intake} \leftarrow \text{Year} \to \text{Deaths}$
+
+Each [path](causal-diagrams.qmd#def-path) is a [fork](causal-diagrams.qmd#def-fork).
+The company [blocks](causal-diagrams.qmd#def-blocked-path) the first path
+and the year blocks the second.
+Neither is a descendant of the intake.
+Together they satisfy the [backdoor criterion](confounding.qmd#def-backdoor-criterion),
+so they form an [adjustment set](confounding.qmd#def-adjustment-set).
+:::

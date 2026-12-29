@@ -1,0 +1,12 @@
+::: {#exr-did-dag-adjust}
+
+#### Adjusting for the company and the year
+<!-- no-figure: the exercise is about @fig-did-dag -->
+
+@fig-did-dag suggests adjusting for the company and the year
+to estimate the [effect](intro-causal.qmd#def-effect) of the intake on deaths.
+
+Show that these two variables form
+an [adjustment set](confounding.qmd#def-adjustment-set).
+
+:::

@@ -66,6 +66,42 @@ with the example of this chapter.
 
 {{< include definitions/_exm-no-anticipation.qmd >}}
 
+## The design as a causal diagram {#sec-did-dag}
+
+---
+
+{{< include definitions/_exm-did-dag.qmd >}}
+
+---
+
+{{< include definitions/_exr-did-dag-adjust.qmd >}}
+
+---
+
+{{< include definitions/_sol-did-dag-adjust.qmd >}}
+
+---
+
+{{< include definitions/_exr-did-dag-positivity.qmd >}}
+
+---
+
+{{< include definitions/_sol-did-dag-positivity.qmd >}}
+
+---
+
+[Difference in differences](#def-did) replaces the missing comparison with an assumption.
+[Parallel trends](#def-parallel-trends) says that, without the [treatment](intro-causal.qmd#def-action),
+the mean outcome would have changed by the same amount in both groups.
+
+The arrows in @fig-did-dag do not show that assumption.
+They say which variables affect the outcome,
+and not whether the [effect](intro-causal.qmd#def-effect) of the year is the same size in both groups.
+@renson2025parallel give the conditions under which a [causal DAG](causal-diagrams.qmd#def-dag)
+and parallel trends conflict.
+
+---
+
 ## The effect that the design identifies
 
 ---

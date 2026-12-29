@@ -1,0 +1,35 @@
+:::{#exm-dag-two-visits}
+
+#### LDL cholesterol at two clinic visits
+
+A high LDL level at a first visit leads a doctor to prescribe a statin,
+and the statin lowers the LDL level that is measured at a second visit.
+One LDL node would need an arrow to the statin and an arrow back from it,
+which is a cycle,
+so the drawing would not be a [causal DAG](#def-dag).
+@fig-dag-two-visits has one LDL node for each visit instead.
+All its arrows point forward in time.
+
+```{r}
+#| label: fig-dag-two-visits
+#| fig-cap: >-
+#|   A causal DAG with LDL cholesterol at two visits.
+#|   LDL1 is the level at the first visit, and LDL2 is the level at the second.
+#| fig-alt: >-
+#|   Four nodes from left to right, labeled LDL1, Statin, LDL2 and MI.
+#|   Arrows point from LDL1 to Statin, from LDL1 to LDL2,
+#|   from Statin to LDL2 and from LDL2 to MI.
+dag_two_visits <- dagify(
+  Statin ~ LDL1,
+  LDL2 ~ LDL1 + Statin,
+  MI ~ LDL2,
+  coords = list(
+    x = c(LDL1 = 0, Statin = 1, LDL2 = 2, MI = 3),
+    y = c(LDL1 = 0, Statin = 1, LDL2 = 0, MI = 0)
+  )
+)
+
+ggdag(dag_two_visits, text_size = 3) + theme_dag()
+```
+
+:::
