@@ -35,7 +35,8 @@ format:
     include-in-header:
       # The PDF fonts have no glyph for some characters that pages use, and LaTeX
       # leaves a blank with only a warning in its log (Morrison-Lab/psw#395).
-      # This maps the common ones, as the site template does.
+      # This maps the common ones, like the same block in the site template:
+      # https://github.com/Morrison-Lab/qwt/blob/main/_quarto.yml
       # The last line stops the build at any other character the fonts lack:
       # map it here, or write it as math.
       - text: |
