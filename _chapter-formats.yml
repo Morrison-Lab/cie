@@ -27,6 +27,10 @@ format:
     code-summary: "[R code]"
     df-print: paged
   pdf:
+    filters:
+      # A handout is read away from the site: this gives each link to another
+      # chapter its published address (#119). From the qwx extension.
+      - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
     documentclass: scrartcl
     geometry:
       - top=15mm
@@ -41,6 +45,10 @@ format:
     number-sections: true
     number-depth: 3
   docx:
+    filters:
+      # A handout is read away from the site: this gives each link to another
+      # chapter its published address, as in the PDF.
+      - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
     toc: true
     toc-title: Contents
     toc-depth: 2
