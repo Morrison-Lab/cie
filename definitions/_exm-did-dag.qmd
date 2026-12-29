@@ -27,7 +27,8 @@ because the two companies supplied different districts.
 #| fig-height: 3
 #| fig-cap: >-
 #|   A causal DAG of the cholera comparison.
-#|   The company and the year are both common causes of the intake and the deaths.
+#|   The company and the year are both common causes
+#|   of the intake and the deaths.
 #| fig-alt: >-
 #|   Four nodes labeled Company, Year, Intake and Deaths.
 #|   Arrows point from Company and from Year to both Intake and Deaths,
