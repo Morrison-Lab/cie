@@ -1,0 +1,48 @@
+:::{#exm-liberating-set}
+
+#### Stone size liberates the potential outcomes of kidney stone treatment
+
+Suppose stone size is the only common [cause](intro-causal.qmd#def-cause)
+of the [treatment](intro-causal.qmd#def-action) and its success in the study by @charig1986.
+@fig-liberating-set draws this assumption.
+
+- **No covariates:** large stones usually got open surgery.
+  Large stones are also harder to treat.
+  If all patients had received the same treatment,
+  the patients who had open surgery would still have had fewer successes than the others.
+  The [potential outcomes](intro-causal.qmd#def-potential-outcome) depend on the observed treatment.
+  The empty set is therefore not a [liberating set](#def-liberating-set).
+- **Stone size:** among patients whose stones have the same size,
+  no common cause of treatment and success is left.
+  Within each stone size,
+  the potential outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the observed treatment.
+  The set containing only stone size is therefore a liberating set.
+
+```{r}
+#| label: fig-liberating-set
+#| fig-cap: >-
+#|   Stone size affects both the treatment and its success,
+#|   so the set containing only stone size is a liberating set.
+#| fig-alt: >-
+#|   A DAG with arrows from Size to Surgery and to Success,
+#|   and from Surgery to Success,
+#|   with Size marked as the variable to adjust for.
+library(ggdag)
+
+dag_stones <- dagify(
+  Success ~ Surgery + Size,
+  Surgery ~ Size,
+  exposure = "Surgery",
+  outcome = "Success",
+  coords = list(
+    x = c(Surgery = 0, Size = 1, Success = 2),
+    y = c(Surgery = 0, Size = 1, Success = 0)
+  )
+)
+
+ggdag_adjustment_set(dag_stones, text_size = 2.3, shadow = TRUE) +
+  theme_dag() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::
