@@ -27,6 +27,9 @@ says which site comes before which.
   A chapter includes these units and separates its slides with `---`.
 - `_chapter-formats.yml` holds the options of the slide, PDF, and Word versions of a chapter.
   A chapter's own front matter lists its formats and names each output file.
+  The PDF build stops at a character that its fonts lack, instead of leaving a blank.
+  Quarto then names a `.log` file next to the page, whose "Missing character" line gives the character.
+  Use math for a Greek letter or other symbol, or map the character in the `newunicodechar` block of this YAML file.
 - `resources.csv` holds the resource lists of the home page, one resource per row.
 - `references/references.bib` is the bibliography.
 - `tools/` holds the R functions that chapters load, a folder per topic, and the pre-render scripts.
