@@ -5,7 +5,7 @@
 A set of covariates $\vZ$ is a **liberating set**
 (also called a **sufficient adjustment set**)
 for the [effect](intro-causal.qmd#def-effect)
-of the [exposure](intro-causal.qmd#def-action) $\Predvar$ on the outcome
+of the [exposure](intro-causal.qmd#def-action) $\Predvar$ on the outcome $\Outvar$
 if every [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{\predvar}$
 is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the observed exposure, given $\vZ$:
 
