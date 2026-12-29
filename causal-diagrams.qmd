@@ -147,3 +147,53 @@ which also covers two sets of variables.
 ---
 
 {{< include definitions/_sol-which-sets-separate.qmd >}}
+
+---
+
+## Time in a causal diagram {#sec-time-in-dags}
+
+A [causal DAG](#def-dag) has no time axis.
+There are two ways to show time in one.
+
+---
+
+### One node for each time {#sec-node-per-time}
+
+A variable measured at several times gets one node for each time.
+A [cause](intro-causal.qmd#def-cause) comes before its [effect](intro-causal.qmd#def-effect),
+so every arrow points from an earlier node to a later one.
+Many diagrams also place earlier variables to the left of later ones [@hernan2020causal, sec. 6.1].
+
+---
+
+{{< include definitions/_exm-dag-two-visits.qmd >}}
+
+---
+
+### The calendar as a node {#sec-time-node}
+
+When the data come from several calendar years,
+the year can be a node of its own.
+
+- **Arrows can point out of it.**
+  The year stands for everything that changes from one year to the next,
+  such as the weather, prices, and laws.
+- **No arrow points into it.**
+  An arrow into the year would claim that some [action](intro-causal.qmd#def-action) changes the date.
+
+---
+
+A node with no arrow into it cannot be a [collider](#def-collider),
+or a mediator on a [causal path](#def-causal-path).
+On any [path](#def-path) that passes through the year,
+the year is the middle of a [fork](#def-fork).
+
+The chapter on [difference in differences](d_in_d.qmd#sec-did-dag) uses such a node. <!-- check-forward-crossrefs: allow: a pointer to a later use, not a prerequisite -->
+
+---
+
+{{< include definitions/_exr-arrow-into-year.qmd >}}
+
+---
+
+{{< include definitions/_sol-arrow-into-year.qmd >}}

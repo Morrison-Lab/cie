@@ -1,0 +1,52 @@
+::: {#exm-did-dag}
+
+#### A causal diagram of the cholera comparison
+
+This example draws the [difference in differences](#def-did) design of @exm-did-cholera.
+Take each row of data to be one company's districts in one epidemic year.
+@fig-did-dag has four nodes:
+
+- **Company:** Lambeth, or Southwark and Vauxhall.
+- **Year:** 1849 or 1854.
+- **Intake:** whether the company's intake was upstream of the city's sewage in that year.
+- **Deaths:** the cholera death rate.
+
+[No arrow points into the year](causal-diagrams.qmd#sec-time-node).
+The year affects the intake,
+because Lambeth moved its intake between the two epidemics.
+It affects deaths too,
+because one epidemic can be worse than another.
+The company affects the intake,
+because only Lambeth moved.
+It affects deaths too,
+because the two companies supplied different districts.
+
+```{r}
+#| label: fig-did-dag
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   A causal DAG of the cholera comparison.
+#|   The company and the year are both common causes
+#|   of the intake and the deaths.
+#| fig-alt: >-
+#|   Four nodes labeled Company, Year, Intake and Deaths.
+#|   Arrows point from Company and from Year to both Intake and Deaths,
+#|   and from Intake to Deaths. No arrow points to Company or to Year.
+library(ggdag)
+
+dag_did <- dagify(
+  Intake ~ Company + Year,
+  Deaths ~ Company + Year + Intake,
+  exposure = "Intake",
+  outcome = "Deaths",
+  coords = list(
+    x = c(Company = 1, Year = 1, Intake = 0, Deaths = 2),
+    y = c(Company = 1, Year = -1, Intake = 0, Deaths = 0)
+  )
+)
+
+ggdag(dag_did, text_size = 2.6) + theme_dag()
+```
+
+:::

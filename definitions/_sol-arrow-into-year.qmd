@@ -1,0 +1,12 @@
+::: {.solution}
+<!-- no-figure: the solution is about one arrow, which the text names -->
+An arrow from Ban to Year claims that
+the ban has a direct [effect](intro-causal.qmd#def-effect) on the year:
+in a city that had not passed the ban, the calendar would show another year.
+The claim is false,
+because no [action](intro-causal.qmd#def-action) changes the date.
+
+The arrow points the other way, from Year to Ban.
+Restaurants in this city had no ban before 2004 and had one from 2004 on,
+so the year affects whether the ban is in force.
+:::

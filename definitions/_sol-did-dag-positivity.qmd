@@ -1,0 +1,19 @@
+::: {.solution}
+<!-- no-figure: the table shows every combination of company and year -->
+[Positivity](intro-causal.qmd#def-positivity) fails.
+@tbl-did-cells shows that the company and the year determine the intake.
+
+::: {#tbl-did-cells}
+
+| Company | 1849 | 1854 |
+|:------|:---|:---|
+| Lambeth | downstream | upstream |
+| Southwark and Vauxhall | downstream | downstream |
+
+Where the water intake was, by company and year.
+
+:::
+
+In 1854, for example, no Lambeth district took water from downstream.
+Within one company and year, there is nothing to compare.
+:::

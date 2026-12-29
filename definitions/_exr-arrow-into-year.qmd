@@ -1,0 +1,13 @@
+::: {#exr-arrow-into-year}
+
+#### An arrow into the year
+<!-- no-figure: the exercise is about one arrow, which the text names -->
+
+A city banned smoking in restaurants in 2004.
+A student draws an arrow from Ban to Year,
+because the ban determined which year the new rule began.
+
+Explain what this arrow claims,
+and correct it.
+
+:::

@@ -1,0 +1,11 @@
+::: {#exr-did-dag-positivity}
+
+#### Positivity for the company and the year
+<!-- no-figure: the exercise is about @fig-did-dag -->
+
+The company and the year in @fig-did-dag form an [adjustment set](confounding.qmd#def-adjustment-set)
+for the [effect](intro-causal.qmd#def-effect) of the intake on deaths.
+
+Decide whether [positivity](intro-causal.qmd#def-positivity) holds for that set.
+
+:::
