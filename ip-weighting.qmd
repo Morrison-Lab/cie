@@ -8,7 +8,8 @@ format:
     output-file: ip-weighting-slides.html
   pdf:
     output-file: ip-weighting-handout.pdf
-  # No Word handout yet: pandoc cannot convert the \vecf macro (cie#85).
+  docx:
+    output-file: ip-weighting-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}
