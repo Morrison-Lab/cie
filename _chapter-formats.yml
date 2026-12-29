@@ -32,6 +32,29 @@ format:
       # chapter its published address (#119). From the qwx extension.
       - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
     documentclass: scrartcl
+    include-in-header:
+      # The PDF fonts have no glyph for some characters that pages use, and LaTeX
+      # leaves a blank with only a warning in its log (Morrison-Lab/psw#395).
+      # This maps the common ones, as the site template does.
+      # The last line stops the build at any other character the fonts lack:
+      # map it here, or write it as math.
+      - text: |
+          \usepackage{newunicodechar}
+          \usepackage{pifont}
+          \usepackage{xcolor}
+          \newunicodechar{✅}{\textcolor{green!50!black}{\ding{51}}}
+          \newunicodechar{❌}{\textcolor{red!70!black}{\ding{55}}}
+          \newunicodechar{─}{-}
+          \newunicodechar{│}{|}
+          \newunicodechar{├}{+}
+          \newunicodechar{└}{+}
+          \newunicodechar{≤}{\ensuremath{\le}}
+          \newunicodechar{≥}{\ensuremath{\ge}}
+          \newunicodechar{≠}{\ensuremath{\ne}}
+          \newunicodechar{≈}{\ensuremath{\approx}}
+          \newunicodechar{→}{\ensuremath{\rightarrow}}
+          \newunicodechar{−}{\ensuremath{-}}
+          \tracinglostchars=3
     geometry:
       - top=15mm
       - bottom=20mm
