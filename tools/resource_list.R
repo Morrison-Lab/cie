@@ -1,6 +1,10 @@
 # Writes the resource lists on the home page from resources.csv:
 # one section per `section`, one bullet per row.
+# The `kind` column (book, course, ...) is not printed.
+# It is kept so that the list can be filtered or sorted later.
+# The tests are in tools/tests/test-resource_list.R.
 
+# Returns a nested bullet of extra links, or "" when the row has none.
 format_extra <- function(label, urls) {
   if (is.na(label) || is.na(urls)) {
     return("")
@@ -10,6 +14,7 @@ format_extra <- function(label, urls) {
   paste0("\n  - ", label, ": ", links)
 }
 
+# Returns the bullet for one row: a citation if it has a citekey, else a link.
 format_resource <- function(resource) {
   if (!is.na(resource$citekey)) {
     cited <- paste0("- @", resource$citekey)
@@ -33,6 +38,7 @@ format_resource <- function(resource) {
   paste0("- ", link, blurb, extra)
 }
 
+# Returns the lines of one subgroup: its name, if any, then its bullets.
 format_subgroup <- function(resources) {
   rows <- split(resources, seq_len(nrow(resources)))
   bullets <- vapply(rows, format_resource, character(1))
@@ -43,6 +49,7 @@ format_subgroup <- function(resources) {
   c(heading, bullets, "")
 }
 
+# Returns the lines of one section: its heading, then its subgroups.
 format_section <- function(resources) {
   subgroup <- resources$subgroup
   subgroup[is.na(subgroup)] <- ""
@@ -51,6 +58,7 @@ format_section <- function(resources) {
   c(paste0("## ", resources$section[1], "\n"), unlist(lines))
 }
 
+# Returns every section as Markdown that knitr prints as is.
 write_resource_lists <- function(path = "resources.csv") {
   resources <- utils::read.csv(path, na.strings = "", encoding = "UTF-8")
   section <- factor(resources$section, levels = unique(resources$section))
