@@ -1,0 +1,43 @@
+:::{#exm-treatment-history}
+
+#### Eight screening histories
+
+With two intervals and three rounds,
+a woman in the simulated cohort of this chapter has one of eight [treatment histories](#def-treatment-history).
+A woman who chooses biennial screening at first
+and then annual screening in the last two rounds
+has $\trtfullhist = (0, 1, 1)$.
+@fig-treatment-histories counts the women with each history.
+
+```{r}
+#| label: fig-treatment-histories
+#| fig-cap: >-
+#|   Share of the simulated cohort with each screening history.
+#|   Each label gives the intervals of rounds 0, 1, and 2:
+#|   A for annual and B for biennial.
+#| fig-alt: >-
+#|   Bar chart of eight screening histories. Always biennial is the most common
+#|   at about a third of the women, and always annual is second at about a
+#|   sixth. The other six histories, with a change of interval, share the rest.
+#| fig-height: 3
+histories <- cohort |>
+  mutate(
+    across(starts_with("annual_"), \(x) if_else(x == 1, "A", "B")),
+    history = paste(annual_0, annual_1, annual_2, sep = "-")
+  ) |>
+  count(history) |>
+  mutate(
+    share = n / sum(n),
+    changed = !history %in% c("A-A-A", "B-B-B")
+  )
+ggplot(histories) +
+  aes(x = 100 * share, y = reorder(history, share)) +
+  geom_col(fill = "#0072B2") +
+  labs(x = "Share of the women (%)", y = "Screening history") +
+  theme_bw()
+```
+
+In this cohort,
+`r round(100 * sum(histories$share[histories$changed]))`% of the women change their interval at least once.
+
+:::

@@ -3,7 +3,7 @@
 #### One risk for the whole cohort
 
 @tbl-family-history-risk gives the 10-year risk of breast-cancer death in the simulated cohort,
-by family history and by the strategy followed.
+by family history and by the [strategy](strategies-over-time.qmd#def-treatment-strategy) followed.
 
 ```{r}
 #| label: tbl-family-history-risk

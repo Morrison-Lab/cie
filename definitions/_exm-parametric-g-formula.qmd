@@ -3,7 +3,7 @@
 #### The parametric g-formula for screening
 
 Fit a logistic regression of breast-cancer death within 10 years
-on the strategy, family history, and age in years.
+on the [strategy](strategies-over-time.qmd#def-treatment-strategy), family history, and age in years.
 The function below fits this model,
 predicts every woman's risk under each strategy,
 and averages the predictions

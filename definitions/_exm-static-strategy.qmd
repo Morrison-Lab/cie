@@ -1,0 +1,12 @@
+:::{#exm-static-strategy}
+
+#### Always annual and always biennial
+
+<!-- no-figure: two fixed sequences of treatments, with no data -->
+
+"Annual screening in every round" is a [static strategy](#def-static-strategy)
+with $\trtvalfullhist = (1, 1, 1)$,
+and "biennial screening in every round" is one with $\trtvalfullhist = (0, 0, 0)$.
+These two [strategies](#def-treatment-strategy) are the ones in the [target trial protocol](target-trial-emulation.qmd#exm-screening-protocol).
+
+:::

@@ -27,6 +27,28 @@ eprint = {
 
 }
 
+@article{robins1986new,
+  author = {Robins, James},
+  title = {A new approach to causal inference in mortality studies with a sustained exposure period---application to control of the healthy worker survivor effect},
+  journal = {Mathematical Modelling},
+  volume = {7},
+  number = {9--12},
+  pages = {1393--1512},
+  year = {1986},
+  doi = {10.1016/0270-0255(86)90088-6}
+}
+
+@article{snowden2011implementation,
+  author = {Snowden, Jonathan M. and Rose, Sherri and Mortimer, Kathleen M.},
+  title = {Implementation of {G}-computation on a simulated data set: demonstration of a causal inference technique},
+  journal = {American Journal of Epidemiology},
+  volume = {173},
+  number = {7},
+  pages = {731--738},
+  year = {2011},
+  doi = {10.1093/aje/kwq472}
+}
+
 @book{pearlprimer,
 author = {Judea Pearl, Madelyn Glymour, Nicholas P. Jewell},
 address = {Chicester},
@@ -356,6 +378,36 @@ booktitle = {Advances in Neural Information Processing Systems},
 volume = {34},
 year = {2021},
 url = {https://proceedings.neurips.cc/paper/2021/file/2c463dfdde588f3bfc60d53118c10d6b-Paper.pdf}
+}
+
+@inproceedings{ibeling2023comparing,
+author = {Duligur Ibeling and Thomas Icard},
+title = {Comparing Causal Frameworks: Potential Outcomes, Structural Models, Graphs, and Abstractions},
+booktitle = {Advances in Neural Information Processing Systems},
+volume = {36},
+pages = {80130--80141},
+year = {2023},
+url = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/fd83f4e0dcaf1c64ea15bbb1695bb40f-Abstract-Conference.html},
+doi = {10.52202/075280-3510}
+}
+
+@incollection{bareinboim2022hierarchy,
+author = {Elias Bareinboim and Juan D. Correa and Duligur Ibeling and Thomas Icard},
+title = {On {Pearl's} Hierarchy and the Foundations of Causal Inference},
+booktitle = {Probabilistic and Causal Inference: The Works of {Judea Pearl}},
+publisher = {ACM},
+pages = {507--556},
+year = {2022},
+doi = {10.1145/3501714.3501743}
+}
+
+@misc{mosse2025discrimination,
+author = {Milan Moss{\'e} and Kara Schechtman and Frederick Eberhardt and Thomas Icard},
+title = {Modeling Discrimination with Causal Abstraction},
+year = {2025},
+eprint = {2501.08429},
+archiveprefix = {arXiv},
+url = {https://arxiv.org/abs/2501.08429}
 }
 
 @misc{athey2021sdid,
@@ -1232,26 +1284,58 @@ url = {https://proceedings.neurips.cc/paper/2021/file/2c463dfdde588f3bfc60d53118
   url = {https://arxiv.org/abs/2505.03526}
 }
 
-@article{robins1986new,
-  author = {Robins, James},
-  title = {A new approach to causal inference in mortality studies with a sustained exposure period---application to control of the healthy worker survivor effect},
-  journal = {Mathematical Modelling},
-  volume = {7},
-  number = {9--12},
-  pages = {1393--1512},
-  year = {1986},
-  doi = {10.1016/0270-0255(86)90088-6}
+@article{peto1988aspirin,
+  title = {Randomised Trial of Prophylactic Daily Aspirin in {British} Male Doctors},
+  author = {Peto, R. and Gray, R. and Collins, R. and Wheatley, K. and Hennekens, C. and Jamrozik, K. and Warlow, C. and Hafner, B. and Thompson, E. and Norton, S. and Gilliland, J. and Doll, R.},
+  journal = {British Medical Journal (Clinical Research Edition)},
+  year = {1988},
+  volume = {296},
+  number = {6618},
+  pages = {313--316},
+  doi = {10.1136/bmj.296.6618.313}
 }
 
-@article{snowden2011implementation,
-  author = {Snowden, Jonathan M. and Rose, Sherri and Mortimer, Kathleen M.},
-  title = {Implementation of {G}-computation on a simulated data set: demonstration of a causal inference technique},
-  journal = {American Journal of Epidemiology},
-  volume = {173},
+@article{xie2014aspirin,
+  title = {Aspirin for Primary Prevention of Cardiovascular Events: Meta-Analysis of Randomized Controlled Trials and Subgroup Analysis by Sex and Diabetes Status},
+  author = {Xie, Manling and Shan, Zhilei and Zhang, Yan and Chen, Sijing and Yang, Wei and Bao, Wei and Rong, Ying and Yu, Xuefeng and Hu, Frank B. and Liu, Liegang},
+  journal = {PLoS ONE},
+  year = {2014},
+  volume = {9},
+  number = {10},
+  pages = {e90286},
+  doi = {10.1371/journal.pone.0090286}
+}
+
+@article{gelbenegger2019aspirin,
+  title = {Aspirin for Primary Prevention of Cardiovascular Disease: A Meta-Analysis with a Particular Focus on Subgroups},
+  author = {Gelbenegger, Georg and Postula, Marek and Pecen, Ladislav and Halvorsen, Sigrun and Lesiak, Maciej and Schoergenhofer, Christian and Jilma, Bernd and Hengstenberg, Christian and Siller-Matula, Jolanta M.},
+  journal = {BMC Medicine},
+  year = {2019},
+  volume = {17},
+  pages = {198},
+  doi = {10.1186/s12916-019-1428-0}
+}
+
+@article{brewer2007systematic,
+  author = {Brewer, Noel T. and Salz, Talya and Lillie, Sarah E.},
+  title = {Systematic review: the long-term effects of false-positive mammograms},
+  journal = {Annals of Internal Medicine},
+  volume = {146},
   number = {7},
-  pages = {731--738},
+  pages = {502--510},
+  year = {2007},
+  doi = {10.7326/0003-4819-146-7-200704030-00006}
+}
+
+@article{hubbard2011cumulative,
+  author = {Hubbard, Rebecca A. and Kerlikowske, Karla and Flowers, Chris I. and Yankaskas, Bonnie C. and Zhu, Weiwei and Miglioretti, Diana L.},
+  title = {Cumulative probability of false-positive recall or biopsy recommendation after 10 years of screening mammography: a cohort study},
+  journal = {Annals of Internal Medicine},
+  volume = {155},
+  number = {8},
+  pages = {481--492},
   year = {2011},
-  doi = {10.1093/aje/kwq472}
+  doi = {10.7326/0003-4819-155-8-201110180-00004}
 }
 
 @article{bang2005doubly,

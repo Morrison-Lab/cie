@@ -512,7 +512,7 @@ given the variables the analysis adjusts for.
 # Estimation with pooled logistic hazard models
 
 []{#def-standardization}The chapter on [standardization](standardization.qmd)
-predicts one binary outcome for each woman under each strategy.
+predicts one binary outcome for each woman under each [strategy](strategies-over-time.qmd#def-treatment-strategy).
 Here the outcome model is a pair of hazard models,
 and the prediction for each woman is a risk curve
 [@hernan2020causal, chapter 17].

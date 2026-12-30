@@ -6,7 +6,7 @@ We know how the cohort was simulated,
 so we can check the conditions of @thm-standardization-identification.
 
 - [Consistency](intro-causal.qmd#def-consistency):
-  each woman's outcome was drawn from her hazards under the strategy that she followed.
+  each woman's outcome was drawn from her hazards under the [strategy](strategies-over-time.qmd#def-treatment-strategy) that she followed.
 - [Conditional exchangeability](intro-causal.qmd#def-cond-exch):
   the chance of annual screening depends only on family history and age.
   Among women with the same values of both,

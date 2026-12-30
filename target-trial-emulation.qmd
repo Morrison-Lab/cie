@@ -360,6 +360,8 @@ and those chapters need no
 The simulated risks are also far higher than real breast-cancer death risks,
 so that differences show up in a cohort small enough to simulate quickly.
 The magnitudes are illustrative only.
+The chapter on [treatment strategies over time](strategies-over-time.qmd)
+uses a cohort in which women do change their interval.
 
 # Confounding remains after emulation
 

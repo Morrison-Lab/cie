@@ -1,0 +1,22 @@
+:::{#exm-consistency}
+
+#### The recorded outcomes of the four adults
+<!-- no-figure: compares recorded values with a table, with nothing to plot -->
+
+Suppose that a study records $\Trtvar$ and $\Outvar$ for the four adults of @tbl-factual-outcomes.
+By [consistency](#def-consistency),
+the recorded outcome of each person is the [potential outcome](#def-potential-outcome) of that person's own choice.
+It is $\potout{1}$ for persons 1 and 3,
+and $\potout{0}$ for persons 2 and 4.
+The recorded outcomes of persons 1 to 4 are therefore 0, 0, 1, and 0.
+
+Consistency can fail
+when the recorded [action](#def-action) covers more than one choice.
+Suppose that the study records $\Trtvar = 1$ for anyone who took any aspirin,
+while $\potout{1}$ is still the outcome with a low dose every day.
+If person 1 took a single tablet in five years and had a heart attack,
+the study would record $\Trtvar = 1$ and $\Outvar = 1$.
+But $\potout{1} = 0$ for person 1,
+so consistency would not hold.
+
+:::
