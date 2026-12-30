@@ -12,10 +12,12 @@ one <- cohort |>
   slice(1)
 ```
 
-One woman in the simulated cohort is `r floor(one$age)` years old at her index mammogram,
-which is normal, and she has a family history of breast cancer.
+One woman in the simulated cohort of this chapter is `r floor(one$age)` years old at her index mammogram,
+which is normal,
+and she has a family history of breast cancer.
 Her later results are abnormal and then normal.
 Her [covariate history](#def-covariate-history) through round 2 is $\covhist{2} = \paren{L_0, 1, 0}$,
-where $L_0$ holds the normal first result, her age, and her family history.
+where $L_0$ holds the normal first result, her age, and her family history,
+and each later round adds only a result.
 
 :::
