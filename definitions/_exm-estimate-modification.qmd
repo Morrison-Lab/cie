@@ -4,7 +4,8 @@
 
 In a real study the true risks are unknown.
 The [parametric g-formula](standardization.qmd#def-parametric-g-formula) can estimate the [effect](intro-causal.qmd#def-effect) in each group:
-fit the outcome model to the women of that group, and average the predictions over them.
+fit the outcome model to the women of that group,
+and average the predictions over them.
 The [percentile bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile) gives intervals.
 
 ```{r}

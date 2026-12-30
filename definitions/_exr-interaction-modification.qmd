@@ -2,7 +2,8 @@
 
 #### Randomizing the second exposure
 
-Let $\potout{\predvar}$ denote the outcome if only the first [exposure](intro-causal.qmd#def-action) is set, to $\predvar$,
+Let $\potout{\predvar}$ denote the outcome
+if only the first [exposure](intro-causal.qmd#def-action) is set, to $\predvar$,
 and the second exposure $\Trtvar$ keeps the value that it has.
 The first exposure does not affect $\Trtvar$.
 Suppose that $\Trtvar$ was randomized,

@@ -1,6 +1,7 @@
 :::{#def-transportability}
 
 #### transportability
+<!-- wiktionary-link: wrong-sense: transportability -->
 
 An [effect](intro-causal.qmd#def-effect) shows **transportability**
 from a study population to a target population, given covariates $\vZ$,

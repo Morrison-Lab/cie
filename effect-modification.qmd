@@ -45,7 +45,8 @@ some <- true_by_history[true_by_history$fh == 1, ]
 ```
 
 The chapter on [standardization](standardization.qmd) averaged
-the [effect](intro-causal.qmd#def-effect) of annual screening over the whole simulated cohort.
+the [effect](intro-causal.qmd#def-effect) of annual screening
+over the [simulated cohort](ip-weighting.qmd#exm-screening-crude) of 20,000 women.
 An average can hide differences:
 a strategy may help some women much more than others.
 This chapter compares effects between groups of people,
@@ -119,7 +120,8 @@ which compares outcomes that were observed instead of [potential outcomes](intro
 
 ---
 
-So "does the [effect](intro-causal.qmd#def-effect) differ between groups?" has no answer until you name a scale.
+So "does the [effect](intro-causal.qmd#def-effect) differ between groups?" has no answer
+until you name a scale.
 Report the risks in every group under every strategy,
 so that a reader can compute either measure.
 @knol2012recommendations recommend comparing every combination of group and [exposure](intro-causal.qmd#def-action) with one reference category,
@@ -138,7 +140,8 @@ because differences in risk count the people who are helped [@vanderweele2014tut
 ## Measuring interaction on two scales
 
 A second [exposure](intro-causal.qmd#def-action) can change the [effect](intro-causal.qmd#def-effect) of the first one.
-As with groups of people, whether it does can depend on the scale.
+As with groups of people,
+whether it does can depend on the scale.
 
 ---
 

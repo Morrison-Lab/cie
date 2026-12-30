@@ -1,6 +1,7 @@
 ::: {#sol-transport-formula}
 
-Average the group [effects](intro-causal.qmd#def-effect) over the target population, and then replace each one by the study's:
+Average the group [effects](intro-causal.qmd#def-effect) over the target population,
+and then replace each one by the study's:
 
 $$
 \begin{aligned}

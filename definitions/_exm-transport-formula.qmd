@@ -2,7 +2,8 @@
 
 #### Predicting the effect in the clinic
 
-Suppose that the clinic has a list of its women's ages and family histories, but no outcomes.
+Suppose that the clinic has a list of its women's ages and family histories,
+but no outcomes.
 In the simulation, age and family history are the only [confounders](confounding.qmd#def-confounder).
 Fit the outcome model to the cohort,
 and average its predictions over the clinic's women instead of the cohort's
@@ -45,8 +46,10 @@ no_trait_truth <- true_effects[["none"]]
 ```
 
 The simulation gives a true [effect](intro-causal.qmd#def-effect) in the clinic of `r sprintf("%.1f", clinic_truth)` percentage points.
-The estimate for the clinic is much closer to it than the estimate for the cohort is.
-@eq-clinic-by-hand gives `r sprintf("%.1f", by_hand)`, which is also too close to zero,
+The estimate for the clinic is much closer to it
+than the estimate for the cohort is.
+@eq-clinic-by-hand gives `r sprintf("%.1f", by_hand)`,
+which is also too close to zero,
 because it ignores that the clinic's women are older.
 
 <!-- no-figure: two estimates and the truth -->

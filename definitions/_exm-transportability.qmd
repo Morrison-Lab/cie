@@ -19,7 +19,8 @@ effect_by_age <- vapply(
 ```
 
 @exr-transport-by-hand supposes [transportability](#def-transportability) given family history alone.
-That fails if the clinic's women are older than the cohort's.
+That fails
+if the clinic's women are older than the cohort's.
 Among women with a family history in the simulated cohort,
 annual screening changes the risk by
 `r sprintf("%.1f", effect_by_age[["young"]])` percentage points under age 50
