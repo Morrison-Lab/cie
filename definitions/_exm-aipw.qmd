@@ -22,8 +22,11 @@ round(100 * rbind(gformula, correction = aipw - gformula, aipw), 2)
 ```
 
 The corrections are at most
-`r sprintf("%.2f", max(abs(100 * (aipw - gformula))))` percentage points,
-which suggests that the outcome model predicts the average risks well.
+`r sprintf("%.2f", max(abs(100 * (aipw - gformula))))` percentage points.
+If the propensity model is right,
+corrections this small mean that the outcome model predicts the average risks well.
+The corrections alone cannot show that:
+two models that leave out the same [confounder](confounding.qmd#def-confounder) can also give small ones.
 The [risk difference](intro-causal.qmd#def-causal-rd) is `r sprintf("%.2f", percentage_points(aipw))` percentage points.
 
 <!-- no-figure: two estimates; the figure of the double robustness example shows the risk difference beside others -->

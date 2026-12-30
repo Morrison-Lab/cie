@@ -1,16 +1,16 @@
 :::{#thm-double-robustness}
 
-#### the large-sample mean of AIPW equals the standardized mean if either model is right
+#### the large-sample value of AIPW equals the standardized mean if either fitted function is the true one
 
 Suppose [positivity](intro-causal.qmd#def-positivity),
 and treat the fitted functions of the [AIPW estimator](#def-aipw) $\eExpf{\meanfnoff{\predvar}{\vZ}}$ as fixed,
 with a positive estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\ePr{\Predvar = \predvar \given \vZ}$ at every $\vZ$.
 Suppose also that at least one of these two conditions holds at every $\vZ$:
 
-- the outcome model is right: $\emean_{\predvar}(\vZ) = \meanfnoff{\predvar}{\vZ}$
-- the propensity model is right: $\ePr{\Predvar = \predvar \given \vZ} = \Prf{\Predvar = \predvar \given \vZ}$
+- the predicted outcome is the true mean: $\emean_{\predvar}(\vZ) = \meanfnoff{\predvar}{\vZ}$
+- the fitted propensity is the true one: $\ePr{\Predvar = \predvar \given \vZ} = \Prf{\Predvar = \predvar \given \vZ}$
 
-Then the large-sample mean of the AIPW estimator
+Then the value that the AIPW estimator approaches in a large sample
 equals the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$
 [@bang2005doubly; @funk2011doubly]:
 

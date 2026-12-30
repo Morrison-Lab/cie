@@ -4,8 +4,8 @@
 
 For the [parametric g-formula](#def-parametric-g-formula),
 fit two outcome models to the remaining women of @exm-gap-weights:
-one with a straight line in age on the log-odds scale,
-and one with a curve in age for each strategy and family-history group.
+one in which the log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death rise with age at the same rate in every group,
+and one with a separate line in age for each combination of strategy and family history.
 @fig-extrapolation shows their predictions for the group with the gap.
 
 ```{r}
@@ -15,18 +15,20 @@ and one with a curve in age for each strategy and family-history group.
 #|   for women with a family history:
 #|   predictions of two models with 95% confidence bands,
 #|   and the true risk in the simulation (dashed).
-#|   No woman in the shaded range was observed under biennial screening.
+#|   No woman with a family history in the shaded range
+#|   was observed under biennial screening.
 #| fig-alt: >-
 #|   Two panels of risk against age, one per model, with the same dashed
-#|   curve for the true risk, which rises to about 33 percent at age 74. The
-#|   model with a line in age predicts about 35 percent at 74, with a narrow
-#|   band. The model with a curve in age has a narrow band up to age 60; in
-#|   the shaded range from 60 to 74 its band widens until it covers almost
-#|   every risk from 0 to 100 percent.
+#|   curve for the true risk, which rises from 12 percent at age 40 to 33
+#|   percent at 74 and flattens after about 65. Both predicted curves stay
+#|   within about 5 percentage points of it. With a shared slope the band is
+#|   never wider than about 8 points. With separate lines the band is
+#|   narrowest near age 50, and it widens over the shaded range from 60 to 74
+#|   until it runs from about 17 to 63 percent.
 #| fig-height: 3.6
 gap_models <- list(
-  "Line in age" = died ~ annual + fh + age,
-  "Curve in age" = died ~ annual * fh * poly(age, 2)
+  "Shared slope" = died ~ annual + fh + age,
+  "Separate lines" = died ~ annual * fh * age
 )
 # Predict for the group with the gap, below and above age 60.
 group <- data.frame(annual = 0, fh = 1, age = 40:74)
@@ -75,6 +77,8 @@ ggplot2::ggplot(curves) +
 ```{r}
 #| label: gap-at-74
 #| include: false
+shared <- curves[curves$model == "Shared slope", ]
+largest_miss <- max(abs(shared$risk - group$truth))
 at_74 <- curves[curves$age == 74, ]
 rownames(at_74) <- as.character(at_74$model)
 band_74 <- function(model) {
@@ -82,13 +86,15 @@ band_74 <- function(model) {
 }
 ```
 
-At age 74 the band of the curve model runs from `r band_74("Curve in age")`:
-the data say almost nothing there.
-The band of the line model runs from `r band_74("Line in age")`.
-That band is narrow only because the model assumes
-that the same line continues past age 60.
-Here the assumption is nearly true,
-but no woman in the data could have shown that it was false.
+At age 74 the band runs from `r band_74("Separate lines")` with separate lines,
+because no woman near that age in the group followed biennial screening.
+With a shared slope it runs from `r band_74("Shared slope")`.
+That band is narrow because the model assumes
+that the log odds of death rise with age equally fast in every group,
+so it borrows from the older women in the other groups.
+Here its predictions are within `r sprintf("%.1f", largest_miss)` percentage points of the truth.
+In a real study nobody could check them,
+because this group has no women past age 60 under biennial screening.
 
 <!-- check-example-placement: allow: it applies the positivity condition of another chapter, which it links -->
 

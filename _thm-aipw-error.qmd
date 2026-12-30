@@ -5,10 +5,10 @@
 Suppose [positivity](intro-causal.qmd#def-positivity),
 and treat the fitted functions of the [AIPW estimator](#def-aipw) $\eExpf{\meanfnoff{\predvar}{\vZ}}$ as fixed,
 with a positive estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\ePr{\Predvar = \predvar \given \vZ}$ at every $\vZ$.
-Then the large-sample mean of the AIPW estimator, minus the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$,
+Then the value that the AIPW estimator approaches in a large sample, minus the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$,
 is the average, over $\vZ$, of a product:
-how far off the propensity model is, as a proportion,
-times how far off the outcome model is
+how far off the fitted propensity is, as a proportion,
+times how far off the predicted outcome is
 [@bang2005doubly; @funk2011doubly].
 
 $$

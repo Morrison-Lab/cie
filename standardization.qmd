@@ -247,11 +247,16 @@ Neither method is sure to give a warning.
 Before you estimate an [effect](intro-causal.qmd#def-effect),
 count the women under each strategy in each group of the covariates.
 An empty group has no weight at all,
-so the weights cannot show it.
-A flexible outcome model gives wide intervals there,
-and a rigid model gives narrow ones.
+so a list of the largest weights cannot show it.
+An outcome model that borrows from other groups gives predictions there,
+even with narrow intervals.
 
 # Combining an outcome model with a propensity model
+
+The [g-formula](#def-parametric-g-formula) relies on one model,
+and so does [IP weighting](ip-weighting.qmd#def-ip-weighting).
+@exr-g-formula-age-only shows what happens
+when that model leaves out a [confounder](confounding.qmd#def-confounder).
 
 ---
 
@@ -321,6 +326,16 @@ which gives the formula for the treated group only.
 ---
 
 {{< include definitions/_exm-double-robustness.qmd >}}
+
+---
+
+In a real analysis the fitted functions change with the sample.
+As the sample grows,
+the fitted function of a right model approaches the true function,
+so the error of [AIPW](#def-aipw) approaches 0.
+AIPW is therefore [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent)
+if at least one of its models is right,
+which makes it a [doubly robust estimator](#def-doubly-robust) [@bang2005doubly].
 
 ---
 

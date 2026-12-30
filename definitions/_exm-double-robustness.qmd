@@ -1,6 +1,6 @@
 :::{#exm-double-robustness}
 
-#### One model right, or both, or neither
+#### Family history in both models, one, or neither
 
 Each of the two models uses age,
 and either includes family history or leaves it out.
@@ -10,7 +10,7 @@ and either includes family history or leaves it out.
 #| label: aipw-four-ways
 #| collapse: false
 four_ways <- tibble::tribble(
-  ~models_right, ~outcome, ~propensity,
+  ~history_in, ~outcome, ~propensity,
   "Both", outcome_model, propensity_model,
   "Propensity only", outcome_age_only, propensity_model,
   "Outcome only", outcome_model, propensity_age_only,
@@ -23,7 +23,7 @@ four_ways$difference <- unlist(Map(
   four_ways$outcome, four_ways$propensity
 ))
 dplyr::mutate(
-  four_ways[c("models_right", "difference")],
+  four_ways[c("history_in", "difference")],
   difference = round(difference, 2)
 )
 ```
@@ -40,11 +40,11 @@ dplyr::mutate(
 #|   2.8, near the dashed line at the truth, minus 2.80. With neither, the
 #|   estimate is plus 0.30.
 #| fig-height: 2.4
-four_ways$models_right <- factor(
-  four_ways$models_right, levels = rev(four_ways$models_right)
+four_ways$history_in <- factor(
+  four_ways$history_in, levels = rev(four_ways$history_in)
 )
 ggplot2::ggplot(four_ways) +
-  ggplot2::aes(x = difference, y = models_right) +
+  ggplot2::aes(x = difference, y = history_in) +
   ggplot2::geom_vline(
     xintercept = percentage_points(true_risks), linetype = "dashed"
   ) +
@@ -57,7 +57,11 @@ ggplot2::ggplot(four_ways) +
   ggplot2::theme_bw()
 ```
 
-Either model with family history is enough:
+The propensity model with family history is right,
+because the simulation draws each woman's strategy from a model of that form.
+The outcome model with family history is only close,
+because the true log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death do not rise with age in an exact line (@fig-extrapolation).
+Even so, one model with family history is enough here:
 those three estimates are within
 `r sprintf("%.2f", max(abs(four_ways$difference[1:3] - percentage_points(true_risks))))` percentage points of the truth,
 which is small beside the intervals of @exm-g-formula-interval.
