@@ -30,5 +30,5 @@ The estimate is `r sprintf("%.1f", 100 * rd_wrong)` percentage points,
 against a true `r sprintf("%.1f", 100 * true_rd)`.
 The results still predict the choices in the weighted cohort,
 so they still confound the comparison,
-and the weights remove only the [confounding](confounding.qmd#def-confounding) by family history and age.
+and the weights remove only the [confounding](confounding.qmd#def-confounder) by family history and age.
 :::

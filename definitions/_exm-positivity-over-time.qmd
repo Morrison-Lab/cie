@@ -7,7 +7,7 @@ estimates the [probability](https://morrison-lab.github.io/pds/probability-basic
 given her past.
 The pooled data have one row for each woman and round.
 @fig-positivity-over-time shows that
-each of the four combinations of result and last interval has its own range of probabilities.
+annual screening is likelier after an abnormal result, and likelier after an annual round.
 
 ```{r}
 #| label: fig-positivity-over-time
@@ -19,7 +19,7 @@ each of the four combinations of result and last interval has its own range of p
 #|   Four histograms of the probability of choosing annual screening. The
 #|   probabilities are lowest after a normal result and a biennial round, mostly
 #|   between 15 and 45 percent, and highest after an abnormal result and an
-#|   annual round, mostly between 75 and 95 percent.
+#|   annual round, between 80 and 100 percent.
 #| fig-height: 4
 rounds <- cohort |>
   pivot_longer(
@@ -54,7 +54,11 @@ rounds |>
 
 In round 0, which has no round before it, the last interval counts as biennial.
 The probabilities range from `r round(100 * min(rounds$p_annual))`% to `r round(100 * max(rounds$p_annual))`%,
-so every choice was possible for every woman,
-and [positivity over time](#def-positivity-over-time) holds for any [strategy](#def-treatment-strategy).
+so none of them is near 0 or 1.
+Estimates near 0 or 1 would be a warning that some women had no real choice.
+A logistic model never estimates exactly 0 or 1,
+so these estimates cannot prove [positivity over time](#def-positivity-over-time).
+Here it holds for any [strategy](#def-treatment-strategy),
+because the simulation gives every woman a chance of each interval in every round.
 
 :::

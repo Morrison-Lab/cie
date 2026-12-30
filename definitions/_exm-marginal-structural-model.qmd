@@ -27,7 +27,7 @@ the risks from the weighted regression are close to the true ones.
 #| fig-alt: >-
 #|   Risk against the number of annual rounds, from 0 to 3. The line of the
 #|   marginal structural model falls from about 12 to 6 percent and passes
-#|   through the four true risks. The unweighted line is nearly flat, at about
+#|   close to the four true risks. The unweighted line is nearly flat, at about
 #|   8 to 9 percent.
 #| fig-height: 3.5
 cohort <- cohort |>

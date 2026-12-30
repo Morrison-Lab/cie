@@ -7,6 +7,11 @@
 # Returns one row: the number of followers, their unweighted and weighted
 # risks, and the standard error that treats the weights as fixed.
 ipw_strategy_risk <- function(dat, rounds, strategy) {
+  # A woman whose choices are unknown must not count as a follower.
+  stopifnot(
+    !anyNA(rounds[c("id", "k", "abnormal", "annual")]),
+    all(dat$id %in% rounds$id)
+  )
   as_assigned <- rounds$annual == strategy(rounds$k, rounds$abnormal)
   left_strategy <- unique(rounds$id[!as_assigned])
   followers <- dat[!dat$id %in% left_strategy, ]
