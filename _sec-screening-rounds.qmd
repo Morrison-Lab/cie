@@ -1,0 +1,38 @@
+A second simulated screening cohort supplies the numbers in this chapter.
+It has `r format(nrow(cohort), big.mark = ",")` women and comes from the functions in `tools/screening/`.
+Unlike the women in the cohort of the [IP weighting](ip-weighting.qmd) chapter,
+they can change their screening interval.
+Follow-up starts at an index mammogram and is divided into three rounds,
+numbered 0, 1, and 2, of two years each.
+At the start of round 0, a woman learns whether her index mammogram was abnormal.
+At the start of each later round,
+she learns whether her screening since the last round had an abnormal result.
+In every round she then chooses annual or biennial screening for the next two years.
+
+---
+
+@tbl-rounds-variables lists the variables.
+
+| Symbol | Meaning | Columns |
+|:--|:----------|:---|
+| $\Trtvar_\tidx$ | The interval chosen in round $\tidx$: 1 for annual, 0 for biennial | `annual_0`, `annual_1`, `annual_2` |
+| $L_\tidx$ | The latest result at the start of round $\tidx$: 1 for abnormal, 0 for normal | `abnormal_0`, `abnormal_1`, `abnormal_2` |
+| $L_0$ | Also includes family history and age at the index mammogram | `fh`, `age` |
+| $\Outvar$ | Death from breast cancer by year 10 | `death` |
+
+: The variables of the cohort {#tbl-rounds-variables}
+
+The letters $\Trtvar$ and $L$ are the usual ones for [treatments](intro-causal.qmd#def-action) and covariates that change over time.
+They play the parts of $X$ and $\vZ$ in the [IP weighting](ip-weighting.qmd) chapter.
+
+---
+
+The simulation is simpler than real life in two ways.
+No woman dies before the last choice is made at year 4,
+and nobody dies of anything but breast cancer.
+A [later section](#deaths-during-the-rounds) says what changes without the first simplification,
+and the chapter on [competing events](competing-events.qmd) deals with the second.
+As in the other cohort,
+the risks are far higher than real ones,
+and the true [effects](intro-causal.qmd#def-effect) are known
+only because the data are simulated.
