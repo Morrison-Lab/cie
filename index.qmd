@@ -58,9 +58,9 @@ with links on its page.
 8. The [Difference in differences analyses](d_in_d.qmd) chapter
    compares how an outcome changed in places that did and did not adopt a [policy](intro-causal.qmd#def-action).
 
-## One screening study, from the question to the checks
+## One question about screening, in simulated cohorts
 
-These four chapters ask whether annual mammography
+These five chapters ask whether annual mammography
 prevents more breast cancer deaths than screening every other year.
 They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
@@ -74,6 +74,9 @@ and each estimate can be compared with them.
     handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
 12. The [Negative controls](negative-controls.qmd) chapter
     looks for confounding by variables that nobody measured.
+13. The [Treatment strategies over time](strategies-over-time.qmd) chapter
+    compares plans that last for years,
+    when each mammogram's result can change the next choice.
 
 The [Further resources](further-resources.qmd) page describes the Catalog of Bias.
 
