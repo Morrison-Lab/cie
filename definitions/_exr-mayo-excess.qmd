@@ -1,0 +1,12 @@
+::: {#exr-mayo-excess}
+
+#### Excess lung cancers in the Mayo Lung Project
+
+When the Mayo Lung Project of @exr-mayo-lung ended in 1983,
+the screened arm had 46 more lung cancers than the usual-care arm.
+By the end of 1999,
+585 men in the screened arm and 500 in the usual-care arm had been diagnosed [@marcus2006extended].
+
+Which observation suggests [overdiagnosis](#def-overdiagnosis) rather than [lead time](#def-lead-time) alone?
+
+:::

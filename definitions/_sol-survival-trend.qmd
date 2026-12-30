@@ -1,0 +1,8 @@
+::: {#sol-survival-trend .solution}
+Five-year survival is a proportion of diagnosed people.
+More testing adds diagnoses of cancers that are slow or would never have given symptoms.
+Those people rarely die of the cancer within five years,
+so the proportion rises.
+Testing also makes other diagnoses earlier, which starts their five years sooner.
+Neither change prevents a death, so mortality stays the same.
+:::

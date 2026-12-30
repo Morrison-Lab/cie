@@ -1,0 +1,67 @@
+::: {#exm-healthy-screenee-cohort}
+
+#### Screening that seems to prevent every kind of death
+
+```{r}
+#| label: healthy-screenee
+#| include: false
+choosers <- simulate_screening_choice(400000, screen_ages, seed = 7)
+choosers$dead <- choosers$death <= 60 & choosers$cause == "other"
+choice_risk <- stats::aggregate(
+  dead ~ screened + health_conscious,
+  data = choosers, FUN = mean
+)
+crude_risk <- tapply(choosers$dead, choosers$screened, mean)
+crude_ratio <- crude_risk[["1"]] / crude_risk[["0"]]
+stratum_risk <- tapply(
+  choosers$dead, list(choosers$health_conscious, choosers$screened), mean
+)
+stratum_ratio <- stratum_risk[, "1"] / stratum_risk[, "0"]
+stopifnot(crude_ratio < 0.9, abs(stratum_ratio - 1) < 0.1)
+```
+
+In a third simulated cohort, women choose whether to join the program.
+Half of them are health-conscious.
+Among the health-conscious women 70% join, compared with 30% of the others.
+The health-conscious women's hazard of death from causes other than breast cancer is half as high. <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+Screening changes nobody's age at death.
+
+Within ten years,
+women who joined have `r round(crude_ratio, 2)` times the risk of dying of something other than breast cancer
+that the other women have.
+That ratio is pure [healthy screenee bias](#def-healthy-screenee-bias).
+@fig-healthy-screenee shows that it disappears within each group:
+the ratio is `r sprintf("%.2f", stratum_ratio[["1"]])` among the health-conscious women
+and `r sprintf("%.2f", stratum_ratio[["0"]])` among the others.
+
+```{r}
+#| label: fig-healthy-screenee
+#| fig-height: 2.9
+#| fig-cap: >-
+#|   Simulated ten-year risk of death from causes other than breast cancer.
+#|   Screening has no effect on it.
+#| fig-alt: >-
+#|   Three pairs of bars. Among all women, those who joined have a lower
+#|   risk than those who did not. Among health-conscious women the two bars
+#|   are equal and low. Among other women the two bars are equal and high.
+risk_groups <- c("All women", "Health-conscious", "Others")
+screenee_risk <- data.frame(
+  group = factor(rep(risk_groups, times = 2), levels = risk_groups),
+  choice = rep(c("Screening", "No screening"), each = 3),
+  risk = 100 * c(
+    crude_risk[["1"]], stratum_risk["1", "1"], stratum_risk["0", "1"],
+    crude_risk[["0"]], stratum_risk["1", "0"], stratum_risk["0", "0"]
+  )
+)
+ggplot2::ggplot(screenee_risk) +
+  ggplot2::aes(x = group, y = risk, fill = choice) +
+  ggplot2::geom_col(position = "dodge", width = 0.7) +
+  ggplot2::scale_fill_manual(values = screening_colors) +
+  ggplot2::labs(x = NULL, y = "Ten-year risk (%)", fill = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+A real study rarely measures everything that makes women attend.
+
+:::

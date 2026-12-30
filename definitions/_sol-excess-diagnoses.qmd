@@ -1,0 +1,18 @@
+::: {#sol-excess-diagnoses .solution}
+A woman who is diagnosed with screening either would or would not be diagnosed without it:
+
+$$
+\ba
+\Prf{\potout{1} < \infty}
+&= \Prf{\potout{1} < \infty, \; \potout{0} < \infty}
++ \Prf{\potout{1} < \infty, \; \potout{0} = \infty}
+\\&= \Prf{\potout{0} < \infty}
++ \Prf{\potout{1} < \infty, \; \potout{0} = \infty}
+\ea
+$$ {#eq-excess-steps}
+
+The second line uses the supposition:
+every woman with $\potout{0} < \infty$ also has $\potout{1} < \infty$.
+Subtracting $\Prf{\potout{0} < \infty}$ from both sides leaves
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [overdiagnosis](#def-overdiagnosis).
+:::

@@ -1,0 +1,7 @@
+::: {#sol-who-attends .solution}
+Half of the volunteers were in the arm that the trial did not screen.
+The deaths counted also leave out the four cancers that the trial screened for.
+So the low death rate reflects who volunteers.
+Volunteers can differ from the population in health, in access to care, and in demographic traits.
+A similar difference can appear in a study that compares people who chose screening with people who did not.
+:::

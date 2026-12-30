@@ -1,0 +1,28 @@
+::: {#prp-excess-diagnoses}
+
+#### The lifetime excess of diagnoses equals the probability of overdiagnosis
+
+Suppose that every woman who would be diagnosed without screening
+would also be diagnosed with it.
+Then the difference in the lifetime risk of diagnosis with and without screening
+equals the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [overdiagnosis](#def-overdiagnosis):
+
+$$\Prf{\potout{1} < \infty} - \Prf{\potout{0} < \infty} = \Prf{\potout{1} < \infty, \; \potout{0} = \infty}$$ {#eq-excess-diagnoses}
+
+:::
+
+---
+
+::: {.proof}
+Split the women diagnosed with screening by whether they would be diagnosed without it.
+By the supposition,
+the ones who would be are all the women with $\potout{0} < \infty$.
+Subtracting their [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) leaves @eq-excess-diagnoses.
+:::
+
+::: {.notes}
+Screening that prevents cancer does not meet the supposition of @prp-excess-diagnoses.
+A colonoscopy can remove a growth before it becomes a cancer,
+so some people are diagnosed only without screening.
+The excess is then smaller than the risk of [overdiagnosis](#def-overdiagnosis) and can be negative.
+:::

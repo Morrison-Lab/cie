@@ -1,0 +1,62 @@
+::: {#exm-survival-gap}
+
+#### Three problems, one survival gap
+
+In the first simulated cohort nobody lives longer because of screening.
+Even so, ten-year survival from diagnosis is `r sprintf("%.1f", at_ten[["screen"]])`%
+for cancers that the program finds
+and `r sprintf("%.1f", at_ten[["clinical"]])`% for cancers diagnosed without it.
+@fig-survival-gap splits that gap by removing one difference between the groups at a time.
+
+```{r}
+#| label: fig-survival-gap
+#| fig-height: 2.1
+#| fig-cap: >-
+#|   Ten-year survival from diagnosis in the simulated cohort
+#|   where screening changes no death,
+#|   as each difference between the groups is removed.
+#| fig-alt: >-
+#|   Five horizontal bars of ten-year survival. All screen-detected cancers
+#|   have the highest survival. It falls a little when overdiagnosed cancers
+#|   are removed, falls further when time is counted from symptoms, falls
+#|   again when all cancers that became detectable by age 74 and would give
+#|   symptoms are included, and is
+#|   lowest for all cancers diagnosed without screening.
+gap_steps <- c(
+  "Screen-detected",
+  "... without overdiagnosed cancers",
+  "... counted from symptoms",
+  "All detectable by age 74",
+  "Diagnosed without screening"
+)
+gap <- data.frame(
+  step = factor(gap_steps, levels = rev(gap_steps)),
+  survival = unname(at_ten)
+)
+ggplot2::ggplot(gap) +
+  ggplot2::aes(x = survival, y = step) +
+  ggplot2::geom_col(
+    fill = c("#0072B2", "#56B4E9", "#56B4E9", "#56B4E9", "#D55E00"),
+    width = 0.7
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = sprintf("%.1f%%", survival)),
+    hjust = -0.1
+  ) +
+  ggplot2::scale_x_continuous(limits = c(0, 100)) +
+  ggplot2::labs(x = "Ten-year survival (%)", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+From the top bar down, the steps are as follows,
+computed before rounding:
+
+- [overdiagnosis](#def-overdiagnosis), `r sprintf("%.1f", at_ten[["screen"]] - at_ten[["screen_symptoms_later"]])` percentage points;
+- [lead time](#def-lead-time), `r sprintf("%.1f", at_ten[["screen_symptoms_later"]] - at_ten[["screen_from_symptoms"]])` percentage points;
+- [length bias](#def-length-bias), `r sprintf("%.1f", at_ten[["screen_from_symptoms"]] - at_ten[["clinical_program_years"]])` percentage points;
+- cancers that became detectable only after the last screen, `r sprintf("%.1f", at_ten[["clinical_program_years"]] - at_ten[["clinical"]])` percentage points.
+
+A different order of removal would give somewhat different sizes.
+The benefit of screening in this cohort is zero.
+
+:::

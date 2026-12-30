@@ -1,0 +1,63 @@
+::: {#exm-colonoscopy-designs}
+
+#### Three designs for one colonoscopy question
+
+@garcia2017value used Medicare claims to estimate
+the [effect](intro-causal.qmd#def-effect) of a screening colonoscopy on the eight-year risk of a colorectal cancer diagnosis
+in people aged 70 to 74 years.
+@fig-colonoscopy-designs compares three of their designs.
+
+```{r}
+#| label: fig-colonoscopy-designs
+#| fig-height: 2
+#| fig-cap: >-
+#|   Eight-year risk differences for colorectal cancer,
+#|   screening colonoscopy minus no screening, from one data source.
+#|   Lines are 95% confidence intervals.
+#| fig-alt: >-
+#|   Three estimates with intervals. Assignment and eligibility at time zero
+#|   gives minus 0.63 percentage points. Eligibility decided after time zero
+#|   gives plus 1.7. Assignment before time zero gives minus 1.8.
+# Garcia-Albeniz et al. (2017), doi:10.1007/s10654-017-0287-2, Table 2.
+designs <- data.frame(
+  design = c(
+    "Both at time zero",
+    "Eligibility after time zero",
+    "Assignment before time zero"
+  ),
+  difference = c(-0.63, 1.7, -1.8),
+  lower = c(-0.83, 1.4, -2.2),
+  upper = c(-0.43, 2.1, -1.3)
+)
+designs$design <- factor(designs$design, levels = rev(designs$design))
+ggplot2::ggplot(designs) +
+  ggplot2::aes(x = difference, y = design) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = lower, xend = upper, yend = design),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::labs(
+    x = "Risk difference (percentage points)",
+    y = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+- **Both at [time zero](target-trial-emulation.qmd#def-time-zero).**
+  People are assigned to a strategy when they become eligible, as in a trial.
+  The colonoscopy group has the higher risk at first,
+  because the test finds cancers that were already there.
+  The curves cross after about five years.
+- **Eligibility after time zero.**
+  Anyone in the comparison group who later had a colonoscopy is removed.
+  Most colorectal cancers are diagnosed through a colonoscopy,
+  so this removes about 99% of that group's cases.
+- **Assignment before time zero.**
+  A colonoscopy in the previous five years defines the screened group.
+  People whose colonoscopy found a cancer have already been excluded.
+
+Adjusting for measured covariates barely moved the second and third estimates.
+
+:::
