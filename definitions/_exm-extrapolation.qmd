@@ -30,7 +30,7 @@ gap_models <- list(
 )
 # Predict for the group with the gap, below and above age 60.
 group <- data.frame(annual = 0, fh = 1, age = 40:74)
-predict_group <- function(formula) {
+predictions <- lapply(gap_models, function(formula) {
   fit <- stats::glm(formula, family = stats::binomial, data = gap_cohort)
   link <- stats::predict(fit, group, se.fit = TRUE)
   # Compute the band on the log-odds scale, so that it stays between 0 and 1.
@@ -41,8 +41,8 @@ predict_group <- function(formula) {
     lower = 100 * stats::plogis(link$fit - margin),
     upper = 100 * stats::plogis(link$fit + margin)
   )
-}
-curves <- dplyr::bind_rows(lapply(gap_models, predict_group), .id = "model")
+})
+curves <- dplyr::bind_rows(predictions, .id = "model")
 curves$model <- factor(curves$model, levels = names(gap_models))
 # The simulation has a hidden trait that half the women have: average over it.
 group$truth <- vapply(group$age, function(age) {
