@@ -12,7 +12,8 @@ $$\logitf{\Expf{\potout{\trtvalfullhist}}} = \coef{0} + \coef{1} \sum_{\tidx = 0
 If the conditions of @thm-ipw-over-time hold for all eight [static strategies](#def-static-strategy),
 a logistic regression of death on the number of annual rounds,
 weighted by the [IP weights over time](#def-ip-weights-over-time),
-estimates the coefficients if the model is right
+estimates the coefficients
+if the model is right
 [@robins2000].
 The covariates enter the weights, not the regression.
 @fig-msm shows that

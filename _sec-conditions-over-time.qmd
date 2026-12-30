@@ -3,4 +3,5 @@ extend to a sequence of choices.
 [Consistency](intro-causal.qmd#def-consistency) now concerns the whole history:
 a [follower](#def-following-strategy) of [strategy](#def-treatment-strategy) $g$ has $\Outvar = \potout{g}$.
 The other two conditions must hold in every round,
-given what was known when that round's choice was made.
+given what was known
+when that round's choice was made.
