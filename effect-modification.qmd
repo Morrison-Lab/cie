@@ -48,7 +48,7 @@ The chapter on [standardization](standardization.qmd) averaged
 the [effect](intro-causal.qmd#def-effect) of annual screening
 over the [simulated cohort](ip-weighting.qmd#exm-screening-crude) of 20,000 women.
 An average can hide differences:
-a strategy may help some women much more than others.
+a [strategy](strategies-over-time.qmd#def-treatment-strategy) may help some women much more than others.
 This chapter compares effects between groups of people,
 asks how two [exposures](intro-causal.qmd#def-action) act together,
 and carries an effect from one population to another.
@@ -122,7 +122,7 @@ which compares outcomes that were observed instead of [potential outcomes](intro
 
 So "does the [effect](intro-causal.qmd#def-effect) differ between groups?" has no answer
 until you name a scale.
-Report the risks in every group under every strategy,
+Report the risks in every group under every [strategy](strategies-over-time.qmd#def-treatment-strategy),
 so that a reader can compute either measure.
 @knol2012recommendations recommend comparing every combination of group and [exposure](intro-causal.qmd#def-action) with one reference category,
 and reporting measures on both scales.

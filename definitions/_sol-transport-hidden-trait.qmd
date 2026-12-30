@@ -1,7 +1,7 @@
 ::: {#sol-transport-hidden-trait}
 
 The estimate in @exm-transport-formula would be too close to zero.
-Without the trait, the clinic's women have a higher risk under either strategy
+Without the trait, the clinic's women have a higher risk under either [strategy](strategies-over-time.qmd#def-treatment-strategy)
 than women of the same age and family history in the cohort.
 Annual screening multiplies the risk by about the same factor,
 so it prevents more deaths among them:

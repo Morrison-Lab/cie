@@ -12,7 +12,7 @@ needs the [exchangeability](intro-causal.qmd#def-cond-exch) that @thm-interactio
 for smoking as well as for asbestos work.
 
 Family history in the screening cohort is a simpler case.
-No strategy can change it,
+No [strategy](strategies-over-time.qmd#def-treatment-strategy) can change it,
 so it can modify the effect of screening,
 and "interaction with family history" has no clear meaning.
 

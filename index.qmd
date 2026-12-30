@@ -60,7 +60,7 @@ with links on its page.
 
 ## One question about screening, in simulated cohorts
 
-These six chapters ask whether annual mammography
+These seven chapters ask whether annual mammography
 prevents more breast cancer deaths than screening every other year.
 They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
@@ -72,11 +72,13 @@ and each estimate can be compared with them.
     removes the [confounding](confounding.qmd#def-confounder) by measured variables.
 11. The [Standardization and the parametric g-formula](standardization.qmd) chapter
     removes the same confounding by averaging predicted risks over the whole cohort.
-12. The [Competing events](competing-events.qmd) chapter
+12. The [Effect modification and interaction](effect-modification.qmd) chapter
+    compares the effect between groups of women.
+13. The [Competing events](competing-events.qmd) chapter
     handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
-13. The [Negative controls](negative-controls.qmd) chapter
+14. The [Negative controls](negative-controls.qmd) chapter
     looks for confounding by variables that nobody measured.
-14. The [Treatment strategies over time](strategies-over-time.qmd) chapter
+15. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
 
