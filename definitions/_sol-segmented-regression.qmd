@@ -1,0 +1,22 @@
+::: {#sol-segmented-regression .solution}
+<!-- no-figure: algebra on the regression equation -->
+By @thm-its-identification the [effect](intro-causal.qmd#def-effect) is the mean outcome minus the continued line.
+From the start on, the indicator is 1.
+Therefore:
+
+$$
+\begin{aligned}
+&\Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}
+\\
+&= \Expf{\Outvar \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
+\\
+&= \cb{\intcoef + \coef{1} (\runvar - \cutoff) + \coef{2} + \coef{3} (\runvar - \cutoff)}
+- \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
+\\
+&= \coef{2} + \coef{3} (\runvar - \cutoff)
+\end{aligned}
+$$ {#eq-segmented-effect}
+
+So $\coef{2}$ is the [effect](intro-causal.qmd#def-effect) at the start,
+and $\coef{3}$ is how much the effect changes each year.
+:::

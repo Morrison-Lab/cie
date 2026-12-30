@@ -1,0 +1,52 @@
+::: {#exm-controlled-its}
+
+#### Women in their forties
+
+Hormone therapy treats symptoms of menopause,
+and most women aged 40 to 49 have not reached it.
+Suppose that so few of them took hormones that the report did not change their rate.
+They did have mammograms,
+so a national fall in mammograms should lower their rate too.
+
+```{r}
+#| label: fig-controlled-its
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   The rate fell after 2002 at ages 50 to 69 (blue),
+#|   and not at ages 40 to 49 (orange).
+#| fig-alt: >-
+#|   Two rows of dots from 1999 to 2008.
+#|   The upper row, ages 50 to 69,
+#|   drops by about 24 per 100,000 from 2002 to 2003.
+#|   The lower row, ages 40 to 49, stays between about 148 and 157.
+plot_by_year(older, "New cases per 100,000 women", c(0, 350), "#0072B2")
+points(
+  younger$year, younger$rate,
+  pch = shape_of(younger$year), col = "#D55E00"
+)
+```
+
+---
+
+```{r}
+#| include: false
+change_younger <- effect_in_year(fit_segments(younger, 2003), 2003, 2003)
+difference <- older
+difference$rate <- older$rate - younger$rate
+change_difference <- effect_in_year(fit_segments(difference, 2003), 2003, 2003)
+```
+
+[Segmented regression](#def-segmented-regression) of the rate at ages 40 to 49
+gives a change in height in 2003 of `r rate(change_younger[["estimate"]])` cases per 100,000 women
+(95% confidence interval `r rate(change_younger[["lower"]])`
+to `r rate(change_younger[["upper"]])`).
+The same regression of the older rate minus the younger rate
+gives `r rate(change_difference[["estimate"]])`
+(`r rate(change_difference[["lower"]])` to `r rate(change_difference[["upper"]])`).
+
+The fall in the older group is therefore not explained
+by an event that lowered the rate equally at both ages.
+An event that affected only the older women could still explain it.
+
+:::

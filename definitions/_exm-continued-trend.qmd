@@ -1,0 +1,26 @@
+::: {#exm-continued-trend}
+
+#### The rate without the report
+
+In @fig-continued-trend the solid line is fitted to 1999, 2000, and 2001.
+[Continued trend](#def-continued-trend) says that
+without the report the later years would have followed the dashed part.
+
+```{r}
+#| label: fig-continued-trend
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   The dashed line is the rate that continued trend expects
+#|   without the report.
+#| fig-alt: >-
+#|   The dots of the previous figure, with a line through 1999 to 2001.
+#|   Its dashed part falls from about 321 per 100,000 in 2003
+#|   to about 305 in 2008.
+#|   Every dot from 2003 to 2008 is below it,
+#|   by about 23 in 2003 and about 7 in 2008.
+plot_by_year(older, "New cases per 100,000 women", c(270, 340))
+draw_trend(older, start = 2003)
+```
+
+:::

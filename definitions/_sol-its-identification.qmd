@@ -1,0 +1,25 @@
+::: {#sol-its-identification .solution}
+<!-- no-figure: a derivation, which @fig-continued-trend draws for one data set -->
+Everyone is exposed from the start on,
+so [consistency](intro-causal.qmd#def-consistency) gives $\Outvar = \potout{1}$ at each time $\runvar \ge \cutoff$.
+Therefore:
+
+$$
+\begin{aligned}
+&\Expf{\Outvar \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
+\\
+&= \Expf{\potout{1} \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
+&& \text{(consistency)}
+\\
+&= \Expf{\potout{1} \given \Runvar = \runvar} - \Expf{\potout{0} \given \Runvar = \runvar}
+&& \text{(continued trend)}
+\\
+&= \Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}
+&& \text{(linearity)}
+\end{aligned}
+$$ {#eq-its-derivation}
+
+Before the start no one is exposed,
+so $\Outvar = \potout{0}$ there,
+and the mean outcomes at two of those times determine the line.
+:::

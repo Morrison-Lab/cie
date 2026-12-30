@@ -1,0 +1,17 @@
+::: {#exr-its-later-years}
+
+#### The effect five years later
+
+```{r}
+#| include: false
+last <- effect_in_year(segments, 2008, start = 2003)
+```
+
+The coefficients in @tbl-segmented-regression give an estimated [effect](intro-causal.qmd#def-effect) in 2008
+of `r rate(last[["estimate"]])` cases per 100,000 women
+(95% confidence interval `r rate(last[["lower"]])` to `r rate(last[["upper"]])`).
+A news story says: "By 2008 the effect of the report had almost gone."
+
+Do these data support the story?
+
+:::

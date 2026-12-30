@@ -1,0 +1,43 @@
+::: {#exm-its}
+
+#### Breast cancer after a trial of hormone therapy
+
+In July 2002 the Women's Health Initiative published the results of a randomized trial.
+Women who took estrogen plus progestin after menopause
+had 1.26 times the hazard of breast cancer of women who took a placebo
+(95% confidence interval 1.00 to 1.59) [@rossouw2002risks].
+Pharmacies in the United States had filled about 90 million prescriptions for hormone therapy a year.
+The number then fell month after month,
+toward a projected 57 million for 2003 [@hersh2004national].
+
+---
+
+The [exposure](intro-causal.qmd#def-action) is a full year after the report,
+so it starts for the whole country in 2003, and $\cutoff = 2003$.
+The report came in the middle of 2002,
+so we leave out that year.
+The outcome is a new diagnosis of invasive breast cancer during the year.
+Its mean, times 100,000, is the yearly rate per 100,000 women.
+
+@fig-its shows that rate for women aged 50 to 69,
+from the national cancer registries [@cdc2026uscs].
+We stop at 2008,
+because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
+[@uspstf2009breast].
+
+```{r}
+#| label: fig-its
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   Fewer women aged 50 to 69 were diagnosed with breast cancer after 2002.
+#|   The open circle is 2002, the year of the report.
+#| fig-alt: >-
+#|   Dots for each year from 1999 to 2008.
+#|   The rate falls slowly from about 333 per 100,000 in 1999 to 321 in 2002,
+#|   drops to about 297 in 2003, is lowest at about 289 in 2005,
+#|   and is about 299 in 2008.
+plot_by_year(older, "New cases per 100,000 women", c(270, 340))
+```
+
+:::

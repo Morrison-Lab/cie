@@ -1,0 +1,14 @@
+::: {#def-segmented-regression}
+
+#### segmented regression
+
+Let $\indicp{\runvar \ge \cutoff}$ be 1 from the start on and 0 before it.
+**Segmented regression** fits one straight line before the start and another from the start on
+[@wagner2002segmented; @bernal2017interrupted]:
+
+$$\Expf{\Outvar \given \Runvar = \runvar}
+= \intcoef + \coef{1} (\runvar - \cutoff)
++ \coef{2} \indicp{\runvar \ge \cutoff}
++ \coef{3} (\runvar - \cutoff) \indicp{\runvar \ge \cutoff}$$ {#eq-segmented-regression}
+
+:::

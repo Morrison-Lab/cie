@@ -1,0 +1,11 @@
+::: {#exr-its-other-event}
+
+#### Fewer mammograms in the same years
+
+The share of women in the United States who reported a recent mammogram
+fell from 70% in 2000 to 66% in 2005 [@breen2007reported].
+Suppose that the hormone report had nothing to do with that fall.
+
+Which assumption of @thm-its-identification would then be in doubt?
+
+:::

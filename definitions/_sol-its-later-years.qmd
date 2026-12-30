@@ -1,0 +1,12 @@
+::: {#sol-its-later-years .solution}
+<!-- no-figure: @fig-continued-trend shows the dashed line and the 2008 rate -->
+The data do not support the story.
+The interval reaches from a large decrease to an increase,
+so the data are consistent with an [effect](intro-causal.qmd#def-effect) in 2008 as large as the one in 2003,
+and with none.
+
+The estimate for 2008 also needs the line through three years, 1999 to 2001,
+to hold seven years after the last of them.
+A small error in the slope of that line grows with each year.
+More years before the start would make the line more certain.
+:::

@@ -1,0 +1,26 @@
+::: {#thm-its-identification}
+
+#### The gap below the continued line is the average causal effect in that year
+
+Consider an [interrupted time series design](#def-its) with at least two times before the start.
+If [consistency](intro-causal.qmd#def-consistency)
+and [continued trend](#def-continued-trend) hold,
+then at each time $\runvar \ge \cutoff$
+the mean outcome minus the height of the continued line
+equals the [average causal effect](intro-causal.qmd#def-ace) at that time [@bernal2017interrupted]:
+
+$$\Expf{\Outvar \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
+= \Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}$$ {#eq-its-identification}
+
+*Proof.*
+By @sol-its-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
+
+:::
+
+::: {.notes}
+A [regression discontinuity design](regression-discontinuity.qmd#def-sharp-rd) with calendar time as its [running variable](regression-discontinuity.qmd#def-running-variable)
+looks the same.
+That design compares the two sides only at the [cutoff](regression-discontinuity.qmd#def-rd-cutoff).
+This one uses a line fitted before the start to say what would have happened years after it,
+so it needs a stronger assumption than [continuity](regression-discontinuity.qmd#def-continuity-at-cutoff).
+:::

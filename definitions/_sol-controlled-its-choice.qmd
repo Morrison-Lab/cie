@@ -1,0 +1,7 @@
+::: {#sol-controlled-its-choice .solution}
+<!-- no-figure: the argument is about who took hormones, which these data do not record -->
+Many women aged 70 to 79 may have taken hormones and stopped after the report.
+The [exposure](intro-causal.qmd#def-action) would then affect the second series too,
+and a [controlled design](#def-controlled-its) needs a series that it does not affect.
+Subtracting the rate of that group would remove part of the [effect](intro-causal.qmd#def-effect) that we want to estimate.
+:::

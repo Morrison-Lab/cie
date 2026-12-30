@@ -1,0 +1,62 @@
+::: {#exm-segmented-regression}
+
+#### The effect in the first full year
+
+@tbl-segmented-regression gives the [segmented regression](#def-segmented-regression) of the rates in @fig-its,
+without 2002.
+
+```{r}
+#| label: tbl-segmented-regression
+#| code-fold: true
+#| tbl-cap: >-
+#|   New breast cancer cases per 100,000 women aged 50 to 69:
+#|   estimated coefficients
+segments <- fit_segments(older, start = 2003)
+interval <- confint(segments)
+knitr::kable(
+  data.frame(
+    c(
+      "Height of the first line in 2003",
+      "Yearly change before the report",
+      "Change in height in 2003",
+      "Change in the yearly change"
+    ),
+    rate(coef(segments)),
+    paste(rate(interval[, 1]), "to", rate(interval[, 2]))
+  ),
+  col.names = c("Coefficient", "Estimate", "95% confidence interval"),
+  row.names = FALSE, align = "lrr"
+)
+```
+
+---
+
+```{r}
+#| include: false
+first <- effect_in_year(segments, 2003, start = 2003)
+```
+
+By @sol-segmented-regression the estimated [effect](intro-causal.qmd#def-effect) of the report in 2003
+is the change in height, `r rate(first[["estimate"]])` cases per 100,000 women
+(95% confidence interval `r rate(first[["lower"]])` to `r rate(first[["upper"]])`).
+That effect includes every way in which the report changed diagnoses:
+fewer cancers that hormones cause or help to grow,
+and also fewer cancers found,
+if women who stopped hormones saw a doctor less often.
+
+---
+
+The dot for 2003 in @fig-continued-trend is only
+`r rate(sum(coef(segments)[1]) - older$rate[older$year == 2003])` below the dashed line.
+The rate kept falling until 2005 and then rose,
+so the second straight line starts below the dot.
+
+@ravdin2007decrease found the same drop in other registries.
+It was mainly in cancers with estrogen receptors.
+
+The interval treats the years as independent.
+Rates in neighboring years are often alike,
+and @bernal2017interrupted show how to check for that and allow for it.
+
+<!-- no-figure: @fig-continued-trend shows the first line and the rates -->
+:::

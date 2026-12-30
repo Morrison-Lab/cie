@@ -1,0 +1,13 @@
+::: {#exr-its-identification}
+
+#### Causal meaning of the gap below the line
+
+Consider an [interrupted time series design](#def-its) with at least two times before the start.
+Suppose that [consistency](intro-causal.qmd#def-consistency)
+and [continued trend](#def-continued-trend) hold.
+
+Show that at each time $\runvar \ge \cutoff$
+the mean outcome minus the height of the line in @eq-continued-trend equals
+$\Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}$.
+
+:::

@@ -1,0 +1,17 @@
+::: {#def-its}
+
+#### interrupted time series design
+
+Let the [running variable](regression-discontinuity.qmd#def-running-variable) $\Runvar$ be calendar time.
+An **interrupted time series design** is a study
+that measures the outcome in one population at many times,
+both before and after an [exposure](intro-causal.qmd#def-action) that starts for everyone at a known time $\cutoff$
+[@bernal2017interrupted]:
+
+$$\Predvar =
+\begin{cases}
+1 & \text{if } \Runvar \ge \cutoff \\
+0 & \text{if } \Runvar < \cutoff
+\end{cases}$$ {#eq-its}
+
+:::
