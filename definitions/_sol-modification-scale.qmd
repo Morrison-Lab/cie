@@ -17,7 +17,7 @@ $$
 \end{aligned}
 $$ {#eq-difference-from-ratio}
 
-The [exposure](intro-causal.qmd#def-action) has an [effect](intro-causal.qmd#def-effect) in at least one group, so $\RR \ne 1$.
+The [average causal effect](intro-causal.qmd#def-ace) is not zero in at least one group, so $\RR \ne 1$.
 The means under $\predvar'$ differ between the groups,
 so the two differences also differ,
 which is [additive effect modification](#def-additive-effect-modification).

@@ -4,6 +4,8 @@
 
 Suppose that the rates in @tbl-asbestos are the rates that all the men would have had
 under each pair of [exposures](intro-causal.qmd#def-action).
+Read each rate as a risk of death within one year,
+which it nearly equals because these deaths are rare.
 Asbestos work then adds `r sprintf("%.1f", both - smoking_only)` deaths per 100,000 man-years among smokers
 (`r both` - `r smoking_only`),
 and `r sprintf("%.1f", asbestos_only - neither)` among men who do not smoke.

@@ -5,9 +5,9 @@
 Suppose that the mean outcome under [exposure](intro-causal.qmd#def-action) level $\predvar'$ is positive in two groups, <!-- hybrid-ok: the hypotheses are in words; the symbols only name the groups -->
 $\vZ = \vz$ and $\vZ = \vz'$,
 and that it differs between them.
-Suppose also that the exposure has an [effect](intro-causal.qmd#def-effect) in at least one of the two groups.
+Suppose also that the [average causal effect](intro-causal.qmd#def-ace) is not zero in at least one of the two groups.
 
-Show that the effect cannot be the same in both groups on both scales.
+Show that the [average effect](intro-causal.qmd#def-ace) cannot be the same in both groups on both scales.
 
 ::: {.callout-tip collapse="true"}
 #### Hint

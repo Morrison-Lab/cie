@@ -2,8 +2,8 @@
 
 #### multiplicative effect modification
 
-Covariates $\vZ$ show **multiplicative effect modification**
-of the [effect](intro-causal.qmd#def-effect) of an [exposure](intro-causal.qmd#def-action) $\Predvar$ on an outcome $\Outvar$
+Covariates $\vZ$ that an [exposure](intro-causal.qmd#def-action) $\Predvar$ does not affect show **multiplicative effect modification**
+of the [effect](intro-causal.qmd#def-effect) of $\Predvar$ on an outcome $\Outvar$
 if the ratio of the mean [potential outcomes](intro-causal.qmd#def-potential-outcome)
 for exposure level $\predvar$ over level $\predvar'$
 differs between two of the groups that $\vZ$ defines,
@@ -13,5 +13,7 @@ $$
 \frac{\Expf{\potout{\predvar} \given \vZ = \vz}}{\Expf{\potout{\predvar'} \given \vZ = \vz}}
 \ne \frac{\Expf{\potout{\predvar} \given \vZ = \vz'}}{\Expf{\potout{\predvar'} \given \vZ = \vz'}}
 $$ {#eq-multiplicative-effect-modification}
+
+Both denominators must be positive.
 
 :::

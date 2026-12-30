@@ -9,8 +9,10 @@ and `r sprintf("%.1f", some$difference)` points with one.
 So family history shows [additive effect modification](#def-additive-effect-modification).
 
 If 1,000 women switch from biennial to annual screening,
-about `r sprintf("%.0f", -10 * some$difference)` deaths within 10 years are prevented when all of them have a family history,
+about `r sprintf("%.0f", -10 * some$difference)` breast-cancer deaths within 10 years are prevented when all of them have a family history,
 and about `r sprintf("%.0f", -10 * none$difference)` when none of them does.
+The total number of deaths falls by less,
+because some of these women die of [something else](competing-events.qmd#def-competing-event) within the 10 years.
 
 ```{r}
 #| label: fig-effect-by-history

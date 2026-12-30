@@ -5,7 +5,7 @@
 Nobody randomized the smoking of the men in @tbl-asbestos.
 If smokers and nonsmokers differed in other [causes](intro-causal.qmd#def-cause) of lung cancer,
 the comparison can show [effect modification](#def-additive-effect-modification) by smoking
-without showing what would happen to the [effect](intro-causal.qmd#def-effect) of asbestos if the smokers quit.
+without showing what would happen to the [effect](intro-causal.qmd#def-effect) of asbestos if the smokers had never smoked.
 Reading it as [interaction](#def-additive-interaction)
 needs the [exchangeability](intro-causal.qmd#def-cond-exch) that @thm-interaction-modification gets from randomization,
 for smoking as well as for asbestos work.

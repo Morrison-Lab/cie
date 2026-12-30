@@ -2,10 +2,9 @@
 
 #### Asbestos work and smoking on the multiplicative scale
 
-With the same supposition as in @exm-additive-interaction,
-asbestos work multiplies the rate by
-`r sprintf("%.1f / %.1f = %.1f", both, smoking_only, both / smoking_only)` among smokers
-and by `r sprintf("%.1f / %.1f = %.1f", asbestos_only, neither, asbestos_only / neither)` among men who do not smoke.
+Read the rates in @fig-asbestos as in @exm-additive-interaction.
+Asbestos work multiplies the rate by `r sprintf("%.1f", both / smoking_only)` among smokers
+and by `r sprintf("%.1f", asbestos_only / neither)` among men who do not smoke.
 These ratios are close,
 so the data show little [multiplicative interaction](#def-multiplicative-interaction),
 although the [additive interaction](#def-additive-interaction) is large.

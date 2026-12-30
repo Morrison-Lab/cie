@@ -2,7 +2,8 @@
 
 #### A trait that the study did not record
 
-In the simulation, half of the women have a hidden trait that lowers their risk of breast-cancer death.
+In the simulation, half of the women have a hidden trait that lowers their risk of breast-cancer death
+and of [death from something else](competing-events.qmd#def-competing-event).
 Suppose that no woman in the clinic of @exm-transport-formula has the trait.
 
 Explain whether the estimate for the clinic would still be close to the truth.

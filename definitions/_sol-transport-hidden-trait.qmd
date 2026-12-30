@@ -1,13 +1,6 @@
 ::: {#sol-transport-hidden-trait}
 
-```{r}
-#| label: clinic-no-trait
-#| include: false
-clinic$u <- 0
-no_trait_truth <- true_screening_effect(clinic, params)
-```
-
-The estimate would be too small.
+The estimate in @exm-transport-formula would be too close to zero.
 Without the trait, the clinic's women have a higher risk under either strategy
 than women of the same age and family history in the cohort.
 Annual screening multiplies the risk by about the same factor,

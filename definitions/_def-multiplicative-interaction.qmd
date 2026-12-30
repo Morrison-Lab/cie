@@ -12,4 +12,6 @@ $$
 \ne \frac{\Expf{\potout{\predvar, \trtvar'}}}{\Expf{\potout{\predvar', \trtvar'}}}
 $$ {#eq-multiplicative-interaction}
 
+Both denominators must be positive.
+
 :::

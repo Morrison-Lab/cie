@@ -9,7 +9,8 @@ Then the two [risk differences](intro-causal.qmd#def-causal-rd) must be far apar
 
 $$(`r sprintf("%.2f", mean(true_by_history$ratio))` - 1) \times (`r sprintf("%.1f", some$biennial)` - `r sprintf("%.1f", none$biennial)`) = `r sprintf("%.1f", (round(mean(true_by_history$ratio), 2) - 1) * (some$biennial - none$biennial))` \text{ percentage points}$$ {#eq-scale-screening}
 
-The true gap is `r sprintf("%.1f", some$difference - none$difference)` points, computed before rounding (@exm-additive-effect-modification).
+The true gap is `r sprintf("%.1f", some$difference - none$difference)` points (@fig-effect-by-history).
+It is a little smaller in size because the two ratios are not exactly equal.
 
 <!-- no-figure: one product; the figure of the first example shows both scales -->
 
