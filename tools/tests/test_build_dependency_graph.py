@@ -45,6 +45,8 @@ After the callout, still in the div: [a vector](https://example.org/mds/vectors.
 :::
 
 ::: {#def-early}
+#### Early <!-- a comment that
+ends on the next line -->
 Uses @def-late.
 :::
 
@@ -52,7 +54,7 @@ Uses @def-late.
 Uses @def-early.
 :::
 """
-SUB = "::: {#def-one}\n\n#### One\n\nNo references.\n\n:::\n"
+SUB = "::: {#def-one}\n\n#### One <!-- some-check: allow -->\n\nNo references.\n\n:::\n"
 PAGE_B = "::: {#thm-b}\nUses [one](a.qmd#def-one), @def-early on page a, [late](#def-late) on page a, and @def-nowhere.\n:::\n"
 
 # Pages b and a in module M1 (a through a nested section), c in M2; "Home" and "Notes" are not modules.
@@ -85,6 +87,27 @@ SOLO_SIDEBAR = """website:
       - chapters/a.qmd
       - text: Bee
         href: chapters/b.qmd
+"""
+
+# Sections with a page of their own (a): the first lists a page, and the second lists only a section.
+OWN_PAGE_SIDEBAR = """website:
+  sidebar:
+    contents:
+      - section: M1
+        href: chapters/a.qmd
+        contents:
+          - chapters/b.qmd
+"""
+OWN_PAGE_NESTED_SIDEBAR = """website:
+  sidebar:
+    contents:
+      - section: Part
+        href: chapters/a.qmd
+        contents:
+          - section: M1
+            contents:
+              - chapters/b.qmd
+              - chapters/c.qmd
 """
 
 # A proof right after its result belongs to it; a proof after other text does not.
@@ -168,6 +191,10 @@ def main() -> int:
         bad_mods = bdg.modules(root, "chapters")
         (root / "_quarto-website.yml").write_text(SOLO_SIDEBAR)
         solo_mods = bdg.modules(root, "chapters")
+        (root / "_quarto-website.yml").write_text(OWN_PAGE_SIDEBAR)
+        own_mods = bdg.modules(root, "chapters")
+        (root / "_quarto-website.yml").write_text(OWN_PAGE_NESTED_SIDEBAR)
+        own_nested_mods = bdg.modules(root, "chapters")
         (root / "chapters" / "a.qmd").rename(root / "a.qmd")
         (root / "chapters" / "b.qmd").rename(root / "b.qmd")
         (root / "chapters" / "c.qmd").rename(root / "c.qmd")
@@ -212,8 +239,15 @@ def main() -> int:
     check("a page listed beside the sections is a one-page module, titled by its sidebar text or else its page",
           solo_mods == [{"title": "A", "pages": [{"page": "a", "title": "A"}]},
                         {"title": "Bee", "pages": [{"page": "b", "title": "b"}]}])
+    check("a section with a page of its own keeps the pages it lists, its own page first",
+          own_mods == [{"title": "M1", "pages": [{"page": "a", "title": "A"}, {"page": "b", "title": "b"}]}])
+    check("a section with a page of its own that lists only sections gives a one-page module, then their modules",
+          own_nested_mods == [{"title": "Part", "pages": [{"page": "a", "title": "A"}]},
+                              {"title": "M1", "pages": [{"page": "b", "title": "b"}, {"page": "c", "title": "c"}]}])
     check("a horizontal rule is not front matter", ruled_title == "ruled")
-    check("subfile div found with its title", nodes["t/a#def-one"]["title"] == "One")
+    check("a comment that starts on the heading line and ends later is not in the title",
+          nodes["t/a#def-early"]["title"] == "Early")
+    check("subfile div found with its title, without the comment on its heading line", nodes["t/a#def-one"]["title"] == "One")
     check("@id edge", ("t/a#def-two", "t/a#def-one") in edge_set)
     check("an @id or #id defined on another page of the site resolves to that page, as cross-page-refs.lua links it",
           ("t/b#thm-b", "t/a#def-early") in edge_set and ("t/b#thm-b", "t/a#def-late") in edge_set)
