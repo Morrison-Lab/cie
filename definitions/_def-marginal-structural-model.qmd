@@ -1,0 +1,15 @@
+:::{#def-marginal-structural-model}
+
+#### Marginal structural model
+
+A **marginal structural model** is a model for how the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+under a [static strategy](#def-static-strategy) $\trtvalfullhist$ depends on $\trtvalfullhist$:
+
+$$\Expf{\potout{\trtvalfullhist}} = m\paren{\trtvalfullhist ; \vcoef}$$ {#eq-marginal-structural-model}
+
+for a known function $m$ and unknown coefficients $\vcoef$
+[@robins2000; @hernan2020causal, sec. 21.2].
+It is *marginal* because it leaves out the covariates,
+and *structural* because it describes potential outcomes and not observed ones.
+
+:::

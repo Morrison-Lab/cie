@@ -1,0 +1,39 @@
+:::{#exm-one-round-of-weighting}
+
+#### One group of women in round 2
+
+<!-- no-figure: three proportions, compared in the text -->
+
+@lem-one-round-of-weighting says that,
+within a group of women with the same past,
+the weighted women who follow a [strategy](#def-treatment-strategy) stand in for the whole group.
+Take the women with a biennial interval and a normal result in each round so far,
+and the always-biennial strategy.
+The tendency $\Unmconf$ has no part in the choice,
+so it should be as common among the weighted [followers](#def-following-strategy) as in the whole group:
+
+```{r}
+#| label: one-round-group
+group <- rounds |>
+  filter(
+    all(abnormal == 0),
+    all(annual[k < 2] == 0),
+    .by = id
+  ) |>
+  filter(k == 2)
+followers <- group |>
+  filter(annual == 0)
+share_group <- mean(group$u)
+share_followers <- weighted.mean(followers$u, w = 1 / followers$p_chosen)
+total_weight <- sum(1 / followers$p_chosen)
+c(group = share_group, weighted_followers = share_followers)
+```
+
+The group has `r format(nrow(group), big.mark = ",")` women,
+of whom `r format(nrow(followers), big.mark = ",")` choose biennial screening again.
+The weights of those followers add up to `r format(round(total_weight), big.mark = ",")`,
+about the size of the group.
+The tendency is present in `r sprintf("%.1f", 100 * share_group)`% of the group
+and in `r sprintf("%.1f", 100 * share_followers)`% of the weighted followers.
+
+:::

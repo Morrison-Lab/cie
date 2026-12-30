@@ -1,0 +1,68 @@
+:::{#exm-sequential-exchangeability}
+
+#### Choices that depend only on the past
+
+In the simulation,
+the chance that a woman chooses annual screening depends on
+her latest result, her last interval, her family history, and her age.
+All four are measured.
+Her unmeasured tendency plays no part,
+which is why no arrow runs from $\Unmconf$ to an interval in @fig-feedback-dag.
+So [sequential exchangeability](#def-sequential-exchangeability) holds for every [strategy](#def-treatment-strategy).
+
+@fig-sequential-exchangeability checks this claim for round 1.
+Among women with the same results and the same first interval,
+the tendency should be about as common in those who chose annual screening
+as in those who chose biennial screening.
+
+```{r}
+#| label: fig-sequential-exchangeability
+#| fig-cap: >-
+#|   Women with the tendency to develop tumors,
+#|   by the interval chosen in round 1.
+#|   Each point is a group of women with the same first result,
+#|   first interval and second result,
+#|   and the larger square is the whole cohort.
+#| fig-alt: >-
+#|   Scatterplot of the percentage with the tendency among women who chose
+#|   annual screening against the percentage among women who chose biennial
+#|   screening. The eight points lie close to the diagonal line of equality.
+#|   The square for the whole cohort lies well above the line.
+#| fig-height: 4
+#| fig-width: 4.5
+choices <- cohort |>
+  mutate(choice = if_else(annual_1 == 1, "annual", "biennial"))
+groups <- choices |>
+  summarize(
+    share = 100 * mean(u),
+    .by = c(choice, abnormal_0, annual_0, abnormal_1)
+  ) |>
+  pivot_wider(names_from = choice, values_from = share)
+everyone <- choices |>
+  summarize(share = 100 * mean(u), .by = choice) |>
+  pivot_wider(names_from = choice, values_from = share)
+ggplot(groups) +
+  aes(x = biennial, y = annual) +
+  geom_abline(linetype = "dashed") +
+  geom_point(size = 2, color = "#0072B2") +
+  geom_point(
+    data = everyone,
+    shape = "square",
+    size = 4,
+    color = "#D55E00"
+  ) +
+  coord_equal(xlim = c(0, 100), ylim = c(0, 100)) +
+  labs(
+    x = "With the tendency, chose biennial (%)",
+    y = "With the tendency, chose annual (%)"
+  ) +
+  theme_bw()
+```
+
+In the whole cohort,
+the women who chose annual screening have the tendency more often.
+Within each history, the two shares are about the same.
+A real study could not draw this figure,
+because $\Unmconf$ would not be in the data.
+
+:::

@@ -1,0 +1,60 @@
+:::{#exm-positivity-over-time}
+
+#### Estimating the probability of each choice
+
+A logistic regression, pooled over the three rounds,
+estimates the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a woman chooses annual screening,
+given her past.
+The pooled data have one row for each woman and round.
+@fig-positivity-over-time shows that
+each of the four combinations of result and last interval has its own range of probabilities.
+
+```{r}
+#| label: fig-positivity-over-time
+#| fig-cap: >-
+#|   Estimated probability of choosing annual screening,
+#|   for each woman and round,
+#|   by the latest result and the interval of the round before.
+#| fig-alt: >-
+#|   Four histograms of the probability of choosing annual screening. The
+#|   probabilities are lowest after a normal result and a biennial round, mostly
+#|   between 15 and 45 percent, and highest after an abnormal result and an
+#|   annual round, mostly between 75 and 95 percent.
+#| fig-height: 4
+rounds <- cohort |>
+  pivot_longer(
+    cols = starts_with(c("abnormal_", "annual_")),
+    names_to = c(".value", "k"),
+    names_sep = "_",
+    names_transform = list(k = as.integer)
+  ) |>
+  arrange(id, k) |>
+  mutate(previous = if_else(k == 0, 0, lag(annual)))
+choice_model <- glm(
+  annual ~ abnormal + previous + fh + age,
+  family = binomial,
+  data = rounds
+)
+rounds <- rounds |>
+  mutate(p_annual = fitted(choice_model))
+rounds |>
+  mutate(
+    result = if_else(abnormal == 1, "Abnormal result", "Normal result"),
+    before = if_else(previous == 1, "after annual", "after biennial"),
+    past = paste(result, before, sep = ", ")
+  ) |>
+  ggplot() +
+  aes(x = 100 * p_annual) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "#0072B2") +
+  facet_wrap(vars(past), scales = "free_y") +
+  scale_x_continuous(limits = c(0, 100)) +
+  labs(x = "Probability of choosing annual (%)", y = "Choices") +
+  theme_bw()
+```
+
+In round 0, which has no round before it, the last interval counts as biennial.
+The probabilities range from `r round(100 * min(rounds$p_annual))`% to `r round(100 * max(rounds$p_annual))`%,
+so every choice was possible for every woman,
+and [positivity over time](#def-positivity-over-time) holds for any [strategy](#def-treatment-strategy).
+
+:::

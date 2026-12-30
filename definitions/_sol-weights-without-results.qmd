@@ -1,0 +1,34 @@
+:::{#sol-weights-without-results}
+<!-- no-figure: one estimate, given in the text -->
+```{r}
+#| label: weights-without-results
+wrong_model <- glm(
+  annual ~ previous + fh + age,
+  family = binomial,
+  data = rounds
+)
+wrong_risks <- rounds |>
+  mutate(
+    p_annual = fitted(wrong_model),
+    p_chosen = if_else(annual == 1, p_annual, 1 - p_annual)
+  ) |>
+  summarize(
+    weight = 1 / prod(p_chosen),
+    n_annual = sum(annual),
+    death = first(death),
+    .by = id
+  ) |>
+  filter(n_annual %in% c(0, 3)) |>
+  summarize(risk = weighted.mean(death, w = weight), .by = n_annual) |>
+  arrange(n_annual) |>
+  pull(risk)
+rd_wrong <- wrong_risks[2] - wrong_risks[1]
+100 * rd_wrong
+```
+
+The estimate is `r sprintf("%.1f", 100 * rd_wrong)` percentage points,
+against a true `r sprintf("%.1f", 100 * true_rd)`.
+The results still predict the choices in the weighted cohort,
+so they still confound the comparison,
+and the weights remove only the [confounding](confounding.qmd#def-confounding) by family history and age.
+:::

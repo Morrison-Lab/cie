@@ -1,0 +1,18 @@
+:::{#def-positivity-over-time}
+
+#### Positivity over time
+
+**Positivity over time** holds for the [strategy](#def-treatment-strategy) $g$
+if in every round $\tidx$,
+people who have followed $g$ so far have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [following](#def-following-strategy) it in round $\tidx$,
+whatever their covariate history:
+
+$$\condPr{\Trtvar_\tidx = g_\tidx}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}} > 0$$ {#eq-positivity-over-time}
+
+for every $\covvalhist{\tidx}$ that occurs among them
+[@hernan2020causal, {Technical Point 19.2}].
+It is also called sequential [positivity](intro-causal.qmd#def-positivity).
+With a single round,
+it is positivity for the [treatment](intro-causal.qmd#def-action) that $g$ assigns.
+
+:::

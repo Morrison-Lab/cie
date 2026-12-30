@@ -1,0 +1,14 @@
+:::{#def-ip-weights-over-time}
+
+#### IP weight over time
+
+The **IP weight over time** of a person with [treatment history](#def-treatment-history) $\trtvalfullhist$ and covariate history $\covvalfullhist$
+is the inverse of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each [treatment](intro-causal.qmd#def-action) that she received, given her past,
+multiplied over the rounds:
+
+$$\ipw \eqdef \prod_{\tidx = 0}^{K} \frac{1}{\condPr{\Trtvar_\tidx = \trtvar_\tidx}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \trtvalhist{\tidx - 1}}}$$ {#eq-ip-weight-over-time}
+
+[@robins2000; @hernan2020causal, sec. 21.2].
+With a single round, it is the [IP weight](ip-weighting.qmd#def-ip-weights) for a treatment chosen once.
+
+:::

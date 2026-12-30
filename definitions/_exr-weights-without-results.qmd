@@ -1,0 +1,11 @@
+:::{#exr-weights-without-results}
+
+#### Weights that ignore the results
+
+The model for the choices in @exm-positivity-over-time uses the latest result.
+Suppose an analyst leaves it out.
+
+Compute the [IP weighted](ip-weighting.qmd#def-ip-weighting) [risk difference](intro-causal.qmd#def-causal-rd) between always annual and always biennial
+with weights from a model that uses only the last interval, family history, and age.
+
+:::

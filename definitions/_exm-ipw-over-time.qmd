@@ -1,0 +1,81 @@
+:::{#exm-ipw-over-time}
+
+#### Weighted risks under the three strategies
+
+To estimate the risk under a [strategy](#def-treatment-strategy),
+keep the women who followed it
+and take the weighted mean of their outcomes.
+This weighted mean is the [Hájek estimator](ip-weighting.qmd#def-hajek) with [weights over time](#def-ip-weights-over-time).
+@fig-ipw-over-time shows that
+the weighted risks are close to the true ones, and the unweighted risks are not.
+
+```{r}
+#| label: ipw-strategy-risk-function
+#| file: tools/weighting/ipw_strategy_risk.R
+```
+
+```{r}
+#| label: fig-ipw-over-time
+#| fig-cap: >-
+#|   Risk of death from breast cancer among the women who followed each
+#|   strategy, unweighted and weighted, with the true risk
+#|   had every woman followed it.
+#| fig-alt: >-
+#|   Dot plot with three strategies and three points for each. For every
+#|   strategy the weighted risk is close to the true risk. The unweighted risk
+#|   is too high for always annual and too low for the other two.
+#| fig-height: 3
+ipw_risks <- strategies |>
+  lapply(FUN = ipw_strategy_risk, dat = cohort, rounds = rounds) |>
+  bind_rows(.id = "strategy") |>
+  mutate(true = true_risk[strategy])
+ipw_annual <- filter(ipw_risks, strategy == "Always annual")
+ipw_biennial <- filter(ipw_risks, strategy == "Always biennial")
+rd_ipw <- ipw_annual$weighted - ipw_biennial$weighted
+se_ipw <- sqrt(ipw_annual$std_error^2 + ipw_biennial$std_error^2)
+ci_ipw <- rd_ipw + c(-1, 1) * qnorm(0.975) * se_ipw
+ipw_risks |>
+  pivot_longer(
+    cols = c(unweighted, weighted, true),
+    names_to = "kind",
+    values_to = "risk"
+  ) |>
+  ggplot() +
+  aes(x = 100 * risk, y = strategy, color = kind, shape = kind) +
+  geom_point(size = 3) +
+  expand_limits(x = 0) +
+  scale_color_manual(
+    values = c(
+      true = "#000000",
+      unweighted = "#D55E00",
+      weighted = "#0072B2"
+    )
+  ) +
+  scale_shape_manual(
+    values = c(
+      true = "cross",
+      unweighted = "triangle",
+      weighted = "circle"
+    )
+  ) +
+  labs(
+    x = "Ten-year risk (%)",
+    y = NULL,
+    color = NULL,
+    shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The weighted [risk difference](intro-causal.qmd#def-causal-rd) between always annual and always biennial
+is `r sprintf("%.1f", 100 * rd_ipw)` percentage points,
+against a true `r sprintf("%.1f", 100 * true_rd)`.
+A [fixed-weight interval](ip-weighting.qmd#exm-screening-ci)
+runs from `r sprintf("%.1f", 100 * ci_ipw[1])` to `r sprintf("%.1f", 100 * ci_ipw[2])`.
+Neither regression estimate of @fig-regression-misses falls inside it.
+Only `r round(100 * ipw_annual$followers / nrow(cohort))`% of the women followed the always-annual strategy
+and `r round(100 * ipw_biennial$followers / nrow(cohort))`% the always-biennial one,
+and the other women enter only through the model for the weights.
+
+:::
