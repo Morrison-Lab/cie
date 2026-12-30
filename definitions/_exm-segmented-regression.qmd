@@ -39,24 +39,27 @@ first <- effect_in_year(segments, 2003, start = 2003)
 By @sol-segmented-regression the estimated [effect](intro-causal.qmd#def-effect) of the report in 2003
 is the change in height, `r rate(first[["estimate"]])` cases per 100,000 women
 (95% confidence interval `r rate(first[["lower"]])` to `r rate(first[["upper"]])`).
-That effect includes every way in which the report changed diagnoses:
-fewer cancers that hormones [cause](intro-causal.qmd#def-cause) or help to grow,
-and also fewer cancers found,
-if women who stopped hormones saw a doctor less often.
-
----
-
-The dot for 2003 in @fig-continued-trend is only
-`r rate(sum(coef(segments)[1]) - older$rate[older$year == 2003])` below the dashed line.
-The rate kept falling until 2005 and then rose,
-so the second straight line starts below the dot.
+That effect includes every way in which the report changed diagnoses.
+Stopping hormones may prevent some cancers.
+Women who stop hormones may also see a doctor less often,
+and then fewer of their cancers are found.
 
 @ravdin2007decrease found the same drop in a smaller set of registries.
 It was mainly in cancers with estrogen receptors.
 
-The interval treats the years as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-Rates in neighboring years are often alike,
-and @bernal2017interrupted show how to check for that and allow for it.
+---
+
+The interval rests on more than the data:
+
+- It treats the years as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+  Rates in neighboring years are often alike,
+  and @bernal2017interrupted show how to check for that and allow for it.
+- It assumes that both lines are straight.
+  The rate kept falling until 2005 and then rose,
+  so the second line misses that bend:
+  it starts below the dot for 2003,
+  which is `r rate(coef(segments)[[1]] - older$rate[older$year == 2003])` below the first line.
+- Three years before the start cannot show whether the first line is straight.
 
 <!-- no-figure: @fig-continued-trend shows the first line and the rates -->
 :::

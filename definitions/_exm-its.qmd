@@ -3,8 +3,8 @@
 #### Breast cancer after a trial of hormone therapy
 
 In July 2002 the Women's Health Initiative published the results of a randomized trial.
-Women who took estrogen plus progestin after menopause
-had 1.26 times the hazard of breast cancer of women who took a placebo <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
+Women past menopause who were assigned to estrogen plus progestin
+had 1.26 times the hazard of breast cancer of women who were assigned to a placebo <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
 (95% confidence interval 1.00 to 1.59) [@rossouw2002risks]. <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
 Pharmacies in the United States had filled about 90 million prescriptions for hormone therapy a year.
 The number then fell month after month,
@@ -12,16 +12,24 @@ toward a projected 57 million for 2003 [@hersh2004national].
 
 ---
 
-The [exposure](intro-causal.qmd#def-action) is a full year after the report,
+The [exposure](intro-causal.qmd#def-action) is that the report is public for the whole year,
 so it starts for the whole country in 2003.
 Therefore $\cutoff = 2003$.
-The report came in the middle of 2002,
-so we leave out that year.
+In 2002 the report was public for half of the year.
+That year belongs to neither side,
+so we leave it out.
+
 The outcome is a new diagnosis of invasive breast cancer during the year.
 Its mean, times 100,000, is the yearly rate per 100,000 women.
 
+---
+
 @fig-its shows that rate for women aged 50 to 69,
 from the national cancer registries [@cdc2026uscs].
+Every year has the same mix of ages,
+so an aging population cannot change the rate.
+The registries of Mississippi joined these data in 2003,
+which raises no concern here because the state is small.
 We stop at 2008,
 because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
 [@uspstf2009breast].
@@ -29,16 +37,17 @@ because the U.S. Preventive Services Task Force changed its advice on mammograms
 ```{r}
 #| label: fig-its
 #| code-fold: true
-#| fig-height: 3
+#| fig-height: 3.5
 #| fig-cap: >-
-#|   Fewer women aged 50 to 69 were diagnosed with breast cancer after 2002.
+#|   The rate of new breast cancer diagnoses at ages 50 to 69
+#|   was lower after 2002.
 #|   The open circle is 2002, the year of the report.
 #| fig-alt: >-
 #|   Dots for each year from 1999 to 2008.
-#|   The rate falls slowly from about 333 per 100,000 in 1999 to 321 in 2002,
-#|   drops to about 297 in 2003, is lowest at about 289 in 2005,
-#|   and is about 299 in 2008.
-plot_by_year(older, "New cases per 100,000 women", c(270, 340))
+#|   The rate falls slowly from about 331 per 100,000 in 1999 to 322 in 2002,
+#|   drops to about 298 in 2003, is lowest at about 289 in 2005,
+#|   and is about 298 in 2008.
+plot_by_year(older, "Cases per 100,000 women", c(0, 350))
 ```
 
 :::

@@ -1,8 +1,8 @@
 ::: {#sol-its-later-years .solution}
 <!-- no-figure: @fig-continued-trend shows the dashed line and the 2008 rate -->
-No: the interval is too wide.
-It reaches from a large decrease to an increase,
-so the data are consistent with an [effect](intro-causal.qmd#def-effect) in 2008 as large as the one in 2003,
+No, because the interval for 2008 is too wide.
+It reaches from a large decrease to an increase.
+So the data are consistent with an [effect](intro-causal.qmd#def-effect) in 2008 larger than the one in 2003,
 and with none.
 
 The estimate for 2008 also needs the line through three years, 1999 to 2001,

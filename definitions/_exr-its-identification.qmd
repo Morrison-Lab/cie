@@ -1,6 +1,6 @@
 ::: {#exr-its-identification}
 
-#### Causal meaning of the gap below the line
+#### Causal meaning of the difference from the line
 
 Consider an [interrupted time series design](#def-its) with at least two times before the start.
 Suppose that [consistency](intro-causal.qmd#def-consistency)

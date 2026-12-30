@@ -2,8 +2,8 @@
 
 #### Fewer mammograms in the same years
 
-In 2000, 70% of women in a United States survey reported a recent mammogram,
-and in 2005, 66% did [@breen2007reported].
+In a national survey in 2000, 78.7% of women aged 50 to 64 had had a mammogram within the past two years. <!-- check-hardcoded-values: allow: percentages from the cited table -->
+In 2005, 71.8% had [@nchs2018health, table 70]. <!-- check-hardcoded-values: allow: percentages from the cited table -->
 Suppose that the hormone report had nothing to do with this fall.
 
 Which assumption of @thm-its-identification would then be in doubt?

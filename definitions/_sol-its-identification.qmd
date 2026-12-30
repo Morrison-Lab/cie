@@ -19,7 +19,7 @@ $$
 \end{aligned}
 $$ {#eq-its-derivation}
 
-Before the start no one is exposed,
+At the study's times before the start no one is exposed,
 so $\Outvar = \potout{0}$ there,
 and the mean outcomes at two of those times determine the line.
 :::

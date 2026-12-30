@@ -3,7 +3,7 @@
 In @fig-its the rate was already falling before the report,
 by about `r rate(-trend)` per 100,000 women each year from 1999 to 2001.
 Some of the difference between the two averages would have come without the report.
-The comparison counts all of it as the [effect](intro-causal.qmd#def-effect) of the report.
+The student counts all of it as the [effect](intro-causal.qmd#def-effect) of the report.
 
 The design needs the rate that each later year would have had without the report.
 <!-- no-figure: @fig-its already shows the fall before 2002 -->

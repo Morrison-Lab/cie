@@ -5,14 +5,13 @@
 Hormone therapy treats symptoms of menopause,
 and most women aged 40 to 49 have not reached it.
 Suppose that so few of them took hormones that the report did not change their rate.
-They did have mammograms,
-so a national fall in mammograms should lower their rate too.
-@fig-controlled-its shows no such fall.
+Their rate can then show events that affect both age groups,
+such as a change in how registries count cases.
 
 ```{r}
 #| label: fig-controlled-its
 #| code-fold: true
-#| fig-height: 3
+#| fig-height: 3.5
 #| fig-cap: >-
 #|   The rate fell after 2002 at ages 50 to 69 (blue),
 #|   and not at ages 40 to 49 (orange).
@@ -20,19 +19,23 @@ so a national fall in mammograms should lower their rate too.
 #|   Two rows of dots from 1999 to 2008.
 #|   The upper row, ages 50 to 69,
 #|   drops by about 24 per 100,000 from 2002 to 2003.
-#|   The lower row, ages 40 to 49, stays between about 148 and 157.
-plot_by_year(older, "New cases per 100,000 women", c(0, 350), "#0072B2")
+#|   The lower row, ages 40 to 49, stays between about 150 and 157.
+plot_by_year(older, "Cases per 100,000 women", c(0, 350), "#0072B2")
 points(
   younger$year, younger$rate,
   pch = shape_of(younger$year), col = "#D55E00"
 )
 ```
 
+@fig-controlled-its shows no drop at ages 40 to 49.
+
 ---
 
 ```{r}
 #| include: false
-change_younger <- effect_in_year(fit_segments(younger, 2003), 2003, 2003)
+segments_younger <- fit_segments(younger, 2003)
+change_younger <- effect_in_year(segments_younger, 2003, 2003)
+bend <- c(coef(segments_younger)[[4]], confint(segments_younger)[4, ])
 difference <- older
 difference$rate <- older$rate - younger$rate
 change_difference <- effect_in_year(fit_segments(difference, 2003), 2003, 2003)
@@ -46,8 +49,22 @@ The same regression of the older rate minus the younger rate
 gives `r rate(change_difference[["estimate"]])`
 (`r rate(change_difference[["lower"]])` to `r rate(change_difference[["upper"]])`).
 
-The fall in the older group is therefore not explained
-by an event that lowered the rate equally at both ages.
-An event that affected only the older women could still explain it.
+The second number is an [effect](intro-causal.qmd#def-effect) of the report under two conditions:
+
+- the report did not change the younger rate;
+- without the report, the difference between the two rates would have stayed on one line.
+
+---
+
+The second condition holds for an event that adds the same number of cases per 100,000 at both ages.
+An event that changes both rates by the same percentage changes the higher rate more,
+and the subtraction does not remove it.
+
+The younger rate also left its own first line:
+from 2003 its yearly change was higher by `r rate(bend[[1]])` cases per 100,000
+(95% confidence interval `r rate(bend[[2]])` to `r rate(bend[[3]])`).
+We assumed that the report did not affect this group,
+so [continued trend](#def-continued-trend) fails there in the later years.
+This failure is one more reason to doubt the estimate for 2008 in the older group.
 
 :::

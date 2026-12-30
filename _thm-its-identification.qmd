@@ -1,6 +1,6 @@
 ::: {#thm-its-identification}
 
-#### The gap below the continued line is the average causal effect in that year <!-- check-example-placement: allow: the example needs the regression of the next section -->
+#### The mean outcome minus the continued line is the average causal effect at that time
 
 Consider an [interrupted time series design](#def-its) with at least two times before the start.
 If [consistency](intro-causal.qmd#def-consistency)
@@ -11,6 +11,8 @@ equals the [average causal effect](intro-causal.qmd#def-ace) at that time [@bern
 
 $$\Expf{\Outvar \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
 = \Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}$$ {#eq-its-identification}
+
+<!-- check-example-placement: allow: the example needs the regression of the next section -->
 
 *Proof.*
 By @sol-its-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->

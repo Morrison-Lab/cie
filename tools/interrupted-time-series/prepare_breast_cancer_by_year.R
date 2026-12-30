@@ -26,18 +26,15 @@ chosen <- by_age$EVENT_TYPE == "Incidence" & by_age$RACE == "All Races" &
   by_age$SEX == "Female" & by_age$SITE == "Female Breast" &
   # Other rows hold several years together, such as 2019-2023.
   grepl("^[0-9]{4}$", by_age$YEAR)
-women <- by_age[chosen, ]
-women$ages <- NA_character_
-women$ages[women$AGE %in% c("40-44", "45-49")] <- "40-49"
-women$ages[women$AGE %in% c("50-54", "55-59", "60-64", "65-69")] <- "50-69"
-women <- women[!is.na(women$ages), ]
-women$cases <- as.numeric(women$COUNT)
-women$population <- as.numeric(women$POPULATION)
-women$year <- as.integer(women$YEAR)
-by_year <- stats::aggregate(
-  cbind(cases, population) ~ year + ages,
-  data = women, FUN = sum
+five_year_groups <- paste(seq(40, 75, 5), seq(44, 79, 5), sep = "-")
+women <- by_age[chosen & by_age$AGE %in% five_year_groups, ]
+by_year <- data.frame(
+  year = as.integer(women$YEAR),
+  ages = women$AGE,
+  cases = as.integer(women$COUNT),
+  population = as.integer(women$POPULATION)
 )
+by_year <- by_year[order(by_year$year, by_year$ages), ]
 utils::write.csv(
   by_year, "tools/interrupted-time-series/breast_cancer_by_year.csv",
   row.names = FALSE

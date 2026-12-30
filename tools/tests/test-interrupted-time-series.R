@@ -2,7 +2,7 @@
 # interrupted time series chapter. Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
-for (file in c("fit_segments.R", "effect_in_year.R")) {
+for (file in c("yearly_rate.R", "fit_segments.R", "effect_in_year.R")) {
   path <- testthat::test_path("..", "interrupted-time-series", file)
   sys.source(path, envir = environment())
 }
@@ -38,13 +38,33 @@ testthat::test_that("the year of the event is not used", {
   )
 })
 
-testthat::test_that("the interval in the first year agrees with confint()", {
-  fit <- fit_segments(two_lines(wave = 1), start = 2003)
-  effect <- effect_in_year(fit, 2003, start = 2003)
-  testthat::expect_equal(
-    unname(effect[c("lower", "upper")]),
-    unname(stats::confint(fit)["after", ])
+testthat::test_that("the interval agrees with confint() at any year", {
+  series <- two_lines(wave = 1)
+  fit <- fit_segments(series, start = 2003)
+  for (year in c(2003, 2008)) {
+    # With time counted from `year`, the change in height is the effect then.
+    centered <- series[series$year != 2002, ]
+    centered$time <- centered$year - year
+    centered$after <- as.numeric(centered$year >= 2003)
+    reference <- stats::lm(rate ~ time * after, data = centered)
+    testthat::expect_equal(
+      unname(effect_in_year(fit, year, start = 2003)[c("lower", "upper")]),
+      unname(stats::confint(reference)["after", ])
+    )
+  }
+})
+
+testthat::test_that("a change in the age mix does not change the rate", {
+  by_age <- data.frame(
+    year = rep(c(2000, 2001), each = 3),
+    ages = rep(c("45-49", "50-54", "55-59"), 2),
+    cases = c(7, 100, 600, 9, 300, 200),
+    population = c(1e5, 1e5, 3e5, 1e5, 3e5, 1e5)
   )
+  rates <- yearly_rate(by_age, 50, 59)
+  # The rates are 100 and 200 per 100,000 in both years, with equal weights.
+  testthat::expect_equal(rates$rate, c(150, 150))
+  testthat::expect_equal(rates$year, c(2000, 2001))
 })
 
 testthat::test_that("a year before the start is refused", {

@@ -1,6 +1,6 @@
 ::: {#exr-its-later-years}
 
-#### The effect five years later
+#### Whether the effect faded
 
 ```{r}
 #| include: false
@@ -10,7 +10,7 @@ last <- effect_in_year(segments, 2008, start = 2003)
 The coefficients in @tbl-segmented-regression give an estimated [effect](intro-causal.qmd#def-effect) in 2008
 of `r rate(last[["estimate"]])` cases per 100,000 women
 (95% confidence interval `r rate(last[["lower"]])` to `r rate(last[["upper"]])`).
-A news story says: "By 2008 the effect of the report had almost gone."
+A news story says: "The effect of the report faded between 2003 and 2008."
 
 Do these data support the story?
 

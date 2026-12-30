@@ -18,16 +18,18 @@ format:
 #| label: setup-interrupted-time-series
 #| include: false
 folder <- "tools/interrupted-time-series"
-functions <- c("plot_by_year", "draw_trend", "fit_segments", "effect_in_year")
+functions <- c(
+  "yearly_rate", "plot_by_year", "draw_trend", "fit_segments", "effect_in_year"
+)
 for (f in file.path(folder, paste0(functions, ".R"))) {
   sys.source(f, envir = knitr::knit_global())
 }
 # Made from the national registry tables by prepare_breast_cancer_by_year.R.
-by_year <- read.csv(file.path(folder, "breast_cancer_by_year.csv"))
-by_year$rate <- 1e5 * by_year$cases / by_year$population
-by_year <- by_year[by_year$year <= 2008, ]
-older <- by_year[by_year$ages == "50-69", ]
-younger <- by_year[by_year$ages == "40-49", ]
+by_age <- read.csv(file.path(folder, "breast_cancer_by_year.csv"))
+by_age <- by_age[by_age$year <= 2008, ]
+older <- yearly_rate(by_age, 50, 69)
+younger <- yearly_rate(by_age, 40, 49)
+oldest <- yearly_rate(by_age, 70, 79)
 rate <- function(x) sprintf("%.1f", x)
 shape_of <- function(year) ifelse(year == 2002, 1, 19)
 before <- mean(older$rate[older$year < 2002])
@@ -46,7 +48,7 @@ because the years before the event show how the outcome was changing.
 
 This chapter follows one question about breast cancer:
 did a trial report in July 2002 on hormone therapy for menopause
-lower the number of new diagnoses in the United States?
+lower the rate of new diagnoses in the United States?
 
 @bernal2017interrupted introduce the design for epidemiologists, with a worked example.
 
@@ -84,7 +86,7 @@ lower the number of new diagnoses in the United States?
 
 {{< include definitions/_exm-continued-trend.qmd >}}
 
-## The gap below the line
+## The difference from the continued line
 
 ---
 
@@ -149,6 +151,14 @@ lower the number of new diagnoses in the United States?
 ---
 
 {{< include definitions/_exm-controlled-its.qmd >}}
+
+---
+
+{{< include definitions/_exr-controlled-its-mammograms.qmd >}}
+
+---
+
+{{< include definitions/_sol-controlled-its-mammograms.qmd >}}
 
 ---
 
