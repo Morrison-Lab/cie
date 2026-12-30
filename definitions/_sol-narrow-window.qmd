@@ -1,0 +1,31 @@
+:::{#sol-narrow-window}
+
+<!-- no-figure: two numbers for each window, compared in a table -->
+
+```{r}
+#| label: tbl-narrow-window
+#| echo: true
+#| tbl-cap: "Annual clones left in the last month, for two windows"
+list(`9 to 15` = c(9, 15), `11 to 13` = c(11, 13)) |>
+  lapply(FUN = function(window) {
+    clones <- clone_for_schedule(cohort, window)
+    clones$weight <- censoring_weights(clones, window)
+    left <- filter(clones, censored == 0, month == last_month)
+    data.frame(
+      clones_left = nrow(left),
+      largest_weight = max(left$weight)
+    )
+  }) |>
+  bind_rows(.id = "window") |>
+  knitr::kable(
+    digits = 0,
+    col.names = c("Window (months)", "Clones left", "Largest weight")
+  )
+```
+
+The narrow window leaves far fewer [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting), with far larger weights.
+Few women are screened exactly on time,
+so a schedule without a [grace period](target-trial-emulation.qmd#def-grace-period) is hard to study.
+The two windows also define two different schedules, with different true risks.
+
+:::

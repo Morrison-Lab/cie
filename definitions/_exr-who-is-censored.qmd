@@ -1,0 +1,10 @@
+:::{#exr-who-is-censored}
+
+#### Selection by the censoring
+
+An abnormal result makes a woman more likely to be screened soon.
+
+Is the risk of death among the biennial [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who are still followed in month 20
+higher or lower than it would be if no clone had been [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting)?
+
+:::

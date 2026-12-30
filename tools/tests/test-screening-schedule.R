@@ -30,6 +30,21 @@ testthat::test_that("a clone is censored in the month that breaks the window", {
   testthat::expect_equal(late$censored[late$id == 2], c(0, 0, 0))
 })
 
+testthat::test_that("weights use only the months that could censor", {
+  window <- c(2, 3)
+  clones <- clone_for_schedule(dat, window)
+  weight <- censoring_weights(clones, window)
+  testthat::expect_equal(
+    weight[clones$id == 1],
+    1 / c(0.8, 0.8, 0.8^2, 0.8^2)
+  )
+  # The weight starts again with each woman, and month 3 must have a screen.
+  testthat::expect_equal(
+    weight[clones$id == 2],
+    1 / c(0.8, 0.8, 0.8 * 0.25)
+  )
+})
+
 testthat::test_that("the risk curve leaves out censored clones", {
   clones <- clone_for_schedule(dat, window = c(3, 4))
   curve <- clone_risk_curve(clones)
@@ -40,6 +55,19 @@ testthat::test_that("the risk curve leaves out censored clones", {
     weight = c(1, 3)
   )
   testthat::expect_equal(weighted$risk, 0.25)
+})
+
+testthat::test_that("the fitted probabilities match a model on the rows", {
+  cohort <- simulate_screening_months(500, seed = 1)
+  by_row <- stats::glm(
+    screened ~ factor(pmin(since, 28)) + abnormal + fh,
+    family = stats::binomial, data = cohort
+  )
+  testthat::expect_equal(
+    fit_screen_probability(cohort),
+    unname(stats::fitted(by_row)),
+    tolerance = 1e-5
+  )
 })
 
 testthat::test_that("the exact risk matches a cohort that has to follow", {
@@ -61,5 +89,25 @@ testthat::test_that("a screening effect of zero gives equal risks", {
   testthat::expect_equal(
     true_schedule_risk(c(9, 15), params),
     true_schedule_risk(c(21, 27), params)
+  )
+})
+
+testthat::test_that("the bootstrap counts a woman once per draw", {
+  cohort <- simulate_screening_months(400, seed = 1)
+  windows <- list(annual = c(9, 15))
+  set.seed(5)
+  drawn <- sample.int(400, 400, replace = TRUE)
+  copies <- lapply(seq_along(drawn), function(i) {
+    rows <- cohort[cohort$id == drawn[i], ]
+    rows$id <- i
+    return(rows)
+  })
+  copies <- do.call(rbind, copies)
+  copies$p_screen <- fit_screen_probability(copies)
+  clones <- clone_for_schedule(copies, windows$annual)
+  curve <- clone_risk_curve(clones, censoring_weights(clones, windows$annual))
+  boot <- bootstrap_schedule_risks(cohort, windows, n_boot = 1, seed = 5)
+  testthat::expect_equal(
+    as.vector(boot), utils::tail(curve$risk, 1), tolerance = 1e-6
   )
 })

@@ -1,0 +1,33 @@
+:::{#sol-who-is-censored}
+
+```{r}
+#| label: abnormal-among-clones
+first_result <- cohort |>
+  filter(month == 1) |>
+  select(id, abnormal_0 = abnormal)
+followed_20 <- with(
+  clones$biennial,
+  id[month == 20 & censored == 0]
+)
+biennial_month_20 <- cohort |>
+  filter(month == 20) |>
+  left_join(first_result, by = "id") |>
+  mutate(followed = id %in% followed_20)
+p_abnormal <- with(
+  biennial_month_20,
+  tapply(abnormal_0, ifelse(followed, "followed", "censored"), mean)
+)
+```
+
+The risk among the [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who are still followed is lower.
+An abnormal index mammogram brings the next one forward,
+which [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) the biennial [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+Among the women alive in month 20,
+`r round(100 * p_abnormal[["followed"]])`% of those whose biennial clone is still followed had an abnormal index mammogram,
+against `r round(100 * p_abnormal[["censored"]])`% of those whose biennial clone has been censored.
+Women with an abnormal result more often have the tendency to develop tumors,
+so the biennial clones who are left are healthier than the cohort.
+
+<!-- no-figure: two percentages, compared in the text -->
+
+:::

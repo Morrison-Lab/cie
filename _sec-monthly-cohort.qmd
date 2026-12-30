@@ -1,0 +1,50 @@
+The earlier cohorts have no [grace periods](target-trial-emulation.qmd#def-grace-period),
+so this chapter simulates another one,
+in which a woman can be screened in any month:
+
+```{r}
+#| label: simulate-months
+#| echo: true
+cohort <- simulate_screening_months(20000, seed = 1)
+```
+
+Each woman has an index mammogram at month 0 and is followed for four years,
+or until she dies of breast cancer.
+In each month, she may be screened,
+and then she may die.
+
+---
+
+@tbl-one-woman shows some of one woman's months.
+There is one row per woman and month.
+
+```{r}
+#| label: tbl-one-woman
+#| tbl-cap: >-
+#|   Four of the 48 months of one woman in the simulated cohort
+one_woman <- filter(cohort, id == 188)
+one_woman |>
+  filter(month %in% c(1, 13, 14, 28)) |>
+  select(id, month, fh, since, abnormal, screened, died) |>
+  knitr::kable()
+```
+
+- `fh` is 1 if she has a family history of breast cancer.
+- `since` counts the months since her last mammogram, before this month's decision.
+- `abnormal` is 1 if that mammogram was abnormal.
+- `screened` and `died` say what happens this month.
+
+---
+
+The coefficients of the simulation are in the file `default_schedule_params.R`
+of the folder `tools/screening-schedule/`.
+Three features matter here:
+
+- The risk of death rises with the time since the last mammogram.
+- An abnormal result makes the next mammogram come sooner.
+- An unmeasured tendency to develop tumors raises the chance of an abnormal result and of death.
+
+So the last result is a [confounder](confounding.qmd#def-confounder) that changes over time,
+as in the chapter on [strategies over time](strategies-over-time.qmd).
+The risks are far higher than real ones,
+and nobody dies of anything else.

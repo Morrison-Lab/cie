@@ -1,0 +1,54 @@
+:::{#thm-clone-weighting}
+
+#### Weighted clones recover the risk under a schedule
+
+Suppose the histories are discrete,
+and [consistency](intro-causal.qmd#def-consistency), [sequential exchangeability](strategies-over-time.qmd#def-sequential-exchangeability),
+and [positivity over time](strategies-over-time.qmd#def-positivity-over-time) hold for the schedule $g$,
+with one round per month.
+Let $D_\tidx$ be 1 for a woman who dies in month $\tidx$ and 0 otherwise,
+let $D_\tidx^g$ be the same indicator
+had she followed the schedule,
+and let $R_\tidx$ be 1 if she is alive at the start of month $\tidx$ and her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is still uncensored after that month's decision.
+Then the weighted proportion of the remaining clones who die in month $\tidx$
+is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of dying that month under the schedule,
+among women who would be alive:
+
+$$\frac{\Expf{R_\tidx \ipw_\tidx D_\tidx}}{\Expf{R_\tidx \ipw_\tidx}} = \condPr{D_\tidx^g = 1}{D_1^g = \cdots = D_{\tidx - 1}^g = 0}$$ {#eq-clone-weighting}
+
+:::
+
+---
+
+::: {.proof}
+Let $\bar{h}$ denote a full history through the decision of month $\tidx$,
+for a woman who is alive then.
+Her chance of that history is a product, over the months, of a factor for each choice of a mammogram
+and a factor for everything else: her covariates, her results, and her survival.
+Under the three conditions,
+[following](strategies-over-time.qmd#def-following-strategy) the schedule changes only the factors for the choices
+[@hernan2020causal, sec. 21.1],
+from $\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ to $g_\tidxalt\paren{a \given h}$.
+Let $p\paren{\bar{h}}$ and $p_g\paren{\bar{h}}$ denote the two products.
+By the solution to @exr-why-weight-works, their ratio is the product of the factors $1 / q_\tidxalt$
+if the [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is uncensored, and 0 otherwise:
+
+$$\frac{p_g\paren{\bar{h}}}{p\paren{\bar{h}}} = R_\tidx \ipw_\tidx$$ {#eq-history-ratio}
+
+The chance of dying in month $\tidx$ given $\bar{h}$ is the same in both worlds, so
+
+$$
+\begin{aligned}
+\Expf{R_\tidx \ipw_\tidx D_\tidx}
+&= \sumover{\bar{h}} p\paren{\bar{h}} \, \frac{p_g\paren{\bar{h}}}{p\paren{\bar{h}}} \, \condPr{D_\tidx = 1}{\bar{h}} && \text{(iterated expectations)} \\
+&= \sumover{\bar{h}} p_g\paren{\bar{h}} \, \condPr{D_\tidx = 1}{\bar{h}} && \text{(cancel } p\paren{\bar{h}} \text{)} \\
+&= \Prf{D_1^g = \cdots = D_{\tidx - 1}^g = 0, D_\tidx^g = 1} && \text{(add up the histories)}
+\end{aligned}
+$$ {#eq-clone-numerator}
+
+The same steps with 1 in place of $D_\tidx$ give
+
+$$\Expf{R_\tidx \ipw_\tidx} = \Prf{D_1^g = \cdots = D_{\tidx - 1}^g = 0}$$ {#eq-clone-denominator}
+
+Dividing @eq-clone-numerator by @eq-clone-denominator gives @eq-clone-weighting.
+:::

@@ -1,0 +1,63 @@
+:::{#exm-clone-and-censor}
+
+#### Two clones of 20,000 women
+
+The first two steps of [cloning, censoring, and weighting](target-trial-emulation.qmd#def-cloning-censoring-weighting)
+need no model.
+Each woman has one [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) per schedule.
+A clone is censored in the first month that breaks its schedule,
+either by a mammogram before the window opens
+or by the lack of one in the window's last month:
+
+```{r}
+#| label: clone-function
+#| file: tools/screening-schedule/clone_for_schedule.R
+```
+
+```{r}
+#| label: clone-and-censor
+#| echo: true
+clones <- lapply(windows, clone_for_schedule, dat = cohort)
+```
+
+@fig-clones-left shows how many clones are still followed in each month.
+
+```{r}
+#| label: fig-clones-left
+#| fig-cap: >-
+#|   Clones who are alive and still following each schedule, by month
+#| fig-alt: >-
+#|   Two falling curves that start near 20,000 clones. The annual curve
+#|   halves in month 15 and drops again in months 23 to 30. The biennial curve
+#|   falls steadily from month 9 to 15 and drops again in month 27.
+#| fig-height: 3
+clones_left <- clones |>
+  lapply(FUN = filter, censored == 0) |>
+  bind_rows(.id = "schedule") |>
+  count(schedule, month)
+ggplot(clones_left) +
+  aes(x = month, y = n, color = schedule, linetype = schedule) +
+  geom_line() +
+  expand_limits(y = 0) +
+  scale_color_manual(
+    values = c(annual = "#0072B2", biennial = "#D55E00")
+  ) +
+  labs(
+    x = "Months since the index mammogram",
+    y = "Clones still followed",
+    color = "Schedule",
+    linetype = "Schedule"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+n_left <- with(
+  filter(clones_left, month == last_month),
+  setNames(n, schedule)
+)
+```
+
+In month `r last_month`,
+`r format(n_left[["annual"]], big.mark = ",")` annual clones
+and `r format(n_left[["biennial"]], big.mark = ",")` biennial clones are left.
+
+:::

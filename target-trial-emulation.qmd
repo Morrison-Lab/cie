@@ -361,6 +361,8 @@ at [time zero](#def-time-zero), so the clones, not the people, are compared.
 
 {{< include definitions/_exm-immortal-time-aligned.qmd >}}
 
+The chapter on [cloning, censoring, and weighting](clone-censor-weight.qmd) carries out all three steps in R.
+
 ---
 
 The simulated cohort in the next chapters has neither grace periods nor deviations.

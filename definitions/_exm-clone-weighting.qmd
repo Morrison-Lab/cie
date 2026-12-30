@@ -1,0 +1,75 @@
+:::{#exm-clone-weighting}
+
+#### Risk curves with and without the weights
+
+@thm-clone-weighting shows
+that the weighted proportion of [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who die in a month
+estimates the chance of dying that month under the schedule.
+One minus the product of the monthly chances of surviving is then the risk so far:
+
+```{r}
+#| label: risk-curve-function
+#| file: tools/screening-schedule/clone_risk_curve.R
+```
+
+```{r}
+#| label: risk-curves
+#| echo: true
+unweighted <- lapply(clones, clone_risk_curve)
+weighted <- lapply(clones, \(x) clone_risk_curve(x, weight = x$weight))
+```
+
+@fig-clone-risk-curves shows that the weighted curves follow the true ones,
+and the unweighted curves end too close together.
+
+```{r}
+#| label: fig-clone-risk-curves
+#| fig-cap: >-
+#|   Risk of death from breast cancer under each schedule:
+#|   the true risk, and estimates from the clones with and without weights
+#| fig-alt: >-
+#|   Two panels, one per schedule, each with three rising curves. The weighted
+#|   curve stays close to the true one in both. The unweighted curve ends above
+#|   the true one for the annual schedule and below it for the biennial one.
+#| fig-height: 3.5
+curves <- bind_rows(
+  true = true_curves,
+  unweighted = bind_rows(unweighted, .id = "schedule"),
+  weighted = bind_rows(weighted, .id = "schedule"),
+  .id = "kind"
+)
+ggplot(curves) +
+  aes(x = month, y = 100 * risk, color = kind, linetype = kind) +
+  geom_line() +
+  facet_wrap(vars(schedule)) +
+  scale_color_manual(
+    values = c(
+      true = "#000000",
+      unweighted = "#D55E00",
+      weighted = "#0072B2"
+    )
+  ) +
+  labs(
+    x = "Months since the index mammogram",
+    y = "Risk (%)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+rd <- curves |>
+  filter(month == last_month) |>
+  pivot_wider(names_from = schedule, values_from = risk) |>
+  mutate(rd = annual - biennial)
+rd <- setNames(rd$rd, rd$kind)
+```
+
+---
+
+At four years, the weighted [risk difference](intro-causal.qmd#def-causal-rd) is `r sprintf("%.1f", 100 * rd[["weighted"]])` percentage points,
+against a true `r sprintf("%.1f", 100 * rd[["true"]])`.
+Without the weights it is `r sprintf("%.1f", 100 * rd[["unweighted"]])`,
+because [censoring](target-trial-emulation.qmd#def-cloning-censoring-weighting) removes high-risk women from the biennial clones
+and keeps them among the annual ones.
+
+:::
