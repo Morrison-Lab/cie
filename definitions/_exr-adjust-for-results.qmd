@@ -2,16 +2,16 @@
 
 #### Whether to adjust for the results
 
-An analyst compares women who chose annual screening in all three rounds
-with women who chose biennial screening in all three,
-using a regression of death on the interval of each round.
+An analyst predicts death with a regression
+on the interval of each round, family history, age, and the first result.
+From the fit, the analyst compares annual screening in all three rounds
+with biennial screening in all three.
 In this cohort,
 an abnormal result makes a woman more likely to choose annual screening next,
 and annual screening makes a later abnormal result more likely.
 A tendency to develop tumors, which nobody measured,
 raises both the chance of an abnormal result and the risk of death.
 
-Explain what goes wrong if the analyst leaves the results of rounds 1 and 2 out of the regression,
-and what goes wrong if the analyst puts them in.
+Should the analyst add the results of rounds 1 and 2 to the regression?
 
 :::
