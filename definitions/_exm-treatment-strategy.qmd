@@ -1,0 +1,24 @@
+:::{#exm-treatment-strategy}
+
+#### Three screening strategies in code
+
+<!-- no-figure: three one-line functions, with no data -->
+
+In R, a [treatment strategy](#def-treatment-strategy) can be a function
+of the round and the latest result:
+
+```{r}
+#| label: define-strategies
+#| code-fold: show
+#| echo: true
+always_annual <- function(k, abnormal) 1
+always_biennial <- function(k, abnormal) 0
+annual_after_abnormal <- function(k, abnormal) abnormal
+
+annual_after_abnormal(k = 1, abnormal = c(0, 1))
+```
+
+The third function returns 1 after an abnormal result and 0 after a normal one,
+so it is the second plan of @exr-describe-plans.
+
+:::

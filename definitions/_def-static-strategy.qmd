@@ -1,0 +1,14 @@
+:::{#def-static-strategy}
+
+#### Static strategy
+
+A **static strategy** is a [treatment strategy](#def-treatment-strategy)
+whose [treatments](intro-causal.qmd#def-action) do not depend on the covariates.
+It assigns the same [treatment history](#def-treatment-history) $\trtvalfullhist$ to everyone:
+
+$$\fullhist{g} = \trtvalfullhist$$ {#eq-static-strategy}
+
+[@hernan2020causal, sec. 19.2].
+Let $\potout{\trtvalfullhist}$ denote the [potential outcome](intro-causal.qmd#def-potential-outcome) under it.
+
+:::

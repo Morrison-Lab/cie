@@ -1,0 +1,33 @@
+Each pair of [strategies](#def-treatment-strategy) has its own [effect](intro-causal.qmd#def-effect),
+so "the effect of screening frequency" is not one number
+until the two strategies are named
+[@hernan2020causal, sec. 19.2].
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that generated the cohort are known.
+They give the exact risk of death from breast cancer, $\Expf{\potout{g}}$,
+if every woman followed strategy $g$ (@tbl-true-strategy-risks):
+
+```{r}
+#| label: tbl-true-strategy-risks
+#| tbl-cap: >-
+#|   True risk of death from breast cancer by year 10
+#|   if every woman followed each strategy
+strategies <- list(
+  "Always annual" = always_annual,
+  "Always biennial" = always_biennial,
+  "Annual after abnormal" = annual_after_abnormal
+)
+true_risk <- vapply(
+  strategies,
+  function(strategy) true_strategy_risk(cohort, strategy),
+  numeric(1)
+)
+true_rd <- true_risk[["Always annual"]] - true_risk[["Always biennial"]]
+knitr::kable(
+  tibble(Strategy = names(true_risk), "True risk (%)" = 100 * true_risk),
+  digits = 2
+)
+```
+
+The true [risk difference](intro-causal.qmd#def-causal-rd), always annual minus always biennial,
+is `r sprintf("%.2f", 100 * true_rd)` percentage points.
+An analyst with this cohort would try to estimate that number from the observed columns.
