@@ -1,4 +1,6 @@
 # Returns the lines of one subgroup: its name, if any, then its bullets.
+# format_resource() is in format_resource.R, which is sourced with this file.
+# nolint start: object_usage_linter.
 format_subgroup <- function(resources) {
   rows <- split(resources, seq_len(nrow(resources)))
   bullets <- vapply(rows, format_resource, character(1))
@@ -8,3 +10,4 @@ format_subgroup <- function(resources) {
   }
   c(heading, bullets, "")
 }
+# nolint end
