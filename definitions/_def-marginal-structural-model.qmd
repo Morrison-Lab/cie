@@ -9,7 +9,5 @@ $$\Expf{\potout{\trtvalfullhist}} = m\paren{\trtvalfullhist ; \vcoef}$$ {#eq-mar
 
 for a known function $m$ and unknown coefficients $\vcoef$
 [@robins2000; @hernan2020causal, sec. 21.2].
-It is *marginal* because it leaves out the covariates,
-and *structural* because it describes potential outcomes and not observed ones.
 
 :::

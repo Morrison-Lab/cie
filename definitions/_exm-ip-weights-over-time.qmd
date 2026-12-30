@@ -4,8 +4,8 @@
 
 The estimated [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of @exm-positivity-over-time give each woman's weight.
 @fig-weights-over-time shows that
-the women who never chose annual screening have the smallest weights,
-because their choices were the likeliest ones.
+the women who never chose annual screening typically have the smallest weights,
+because their choices were usually the likeliest ones.
 
 ```{r}
 #| label: fig-weights-over-time
@@ -15,7 +15,7 @@ because their choices were the likeliest ones.
 #|   The axis is logarithmic.
 #| fig-alt: >-
 #|   Box plots of the weights on a logarithmic axis for women with 0, 1, 2 and
-#|   3 rounds of annual screening. The medians lie between about 3 and 12, and
+#|   3 rounds of annual screening. The medians lie between about 2 and 8, and
 #|   the largest weights exceed 200.
 #| fig-height: 3.2
 rounds <- rounds |>

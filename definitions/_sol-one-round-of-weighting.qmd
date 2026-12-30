@@ -14,6 +14,8 @@ $$
 \end{aligned}
 $$ {#eq-one-round-derivation}
 
+The same steps with the constant 1 in place of $\potout{g}$ show that the weights have mean 1,
+so no division by their mean is needed.
 The weighted mean is the mean of $\potout{g}$ over the whole group,
 as if everyone in it had followed $g$ in round $\tidx$.
 :::

@@ -4,9 +4,10 @@ Unlike the women in the cohort of the [IP weighting](ip-weighting.qmd) chapter,
 they can change their screening interval.
 Follow-up starts at an index mammogram and is divided into three rounds,
 numbered 0, 1, and 2, of two years each.
-At the start of each round,
-a woman learns whether her screening since the last round had an abnormal result,
-and then chooses annual or biennial screening for the next two years.
+At the start of round 0, a woman learns whether her index mammogram was abnormal.
+At the start of each later round,
+she learns whether her screening since the last round had an abnormal result.
+In every round she then chooses annual or biennial screening for the next two years.
 
 ---
 

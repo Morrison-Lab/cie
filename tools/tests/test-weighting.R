@@ -28,3 +28,12 @@ testthat::test_that("a strategy can return one value for everyone", {
   testthat::expect_equal(result$followers, 2)
   testthat::expect_equal(result$weighted, 2 / 4)
 })
+
+testthat::test_that("a woman with unknown choices is an error", {
+  gap <- rounds
+  gap$annual[3] <- NA
+  testthat::expect_error(ipw_strategy_risk(dat, gap, function(k, abnormal) 1))
+  testthat::expect_error(
+    ipw_strategy_risk(dat, rounds[rounds$id != 4, ], function(k, abnormal) 1)
+  )
+})

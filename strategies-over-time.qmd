@@ -39,7 +39,7 @@ women with a false-positive result were more likely to return for routine screen
 than women with a normal result
 [@brewer2007systematic].
 So the screening interval affects the results,
-and the results affect the next interval.
+and the results affect whether a woman returns.
 
 The question of the [target trial for screening frequency](target-trial-emulation.qmd#exm-target-trial-screening)
 compares plans that last for years.
@@ -66,7 +66,8 @@ such as g-estimation and doubly robust estimators.
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[treatment history in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-history).
+[treatment history in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-history),
+which counts times, such as months, where this chapter counts rounds.
 :::
 
 ---
@@ -87,7 +88,8 @@ Counterparts in the lab's other notes:
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[treatment strategy in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-strategy).
+[treatment strategy in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-strategy),
+which gives the rule in words, without a symbol.
 :::
 
 ---
@@ -143,6 +145,9 @@ which defines the two together.
 ::: {.notes}
 Counterparts in the lab's other notes:
 [treatment-confounder feedback in win](https://morrison-lab.github.io/win/chapters/20-treatment-confounder-feedback.html#def-treatment-confounder-feedback).
+That definition is wider:
+it also covers a [confounder](confounding.qmd#def-confounder) that shares an unmeasured
+[cause](intro-causal.qmd#def-cause) with an earlier [treatment](intro-causal.qmd#def-action).
 :::
 
 ---
@@ -167,7 +172,9 @@ Counterparts in the lab's other notes:
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[sequential exchangeability in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-seq-exchangeability).
+[sequential exchangeability in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-seq-exchangeability),
+which asks for the condition for all [strategies](#def-treatment-strategy) at once,
+where this one is for a single strategy.
 :::
 
 ---
@@ -236,6 +243,9 @@ which also gives the stabilized version.
 Counterparts in the lab's other notes:
 [marginal structural mean model for a time-varying treatment in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-msm-tv).
 The model there is one example, for a mean outcome that is linear in the amount of treatment.
+
+The model is *marginal* because it leaves out the covariates,
+and *structural* because it describes [potential outcomes](intro-causal.qmd#def-potential-outcome) and not observed ones.
 :::
 
 ---

@@ -1,17 +1,21 @@
 :::{#sol-adjust-for-results}
 <!-- no-figure: the causal diagram follows the definition -->
-**If the results are left out,**
+Neither choice gives the [effect](intro-causal.qmd#def-effect).
+
+**If the later results are left out,**
 they confound the comparison.
 Women with an abnormal result more often have the tendency to develop tumors,
 and they more often choose annual screening next.
 So annual screening looks worse than it is.
 
-**If the results are put in,**
+**If the later results are put in,**
 the regression compares women who had the same result after different intervals.
 Annual screening gives more chances of an abnormal result.
 So an abnormal result after biennial screening is a stronger sign of the tendency
 than an abnormal result after annual screening.
-Among women with the same result,
+A normal result after annual screening is a stronger sign that the tendency is absent
+than a normal result after biennial screening.
+Either way, among women with the same result,
 those who had been screened annually are less likely to have the tendency.
 So annual screening looks better than it is.
 
