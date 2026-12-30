@@ -1,0 +1,277 @@
+---
+title: "Treatment strategies over time"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: strategies-over-time-slides.html
+  pdf:
+    output-file: strategies-over-time-handout.pdf
+  docx:
+    output-file: strategies-over-time-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-strategies
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+folders <- file.path("tools", c("screening", "gformula", "weighting"))
+for (f in list.files(folders, full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+cohort <- simulate_screening_rounds(100000, seed = 1)
+```
+
+A woman does not choose how often to be screened once and for all.
+She chooses again after each mammogram,
+and what the mammogram showed can change her mind.
+In a cohort of women who began screening at age 40,
+the estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of at least one [false-positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) recall within ten years
+was 61% with annual screening and 42% with biennial screening
+[@hubbard2011cumulative].
+In the United States,
+women with a false-positive result were more likely to return for routine screening
+than women with a normal result
+[@brewer2007systematic].
+So the screening interval affects the results,
+and the results affect whether a woman returns.
+
+The question of the [target trial for screening frequency](target-trial-emulation.qmd#exm-target-trial-screening)
+compares plans that last for years.
+The methods for a [strategy](#def-treatment-strategy) chosen once,
+such as [IP weighting](ip-weighting.qmd#def-ip-weighting) and [standardization](competing-events.qmd#def-standardization),
+need an extension before they can answer it.
+
+::: {.notes}
+Chapters [19](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html),
+[20](https://morrison-lab.github.io/win/chapters/20-treatment-confounder-feedback.html),
+and [21](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html)
+of the What If notes cover the general theory,
+including methods that this chapter leaves out,
+such as g-estimation and doubly robust estimators.
+:::
+
+# Histories and strategies
+
+{{< include _sec-screening-rounds.qmd >}}
+
+---
+
+{{< include definitions/_def-treatment-history.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[treatment history in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-history),
+which counts times, such as months, where this chapter counts rounds.
+:::
+
+---
+
+{{< include definitions/_exm-treatment-history.qmd >}}
+
+---
+
+{{< include definitions/_def-covariate-history.qmd >}}
+
+---
+
+{{< include definitions/_exm-covariate-history.qmd >}}
+
+---
+
+{{< include definitions/_exr-describe-plans.qmd >}}
+
+---
+
+{{< include definitions/_sol-describe-plans.qmd >}}
+
+---
+
+{{< include definitions/_def-treatment-strategy.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[treatment strategy in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-treatment-strategy),
+which gives the rule in words, without a symbol.
+:::
+
+---
+
+{{< include definitions/_exm-treatment-strategy.qmd >}}
+
+---
+
+{{< include definitions/_def-static-strategy.qmd >}}
+
+---
+
+{{< include definitions/_exm-static-strategy.qmd >}}
+
+---
+
+{{< include definitions/_def-dynamic-strategy.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[dynamic and static strategies in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-dynamic-static),
+which defines the two together.
+:::
+
+---
+
+{{< include definitions/_exm-dynamic-strategy.qmd >}}
+
+---
+
+{{< include definitions/_def-following-strategy.qmd >}}
+
+---
+
+{{< include definitions/_exm-following-strategy.qmd >}}
+
+---
+
+{{< include _sec-true-strategy-risks.qmd >}}
+
+# Treatment-confounder feedback
+
+{{< include definitions/_exr-adjust-for-results.qmd >}}
+
+---
+
+{{< include definitions/_sol-adjust-for-results.qmd >}}
+
+---
+
+{{< include definitions/_def-treatment-confounder-feedback.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[treatment-confounder feedback in win](https://morrison-lab.github.io/win/chapters/20-treatment-confounder-feedback.html#def-treatment-confounder-feedback).
+That definition is wider:
+it also covers a [confounder](confounding.qmd#def-confounder) that shares an unmeasured
+[cause](intro-causal.qmd#def-cause) with an earlier [treatment](intro-causal.qmd#def-action).
+:::
+
+---
+
+{{< include definitions/_exm-treatment-confounder-feedback.qmd >}}
+
+---
+
+{{< include _sec-regression-misses.qmd >}}
+
+---
+
+{{< include _sec-collider-in-cohort.qmd >}}
+
+# Conditions for identification
+
+{{< include _sec-conditions-over-time.qmd >}}
+
+---
+
+{{< include definitions/_def-sequential-exchangeability.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[sequential exchangeability in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-seq-exchangeability),
+which asks for the condition for all [strategies](#def-treatment-strategy) at once,
+where this one is for a single strategy.
+:::
+
+---
+
+{{< include definitions/_exm-sequential-exchangeability.qmd >}}
+
+---
+
+{{< include definitions/_def-positivity-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-positivity-over-time.qmd >}}
+
+# IP weighting over time
+
+{{< include definitions/_def-ip-weights-over-time.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[IP weights for time-varying treatments in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-ipw-tv),
+which also gives the stabilized version.
+:::
+
+---
+
+{{< include definitions/_exm-ip-weights-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exr-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_sol-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include _thm-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_exm-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_exr-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_sol-ipw-over-time.qmd >}}
+
+---
+
+{{< include _thm-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_def-marginal-structural-model.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[marginal structural mean model for a time-varying treatment in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-msm-tv).
+The model there is one example, for a mean outcome that is linear in the amount of treatment.
+
+The model is *marginal* because it leaves out the covariates,
+and *structural* because it describes [potential outcomes](intro-causal.qmd#def-potential-outcome) and not observed ones.
+:::
+
+---
+
+{{< include definitions/_exm-marginal-structural-model.qmd >}}
+
+# Exercises
+
+{{< include definitions/_exr-weight-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_sol-weight-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_exr-weights-without-results.qmd >}}
+
+---
+
+{{< include definitions/_sol-weights-without-results.qmd >}}

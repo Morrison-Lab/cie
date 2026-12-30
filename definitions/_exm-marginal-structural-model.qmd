@@ -1,0 +1,98 @@
+:::{#exm-marginal-structural-model}
+
+#### Risk by the number of annual rounds
+
+@exm-ipw-over-time uses only the women who never left a [strategy](#def-treatment-strategy).
+A [marginal structural model](#def-marginal-structural-model) lets all eight histories contribute.
+Suppose the log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death change by the same amount
+with each round of annual screening:
+
+$$\logitf{\Expf{\potout{\trtvalfullhist}}} = \coef{0} + \coef{1} \sum_{\tidx = 0}^{2} \trtvar_\tidx$$ {#eq-msm-screening}
+
+If the conditions of @thm-ipw-over-time hold for all eight [static strategies](#def-static-strategy),
+a logistic regression of death on the number of annual rounds,
+weighted by the [IP weights over time](#def-ip-weights-over-time),
+estimates the coefficients
+if the model is right
+[@robins2000].
+The covariates enter the weights, not the regression.
+@fig-msm shows that
+the risks from the weighted regression are close to the true ones.
+
+```{r}
+#| label: fig-msm
+#| fig-cap: >-
+#|   Risk of death from breast cancer by the number of annual rounds:
+#|   the marginal structural model, the same regression without weights,
+#|   and the true risks.
+#| fig-alt: >-
+#|   Risk against the number of annual rounds, from 0 to 3. The line of the
+#|   marginal structural model falls from about 12 to 6 percent and passes
+#|   close to the four true risks. The unweighted line is nearly flat, at about
+#|   8 to 9 percent.
+#| fig-height: 3.5
+cohort <- cohort |>
+  mutate(n_annual = annual_0 + annual_1 + annual_2)
+msm <- glm(
+  death ~ n_annual,
+  family = quasibinomial,
+  weights = weight,
+  data = cohort
+)
+unweighted_fit <- glm(death ~ n_annual, family = binomial, data = cohort)
+first_rounds_annual <- function(n) {
+  strategy <- function(k, abnormal) as.numeric(k < n)
+  return(strategy)
+}
+msm_risks <- tibble(n_annual = 0:3)
+msm_risks <- msm_risks |>
+  mutate(
+    "Weighted (MSM)" = predict(
+      msm, newdata = msm_risks, type = "response"
+    ),
+    "Unweighted" = predict(
+      unweighted_fit, newdata = msm_risks, type = "response"
+    ),
+    true = vapply(
+      n_annual,
+      \(n) true_strategy_risk(cohort, first_rounds_annual(n)),
+      numeric(1)
+    )
+  )
+msm_risks |>
+  pivot_longer(
+    cols = c("Weighted (MSM)", "Unweighted"),
+    names_to = "fit",
+    values_to = "risk"
+  ) |>
+  ggplot() +
+  aes(x = n_annual, y = 100 * risk, color = fit) +
+  geom_line(linewidth = 1) +
+  geom_point(aes(y = 100 * true, shape = "True risk"), color = "black",
+             size = 3) +
+  scale_color_manual(
+    values = c("Weighted (MSM)" = "#0072B2", Unweighted = "#D55E00")
+  ) +
+  scale_shape_manual(values = c("True risk" = "cross")) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Rounds of annual screening",
+    y = "Ten-year risk (%)",
+    color = NULL,
+    shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+risk_msm <- msm_risks[["Weighted (MSM)"]]
+rd_msm <- risk_msm[4] - risk_msm[1]
+```
+
+The model's [risk difference](intro-causal.qmd#def-causal-rd) between three annual rounds and none
+is `r sprintf("%.1f", 100 * rd_msm)` percentage points.
+In this simulation the order of the rounds makes no difference to the risk,
+so the number of annual rounds is all that matters.
+Real data give no such guarantee.
+If the order mattered,
+the model would be wrong even with perfect weights.
+
+:::

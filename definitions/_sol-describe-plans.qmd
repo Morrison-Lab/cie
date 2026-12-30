@@ -1,0 +1,9 @@
+:::{#sol-describe-plans}
+<!-- no-figure: a question about two plans, answered in words -->
+A woman can write down her intervals at the start only for the first plan: biennial, biennial, biennial.
+The second plan depends on results that she does not have yet.
+It still tells her exactly what to do in every round,
+because the latest result is known by the time she has to choose.
+So a plan does not have to be a list of [treatments](intro-causal.qmd#def-action).
+It can be a rule that turns the information available in each round into a treatment.
+:::

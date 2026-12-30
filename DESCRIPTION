@@ -13,7 +13,10 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Imports: 
     did,
+    dplyr,
     ggdag,
+    ggplot2,
     plotly,
     qte (>= 2.1.0),
+    tidyr,
     withr

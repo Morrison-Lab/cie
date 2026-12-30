@@ -1,0 +1,41 @@
+:::{#exm-following-strategy}
+
+#### Following two strategies at once
+
+@fig-dynamic-strategy shows the histories of the women in the cohort
+who were [following](#def-following-strategy) the [strategy](#def-treatment-strategy) "annual after an abnormal result, and biennial otherwise" in all three rounds.
+
+```{r}
+#| label: fig-dynamic-strategy
+#| fig-cap: >-
+#|   Screening histories of the women who chose annual screening
+#|   after each abnormal result and biennial screening after each normal one.
+#|   A is annual and B is biennial.
+#| fig-alt: >-
+#|   Bar chart of the number of women with each of eight screening histories
+#|   among those who followed the dynamic strategy. Always biennial is by far
+#|   the largest group, and all eight histories occur.
+#| fig-height: 3
+dynamic_histories <- cohort |>
+  filter(
+    annual_0 == abnormal_0,
+    annual_1 == abnormal_1,
+    annual_2 == abnormal_2
+  ) |>
+  mutate(
+    across(starts_with("annual_"), \(x) if_else(x == 1, "A", "B")),
+    history = paste(annual_0, annual_1, annual_2, sep = "-")
+  ) |>
+  count(history)
+ggplot(dynamic_histories) +
+  aes(x = n, y = reorder(history, n)) +
+  geom_col(fill = "#009E73") +
+  labs(x = "Women", y = "Screening history") +
+  theme_bw()
+```
+
+A woman whose results were all normal followed this strategy
+if she chose biennial screening in every round.
+She followed the always-biennial strategy too.
+
+:::
