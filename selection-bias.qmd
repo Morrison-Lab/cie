@@ -153,7 +153,7 @@ and does not bias the randomized comparison in @exm-volunteers-randomized.
 ::: {.notes}
 Counterparts in the lab's other notes:
 [IP weights for selection in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-censoring-ip-weights),
-which uses an indicator of being left out
+which uses an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of being left out
 where the definition here uses the indicator $\Selvar$ of being included.
 :::
 
