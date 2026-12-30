@@ -40,7 +40,7 @@ although the two sets of people are otherwise much alike.
 A regression discontinuity study compares them.
 
 This chapter follows one question about breast cancer screening:
-how much does reaching the starting age of the guidelines
+how much do the rules that start at age 40
 raise the share of women who have mammograms?
 It uses public survey data from the United States.
 

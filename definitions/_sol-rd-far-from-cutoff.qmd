@@ -3,7 +3,7 @@
 No data in this design support a claim about women of 48.
 The jump is the [average causal effect](intro-causal.qmd#def-ace) among women at the [cutoff](#def-rd-cutoff), age 40.
 For women of 48 the claim needs the share with a mammogram
-if the guideline did not yet apply to them.
+if the rules did not yet apply to them.
 Every woman of 48 is exposed,
 and the nearest unexposed women are nine years younger.
 Extending the left line in @fig-continuity-at-cutoff to age 48

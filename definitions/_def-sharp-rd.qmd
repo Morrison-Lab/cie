@@ -19,5 +19,6 @@ When people below the [cutoff](#def-rd-cutoff) are the exposed ones, the two cas
 ::: {.notes}
 The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) define the same design as a
 [sharp regression discontinuity design](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-sharp-regression-discontinuity).
-They denote the [running variable](#def-running-variable) by the book's letter for a measured covariate, instead of $\Runvar$.
+They denote the [running variable](#def-running-variable) by the book's letter for a measured covariate, instead of $\Runvar$,
+and they define only the case in which the people above the cutoff are exposed.
 :::

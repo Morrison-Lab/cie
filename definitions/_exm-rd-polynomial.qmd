@@ -16,7 +16,7 @@ A curve can follow the shares more closely than a line can.
 #|   The dots by age with two fits on each side of age 40.
 #|   The straight lines pass near the dots.
 #|   The degree 5 curves bend to follow the dots
-#|   and turn away from the lines just before age 40.
+#|   and turn upward, away from the lines, on both sides of age 40.
 plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
 for (above in c(FALSE, TRUE)) {
   draw_side(by_age, "mammogram", above, bandwidth = 10)

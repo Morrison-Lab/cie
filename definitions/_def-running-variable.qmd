@@ -3,7 +3,8 @@
 #### running variable
 
 The **running variable** $\Runvar$ of a study is a measured variable
-that decides who gets the [exposure](intro-causal.qmd#def-action) [@bor2014regression].
+that decides, completely or in part,
+who gets the [exposure](intro-causal.qmd#def-action) [@bor2014regression].
 <!-- def-prose-ok: the term names the role of a variable, not a quantity computed from others -->
 
 :::

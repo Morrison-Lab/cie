@@ -3,7 +3,8 @@
 #### The jump at the cutoff is the average causal effect at the cutoff
 
 Consider a [sharp regression discontinuity design](#def-sharp-rd) in which
-$\Runvar$ takes values as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
+people at or above the cutoff are the exposed ones, as in @eq-sharp-rd,
+and in which $\Runvar$ takes values as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
 If [consistency](intro-causal.qmd#def-consistency)
 and [continuity at the cutoff](#def-continuity-at-cutoff) hold,
 the jump in the mean outcome equals the [average causal effect](intro-causal.qmd#def-ace)
@@ -17,6 +18,9 @@ $$\lim_{\runvar \downarrow \cutoff} \Expf{\Outvar \given \Runvar = \runvar}
 By @sol-rd-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
 
 :::
+
+When the people below the cutoff are the exposed ones, as in @exm-running-variable,
+the effect is the limit from below minus the limit from above.
 
 ::: {.notes}
 The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) state the same result:

@@ -8,3 +8,5 @@
 thm = "thm"
 # Surname of the first author of calle1994smoking (Calle et al. 1994).
 calle = "calle"
+# The variable _STSTR (sample stratum) of the BRFSS survey file.
+ststr = "ststr"

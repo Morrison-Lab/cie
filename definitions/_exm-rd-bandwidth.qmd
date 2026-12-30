@@ -3,7 +3,8 @@
 #### Three to ten years on each side
 
 @exm-rd-identification used a [local linear estimate](#def-local-linear)
-with a [bandwidth](#def-rd-bandwidth) of five years of age on each side.
+with a [bandwidth](#def-rd-bandwidth) of five years of age on each side,
+not counting age 40.
 @fig-rd-bandwidth repeats the analysis with other bandwidths.
 
 ```{r}

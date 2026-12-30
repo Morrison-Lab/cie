@@ -3,7 +3,8 @@
 #### Causal meaning of the jump
 
 Consider a [sharp design](#def-sharp-rd) in which
-some people have values of $\Runvar$ as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
+the people at or above the cutoff are the exposed ones, as in @eq-sharp-rd,
+and some people have values of $\Runvar$ as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
 Suppose that [consistency](intro-causal.qmd#def-consistency)
 and [continuity at the cutoff](#def-continuity-at-cutoff) hold.
 
