@@ -1,0 +1,61 @@
+::: {#exm-rd-polynomial}
+
+#### Polynomials of higher degree
+
+A curve can follow the shares more closely than a line can.
+@fig-rd-polynomial fits polynomials to all ten years of age on each side.
+
+```{r}
+#| label: fig-rd-polynomial
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   A polynomial of degree 5 (orange) follows the dots more closely
+#|   than a straight line (blue) and swings away at the cutoff.
+#| fig-alt: >-
+#|   The dots by age with two fits on each side of age 40.
+#|   The straight lines pass near the dots.
+#|   The degree 5 curves bend to follow the dots
+#|   and turn away from the lines just before age 40.
+plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
+for (above in c(FALSE, TRUE)) {
+  draw_side(by_age, "mammogram", above, bandwidth = 10)
+  draw_side(by_age, "mammogram", above,
+            bandwidth = 10, degree = 5, col = "darkorange")
+}
+```
+
+---
+
+```{r}
+#| include: false
+degrees <- 1:5
+by_degree <- vapply(degrees, function(degree) {
+  jump_at_cutoff(by_age, "mammogram", bandwidth = 10, degree = degree)
+}, numeric(3))
+```
+
+```{r}
+#| label: tbl-rd-polynomial
+#| echo: false
+#| tbl-cap: "Estimated jump by the degree of the polynomial on each side"
+knitr::kable(
+  data.frame(
+    Degree = degrees,
+    Jump = points(by_degree["estimate", ]),
+    Interval = paste(
+      points(by_degree["lower", ]), "to", points(by_degree["upper", ])
+    )
+  ),
+  col.names = c("Degree", "Jump (points)", "95% confidence interval"),
+  align = "rrr"
+)
+```
+
+The jump is a statement about the ends of the two curves,
+where a flexible polynomial is least stable.
+@gelman2019why show that high-degree polynomials
+give noisy estimates that are sensitive to the degree,
+and recommend [local linear](#def-local-linear) or quadratic fits instead.
+
+:::

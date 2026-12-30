@@ -1,0 +1,13 @@
+::: {#sol-rd-bandwidth .solution}
+<!-- no-figure: @fig-rd-bandwidth and @fig-sharp-rd show both points -->
+A narrow interval is not a sufficient reason.
+The interval measures only the uncertainty from sampling.
+It assumes that the shares follow a straight line within the [bandwidth](#def-rd-bandwidth).
+In @fig-sharp-rd the shares above the [cutoff](#def-rd-cutoff) rise faster near age 41 than near age 50,
+so one line through ages 41 to 50 can miss the height at the cutoff.
+The wider the bandwidth,
+the more the estimate depends on the line and on women far from age 40.
+
+A study should choose the bandwidth by a rule set in advance
+and report how the estimate changes with other choices.
+:::

@@ -1,0 +1,42 @@
+::: {#exm-rd-bandwidth}
+
+#### Three to ten years on each side
+
+@exm-rd-identification used a [local linear estimate](#def-local-linear)
+with a [bandwidth](#def-rd-bandwidth) of five years of age on each side.
+@fig-rd-bandwidth repeats the analysis with other bandwidths.
+
+```{r}
+#| label: fig-rd-bandwidth
+#| code-fold: true
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   The estimated jump changes little with the bandwidth,
+#|   and its confidence interval narrows as more ages enter.
+#| fig-alt: >-
+#|   Eight estimates with vertical 95% confidence intervals,
+#|   for bandwidths of 3 to 10 years.
+#|   The estimates lie between about 26 and 30 percentage points.
+#|   The interval for 3 years is the widest and the one for 10 the narrowest.
+widths <- 3:10
+jumps <- vapply(widths, function(width) {
+  jump_at_cutoff(by_age, "mammogram", width)
+}, numeric(3))
+par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
+plot(
+  widths, jumps["estimate", ],
+  pch = 19, col = "steelblue", ylim = c(0, 40),
+  xlab = "Bandwidth (years of age)", ylab = "Jump (percentage points)"
+)
+segments(widths, jumps["lower", ], widths, jumps["upper", ],
+         lwd = 2, col = "steelblue")
+```
+
+---
+
+The estimates run from `r points(min(jumps["estimate", ]))`
+to `r points(max(jumps["estimate", ]))` percentage points.
+The confidence interval is `r points(diff(jumps[c("lower", "upper"), 1]))` points wide with three years of age on each side,
+and `r points(diff(jumps[c("lower", "upper"), 8]))` points wide with ten.
+
+:::

@@ -1,0 +1,26 @@
+::: {#sol-rd-identification .solution}
+<!-- no-figure: a derivation, which @fig-continuity-at-cutoff draws for one data set -->
+Above the [cutoff](#def-rd-cutoff) everyone is exposed,
+so [consistency](intro-causal.qmd#def-consistency) gives $\Outvar = \potout{1}$ there.
+Below it no one is,
+so $\Outvar = \potout{0}$ there.
+Therefore:
+
+$$
+\begin{aligned}
+&\lim_{\runvar \downarrow \cutoff} \Expf{\Outvar \given \Runvar = \runvar}
+- \lim_{\runvar \uparrow \cutoff} \Expf{\Outvar \given \Runvar = \runvar}
+\\
+&= \lim_{\runvar \downarrow \cutoff} \Expf{\potout{1} \given \Runvar = \runvar}
+- \lim_{\runvar \uparrow \cutoff} \Expf{\potout{0} \given \Runvar = \runvar}
+&& \text{(consistency)}
+\\
+&= \Expf{\potout{1} \given \Runvar = \cutoff}
+- \Expf{\potout{0} \given \Runvar = \cutoff}
+&& \text{(continuity)}
+\\
+&= \Expf{\potout{1} - \potout{0} \given \Runvar = \cutoff}
+&& \text{(linearity)}
+\end{aligned}
+$$ {#eq-rd-derivation}
+:::

@@ -1,0 +1,18 @@
+::: {#exm-running-variable}
+
+#### Starting HIV treatment
+
+In South Africa from 2007 to 2011,
+patients with HIV were eligible for early [treatment](intro-causal.qmd#def-action)
+when their CD4 count was below 200 cells per microliter.
+@bor2014regression compared patients
+whose first count was a little below that limit with patients whose count was a little above it.
+
+The [running variable](#def-running-variable) is the first CD4 count,
+and the [cutoff](#def-rd-cutoff) is 200.
+Here the people *below* the cutoff are the ones who get the [exposure](intro-causal.qmd#def-action).
+Their hazard of death was 0.65 times the hazard of the patients a little above the cutoff
+(95% confidence interval 0.45 to 0.94).
+
+<!-- no-figure: the patients' data are not public, and the paper's abstract gives one hazard ratio -->
+:::

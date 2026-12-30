@@ -1,0 +1,28 @@
+::: {#exm-rd-identification}
+
+#### The effect of reaching the starting age
+
+```{r}
+#| include: false
+jump <- jump_at_cutoff(by_age, "mammogram", bandwidth = 5)
+```
+
+In @fig-continuity-at-cutoff the line from the left reaches `r points(start)`% at age 40,
+and the line from the right reaches `r points(end)`%.
+The estimated jump is `r points(jump[["estimate"]])` percentage points
+(95% confidence interval `r points(jump[["lower"]])` to `r points(jump[["upper"]])`).
+@thm-rd-identification reads that jump as an [effect](intro-causal.qmd#def-effect):
+at age 40, reaching the starting age raises the share of women
+with a mammogram in the past year by about `r round(jump[["estimate"]])` points.
+
+---
+
+The theorem uses values of the [running variable](#def-running-variable) that come arbitrarily close to the [cutoff](#def-rd-cutoff).
+The survey records age in whole years,
+and age 40 is left out,
+so the nearest ages are 39 and 41.
+The straight lines bridge that gap.
+The estimate therefore also assumes that the shares follow those lines between age 39 and age 41.
+
+<!-- no-figure: the arrow in @fig-continuity-at-cutoff is this estimate -->
+:::

@@ -1,0 +1,12 @@
+::: {#exr-rd-positivity}
+
+#### Adjusting for age
+
+In @exm-sharp-rd, age affects both the [exposure](intro-causal.qmd#def-action) and the outcome.
+A classmate proposes to handle it like any other [confounder](confounding.qmd#def-confounder):
+compare exposed with unexposed women of the same age,
+and average over the ages.
+
+Why does that plan fail?
+
+:::

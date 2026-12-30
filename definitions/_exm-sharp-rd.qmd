@@ -1,0 +1,43 @@
+::: {#exm-sharp-rd}
+
+#### The starting age for mammograms
+
+Women at average risk should have the opportunity to begin yearly mammograms at age 40,
+according to the American Cancer Society [@oeffinger2015breast].
+Take the [exposure](intro-causal.qmd#def-action) to be
+having reached the age at which the guideline offers yearly mammograms.
+Age decides it completely,
+so the design is [sharp](#def-sharp-rd), with a [cutoff](#def-rd-cutoff) of 40.
+
+The outcome is a mammogram in the past year.
+@fig-sharp-rd shows its share by age
+in the 2022 Behavioral Risk Factor Surveillance System,
+a telephone survey of adults in the United States [@cdc2022brfss].
+
+```{r}
+#| label: fig-sharp-rd
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   The share of women with a mammogram in the past year
+#|   rises steeply at age 40.
+#|   Each dot is one year of age, weighted to represent the country.
+#|   The open circle is age 40.
+#| fig-alt: >-
+#|   Dots from age 30 to 50.
+#|   The share stays near or below 12 percent through age 39,
+#|   is about 29 percent at age 40, about 42 percent at age 41,
+#|   and climbs slowly to about 54 percent at age 50.
+plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
+```
+
+---
+
+The share is `r points(at_age(39, "mammogram"))`% at age 39
+and `r points(at_age(41, "mammogram"))`% at age 41.
+At age 40 it is in between, at `r points(at_age(40, "mammogram"))`%.
+A woman who turned 40 three months ago spent nine months of the past year below the cutoff,
+so her answer mixes the two sides.
+The estimates in this chapter leave out age 40.
+
+:::

@@ -1,0 +1,23 @@
+::: {#def-sharp-rd}
+
+#### sharp regression discontinuity design
+
+A **sharp regression discontinuity design** is a study
+in which the [running variable](#def-running-variable) decides the [exposure](intro-causal.qmd#def-action) $\Predvar$ completely
+[@hahn2001identification]:
+
+$$\Predvar =
+\begin{cases}
+1 & \text{if } \Runvar \ge \cutoff \\
+0 & \text{if } \Runvar < \cutoff
+\end{cases}$$ {#eq-sharp-rd}
+
+When people below the [cutoff](#def-rd-cutoff) are the exposed ones, the two cases trade places.
+
+:::
+
+::: {.notes}
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) define the same design as a
+[sharp regression discontinuity design](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-sharp-regression-discontinuity).
+They denote the [running variable](#def-running-variable) by the book's letter for a measured covariate, instead of $\Runvar$.
+:::

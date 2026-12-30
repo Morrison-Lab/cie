@@ -1,0 +1,12 @@
+::: {#def-rd-bandwidth}
+
+#### bandwidth
+
+The **bandwidth** of a regression discontinuity analysis
+is the largest distance from the [cutoff](#def-rd-cutoff)
+at which a value of the [running variable](#def-running-variable) enters the analysis
+[@lee2010regression].
+<!-- def-prose-ok: the analyst chooses this number, so no expression defines it -->
+<!-- local-definition-ok: the window of a regression discontinuity analysis, not the smoothing width of a kernel -->
+
+:::

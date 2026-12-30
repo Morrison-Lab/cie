@@ -1,0 +1,12 @@
+::: {#exr-rd-far-from-cutoff}
+
+#### Women of 48
+
+@exm-rd-identification estimates the [effect](intro-causal.qmd#def-effect)
+of the starting age on the share of women with a recent mammogram.
+A report says:
+"The guideline raises that share by `r round(jump[["estimate"]])` points among women aged 40 to 49."
+
+Does the design support the claim for women of 48?
+
+:::
