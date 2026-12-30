@@ -350,7 +350,7 @@ did better than predictions from the wrong outcome model alone.
 
 | Method | Models | [Consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) when |
 |:-------|:-------|:----------------|
-| [IP weighting](ip-weighting.qmd#def-ip-weighting) | Strategy | The strategy model is right |
+| [IP weighting](ip-weighting.qmd#def-ip-weighting) | [Strategy](strategies-over-time.qmd#def-treatment-strategy) | The strategy model is right |
 | [Parametric g-formula](#def-parametric-g-formula) | Outcome | The outcome model is right |
 | [AIPW](#def-aipw) | Both | At least one model is right |
 
