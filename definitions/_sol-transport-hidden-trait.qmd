@@ -1,0 +1,23 @@
+::: {#sol-transport-hidden-trait}
+
+```{r}
+#| label: clinic-no-trait
+#| include: false
+clinic$u <- 0
+no_trait_truth <- true_screening_effect(clinic, params)
+```
+
+The estimate would be too small.
+Without the trait, the clinic's women have a higher risk under either strategy
+than women of the same age and family history in the cohort.
+Annual screening multiplies the risk by about the same factor,
+so it prevents more deaths among them:
+the true [effect](intro-causal.qmd#def-effect) would be `r sprintf("%.1f", no_trait_truth)` percentage points,
+not `r sprintf("%.1f", clinic_truth)`.
+[Transportability](#def-transportability) given family history and age fails.
+The study's data cannot show this failure,
+because the study did not record the trait.
+
+<!-- no-figure: two numbers -->
+
+:::

@@ -1,0 +1,12 @@
+::: {#sol-referral-card}
+
+Handing out the card would not make annual screening more effective.
+The card shows [additive effect modification](#def-additive-effect-modification)
+because the women who carry it more often have a family history.
+Giving a card to a woman does not change her family history or her risk,
+so the card and the screening strategy show no [additive interaction](#def-additive-interaction).
+The card is still useful for finding the women whom annual screening helps most.
+
+<!-- no-figure: a conceptual answer -->
+
+:::

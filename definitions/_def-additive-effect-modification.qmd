@@ -1,0 +1,17 @@
+:::{#def-additive-effect-modification}
+
+#### additive effect modification
+
+Covariates $\vZ$ show **additive effect modification**
+of the [effect](intro-causal.qmd#def-effect) of an [exposure](intro-causal.qmd#def-action) $\Predvar$ on an outcome $\Outvar$
+if the [average causal effect](intro-causal.qmd#def-ace)
+of exposure level $\predvar$ compared with level $\predvar'$
+differs between two of the groups that $\vZ$ defines,
+$\vZ = \vz$ and $\vZ = \vz'$: <!-- check-serial-comma: allow -->
+
+$$
+\Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz}
+\ne \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz'}
+$$ {#eq-additive-effect-modification}
+
+:::

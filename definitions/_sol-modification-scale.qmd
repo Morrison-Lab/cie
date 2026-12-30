@@ -1,0 +1,25 @@
+::: {#sol-modification-scale}
+
+If the ratios differ, there is [multiplicative effect modification](#def-multiplicative-effect-modification),
+and nothing is left to show.
+Suppose instead that both ratios have the same value $\RR$.
+Then the difference in each group is $\RR - 1$ times the mean under $\predvar'$:
+
+$$
+\begin{aligned}
+\Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz}
+&= \Expf{\potout{\predvar} \given \vZ = \vz} - \Expf{\potout{\predvar'} \given \vZ = \vz}
+&& \text{(linearity)}
+\\ &= \RR \, \Expf{\potout{\predvar'} \given \vZ = \vz} - \Expf{\potout{\predvar'} \given \vZ = \vz}
+&& \text{(ratio } \RR \text{)}
+\\ &= (\RR - 1) \Expf{\potout{\predvar'} \given \vZ = \vz}
+&& \text{(collect terms)}
+\end{aligned}
+$$ {#eq-difference-from-ratio}
+
+The [exposure](intro-causal.qmd#def-action) has an [effect](intro-causal.qmd#def-effect) in at least one group, so $\RR \ne 1$.
+The means under $\predvar'$ differ between the groups,
+so the two differences also differ,
+which is [additive effect modification](#def-additive-effect-modification).
+
+:::

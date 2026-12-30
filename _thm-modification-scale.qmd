@@ -1,0 +1,29 @@
+:::{#thm-modification-scale}
+
+#### if the groups differ in risk, a nonzero effect varies between them on at least one scale
+
+Suppose that the mean outcome under [exposure](intro-causal.qmd#def-action) level $\predvar'$ is positive in two groups, <!-- hybrid-ok: the display below gives the result in math; the hypotheses are in words -->
+$\vZ = \vz$ and $\vZ = \vz'$,
+and that it differs between them.
+Suppose also that the exposure has an [effect](intro-causal.qmd#def-effect) in at least one of the two groups.
+Then the covariates $\vZ$ show [additive effect modification](#def-additive-effect-modification),
+[multiplicative effect modification](#def-multiplicative-effect-modification), or both.
+In particular, if the ratio of the means has the same value $\RR$ in both groups,
+the differences are not the same:
+
+$$
+\begin{aligned}
+&\Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz} - \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz'}
+\\ &= (\RR - 1) \cb{\Expf{\potout{\predvar'} \given \vZ = \vz} - \Expf{\potout{\predvar'} \given \vZ = \vz'}} \ne 0
+\end{aligned}
+$$ {#eq-modification-scale}
+
+:::
+
+---
+
+::: {.proof}
+
+By @sol-modification-scale.
+
+:::

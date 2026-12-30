@@ -1,0 +1,9 @@
+::: {#exr-ratio-by-history}
+
+#### Comparing the relative reductions
+
+Use the risks in @tbl-risk-by-history again.
+
+Does annual screening multiply the risk by about the same factor in both groups?
+
+:::

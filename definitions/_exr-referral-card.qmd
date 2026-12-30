@@ -1,0 +1,11 @@
+::: {#exr-referral-card}
+
+#### A card from the genetics clinic
+
+A genetics clinic gives a card to women who come for advice about their family history.
+Suppose that, in a study of screening strategies,
+annual screening lowers the risk by more percentage points in women who carry the card.
+
+Explain whether handing the card to every woman would make annual screening more effective.
+
+:::

@@ -1,0 +1,29 @@
+:::{#thm-interaction-modification}
+
+#### additive interaction equals additive effect modification by a randomized second exposure
+
+Suppose [consistency](intro-causal.qmd#def-consistency) for the second [exposure](intro-causal.qmd#def-action) $\Trtvar$,
+and suppose that $\Trtvar$ is randomized:
+it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of every [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{\predvar, \trtvar}$,
+and every level $\trtvar$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Then the [effect](intro-causal.qmd#def-effect) of the first exposure among people with $\Trtvar = \trtvar$
+equals its effect if everyone's second exposure were set to $\trtvar$
+[@vanderweele2009distinction]:
+
+$$
+\Expf{\potout{\predvar} - \potout{\predvar'} \given \Trtvar = \trtvar}
+= \Expf{\potout{\predvar, \trtvar} - \potout{\predvar', \trtvar}}
+$$ {#eq-interaction-modification}
+
+The second exposure then shows [additive effect modification](#def-additive-effect-modification)
+exactly when the two exposures show [additive interaction](#def-additive-interaction).
+
+:::
+
+---
+
+::: {.proof}
+
+By @sol-interaction-modification, for [exposure](intro-causal.qmd#def-action) levels $\predvar$ and $\predvar'$.
+
+:::

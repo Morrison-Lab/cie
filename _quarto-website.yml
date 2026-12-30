@@ -23,6 +23,7 @@ project:
     - target-trial-emulation.qmd
     - ip-weighting.qmd
     - standardization.qmd
+    - effect-modification.qmd
     - competing-events.qmd
     - negative-controls.qmd
     - further-resources.qmd
@@ -68,6 +69,8 @@ website:
             href: ip-weighting.qmd
           - text: "Standardization and the g-formula"
             href: standardization.qmd
+          - text: "Effect modification and interaction"
+            href: effect-modification.qmd
           - text: "Competing events"
             href: competing-events.qmd
           - text: "Negative controls"
@@ -91,6 +94,7 @@ website:
       - target-trial-emulation.qmd
       - ip-weighting.qmd
       - standardization.qmd
+      - effect-modification.qmd
       - competing-events.qmd
       - negative-controls.qmd
       - further-resources.qmd

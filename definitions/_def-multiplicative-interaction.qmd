@@ -1,0 +1,15 @@
+:::{#def-multiplicative-interaction}
+
+#### multiplicative interaction
+
+Two [exposures](intro-causal.qmd#def-action) $\Predvar$ and $\Trtvar$ show **multiplicative interaction**
+if the ratio of the mean [potential outcomes](intro-causal.qmd#def-potential-outcome)
+that compares $\Predvar = \predvar$ with $\Predvar = \predvar'$
+depends on whether the second exposure is set to $\trtvar$ or to $\trtvar'$:
+
+$$
+\frac{\Expf{\potout{\predvar, \trtvar}}}{\Expf{\potout{\predvar', \trtvar}}}
+\ne \frac{\Expf{\potout{\predvar, \trtvar'}}}{\Expf{\potout{\predvar', \trtvar'}}}
+$$ {#eq-multiplicative-interaction}
+
+:::
