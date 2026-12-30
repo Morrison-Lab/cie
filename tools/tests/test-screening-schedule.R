@@ -55,6 +55,18 @@ testthat::test_that("the exact risk matches a cohort that has to follow", {
   testthat::expect_lt(abs(observed - exact[12]), 4 * std_error)
 })
 
+testthat::test_that("the exact risk matches a cohort that follows a window", {
+  # Nobody is screened before month 9, and everybody is by month 15.
+  params <- default_schedule_params()
+  forced <- params
+  forced$screen_base <- c(rep(-50, 8), params$screen_base[9:14], 50)
+  followers <- simulate_screening_months(40000, forced, seed = 1)
+  exact <- true_schedule_risk(c(9, 15), params)
+  observed <- sum(followers$died) / 40000
+  std_error <- sqrt(observed * (1 - observed) / 40000)
+  testthat::expect_lt(abs(observed - exact[48]), 4 * std_error)
+})
+
 testthat::test_that("a screening effect of zero gives equal risks", {
   params <- default_schedule_params()
   params$death_since <- 0
