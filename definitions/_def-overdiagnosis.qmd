@@ -6,7 +6,7 @@ Let the [potential outcomes](intro-causal.qmd#def-potential-outcome) $\potout{1}
 with the value $\infty$ if she is never diagnosed.
 **Overdiagnosis** is the diagnosis of a cancer by screening
 that would never have been diagnosed in the woman's lifetime without screening
-[@welch2010overdiagnosis; @ukpanel2012benefits; @wikipedia_overdiagnosis]:
+[@welch2010overdiagnosis; @ukpanel2012benefits; @wikipedia_overdiagnosis; @wiktionary_overdiagnosis]:
 
 $$\text{overdiagnosed} \eqdef \cb{\potout{1} < \infty, \; \potout{0} = \infty}$$ {#eq-overdiagnosis}
 
