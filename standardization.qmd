@@ -104,7 +104,7 @@ the same expectation is an integral over the values of $\vZ$ instead of a sum.
 ---
 
 The same estimate can be computed one woman at a time,
-which is how standardization works without strata.
+which is how [standardization](#def-standardization) works without strata.
 
 ---
 

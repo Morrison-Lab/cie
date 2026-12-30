@@ -1,7 +1,7 @@
 ::: {#sol-standardization-ipw}
 
-The denominator of the IP weighted mean is 1, as the exercise recalls.
-For the numerator, take the mean given $\vZ$, and then split it by whether $\Predvar = \predvar$:
+The [IP weighted](ip-weighting.qmd#def-ip-weights) mean has denominator 1, as @exr-standardization-ipw recalls.
+For its numerator, take the mean given $\vZ$, and then split that mean by whether $\Predvar = \predvar$:
 
 $$
 \begin{aligned}

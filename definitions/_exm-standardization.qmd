@@ -22,7 +22,7 @@ cohort |>
   dplyr::arrange(strategy)
 ```
 
-These are the risks of @exm-standardized-mean.
+The two averages equal the risks of @exm-standardized-mean.
 A stratum with twice as many women enters the average twice as often,
 so averaging over women gives each stratum the weight of its share.
 
