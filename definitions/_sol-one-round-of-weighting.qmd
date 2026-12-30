@@ -16,6 +16,9 @@ $$ {#eq-one-round-derivation}
 
 The same steps with the constant 1 in place of $\potout{g}$ show that the weights have mean 1,
 so no division by their mean is needed.
+The steps also work for any quantity that the past fixes, such as family history.
+Averaging over different pasts then gives the same result for a mixed group,
+if each person has the weight for her own past.
 The weighted mean is the mean of $\potout{g}$ over the whole group,
 as if everyone in it had followed $g$ in round $\tidx$.
 :::

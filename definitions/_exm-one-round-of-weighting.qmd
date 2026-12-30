@@ -7,8 +7,8 @@
 @lem-one-round-of-weighting says that,
 among women with the same past,
 the weighted women who follow a [strategy](#def-treatment-strategy) stand in for all of them.
-If each woman has her own weight,
-the same holds for women with different pasts taken together.
+By @sol-one-round-of-weighting,
+the same holds for a mixed group in which each woman has her own weight.
 Take the women with a biennial interval and a normal result in each round so far,
 and the always-biennial strategy.
 Women with a family history are less likely to choose biennial screening again,
