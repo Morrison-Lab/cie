@@ -1,7 +1,8 @@
 # The IP weighted risk under a strategy, from the women who followed it.
 #
 # dat: one row per woman, with `id`, `death`, and her IP weight `weight`.
-# rounds: one row per woman and round, with `id`, `k`, `abnormal`, `annual`.
+# rounds: one row per woman and round, with `id`, `k`, `abnormal`,
+#   and `annual`.
 # strategy: function(k, abnormal) that returns 1 (annual) or 0 (biennial).
 #
 # Returns one row: the number of followers, their unweighted and weighted
