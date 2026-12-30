@@ -63,8 +63,9 @@ That question has been studied this way with real data
 [@garcia2020screening].
 :::
 
-Every number in these chapters comes from a small simulated cohort
-(the functions in `tools/screening/`),
+Every number in these chapters comes from small simulated cohorts
+(the functions in `tools/screening/`,
+and for the monthly cohorts of this page, in `tools/screening-schedule/`),
 so the true [effects](intro-causal.qmd#def-effect) are known
 and each estimate can be checked against them.
 
@@ -365,7 +366,10 @@ The chapter on [cloning, censoring, and weighting](clone-censor-weight.qmd) carr
 
 ---
 
-The simulated cohort in the next chapters has neither grace periods nor deviations.
+The chapters on [IP weighting](ip-weighting.qmd),
+[competing events](competing-events.qmd),
+and [negative controls](negative-controls.qmd)
+share a simulated cohort with neither grace periods nor deviations.
 Each woman's strategy is fixed at time zero and she follows it perfectly,
 so no clone is ever [censored](#def-cloning-censoring-weighting),
 and those chapters need no

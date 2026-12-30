@@ -2,7 +2,7 @@
 #
 # clones: rows of clone_for_schedule(), in which each row counts `weight`
 #   times. The risk is one minus the product of the monthly chances of
-#   surviving, so a censored clone counts until the month in which she is
+#   surviving. A censored clone counts through the month before she is
 #   censored.
 clone_risk_curve <- function(clones, weight = rep(1, nrow(clones))) {
   stay <- clones$censored == 0

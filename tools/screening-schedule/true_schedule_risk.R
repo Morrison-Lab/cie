@@ -1,7 +1,7 @@
 # The exact risk of breast-cancer death by each month if every woman followed a
 # schedule: a next screen between months `window[1]` and `window[2]` after the
-# last one. Inside the window, a woman is screened when she would have been
-# anyway, and in its last month she is screened if she has not been yet.
+# last one. Inside the window, a woman is screened with the same probability as
+# in the cohort, and in its last month she is screened if she has not been yet.
 #
 # It adds up the probability of every state a woman can be in: her covariates,
 # the months since her last screen, and its result.

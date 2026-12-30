@@ -41,7 +41,8 @@ The four-year risk is `r sprintf("%.1f", 100 * naive_risk[["TRUE"]])`% among the
 and `r sprintf("%.1f", 100 * naive_risk[["FALSE"]])`% among the others,
 although the true difference is zero.
 @fig-immortal-time shows where the gap comes from:
-the deaths of the first 15 months fall almost entirely in the biennial group.
+most deaths of the first 15 months fall in the biennial group,
+because a woman who dies before a second mammogram cannot join the annual one.
 
 ```{r}
 #| label: fig-immortal-time
@@ -49,7 +50,8 @@ the deaths of the first 15 months fall almost entirely in the biennial group.
 #|   Risk of death from breast cancer by group,
 #|   when screening frequency has no effect
 #|   and groups are defined by a second mammogram within 15 months.
-#|   The shaded months are immortal time for annual screeners.
+#|   Women can join the annual group in the shaded months.
+#|   Each annual screener's months before her second mammogram are immortal time.
 #| fig-alt: >-
 #|   Two rising curves. The biennial curve rises quickly during the first 15
 #|   months, while the annual curve stays close to zero. After month 15 the two
