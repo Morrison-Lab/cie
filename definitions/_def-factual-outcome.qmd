@@ -1,0 +1,15 @@
+:::{#def-factual-outcome}
+
+#### Factual outcome, observed outcome
+
+A *factual outcome* (or *observed outcome*)
+is the potential outcome
+corresponding to an action that was actually taken.
+:::
+
+::: notes
+If we consider taking action $a$
+or an alternative $a'$,
+and we actually take action $A=a$,
+then $\potout{a}$ is the factual outcome.
+:::

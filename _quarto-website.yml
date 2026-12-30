@@ -26,6 +26,7 @@ project:
     - negative-controls.qmd
     - strategies-over-time.qmd
     - clone-censor-weight.qmd
+    - screening-biases.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -75,6 +76,8 @@ website:
             href: strategies-over-time.qmd
           - text: "Cloning, censoring, and weighting"
             href: clone-censor-weight.qmd
+          - text: "Lead time, length bias, and overdiagnosis"
+            href: screening-biases.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -97,6 +100,7 @@ website:
       - negative-controls.qmd
       - strategies-over-time.qmd
       - clone-censor-weight.qmd
+      - screening-biases.qmd
       - further-resources.qmd
       - references.qmd
 
