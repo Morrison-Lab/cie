@@ -5,7 +5,7 @@
 Suppose the covariates are discrete,
 and [consistency](intro-causal.qmd#def-consistency), [sequential exchangeability](#def-sequential-exchangeability),
 and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $g$.
-For each round $\tidx$ and covariate history $\covvalhist{\tidx}$, let
+For each round $\tidx$ and [covariate history](#def-covariate-history) $\covvalhist{\tidx}$, let
 $$\obsmean{\covvalhist{\tidx}} \eqdef \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}$$ {#eq-round-mean}
 denote the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
 among people with that history who have been [following](#def-following-strategy) $g$ so far.

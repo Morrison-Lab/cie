@@ -3,7 +3,7 @@
 #### The g-formula over time
 
 Suppose the covariates are discrete.
-The **g-formula over time** for the [strategy](#def-treatment-strategy) $g$ averages, over the covariate histories, the mean outcome among [followers](#def-following-strategy) of $g$ with that history.
+The **g-formula over time** for the [strategy](#def-treatment-strategy) $g$ averages, over the [covariate histories](#def-covariate-history), the mean outcome among [followers](#def-following-strategy) of $g$ with that history.
 The weight of a history is a product of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), one for each round:
 the probability of that round's covariates, given the past, among people who have been [following](#def-following-strategy) $g$ so far.
 

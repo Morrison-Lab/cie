@@ -5,7 +5,7 @@ but they cannot be dropped,
 because that would leave out the outcomes of the women at highest risk.
 
 The same methods apply
-if being alive is part of the covariate history.
+if being alive is part of the [covariate history](#def-covariate-history).
 A dead woman has nothing left to choose,
 so every [strategy](#def-treatment-strategy) asks nothing more of her:
 

@@ -13,7 +13,7 @@ $$\Expf{\potout{g}} = \obsmean{g}$$ {#eq-g-formula-identification}
 :::
 
 ::: {.proof}
-For each round $\tidx$ and covariate history $\covvalhist{\tidx}$ that can occur under $g$, let
+For each round $\tidx$ and [covariate history](#def-covariate-history) $\covvalhist{\tidx}$ that can occur under $g$, let
 $$\obsmean{\covvalhist{\tidx}} \eqdef \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}.$$ {#eq-round-mean-proof}
 [Positivity over time](#def-positivity-over-time) says that some people with this history also follow $g$ in round $\tidx$.
 [Sequential exchangeability](#def-sequential-exchangeability) says that their mean [potential outcome](intro-causal.qmd#def-potential-outcome) is the same:
