@@ -27,9 +27,11 @@ assign_interval <- function(dat, interval) {
 }
 standardized_rd <- function(formula, dat) {
   model <- glm(formula, family = binomial, data = dat)
-  risk_annual <- predict(model, assign_interval(dat, 1), type = "response")
-  risk_biennial <- predict(model, assign_interval(dat, 0), type = "response")
-  return(mean(risk_annual - risk_biennial))
+  annual <- assign_interval(dat, 1)
+  biennial <- assign_interval(dat, 0)
+  difference <- predict(model, annual, type = "response") -
+    predict(model, biennial, type = "response")
+  return(mean(difference))
 }
 rd_without <- standardized_rd(
   death ~ annual_0 + annual_1 + annual_2 + abnormal_0 + fh + age,
