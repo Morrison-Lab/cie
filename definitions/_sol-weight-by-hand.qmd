@@ -1,0 +1,17 @@
+:::{#sol-weight-by-hand}
+<!-- no-figure: one product of three fractions -->
+Each factor uses the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the choice she made.
+She chose biennial screening in rounds 0 and 2,
+so those probabilities are $1 - 0.2 = `r 1 - 0.2`$ and $1 - 0.6 = `r 1 - 0.6`$.
+Her weight is
+
+$$
+\begin{aligned}
+\ipw
+&= \frac{1}{0.8 \times 0.5 \times 0.4} \\
+&= `r 1 / (0.8 * 0.5 * 0.4)`
+\end{aligned}
+$$ {#eq-weight-by-hand}
+
+She stands in for herself and for about five other women with her history who made other choices.
+:::

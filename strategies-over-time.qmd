@@ -20,7 +20,7 @@ format:
 library(dplyr)
 library(ggplot2)
 library(tidyr)
-folders <- file.path("tools", c("screening", "gformula"))
+folders <- file.path("tools", c("screening", "gformula", "weighting"))
 for (f in list.files(folders, full.names = TRUE)) {
   sys.source(f, envir = knitr::knit_global())
 }
@@ -169,3 +169,109 @@ it also covers a [confounder](confounding.qmd#def-confounder) that shares an unm
 ---
 
 {{< include _sec-collider-in-cohort.qmd >}}
+
+# Conditions for identification
+
+{{< include _sec-conditions-over-time.qmd >}}
+
+---
+
+{{< include definitions/_def-sequential-exchangeability.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[sequential exchangeability in win](https://morrison-lab.github.io/win/chapters/19-time-varying-treatments.html#def-seq-exchangeability),
+which asks for the condition for all [strategies](#def-treatment-strategy) at once,
+where this one is for a single strategy.
+:::
+
+---
+
+{{< include definitions/_exm-sequential-exchangeability.qmd >}}
+
+---
+
+{{< include definitions/_def-positivity-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-positivity-over-time.qmd >}}
+
+# IP weighting over time
+
+{{< include definitions/_def-ip-weights-over-time.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[IP weights for time-varying treatments in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-ipw-tv),
+which also gives the stabilized version.
+:::
+
+---
+
+{{< include definitions/_exm-ip-weights-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exr-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_sol-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include _thm-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_exm-one-round-of-weighting.qmd >}}
+
+---
+
+{{< include definitions/_exr-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_sol-ipw-over-time.qmd >}}
+
+---
+
+{{< include _thm-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-ipw-over-time.qmd >}}
+
+---
+
+{{< include definitions/_def-marginal-structural-model.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[marginal structural mean model for a time-varying treatment in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-msm-tv).
+The model there is one example, for a mean outcome that is linear in the amount of treatment.
+
+The model is *marginal* because it leaves out the covariates,
+and *structural* because it describes [potential outcomes](intro-causal.qmd#def-potential-outcome) and not observed ones.
+:::
+
+---
+
+{{< include definitions/_exm-marginal-structural-model.qmd >}}
+
+# Exercises
+
+{{< include definitions/_exr-weight-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_sol-weight-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_exr-weights-without-results.qmd >}}
+
+---
+
+{{< include definitions/_sol-weights-without-results.qmd >}}
