@@ -1,0 +1,48 @@
+:::{#exm-selection-bias}
+
+#### Selection bias in the trial of screening strategies
+
+In @exr-who-stays,
+staying in the trial depends on the strategy $\Predvar$ and on family history,
+and family history also affects the outcome.
+So staying is a common [effect](intro-causal.qmd#def-effect) of the [exposure](intro-causal.qmd#def-action)
+and of a [cause](intro-causal.qmd#def-cause) of the outcome.
+The trial knows the outcomes of the women who stay and of nobody else.
+Its analysis conditions on staying,
+which opens the [path](causal-diagrams.qmd#def-path) that @fig-selection-dag highlights.
+The [risk ratio](bias-analyses.qmd#def-observed-rr) of `r sprintf("%.2f", hand_rr)` is [selection bias](#def-selection-bias) alone.
+
+```{r}
+#| label: fig-selection-dag
+#| fig-cap: >-
+#|   Selection bias in a randomized trial.
+#|   The box marks the variable that the analysis conditions on.
+#|   Conditioning on it opens the noncausal path
+#|   from the strategy to breast-cancer death.
+#| fig-alt: >-
+#|   A causal diagram with arrows from Strategy to Stays in trial, from
+#|   Family history to Stays in trial, and from Family history to
+#|   Breast-cancer death. Stays in trial is in a box. All three arrows are
+#|   dashed, because they form the noncausal path. There is no arrow from
+#|   Strategy to Breast-cancer death.
+#| fig-height: 3
+draw_selection_dag(
+  nodes = data.frame(
+    name = c("x", "s", "z", "y"),
+    label = c(
+      "Strategy", "Stays in\ntrial",
+      "Family\nhistory", "Breast-cancer\ndeath"
+    ),
+    x = c(0, 1, 2, 3),
+    y = c(1, 0, 1, 0)
+  ),
+  edges = data.frame(
+    from = c("x", "z", "z"),
+    to = c("s", "s", "y"),
+    noncausal = TRUE
+  ),
+  selected = "s"
+)
+```
+
+:::

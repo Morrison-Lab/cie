@@ -1,0 +1,45 @@
+:::{#exm-healthy-volunteer-effect}
+
+#### Participants in two kinds of screening study
+
+In the United States trial that opens this chapter,
+participants had a standardized mortality ratio of `r plco$smr`
+[@pinsky2007evidence].
+
+In Denmark, a study followed women whose first mammogram in a screening program was normal.
+Women who came back for the next round died of causes other than breast cancer <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+at `r other_cause_hr` times the rate of women who did not
+[@lousdal2020negative].
+A mammogram cannot prevent most of those deaths,
+so the ratio mostly shows who chose to take part.
+@fig-healthy-volunteers draws both ratios.
+
+```{r}
+#| label: fig-healthy-volunteers
+#| fig-cap: >-
+#|   Mortality of participants in two studies of screening,
+#|   relative to a comparison group.
+#|   A ratio of 1 means equal mortality.
+#| fig-alt: >-
+#|   Dot plot of two mortality ratios, both 0.43, far to the left of a
+#|   dashed line at 1. The first compares trial participants with the US
+#|   population. The second compares Danish women who came back
+#|   for a second round of screening with women who did not.
+#| fig-height: 2.2
+volunteers <- data.frame(
+  comparison = c(
+    "US trial participants\nand the US population",
+    "Danish women who came back\nand women who did not"
+  ),
+  ratio = c(plco$smr / 100, other_cause_hr)
+)
+ggplot2::ggplot(volunteers) +
+  ggplot2::aes(x = ratio, y = comparison) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(size = 3, color = "#0072B2") +
+  ggplot2::expand_limits(x = c(0, 1.1)) +
+  ggplot2::labs(x = "Mortality ratio", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+:::

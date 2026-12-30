@@ -1,0 +1,38 @@
+# Meeting the conditions for weighting {#sec-weighting-limits}
+
+[Selection weights](#def-selection-weight) correct only for what the model for staying includes.
+
+- **Every shared [cause](intro-causal.qmd#def-cause) of staying and the outcome must be measured.**
+  If sicker women leave and nobody recorded who was sick,
+  the weights miss the difference, and the data do not show that it is there.
+  A trial should therefore ask about reasons to leave from the start.
+- **The model must be right.**
+  @exr-loss-model fits a wrong one.
+- **Some people of every kind must stay.**
+  If every biennial screener with a family history left,
+  no weight could make other women stand in for them.
+  This condition is [positivity](intro-causal.qmd#def-positivity) for staying.
+
+---
+
+Weighting rests on these conditions,
+and a trial that loses fewer people depends on them less.
+If the losses may depend on something unmeasured,
+a [sensitivity analysis](bias-analyses.qmd#def-sensitivity-analysis) can show
+how strong that dependence would have to be to change the conclusion.
+
+---
+
+In the trial of @exm-loss-to-follow-up, each woman's outcome is looked up once.
+In most studies people leave at different times,
+and what makes them leave can change during follow-up.
+The weight is then calculated for each month:
+one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying through that month,
+which is the product of the monthly probabilities of staying so far.
+Each monthly probability can use whatever the study knew about the person by then
+[@robins2000correcting; @howe2016selection].
+
+The same weights correct for the losses that an analysis makes on purpose.
+[Cloning, censoring, and weighting](target-trial-emulation.qmd#def-cloning-censoring-weighting)
+stops following a person's clone when the person departs from its strategy,
+and weights the clones that remain.

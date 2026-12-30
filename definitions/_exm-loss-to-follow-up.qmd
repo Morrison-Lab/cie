@@ -1,0 +1,70 @@
+:::{#exm-loss-to-follow-up}
+
+#### Losses in a simulated screening trial
+
+Suppose that the [target trial](target-trial-emulation.qmd#exm-target-trial-screening) of screening frequency were run.
+The simulation of the [IP weighting chapter](ip-weighting.qmd) can stand in for it,
+with one change:
+a coin toss, and not family history or age, assigns each woman's strategy.
+All the women follow their strategies.
+
+At ten years, the trial looks up each woman in a death registry,
+but only if she still lets the trial use her records.
+Some women have withdrawn.
+Women without a family history withdraw more often from annual screening,
+which they find excessive.
+Women with one withdraw more often from biennial screening,
+which they find too little.
+Withdrawing does not change a woman's risk.
+
+```{r}
+#| label: simulate-trial
+# With these three at zero, a coin toss assigns the strategy.
+params <- default_screening_params() |>
+  utils::modifyList(list(ps_int = 0, ps_fh = 0, ps_age = 0))
+trial <- simulate_screening_cohort(20000, params, seed = 1)
+set.seed(2)
+trial <- trial |>
+  dplyr::mutate(
+    died = as.integer(event == 1),
+    stayed = stats::rbinom(
+      dplyr::n(), size = 1, prob = retention_probability(annual, fh)
+    ),
+    strategy = factor(
+      annual, levels = 0:1, labels = c("Biennial", "Annual")
+    ),
+    history = factor(
+      fh, levels = 0:1, labels = c("No family history", "Family history")
+    )
+  )
+```
+
+@fig-loss-to-follow-up shows who is lost.
+Overall, the trial loses `r round(100 * mean(trial$stayed == 0))`%
+of its `r format(nrow(trial), big.mark = ",")` women.
+
+```{r}
+#| label: fig-loss-to-follow-up
+#| fig-cap: >-
+#|   Women lost to follow-up in the simulated trial,
+#|   by strategy and family history.
+#| fig-alt: >-
+#|   Two panels of bars. Without a family history, about 10 percent of
+#|   biennial screeners and 50 percent of annual screeners are lost. With
+#|   one, the pattern reverses: about 60 percent of biennial screeners and 10
+#|   percent of annual screeners are lost.
+#| fig-height: 3
+trial |>
+  dplyr::summarize(
+    lost = mean(stayed == 0), .by = c(strategy, history)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = strategy, y = 100 * lost, fill = strategy) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(ggplot2::vars(history)) +
+  ggplot2::scale_fill_manual(values = strategy_colors, guide = "none") +
+  ggplot2::labs(x = "Strategy", y = "Lost to follow-up (%)") +
+  ggplot2::theme_bw()
+```
+
+:::

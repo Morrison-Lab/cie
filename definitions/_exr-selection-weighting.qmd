@@ -1,0 +1,18 @@
+::: {#exr-selection-weighting}
+
+#### Averaging over the covariates
+
+Let $\potout{\predvar, \selvar = 1}$ be the outcome that a person would have
+under strategy $\predvar$ if they were not lost.
+Suppose that, given the covariates $\vZ$,
+
+- the strategy is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of $\potout{\predvar, \selvar = 1}$;
+- staying is independent of $\potout{\predvar, \selvar = 1}$ among people who follow strategy $\predvar$.
+
+Suppose also that $\Outvar = \potout{\predvar, \selvar = 1}$ for each person who follows $\predvar$ and stays,
+and that such people exist at every value of $\vZ$.
+
+Show that the mean of $\Outvar$ among people with strategy $\predvar$ and covariates $\vz$ who stay
+equals $\Expf{\potout{\predvar, \selvar = 1} \given \vZ = \vz}$.
+
+:::

@@ -1,0 +1,57 @@
+:::{#exm-complete-cases}
+
+#### Analyzing only the women who stay
+
+In the trial of @exm-loss-to-follow-up,
+the hazards that generated the data are known,
+so the true ten-year [risk difference](intro-causal.qmd#def-causal-rd), annual minus biennial, is known too.
+
+```{r}
+#| label: complete-cases
+stayers <- dplyr::filter(trial, stayed == 1)
+true_rd <- true_screening_risk(trial, strategy = 1, params = params) -
+  true_screening_risk(trial, strategy = 0, params = params)
+estimates <- c(
+  "Truth" = true_rd,
+  "All women" = risk_difference(trial),
+  "Complete cases" = risk_difference(stayers)
+)
+round(100 * estimates, 2)
+```
+
+The first number is the truth, in percentage points.
+The second needs the outcomes of the women who were lost,
+which a real trial would not have.
+It differs from the truth only by chance.
+The third is the [complete-case analysis](#def-complete-case-analysis), which the trial can compute,
+and it shows no benefit of annual screening.
+
+@fig-history-among-stayers shows why.
+The coin toss balanced family history between the two groups.
+Among the women who stay, family history is much more common under annual screening.
+This imbalance is [selection bias](#def-selection-bias) with the structure of @fig-selection-dag.
+
+```{r}
+#| label: fig-history-among-stayers
+#| fig-cap: >-
+#|   Women with a family history in each group of the simulated trial:
+#|   among all women, and among the women who stay.
+#| fig-alt: >-
+#|   Two panels of bars. Among all women, about 15 percent have a family
+#|   history under either strategy. Among women who stay, about 7 percent of
+#|   biennial screeners and 25 percent of annual screeners have one.
+#| fig-height: 2.2
+dplyr::bind_rows(
+  "All women" = trial, "Women who stay" = stayers, .id = "who"
+) |>
+  dplyr::summarize(with_history = mean(fh), .by = c(who, strategy)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = strategy, y = 100 * with_history, fill = strategy) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(ggplot2::vars(who)) +
+  ggplot2::scale_fill_manual(values = strategy_colors, guide = "none") +
+  ggplot2::labs(x = "Strategy", y = "Family history (%)") +
+  ggplot2::theme_bw()
+```
+
+:::

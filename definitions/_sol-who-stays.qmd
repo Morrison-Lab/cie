@@ -1,0 +1,45 @@
+::: {.solution}
+<!-- no-figure: @fig-selection-dag draws the structure of this trial right after the definition -->
+
+```{r}
+#| label: who-stays
+#| include: false
+# People, risk and proportion staying, in the order of the text below.
+hand <- data.frame(
+  annual = c(1, 1, 0, 0),
+  fh = c(1, 0, 1, 0),
+  women = c(200, 800, 200, 800),
+  risk = c(0.10, 0.05, 0.10, 0.05),
+  stay = c(0.9, 0.5, 0.4, 0.9)
+) |>
+  dplyr::mutate(stayers = women * stay, deaths = stayers * risk)
+hand_risks <- hand |>
+  dplyr::summarize(
+    stayers = sum(stayers), deaths = sum(deaths), .by = annual
+  ) |>
+  dplyr::mutate(risk = deaths / stayers)
+hand_annual <- dplyr::filter(hand_risks, annual == 1)
+hand_biennial <- dplyr::filter(hand_risks, annual == 0)
+hand_rr <- hand_annual$risk / hand_biennial$risk
+```
+
+Count the women who stay in each group, and the deaths among them.
+
+- Annual: $200 \cdot 0.9 = `r hand$stayers[1]`$ women with a family history
+  and $800 \cdot 0.5 = `r hand$stayers[2]`$ without.
+  They have $180 \cdot 0.10 + 400 \cdot 0.05 = `r hand_annual$deaths`$ deaths,
+  a risk of `r sprintf("%.1f", 100 * hand_annual$risk)`%.
+- Biennial: $200 \cdot 0.4 = `r hand$stayers[3]`$ women with a family history
+  and $800 \cdot 0.9 = `r hand$stayers[4]`$ without.
+  They have $80 \cdot 0.10 + 720 \cdot 0.05 = `r hand_biennial$deaths`$ deaths,
+  a risk of `r sprintf("%.1f", 100 * hand_biennial$risk)`%.
+
+The [risk ratio](bias-analyses.qmd#def-observed-rr) is about `r sprintf("%.2f", hand_rr)`,
+although the strategy has no [effect](intro-causal.qmd#def-effect).
+
+The trial was randomized,
+so family history was equally common in the two groups at the start.
+It is not equally common among the women who stay:
+`r hand$stayers[1]` of `r hand_annual$stayers` annual screeners have one,
+and only `r hand$stayers[3]` of `r hand_biennial$stayers` biennial screeners do.
+:::

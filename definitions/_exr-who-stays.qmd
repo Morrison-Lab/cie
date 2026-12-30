@@ -1,0 +1,28 @@
+::: {#exr-who-stays}
+
+#### Counting the women who stay
+
+A trial randomizes 1000 women to annual screening and 1000 to biennial screening.
+In each group, 200 women have a family history of breast cancer.
+Suppose that the strategy has no [effect](intro-causal.qmd#def-effect) on breast-cancer death:
+under either one, the ten-year risk is 10% with a family history and 5% without.
+
+Some women leave before the trial learns their outcome.
+@tbl-who-stays gives the proportion who stay.
+Within each of its four cells,
+the women who stay have the same risk as the women who leave.
+
+::: {#tbl-who-stays}
+
+| Strategy | Family history | No family history |
+|:---------|:---:|:---:|
+| Annual   | 0.9 | 0.5 |
+| Biennial | 0.4 | 0.9 |
+
+Proportion of women who stay until the trial learns their outcome.
+
+:::
+
+Compute the [risk ratio](bias-analyses.qmd#def-observed-rr), annual to biennial, among the women who stay.
+
+:::

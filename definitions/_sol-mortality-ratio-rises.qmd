@@ -1,0 +1,12 @@
+::: {.solution}
+<!-- no-figure: an explanation in words of two published numbers -->
+People who are already very ill seldom volunteer for a trial.
+So few participants were close to death when they enrolled,
+and their mortality in the first year was very low.
+As the years pass, some of the participants become ill,
+as people in the population do.
+How healthy they were at enrollment then says less about their risk,
+so their mortality moves toward that of the population.
+At `r plco$smr_year_7`, it was still less than half of it.
+Lasting differences between volunteers and other people, such as smoking less, could explain that gap.
+:::

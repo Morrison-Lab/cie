@@ -1,0 +1,75 @@
+:::{#thm-selection-weighting}
+
+#### weighting for the exposure and for selection gives the mean potential outcome
+
+Let $\potout{\predvar, \selvar = 1}$ be the [potential outcome](intro-causal.qmd#def-potential-outcome)
+under [exposure](intro-causal.qmd#def-action) $\predvar$ and no [loss to follow-up](#def-loss-to-follow-up).
+Suppose the following:
+
+- **[Exchangeability](intro-causal.qmd#def-cond-exch) for the exposure:**
+  $\potout{\predvar, \selvar = 1} \ind \Predvar \given \vZ$.
+- **Exchangeability for selection:**
+  $\potout{\predvar, \selvar = 1} \ind \Selvar \given \Predvar = \predvar, \vZ$.
+- **[Consistency](intro-causal.qmd#def-consistency):**
+  $\Outvar = \potout{\predvar, \selvar = 1}$ for every person with $\Predvar = \predvar$ and $\Selvar = 1$.
+- **[Positivity](intro-causal.qmd#def-positivity):**
+  $\condPr{\Predvar = \predvar, \Selvar = 1}{\vZ = \vz} > 0$ for every value $\vz$ that occurs in the population.
+
+Then the mean of $\Outvar$ among people with $\Predvar = \predvar$ and $\Selvar = 1$,
+weighted by the product of the [IP weight](ip-weighting.qmd#def-ip-weights) $\ipw$ and the [selection weight](#def-selection-weight) $\selipw$,
+equals the mean potential outcome
+[@hernan2020causal, sec. 12.6]:
+
+$$
+\Expf{\potout{\predvar, \selvar = 1}}
+= \frac{\Expf{\indicp{\Predvar = \predvar} \ipw \selipw \Outvar}}
+{\Expf{\indicp{\Predvar = \predvar} \ipw \selipw}}
+$$ {#eq-selection-weighting}
+
+:::
+
+---
+
+::: {.proof}
+
+Given $\vZ$, the product of the two weights
+is one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having [exposure](intro-causal.qmd#def-action) $\predvar$ and being selected:
+
+$$
+\begin{aligned}
+\indicp{\Predvar = \predvar} \ipw \selipw
+&= \frac{\indicp{\Predvar = \predvar, \Selvar = 1}}
+{\condPr{\Predvar = \predvar}{\vZ} \, \condPr{\Selvar = 1}{\Predvar = \predvar, \vZ}}
+\\ &= \frac{\indicp{\Predvar = \predvar, \Selvar = 1}}
+{\condPr{\Predvar = \predvar, \Selvar = 1}{\vZ}}
+\end{aligned}
+$$ {#eq-weight-product}
+
+[Positivity](intro-causal.qmd#def-positivity) keeps the denominator above 0.
+The numerator of @eq-selection-weighting is then
+
+$$
+\begin{aligned}
+&\Expf{\indicp{\Predvar = \predvar} \ipw \selipw \Outvar}
+\\ &= \Expf{\Expf{\indicp{\Predvar = \predvar} \ipw \selipw \Outvar \given \vZ}}
+&& \text{(total expectation)}
+\\ &= \Expf{\frac{\Expf{\indicp{\Predvar = \predvar, \Selvar = 1} \Outvar \given \vZ}}
+{\condPr{\Predvar = \predvar, \Selvar = 1}{\vZ}}}
+&& \text{(weight product)}
+\\ &= \Expf{\Expf{\Outvar \given \Predvar = \predvar, \Selvar = 1, \vZ}}
+&& \text{(conditional mean)}
+\\ &= \Expf{\Expf{\potout{\predvar, \selvar = 1} \given \Predvar = \predvar, \Selvar = 1, \vZ}}
+&& \text{(consistency)}
+\\ &= \Expf{\Expf{\potout{\predvar, \selvar = 1} \given \Predvar = \predvar, \vZ}}
+&& \text{(exchangeability for selection)}
+\\ &= \Expf{\Expf{\potout{\predvar, \selvar = 1} \given \vZ}}
+&& \text{(exchangeability for the exposure)}
+\\ &= \Expf{\potout{\predvar, \selvar = 1}}
+&& \text{(total expectation)}
+\end{aligned}
+$$ {#eq-selection-weighting-proof}
+
+The same steps with 1 in place of $\Outvar$ show that the denominator is 1.
+The solution to @exr-selection-weighting works through the middle steps.
+
+:::

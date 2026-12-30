@@ -1,0 +1,32 @@
+::: {.solution}
+<!-- no-figure: a comparison of two weighted averages -->
+
+```{r}
+#| label: loss-by-history
+by_history <- by_history |>
+  dplyr::mutate(
+    difference = annual - biennial,
+    stay = ifelse(fh == 1, 0.5, 1)
+  )
+history_rd <- with(by_history, c(
+  "Whole trial" = weighted.mean(difference, women),
+  "Women who stay" = weighted.mean(difference, women * stay)
+))
+round(100 * history_rd, 2)
+```
+
+The two groups lose the same kinds of women,
+so family history stays balanced between them.
+The comparison is unbiased for women like the ones who stay,
+and no [path](causal-diagrams.qmd#def-path) through staying connects the strategy to the outcome.
+There is no [selection bias](#def-selection-bias) by the definition here.
+
+The answer still differs from that for the whole trial.
+Annual screening lowers the risk by
+`r sprintf("%.1f", -100 * by_history$difference[by_history$fh == 1])` percentage points in women with a family history
+and by `r sprintf("%.1f", -100 * by_history$difference[by_history$fh == 0])` in the others,
+and women with a family history are a smaller share of the women who stay.
+@lu2022toward call this difference type 2 selection bias.
+[Selection weights](#def-selection-weight) remove it too,
+because they give family history its original share.
+:::
