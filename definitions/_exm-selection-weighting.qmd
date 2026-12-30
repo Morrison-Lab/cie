@@ -2,7 +2,7 @@
 
 #### Removing the bias from the simulated trial
 
-The trial of @exm-loss-to-follow-up assigned strategies by coin toss,
+The trial of @exm-loss-to-follow-up assigned [strategies](intro-causal.qmd#def-action) by coin toss,
 so its [IP weight](ip-weighting.qmd#def-ip-weights) for the strategy is 2 for every woman
 and does not change a weighted mean.
 The [selection weights](#def-selection-weight) of @exm-selection-weight are enough.

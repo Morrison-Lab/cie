@@ -5,7 +5,7 @@
 Suppose that the [target trial](target-trial-emulation.qmd#exm-target-trial-screening) of screening frequency were run.
 The simulation of the [IP weighting chapter](ip-weighting.qmd) can stand in for it,
 with one change:
-a coin toss, and not family history or age, assigns each woman's strategy.
+a coin toss, and not family history or age, assigns each woman's [strategy](intro-causal.qmd#def-action).
 All the women follow their strategies.
 
 At ten years, the trial looks up each woman in a death registry,

@@ -3,7 +3,7 @@
 #### Averaging over the covariates
 
 Let $\potout{\predvar, \selvar = 1}$ be the outcome that a person would have
-under strategy $\predvar$
+under [strategy](intro-causal.qmd#def-action) $\predvar$
 if they were not lost.
 Suppose that, given the covariates $\vZ$,
 

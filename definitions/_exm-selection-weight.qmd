@@ -4,7 +4,7 @@
 
 A logistic regression estimates each woman's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying
 in the trial of @exm-loss-to-follow-up.
-The losses depend on strategy and family history together,
+The losses depend on [strategy](intro-causal.qmd#def-action) and family history together,
 so the model includes their interaction.
 
 ```{r}

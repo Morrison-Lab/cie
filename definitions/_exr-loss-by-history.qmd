@@ -3,7 +3,7 @@
 #### Losses that do not depend on the strategy
 
 @tbl-loss-by-history gives the true ten-year risks in the simulated trial of @exm-loss-to-follow-up.
-Suppose that half of the women with a family history had left, under either strategy,
+Suppose that half of the women with a family history had left, under either [strategy](intro-causal.qmd#def-action),
 and that all the other women had stayed.
 
 ```{r}

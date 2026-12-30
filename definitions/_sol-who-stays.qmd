@@ -35,7 +35,7 @@ Count the women who stay in each group, and the deaths among them.
   a risk of `r sprintf("%.1f", 100 * hand_biennial$risk)`%.
 
 The [risk ratio](bias-analyses.qmd#def-observed-rr) is about `r sprintf("%.2f", hand_rr)`,
-although the strategy has no [effect](intro-causal.qmd#def-effect).
+although the [strategy](intro-causal.qmd#def-action) has no [effect](intro-causal.qmd#def-effect).
 
 The trial was randomized,
 so family history was equally common in the two groups at the start.

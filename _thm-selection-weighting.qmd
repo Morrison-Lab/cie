@@ -4,7 +4,7 @@
 
 Let $\potout{\predvar, \selvar = 1}$ be the [potential outcome](intro-causal.qmd#def-potential-outcome)
 under [exposure](intro-causal.qmd#def-action) $\predvar$ and no [loss to follow-up](#def-loss-to-follow-up).
-Suppose the following:
+Suppose the following: <!-- check-term-links: allow: the ordinary word, not following a treatment strategy -->
 
 - **[Exchangeability](intro-causal.qmd#def-cond-exch) for the exposure:**
   $\potout{\predvar, \selvar = 1} \ind \Predvar \given \vZ$.

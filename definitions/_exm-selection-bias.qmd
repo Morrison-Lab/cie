@@ -3,7 +3,7 @@
 #### Selection bias in the trial of screening strategies
 
 In @exr-who-stays,
-staying in the trial depends on the strategy $\Predvar$ and on family history,
+staying in the trial depends on the [strategy](intro-causal.qmd#def-action) $\Predvar$ and on family history,
 and family history also affects the outcome.
 So staying is a common [effect](intro-causal.qmd#def-effect) of the [exposure](intro-causal.qmd#def-action)
 and of a [cause](intro-causal.qmd#def-cause) of the outcome.
