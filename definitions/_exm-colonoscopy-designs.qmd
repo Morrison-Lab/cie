@@ -46,7 +46,8 @@ ggplot2::ggplot(designs) +
 ```
 
 - **Both at [time zero](target-trial-emulation.qmd#def-time-zero).**
-  People are assigned to a strategy when they become eligible, as in a trial.
+  People are assigned to a strategy
+  when they become eligible, as in a trial.
   The colonoscopy group has the higher risk at first,
   because the test finds cancers that were already there.
   The curves cross after about five years.

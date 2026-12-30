@@ -331,16 +331,19 @@ The rest of the section shows what a trial counts instead.
 All bars but the first in @fig-survival-gap hold only cancers that would give symptoms.
 The last step adds the cancers that became detectable only after the last screen.
 It is not one of the three problems.
-Many women with such a late cancer die of something else before a slow cancer gives symptoms,
+Many women with such a late cancer die of something else
+before a slow cancer gives symptoms,
 so more of the late cancers that are diagnosed are fast.
 
 ---
 
 A trial avoids all three problems by changing what it counts.
 It follows every randomized woman, not only the diagnosed ones.
-It counts time from randomization, which screening cannot move.
+It counts time from randomization,
+which screening cannot move.
 It counts deaths.
-An earlier diagnosis changes that count only if it changes when a woman dies.
+An earlier diagnosis changes that count
+only if it changes when a woman dies.
 
 Randomization makes the two arms [exchangeable](intro-causal.qmd#def-exch).
 So the difference in the risk of breast cancer death between the arms
@@ -355,7 +358,8 @@ estimates the [average causal effect](intro-causal.qmd#def-ace) of being assigne
 
 Mortality from randomization has its own limits:
 
-- Few women die of breast cancer, so a trial needs many women and long follow-up.
+- Few women die of breast cancer,
+  so a trial needs many women and long follow-up.
 - Someone must decide which deaths breast cancer caused.
 - It can miss harm.
   [Overdiagnosis](#def-overdiagnosis) leaves breast cancer mortality unchanged,

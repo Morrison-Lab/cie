@@ -2,7 +2,8 @@
 
 #### Three problems, one survival gap
 
-In the first simulated cohort nobody lives longer because of screening.
+In the first simulated cohort
+nobody lives longer because of screening.
 Even so, ten-year survival from diagnosis is `r sprintf("%.1f", at_ten[["screen"]])`%
 for cancers that the program finds
 and `r sprintf("%.1f", at_ten[["clinical"]])`% for cancers diagnosed without it.

@@ -14,7 +14,8 @@ $$\Prf{\potout{1} < \infty} - \Prf{\potout{0} < \infty} = \Prf{\potout{1} < \inf
 ---
 
 ::: {.proof}
-Split the women diagnosed with screening by whether they would be diagnosed without it.
+Split the women diagnosed with screening
+by whether they would be diagnosed without it.
 By the supposition,
 the ones who would be are all the women with $\potout{0} < \infty$.
 Subtracting their [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) leaves @eq-excess-diagnoses.
