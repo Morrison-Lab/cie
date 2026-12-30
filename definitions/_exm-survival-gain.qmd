@@ -6,7 +6,8 @@ Suppose the woman of @exr-earlier-diagnosis dies at age 70 with or without the m
 @fig-survival-gain shows her two possible histories.
 Her survival from diagnosis is $70 - 58 = 12$ years with the mammogram
 and $70 - 63 = 7$ years without it.
-The difference is her [lead time](#def-lead-time) of 5 years, as @prp-survival-gain says.
+The difference is her [lead time](#def-lead-time) of 5 years,
+as @prp-survival-gain says.
 She did not live a day longer.
 
 ```{r}

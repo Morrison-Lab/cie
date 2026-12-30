@@ -35,15 +35,18 @@ stopifnot(
 
 Among cancers that would give symptoms,
 those that the program finds have an average [sojourn time](#def-sojourn-time) of `r round(sojourn_found, 1)` years.
-Those that give symptoms before age `r max(screen_ages)` despite the program average `r round(sojourn_missed, 1)` years.
+Those that the program misses, and that give symptoms before age `r max(screen_ages)`,
+have an average of `r round(sojourn_missed, 1)` years.
 
-@fig-length-bias counts from the start of symptoms in both groups, so [lead time](#def-lead-time) plays no part.
+@fig-length-bias counts from the start of symptoms in both groups,
+so [lead time](#def-lead-time) plays no part.
 The comparison group holds every cancer that became detectable by age `r max(screen_ages)`,
 when the program ends, and would give symptoms.
 It includes the cancers that became detectable and gave symptoms between two screens.
 Ten-year survival is `r sprintf("%.1f", at_ten[["screen_from_symptoms"]])`% for the cancers that the program found.
 It is `r sprintf("%.1f", at_ten[["clinical_program_years"]])`% for the comparison group.
-Screening changed no death, so this gap is not a benefit of the program:
+Screening changed no death,
+so this gap is not a benefit of the program:
 it is `r round(length_gap, 1)` percentage points of [length bias](#def-length-bias).
 If we shuffle the times from symptoms to death among the cancers,
 so that slow cancers no longer kill later,

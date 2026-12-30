@@ -10,7 +10,8 @@ So the survival comparison is not between similar groups of women.
 
 Three changes lengthen survival without preventing a death:
 
-- a cancer is found earlier, so the count of years starts earlier;
+- a cancer is found earlier,
+  so the count of years starts earlier;
 - a screen finds mostly slow cancers;
 - a screen finds some cancers that would never have been noticed.
 :::

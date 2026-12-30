@@ -1,6 +1,7 @@
 ::: {#sol-ten-year-survivor .solution}
 A registry counts her as a ten-year survivor only in the history with the mammogram.
-There she lives 12 years after diagnosis, which is more than ten.
+There she lives 12 years after diagnosis,
+which is more than ten.
 Without the mammogram she lives 7 years after diagnosis.
 The mammogram raises ten-year survival without delaying her death.
 :::

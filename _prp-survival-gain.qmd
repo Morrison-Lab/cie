@@ -14,7 +14,8 @@ $$\paren{\text{death} - \potout{1}} - \paren{\text{death} - \potout{0}} = \potou
 ---
 
 ::: {.proof}
-Her age at death is the same in both terms on the left side of @eq-survival-gain, so it cancels.
+Her age at death is the same in both terms on the left side of @eq-survival-gain,
+so it cancels.
 What remains is $\potout{0} - \potout{1}$,
 which is the [lead time](#def-lead-time) by @eq-lead-time.
 :::

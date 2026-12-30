@@ -5,7 +5,8 @@
 Suppose that cancers of kind $\groupidx$ become detectable in a cohort at a constant rate of $\rate_{\groupidx}$ per year.
 Every cancer of kind $\groupidx$ has the same [sojourn time](#def-sojourn-time) $\text{sojourn}_{\groupidx}$.
 Everyone is screened once, more than $\text{sojourn}_{\groupidx}$ years after these cancers began to arise.
-The test misses no cancer, and we ignore deaths before the screen.
+The test misses no cancer,
+and we ignore deaths before the screen.
 
 Derive a formula for the expected number of cancers of kind $\groupidx$ that the screen finds.
 

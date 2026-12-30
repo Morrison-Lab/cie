@@ -27,7 +27,8 @@ A screen that misses no cancer finds one of kind $\groupidx$ exactly when
 the cancer became detectable within the $\text{sojourn}_{\groupidx}$ years before the screen,
 because its [preclinical phase](#def-preclinical-phase) lasts that long.
 At a constant rate of $\rate_{\groupidx}$ per year,
-the expected number of such cancers is $\rate_{\groupidx} \, \text{sojourn}_{\groupidx}$, which is @eq-length-count.
+the expected number of such cancers is $\rate_{\groupidx} \, \text{sojourn}_{\groupidx}$,
+which is @eq-length-count.
 Dividing @eq-length-count for kind 2 by the same equation for kind 1 gives @eq-length-ratio.
 :::
 

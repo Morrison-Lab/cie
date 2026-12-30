@@ -2,9 +2,11 @@
 
 #### Lead time
 
-Let $\potout{1}$ and $\potout{0}$ denote a woman's ages at diagnosis if she is screened and if she is not,
+Let $\potout{1}$ and $\potout{0}$ denote a woman's ages at diagnosis
+if she is screened and if she is not,
 which are two [potential outcomes](intro-causal.qmd#def-potential-outcome).
-Suppose that she would be diagnosed either way, so both ages exist.
+Suppose that she would be diagnosed either way,
+so both ages exist.
 Her **lead time** is the number of years by which screening makes her diagnosis earlier
 [@croswell2010principles; @wikipedia_lead_time_bias]:
 
@@ -17,6 +19,7 @@ A [lead time](#def-lead-time) compares two [potential outcomes](intro-causal.qmd
 so it is an individual [causal effect](intro-causal.qmd#def-effect) on age at diagnosis.
 Nobody can observe it:
 once a screen has found her cancer,
-nobody learns when symptoms would have.
+nobody learns
+when symptoms would have.
 @hutchison1968lead is an early paper on the lead time that breast cancer screening gains.
 :::
