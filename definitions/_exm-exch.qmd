@@ -1,0 +1,21 @@
+:::{#exm-exch}
+
+#### Random assignment in the aspirin trial
+<!-- no-figure: an argument about how treatment was assigned, with nothing to plot -->
+
+In @exm-action, the trial assigned physicians to aspirin ($\Predvar = 1$)
+or to a placebo ($\Predvar = 0$) at random [@phs1989aspirin].
+Here $\Predvar$ is the assigned [treatment](#def-action) that @exm-rv calls $\Trtvar$.
+Chance alone decided who got aspirin.
+So $\Predvar$ did not depend on whether a physician would have a heart attack without aspirin, $\potout{0}$,
+or with it, $\potout{1}$.
+The aspirin and placebo groups are [exchangeable](#def-exch)
+with respect to both [potential outcomes](#def-potential-outcome):
+$\potout{0} \ind \Predvar$ and $\potout{1} \ind \Predvar$.
+
+Suppose instead that the physicians had chosen for themselves,
+and that those at high risk of a heart attack had chosen aspirin more often.
+Then $\potout{0} = 1$ would have been more common in the aspirin group than in the other group,
+and the groups would not have been exchangeable with respect to $\potout{0}$.
+
+:::
