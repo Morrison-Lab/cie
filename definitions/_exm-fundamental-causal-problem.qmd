@@ -1,0 +1,32 @@
+:::{#exm-fund-causal-problem}
+
+#### Two adults with the same data and different effects
+<!-- no-figure: a table of invented values with half of them missing, and nothing to plot -->
+
+@tbl-observed-adults shows what a study of the four adults in @tbl-factual-outcomes could record.
+Each person has one observed [potential outcome](#def-potential-outcome) and one missing one,
+so each person's [effect](#def-effect) $\potout{1} - \potout{0}$ is missing too.
+
+::: {#tbl-observed-adults}
+
+| Person | $\Trtvar$ | $\potout{1}$ | $\potout{0}$ | $\potout{1} - \potout{0}$ |
+|:------:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 0 | ? | ? |
+| 2 | 0 | ? | 0 | ? |
+| 3 | 1 | 1 | ? | ? |
+| 4 | 0 | ? | 0 | ? |
+
+The observed [potential outcomes](#def-potential-outcome) of the four adults,
+with a question mark for each missing value.
+
+:::
+
+Persons 2 and 4 have the same recorded data:
+neither took aspirin,
+and neither had a heart attack.
+@tbl-four-adults shows that aspirin has no effect on person 2
+and would [cause](#def-cause) a heart attack in person 4.
+By the [fundamental problem of causal inference](#def-fund-causal-problem),
+no recorded outcome can show that aspirin affects these two people differently.
+
+:::
