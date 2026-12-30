@@ -1,0 +1,54 @@
+:::{#exm-immortal-time-aligned}
+
+#### The same cohort, with cloning
+
+Take the cohort of @exm-immortal-time-computed,
+whose screening frequency has no [effect](intro-causal.qmd#def-effect).
+[Clone](#def-cloning-censoring-weighting) each woman at [time zero](#def-time-zero),
+[censor](#def-cloning-censoring-weighting) each clone when it deviates,
+and estimate the risk among the clones still followed:
+
+```{r}
+#| label: aligned-risks
+#| echo: true
+windows <- list(annual = c(9, 15), biennial = c(21, 27))
+aligned_risk <- vapply(
+  windows,
+  function(window) {
+    clones <- clone_for_schedule(null_cohort, window)
+    tail(clone_risk_curve(clones)$risk, 1)
+  },
+  numeric(1)
+)
+```
+
+<!-- no-figure: two risks, compared in a table with the naive ones -->
+
+```{r}
+#| label: tbl-aligned-risks
+#| tbl-cap: >-
+#|   Four-year risk of death (%) when screening frequency has no effect.
+#|   The true risk is the same under both strategies.
+true_null_risk <- tail(true_schedule_risk(windows$annual, no_effect), 1)
+tibble(
+  Comparison = c(
+    "Groups defined by the second mammogram",
+    "Clones from time zero",
+    "Truth"
+  ),
+  Annual = 100 * c(
+    naive_risk[["TRUE"]], aligned_risk[["annual"]], true_null_risk
+  ),
+  Biennial = 100 * c(
+    naive_risk[["FALSE"]], aligned_risk[["biennial"]], true_null_risk
+  )
+) |>
+  knitr::kable(digits = 1)
+```
+
+The gap of @exm-immortal-time-computed is gone (@tbl-aligned-risks).
+No weights are needed here,
+because nothing in this cohort affects both a mammogram and death.
+In a real cohort, something usually does.
+
+:::

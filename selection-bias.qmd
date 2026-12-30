@@ -108,6 +108,12 @@ and does not bias the randomized comparison in @exm-volunteers-randomized.
 
 {{< include definitions/_exm-attenders-nonattenders.qmd >}}
 
+::: {.notes}
+A later chapter gives this bias its own name,
+[healthy screenee bias](screening-biases.qmd#def-healthy-screenee-bias),
+and measures it in a simulated cohort.
+:::
+
 ---
 
 {{< include definitions/_exm-screening-cohort.qmd >}}
