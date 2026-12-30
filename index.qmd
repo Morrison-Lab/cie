@@ -6,9 +6,95 @@ execute:
   freeze: false
 ---
 
-This website holds notes about causal inference.
+Epidemiologists often ask what would happen to people's health
+if a clinic, a government, or a person made a different choice.
+[Causal](intro-causal.qmd#def-cause) inference covers how to state such a question,
+which assumptions let data answer it,
+and how to estimate the answer.
 
-Here are some other resources for learning causal inference:
+The chapters assume the basics of [probability](https://morrison-lab.github.io/pds/)
+and [statistics](https://morrison-lab.github.io/sds/),
+and the later ones fit [regression models](https://morrison-lab.github.io/rme/).
+
+# Guide to the chapters
+
+Read the chapters in this order, which is also the order of the menu.
+Every later group uses the definitions of the first two groups.
+The last two groups do not use each other, so they can come in either order.
+Each chapter also comes as slides, a PDF, and a Word document,
+with links on its page.
+
+## Foundations
+
+1. The [Introduction to causal inference](intro-causal.qmd) chapter
+   defines [causes](intro-causal.qmd#def-cause) and [effects](intro-causal.qmd#def-effect),
+   and gives the assumptions that let data show an average effect.
+2. The [Philosophy of causality](philosophy-of-causality.qmd) chapter is optional background.
+   It compares five accounts of what a cause is.
+
+## Diagrams and the choice of variables
+
+3. The [Causal diagrams](causal-diagrams.qmd) chapter
+   shows how to draw assumptions about [causes](intro-causal.qmd#def-cause),
+   and how to read from the drawing which variables can be associated.
+4. The [Collider bias](collider-bias.qmd) chapter
+   shows how controlling for the wrong variable, or selecting people by it,
+   can create an association.
+5. The [Confounding](confounding.qmd) chapter
+   shows how to choose the variables to adjust for.
+   It ends with two well-known lists for judging evidence, by Koch and by Bradford Hill.
+
+## Bias that remains after adjustment
+
+6. The [Bias analyses](bias-analyses.qmd) chapter
+   calculates how much a variable that nobody measured could change an estimate.
+7. The [Measurement bias](measurement-bias.qmd) chapter
+   calculates how much errors in the recorded data could change it.
+
+## Changes over time
+
+8. The [Difference in differences analyses](d_in_d.qmd) chapter
+   compares how an outcome changed in places that did and did not adopt a [policy](intro-causal.qmd#def-action).
+
+## One screening study, from the question to the checks
+
+These four chapters ask whether annual mammography
+prevents more breast cancer deaths than screening every other year.
+They analyze simulated cohorts of women,
+so the true [effects](intro-causal.qmd#def-effect) are known
+and each estimate can be compared with them.
+
+9. The [Target trial emulation](target-trial-emulation.qmd) chapter
+   states the question as a randomized trial that the study tries to copy.
+10. The [Inverse probability weighting](ip-weighting.qmd) chapter
+    removes the [confounding](confounding.qmd#def-confounder) by measured variables.
+11. The [Competing events](competing-events.qmd) chapter
+    handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+12. The [Negative controls](negative-controls.qmd) chapter
+    looks for confounding by variables that nobody measured.
+
+The [Further resources](further-resources.qmd) page describes the Catalog of Bias.
+
+# Related sites
+
+Two of the lab's other sites also cover [causal](intro-causal.qmd#def-cause) inference.
+
+- [*What If? - Lecture Notes*](https://morrison-lab.github.io/win/)
+  follows the book *Causal Inference: What If* [@hernan2020causal] chapter by chapter.
+  Go there for the book's arguments,
+  and for more depth on weighting and survival analysis.
+  This site starts from problems in epidemiology,
+  and includes topics that the book leaves out.
+- [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/)
+  is about the models themselves,
+  and has [one chapter on causal inference](https://morrison-lab.github.io/rme/chapters/causal-inference.html).
+
+Many definitions here are followed by links to the versions on those sites,
+with a note where the versions differ.
+
+# Other resources
+
+These lists hold courses, books, videos, papers, and software for learning [causal](intro-causal.qmd#def-cause) inference.
 
 ```{r}
 #| label: resource-lists

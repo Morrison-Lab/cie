@@ -1,0 +1,24 @@
+:::{#exm-sensitivity-analysis}
+
+#### Two questions about the screening estimate
+<!-- no-figure: two divisions, with nothing to plot -->
+
+In the study of @exm-unmeasured-confounder,
+women aged 70 to 74 years who continued screening
+had an estimated `r published$hr` times the rate of breast cancer death
+of women who stopped [@garcia2020screening].
+Suppose that [confounding](confounding.qmd#def-confounder) by smoking multiplied the true ratio by some number.
+The Medicare data cannot reveal that number,
+so a [sensitivity analysis](#def-sensitivity-analysis) assumes one.
+
+- One question assumes a value and asks for the [effect](intro-causal.qmd#def-effect).
+  If smoking multiplied the true ratio by 0.9,
+  the corrected estimate of the true ratio is $0.78 / 0.9$, about `r sprintf("%.2f", published$hr / 0.9)`.
+- The other question assumes an effect and asks for the value.
+  If screening had no effect, the true ratio would be 1.
+  To explain the whole estimate,
+  smoking would have to multiply that ratio by $0.78 / 1 = 0.78$.
+
+Neither answer says how much confounding by smoking there was.
+
+:::

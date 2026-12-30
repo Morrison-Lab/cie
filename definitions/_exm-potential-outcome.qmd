@@ -1,0 +1,32 @@
+:::{#exm-potential-outcome}
+
+#### Four adults who could take aspirin
+<!-- no-figure: a table of eight invented binary values, with nothing to plot -->
+
+Suppose that four adults, invented for this example,
+each decide whether to take a low dose of aspirin every day for the next five years.
+Let $\Outvar = 1$ for a person who has a heart attack in those years,
+and $\Outvar = 0$ for a person who does not.
+Each person has two [potential outcomes](#def-potential-outcome):
+
+- $\potout{1}$ is the outcome that would occur if the person took aspirin, and
+- $\potout{0}$ is the outcome that would occur if the person did not.
+
+Two binary potential outcomes can combine in four ways,
+and @tbl-four-adults has one person for each.
+
+::: {#tbl-four-adults}
+
+| Person | $\potout{1}$ | $\potout{0}$ | In words |
+|:------:|:---:|:---:|:------------------------------|
+| 1 | 0 | 1 | Heart attack only without aspirin |
+| 2 | 0 | 0 | No heart attack either way |
+| 3 | 1 | 1 | Heart attack either way |
+| 4 | 1 | 0 | Heart attack only with aspirin |
+
+Both [potential outcomes](#def-potential-outcome) of four invented adults,
+with aspirin, $\potout{1}$, and without it, $\potout{0}$.
+
+:::
+
+:::
