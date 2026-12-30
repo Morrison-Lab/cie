@@ -1,0 +1,54 @@
+The simulation can show the [collider bias](collider-bias.qmd#def-collider-bias) at work,
+because it records the tendency $\Unmconf$ that an analyst would not see.
+Take the women whose first result was normal.
+The interval they chose next says nothing about their tendency.
+@fig-collider-in-cohort splits the same women by the result that followed.
+
+```{r}
+#| label: fig-collider-in-cohort
+#| fig-cap: >-
+#|   Women with the tendency to develop tumors,
+#|   among women whose first result was normal,
+#|   by the interval of round 0 and the result that followed it.
+#| fig-alt: >-
+#|   Bar chart with three groups of two bars. Among all the women, the
+#|   tendency is equally common after annual and biennial screening, at about
+#|   22 percent. Among women with an abnormal next result it is about 42
+#|   percent after annual and 54 percent after biennial screening. Among women
+#|   with a normal next result it is about 11 and 16 percent.
+#| fig-height: 3.5
+normal_first <- cohort |>
+  filter(abnormal_0 == 0) |>
+  mutate(
+    interval = if_else(annual_0 == 1, "Annual", "Biennial"),
+    result = if_else(abnormal_1 == 1, "Abnormal next result",
+                     "Normal next result")
+  )
+tendency <- bind_rows(
+  normal_first |>
+    summarize(share = mean(u), .by = interval) |>
+    mutate(result = "All"),
+  normal_first |>
+    summarize(share = mean(u), .by = c(interval, result))
+)
+ggplot(tendency) +
+  aes(x = result, y = 100 * share, fill = interval) +
+  geom_col(position = "dodge") +
+  scale_fill_manual(
+    values = c(Annual = "#0072B2", Biennial = "#D55E00")
+  ) +
+  labs(
+    x = NULL,
+    y = "Women with the tendency (%)",
+    fill = "Interval of round 0"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Among all of them,
+the tendency is about equally common after either interval.
+Among women with the same next result,
+it is less common after annual screening.
+So a regression that holds the result fixed compares women
+whose risks already differed before any [effect](intro-causal.qmd#def-effect) of screening.
