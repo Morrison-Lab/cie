@@ -6,7 +6,8 @@ The Danish study of @exm-healthy-volunteer-effect compares women who attended th
 Attending that round is the [exposure](intro-causal.qmd#def-action) here.
 The analysis includes both groups,
 so it does not condition on the exposure.
-(It does include only women with a normal result in the first round, which the diagram leaves out.)
+(It does include only women with a normal result in the first round,
+which the diagram leaves out.)
 A woman's health affects whether she attends and also when she dies,
 as @fig-attenders-dag shows.
 Health is a common [cause](intro-causal.qmd#def-cause),

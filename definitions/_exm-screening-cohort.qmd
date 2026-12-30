@@ -4,10 +4,15 @@
 
 An observational study recruits women at a screening clinic
 and compares the women who then screen annually with the women who screen biennially.
-Suppose that a woman attends if she has at least one of two traits, and only then, as in @fig-screening-cohort-dag:
+Suppose that a woman attends
+if she has at least one of two traits,
+and only then,
+as in @fig-screening-cohort-dag:
 
-- a habit of seeking preventive care, which also leads to annual screening;
-- good health, which also lowers the risk of death.
+- a habit of seeking preventive care,
+  which also leads to annual screening;
+- good health,
+  which also lowers the risk of death.
 
 Suppose also that the habit and good health are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the whole population,
 that the habit affects death only through the strategy,

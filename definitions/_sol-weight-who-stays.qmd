@@ -9,5 +9,6 @@ Counting each woman who stays as one over the proportion who stay turns each cel
   and $720 / 0.9 = 800$ without.
   They also have 60 deaths among 1000 women.
 
-The weighted [risk ratio](bias-analyses.qmd#def-observed-rr) is 1, which is the truth.
+The weighted [risk ratio](bias-analyses.qmd#def-observed-rr) is 1,
+which is the truth.
 :::

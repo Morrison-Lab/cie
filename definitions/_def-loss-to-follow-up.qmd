@@ -2,7 +2,8 @@
 
 #### loss to follow-up
 
-A person is **lost to follow-up** if the study stops observing them
+A person is **lost to follow-up**
+if the study stops observing them
 before their outcome is known
 [@howe2016selection; @wikipedia_lost_to_follow_up].
 The indicator $\Selvar$ is 1 for a person whose outcome the study learns

@@ -2,7 +2,7 @@
 
 #### Participants in two kinds of screening study
 
-In the United States trial that opens this chapter,
+In the Prostate, Lung, Colorectal, and Ovarian Cancer Screening Trial in the United States,
 participants had a standardized mortality ratio of `r plco$smr`
 [@pinsky2007evidence].
 

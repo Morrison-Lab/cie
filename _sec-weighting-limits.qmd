@@ -4,7 +4,8 @@
 
 - **Every shared [cause](intro-causal.qmd#def-cause) of staying and the outcome must be measured.**
   If sicker women leave and nobody recorded who was sick,
-  the weights miss the difference, and the data do not show that it is there.
+  the weights miss the difference,
+  and the data do not show that it is there.
   A trial should therefore ask about reasons to leave from the start.
 - **The model must be right.**
   @exr-loss-model fits a wrong one.
@@ -29,7 +30,8 @@ and what makes them leave can change during follow-up.
 The weight is then calculated for each month:
 one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying through that month,
 which is a product with one factor for each month so far.
-The factor for a month is the probability of staying through it, given that the person had stayed until then.
+The factor for a month is the probability of staying through it,
+given that the person had stayed until then.
 It can use whatever the study knew about the person by then
 [@robins2000correcting; @howe2016selection].
 

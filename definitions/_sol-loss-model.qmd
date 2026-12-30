@@ -9,10 +9,11 @@ additive_rd <- weighted_risk_difference(
 round(100 * additive_rd, 2)
 ```
 
-The true difference is `r sprintf("%.2f", 100 * true_rd)` percentage points,
+The true difference, from @exm-complete-cases, is `r sprintf("%.2f", 100 * true_rd)` percentage points,
 so this estimate has a large bias,
 no smaller than that of the complete cases (`r sprintf("%.2f", 100 * results["Complete cases", "estimate"])`).
 Family history lowers the chance of staying in one group and raises it in the other.
 A model without the interaction must give family history one direction in both groups.
-Its weights are wrong, and the imbalance of @fig-history-among-stayers remains.
+Its weights are wrong,
+and the imbalance of @fig-history-among-stayers remains.
 :::

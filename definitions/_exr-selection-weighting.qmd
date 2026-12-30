@@ -3,7 +3,8 @@
 #### Averaging over the covariates
 
 Let $\potout{\predvar, \selvar = 1}$ be the outcome that a person would have
-under strategy $\predvar$ if they were not lost.
+under strategy $\predvar$
+if they were not lost.
 Suppose that, given the covariates $\vZ$,
 
 - the strategy is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of $\potout{\predvar, \selvar = 1}$;

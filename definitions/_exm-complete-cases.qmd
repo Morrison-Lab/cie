@@ -23,7 +23,8 @@ The first number is the truth, in percentage points.
 The second needs the outcomes of the women who were lost,
 which a real trial would not have.
 It differs from the truth only by chance.
-The third is the [complete-case analysis](#def-complete-case-analysis), which the trial can compute,
+The third is the [complete-case analysis](#def-complete-case-analysis),
+which the trial can compute,
 and it shows no benefit of annual screening.
 
 @fig-history-among-stayers shows why.
