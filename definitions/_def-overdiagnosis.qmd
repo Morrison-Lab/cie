@@ -1,0 +1,23 @@
+::: {#def-overdiagnosis}
+
+#### Overdiagnosis
+
+Let the [potential outcomes](intro-causal.qmd#def-potential-outcome) $\potout{1}$ and $\potout{0}$ denote a woman's ages at diagnosis with and without screening,
+with the value $\infty$ if she is never diagnosed.
+**Overdiagnosis** is the diagnosis of a cancer by screening
+that would never have been diagnosed in the woman's lifetime without screening
+[@welch2010overdiagnosis; @ukpanel2012benefits; @wikipedia_overdiagnosis; @wiktionary_overdiagnosis]:
+
+$$\text{overdiagnosed} \eqdef \cb{\potout{1} < \infty, \; \potout{0} = \infty}$$ {#eq-overdiagnosis}
+
+:::
+
+::: {.notes}
+An overdiagnosed cancer is a real cancer.
+It is not a [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive), in which there is no cancer.
+It is also not a mistake that a doctor could correct,
+because no test tells which cancers would have stayed silent.
+Two routes lead to overdiagnosis [@welch2010overdiagnosis]:
+the cancer would never have progressed,
+or the woman dies of something else before it gives symptoms.
+:::

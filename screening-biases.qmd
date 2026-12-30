@@ -30,7 +30,18 @@ cnbss <- list(
   women = c(mammography = 44925, control = 44910),
   deaths = c(mammography = 500, control = 505),
   survival = c(mammography = 70.6, control = 62.8),
-  cases_screening_years = c(mammography = 666, control = 524)
+  cases_screening_years = c(mammography = 666, control = 524),
+  lasting_excess = 106,
+  screen_detected = 484
+)
+cnbss_excess <- cnbss$cases_screening_years[["mammography"]] -
+  cnbss$cases_screening_years[["control"]]
+
+# Modeled share of screen-detected breast cancers that are overdiagnosed, for
+# screening every two years from age 50 to 74:
+# Ryser et al. (2022), doi:10.7326/M21-3577, abstract.
+ryser <- list(
+  overall = 15.4, lower = 9.4, upper = 26.5, age_50 = 11.5, age_74 = 23.6
 )
 ```
 
@@ -42,8 +53,8 @@ cnbss <- list(
 
 ---
 
-This chapter simulates a cohort in which the size of each problem is known.
-So far, it covers the first two of the three changes.
+The rest of this chapter simulates a cohort in which the size of each of these three problems is known.
+It then shows which study designs avoid them.
 
 # The natural history of a cancer
 
@@ -133,6 +144,7 @@ has_lead_time <- screen_detected & found_clinically
 # Women who would have symptoms from a cancer detectable by the last screen.
 # Screening cannot change the age at which a cancer becomes detectable.
 in_program_years <- found_clinically & women$onset <= max(screen_ages)
+overdiagnosed <- screen_detected & !found_clinically
 lead_time <- no_screening$diagnosis - with_screening$diagnosis
 stopifnot(
   identical(with_screening$death, no_screening$death),
@@ -142,6 +154,10 @@ years <- 0:20
 # Survival curves that later examples share. Each one counts time from the
 # age that `start` names, in the women that the subset names.
 curves <- list(
+  screen = compute_case_survival(
+    with_screening[screen_detected, ],
+    with_screening$diagnosis[screen_detected], years
+  ),
   screen_symptoms_later = compute_case_survival(
     with_screening[has_lead_time, ],
     with_screening$diagnosis[has_lead_time], years
@@ -153,12 +169,18 @@ curves <- list(
   clinical_program_years = compute_case_survival(
     no_screening[in_program_years, ],
     no_screening$diagnosis[in_program_years], years
+  ),
+  clinical = compute_case_survival(
+    no_screening[found_clinically, ],
+    no_screening$diagnosis[found_clinically], years
   )
 )
 at_ten <- 100 * vapply(curves, `[`, numeric(1), which(years == 10))
 stopifnot(
+  at_ten[["screen"]] > at_ten[["screen_symptoms_later"]],
   at_ten[["screen_symptoms_later"]] > at_ten[["screen_from_symptoms"]],
-  at_ten[["screen_from_symptoms"]] > at_ten[["clinical_program_years"]]
+  at_ten[["screen_from_symptoms"]] > at_ten[["clinical_program_years"]],
+  at_ten[["clinical_program_years"]] > at_ten[["clinical"]]
 )
 ```
 
@@ -257,3 +279,192 @@ by a screen, by symptoms ("clinical"), or never ("none").
 ---
 
 {{< include definitions/_exm-length-bias.qmd >}}
+
+## Overdiagnosis
+
+{{< include definitions/_exr-no-symptoms.qmd >}}
+
+---
+
+{{< include definitions/_sol-no-symptoms.qmd >}}
+
+---
+
+{{< include definitions/_def-overdiagnosis.qmd >}}
+
+---
+
+{{< include definitions/_exm-overdiagnosis.qmd >}}
+
+---
+
+{{< include definitions/_exr-excess-diagnoses.qmd >}}
+
+---
+
+{{< include definitions/_sol-excess-diagnoses.qmd >}}
+
+---
+
+{{< include _prp-excess-diagnoses.qmd >}}
+
+---
+
+{{< include definitions/_exm-excess-diagnoses.qmd >}}
+
+---
+
+{{< include definitions/_exm-excess-in-trials.qmd >}}
+
+# Survival from diagnosis and mortality from randomization
+
+A comparison of survival from diagnosis contains all three problems at once.
+The first example measures each of them.
+The rest of the section shows what a trial counts instead.
+
+---
+
+{{< include definitions/_exm-survival-gap.qmd >}}
+
+---
+
+All bars but the first in @fig-survival-gap hold only cancers that would give symptoms.
+The last step adds the cancers that became detectable only after the last screen.
+It is not one of the three problems.
+Many women with such a late cancer die of something else
+before a slow cancer gives symptoms,
+so more of the late cancers that are diagnosed are fast.
+
+---
+
+A trial avoids all three problems by changing what it counts.
+It follows every randomized woman, not only the diagnosed ones.
+It counts time from randomization,
+which screening cannot move.
+It counts deaths.
+An earlier diagnosis changes that count
+only if it changes when a woman dies.
+
+Randomization makes the two arms [exchangeable](intro-causal.qmd#def-exch).
+So the difference in the risk of breast cancer death between the arms
+estimates the [average causal effect](intro-causal.qmd#def-ace) of being assigned to screening
+([the identification result for average causal effects](intro-causal.qmd#thm-ace-identification)).
+
+---
+
+{{< include definitions/_exm-two-worlds.qmd >}}
+
+---
+
+Mortality from randomization has its own limits:
+
+- Few women die of breast cancer,
+  so a trial needs many women and long follow-up.
+- Someone must decide which deaths breast cancer caused.
+- It can miss harm.
+  [Overdiagnosis](#def-overdiagnosis) leaves breast cancer mortality unchanged,
+  so a trial has to report overdiagnosis separately.
+
+# Emulating a screening trial
+
+An observational study can copy the features of a trial that matter here,
+by [emulating a target trial](target-trial-emulation.qmd#def-target-trial).
+It enrolls women who are eligible for a screen, whether or not they later have cancer.
+It counts time from [time zero](target-trial-emulation.qmd#def-time-zero),
+when each woman is assigned to a [strategy](strategies-over-time.qmd#def-treatment-strategy).
+With death from breast cancer as the outcome,
+[lead time](#def-lead-time) and [length bias](#def-length-bias) cannot affect the comparison.
+
+---
+
+{{< include definitions/_exm-colonoscopy-designs.qmd >}}
+
+---
+
+Emulation does not fix everything:
+
+- **The outcome.** With diagnosis as the outcome,
+  screening raises the risk at first, even if the design is right.
+  That rise is a real [effect](intro-causal.qmd#def-effect) of screening on diagnosis,
+  made of lead time and [overdiagnosis](#def-overdiagnosis).
+- **Short follow-up.** Over a lifetime,
+  the excess of diagnoses [equals the risk of overdiagnosis](#prp-excess-diagnoses),
+  if screening prevents no cancers.
+  Before that, the excess also contains lead time.
+- **[Confounding](confounding.qmd#def-confounder).** Women choose whether to be screened,
+  which leads to [healthy screenee bias](#sec-healthy-screenee-bias), the subject of the next section.
+
+# Healthy screenee bias {#sec-healthy-screenee-bias}
+
+{{< include definitions/_exr-who-attends.qmd >}}
+
+---
+
+{{< include definitions/_sol-who-attends.qmd >}}
+
+---
+
+{{< include definitions/_def-healthy-screenee-bias.qmd >}}
+
+---
+
+{{< include definitions/_exm-healthy-screenee-dag.qmd >}}
+
+---
+
+{{< include definitions/_exm-healthy-screenee-cohort.qmd >}}
+
+---
+
+Death from other causes serves here as a <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+[negative control outcome](negative-controls.qmd#def-negative-control-outcome).
+Screening prevents no death in this cohort,
+so an association between the two points to who chose to attend.
+When screening does prevent breast cancer deaths,
+the women it saves can die of something else,
+so the reading needs more care,
+as the [negative controls chapter](negative-controls.qmd#death-from-other-causes-as-a-negative-control) explains.
+
+# Answering the opening problem
+
+In the Canadian trial of @exr-longer-survival,
+survival from diagnosis and mortality from randomization disagree.
+All three problems push survival in the direction that the trial saw:
+
+- [Lead time](#def-lead-time) starts the clock earlier for cancers that a mammogram found.
+- [Length bias](#def-length-bias) fills the mammography arm's cases with slow cancers,
+  because the cases were counted only during the screening years.
+- [Overdiagnosis](#def-overdiagnosis) adds cases that would never have caused a death.
+
+---
+
+The death counts have none of these problems.
+They show almost no difference in this trial.
+That result is an estimate from one trial with its own confidence interval,
+and pooling 11 randomized trials gave a relative risk of breast cancer death of 0.80
+(95% confidence interval 0.73 to 0.89) [@ukpanel2012benefits].
+Survival from diagnosis could not have settled the question in either direction.
+
+# Exercises
+
+{{< include definitions/_exr-mayo-lung.qmd >}}
+
+---
+
+{{< include definitions/_sol-mayo-lung.qmd >}}
+
+---
+
+{{< include definitions/_exr-mayo-excess.qmd >}}
+
+---
+
+{{< include definitions/_sol-mayo-excess.qmd >}}
+
+---
+
+{{< include definitions/_exr-survival-trend.qmd >}}
+
+---
+
+{{< include definitions/_sol-survival-trend.qmd >}}

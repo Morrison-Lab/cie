@@ -1,0 +1,11 @@
+::: {#exr-excess-diagnoses}
+
+#### Counting the excess diagnoses
+
+Suppose that every woman who would be diagnosed without screening
+would also be diagnosed with it.
+
+Derive a formula for the difference in the lifetime risk of diagnosis with and without screening,
+in terms of [overdiagnosis](#def-overdiagnosis).
+
+:::
