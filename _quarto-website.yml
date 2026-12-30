@@ -24,8 +24,8 @@ project:
     - ip-weighting.qmd
     - competing-events.qmd
     - negative-controls.qmd
-    - screening-biases.qmd
     - strategies-over-time.qmd
+    - screening-biases.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -71,10 +71,10 @@ website:
             href: competing-events.qmd
           - text: "Negative controls"
             href: negative-controls.qmd
-          - text: "Lead time, length bias, and overdiagnosis"
-            href: screening-biases.qmd
           - text: "Treatment strategies over time"
             href: strategies-over-time.qmd
+          - text: "Lead time, length bias, and overdiagnosis"
+            href: screening-biases.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -95,8 +95,8 @@ website:
       - ip-weighting.qmd
       - competing-events.qmd
       - negative-controls.qmd
-      - screening-biases.qmd
       - strategies-over-time.qmd
+      - screening-biases.qmd
       - further-resources.qmd
       - references.qmd
 
