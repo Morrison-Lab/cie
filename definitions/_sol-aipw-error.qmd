@@ -1,7 +1,7 @@
 ::: {#sol-aipw-error}
 
 Given $\vZ$, the fitted functions are constants.
-Only people who followed strategy $\predvar$ contribute to the correction term,
+Only people who followed [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$ contribute to the correction term,
 so its mean is:
 
 $$

@@ -6,7 +6,7 @@ The [percentile bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def
 repeats the whole analysis in each resample of the women, including the model fit.
 For comparison, the code also bootstraps the
 [IP weighted](ip-weighting.qmd#def-ip-weighting) estimate,
-with a logistic model of the strategy on family history and age.
+with a logistic model of the [strategy](strategies-over-time.qmd#def-treatment-strategy) on family history and age.
 
 ```{r}
 #| label: ipw-function
@@ -32,7 +32,7 @@ round(intervals, 2)
 ```
 
 ```{r}
-#| label: fig-compare-estimates
+#| label: fig-standardization-estimates
 #| fig-cap: >-
 #|   Estimated risk differences, annual minus biennial, by method,
 #|   with 95% bootstrap intervals for the two that use a model.
@@ -72,7 +72,7 @@ ggplot2::ggplot(estimates) +
   ggplot2::theme_bw()
 ```
 
-Every adjusted estimate is closer to the truth than the crude one (@fig-compare-estimates).
+Every adjusted estimate is closer to the truth than the crude one (@fig-standardization-estimates).
 The [g-formula](#def-parametric-g-formula) models the outcome,
 while IP weighting models the strategy.
 Their estimates are

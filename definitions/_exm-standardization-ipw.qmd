@@ -2,7 +2,7 @@
 
 #### The same strata, weighted both ways
 
-Estimate each woman's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the strategy that she followed
+Estimate each woman's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [strategy](strategies-over-time.qmd#def-treatment-strategy) that she followed
 by the share of her stratum that followed it,
 in the strata of @exm-standardized-mean:
 

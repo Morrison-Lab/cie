@@ -1,0 +1,62 @@
+Two logistic regressions show the size of the problem.
+Both predict death from the interval of each round,
+family history, age, and the first result.
+Only the second one also adjusts for the later results.
+[Standardization](competing-events.qmd#def-standardization) turns each fit into a [risk difference](intro-causal.qmd#def-causal-rd):
+predict the risk of every woman with annual screening in all rounds,
+and with biennial screening in all rounds,
+and average the differences.
+@fig-regression-misses compares the two estimates with the truth.
+
+```{r}
+#| label: fig-regression-misses
+#| fig-cap: >-
+#|   Risk difference for death from breast cancer,
+#|   always annual minus always biennial,
+#|   from two regressions in the simulated cohort.
+#|   The dashed line marks the true value.
+#| fig-alt: >-
+#|   Two points on a risk difference axis with a dashed line at the true value
+#|   of about minus 6.2 percentage points. The regression without the later
+#|   results is about 2 points to the right of the line, nearer zero. The
+#|   regression with them is about 2 points to the left of it.
+#| fig-height: 2.2
+assign_interval <- function(dat, interval) {
+  dat[paste0("annual_", 0:2)] <- interval
+  return(dat)
+}
+standardized_rd <- function(formula, dat) {
+  model <- glm(formula, family = binomial, data = dat)
+  annual <- assign_interval(dat, 1)
+  biennial <- assign_interval(dat, 0)
+  difference <- predict(model, annual, type = "response") -
+    predict(model, biennial, type = "response")
+  return(mean(difference))
+}
+rd_without <- standardized_rd(
+  death ~ annual_0 + annual_1 + annual_2 + abnormal_0 + fh + age,
+  dat = cohort
+)
+rd_with <- standardized_rd(
+  death ~ annual_0 + annual_1 + annual_2 + abnormal_0 + fh + age +
+    abnormal_1 + abnormal_2,
+  dat = cohort
+)
+tibble(
+  model = c("Later results left out", "Later results adjusted for"),
+  rd = c(rd_without, rd_with)
+) |>
+  ggplot() +
+  aes(x = 100 * rd, y = model) +
+  geom_vline(xintercept = 100 * true_rd, linetype = "dashed") +
+  geom_point(size = 3, color = "#D55E00") +
+  expand_limits(x = 0) +
+  labs(x = "Risk difference (percentage points)", y = NULL) +
+  theme_bw()
+```
+
+The true difference is `r sprintf("%.1f", 100 * true_rd)` percentage points.
+The regression without the later results gives `r sprintf("%.1f", 100 * rd_without)`,
+which understates the benefit of annual screening.
+The regression with them gives `r sprintf("%.1f", 100 * rd_with)`,
+which overstates it.

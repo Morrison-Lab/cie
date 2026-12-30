@@ -18,4 +18,5 @@ Imports:
     ggplot2,
     plotly,
     qte (>= 2.1.0),
-    tibble
+    tibble,
+    tidyr

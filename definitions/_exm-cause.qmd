@@ -1,0 +1,17 @@
+:::{#exm-cause}
+
+#### Causes of a heart attack in the four adults
+<!-- no-figure: reads four rows of a table, with nothing to plot -->
+
+Take the outcome $\Outvar = 1$, a heart attack, for the four adults of @tbl-four-adults.
+
+- For person 1, not taking aspirin [causes](#def-cause) a heart attack,
+  because $\potout{0} = 1$ and $\potout{1} = 0$.
+- For person 4, taking aspirin causes a heart attack,
+  because $\potout{1} = 1$ and $\potout{0} = 0$.
+- For person 3, neither choice causes the heart attack,
+  because it would occur with the other choice too.
+- For person 2, neither choice causes a heart attack,
+  because none would occur.
+
+:::

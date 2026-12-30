@@ -5,7 +5,7 @@
 For the [parametric g-formula](#def-parametric-g-formula),
 fit two outcome models to the remaining women of @exm-gap-weights:
 one in which the log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death rise with age at the same rate in every group,
-and one with a separate line in age for each combination of strategy and family history.
+and one with a separate line in age for each combination of [strategy](strategies-over-time.qmd#def-treatment-strategy) and family history.
 @fig-extrapolation shows their predictions for the group with the gap.
 
 ```{r}

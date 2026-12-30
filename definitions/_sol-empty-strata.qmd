@@ -13,7 +13,7 @@ c(strata = nrow(narrow_strata), one_sided = one_sided)
 ```
 
 In `r one_sided` of the `r nrow(narrow_strata)` strata,
-every woman followed the same strategy.
+every woman followed the same [strategy](strategies-over-time.qmd#def-treatment-strategy).
 The observed risk under the other strategy does not exist there,
 so the sum in @eq-standardized-mean cannot be estimated from stratum risks.
 

@@ -18,7 +18,7 @@ $$
 $$ {#eq-standardization-steps}
 
 [Positivity](intro-causal.qmd#def-positivity) is needed from the second line on:
-it makes sure that some people with each $\vz$ followed strategy $\predvar$,
+it makes sure that some people with each $\vz$ followed [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$,
 so the mean given $\Predvar = \predvar$ and $\vZ = \vz$ exists.
 
 :::

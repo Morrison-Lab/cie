@@ -1,0 +1,49 @@
+:::{#exm-one-round-of-weighting}
+
+#### One group of women in round 2
+
+<!-- no-figure: three proportions, compared in the text -->
+
+@lem-one-round-of-weighting says that,
+among women with the same past,
+the weighted women who follow a [strategy](#def-treatment-strategy) stand in for all of them.
+By @sol-one-round-of-weighting,
+the same holds for a mixed group in which each woman has her own weight.
+Take the women with a biennial interval and a normal result in each round so far,
+and the always-biennial strategy.
+Women with a family history are less likely to choose biennial screening again,
+so they are too rare among the [followers](#def-following-strategy).
+Weighting should restore them:
+
+```{r}
+#| label: one-round-group
+group <- rounds |>
+  filter(
+    all(abnormal == 0),
+    all(annual[k < 2] == 0),
+    .by = id
+  ) |>
+  filter(k == 2)
+followers <- group |>
+  filter(annual == 0)
+fh_shares <- c(
+  group = mean(group$fh),
+  followers = mean(followers$fh),
+  weighted_followers = with(
+    followers,
+    weighted.mean(fh, w = 1 / p_chosen)
+  )
+)
+fh_shares
+total_weight <- sum(1 / followers$p_chosen)
+```
+
+The group has `r format(nrow(group), big.mark = ",")` women,
+of whom `r format(nrow(followers), big.mark = ",")` choose biennial screening again.
+The weights of those followers add up to `r format(round(total_weight), big.mark = ",")`,
+about the size of the group.
+Family history is present in `r sprintf("%.1f", 100 * fh_shares[["group"]])`% of the group,
+in `r sprintf("%.1f", 100 * fh_shares[["followers"]])`% of the followers before weighting,
+and in `r sprintf("%.1f", 100 * fh_shares[["weighted_followers"]])`% of them after weighting.
+
+:::

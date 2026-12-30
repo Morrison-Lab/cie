@@ -5,7 +5,7 @@
 Let $\Outvar$ be 1 for a woman who died of breast cancer within 10 years, and 0 otherwise.
 The mean of $\Outvar$ in a group is the group's risk.
 With family history and four age groups as the covariates $\vZ$,
-the [outcome regression function](#def-outcome-regression) of each strategy has eight values.
+the [outcome regression function](#def-outcome-regression) of each [strategy](strategies-over-time.qmd#def-treatment-strategy) has eight values.
 @fig-outcome-regression shows their estimates, the observed risks.
 The age groups are ten years wide, except the last,
 because the cohort stops at age 74.

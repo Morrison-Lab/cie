@@ -1,0 +1,17 @@
+:::{#exr-adjust-for-results}
+
+#### Whether to adjust for the results
+
+An analyst wants the [effect](intro-causal.qmd#def-effect) on death of annual screening in all three rounds,
+compared with biennial screening in all three.
+To estimate it, the analyst fits a regression of death
+on the interval of each round, family history, age, and the first result.
+In the simulated cohort of this chapter,
+an abnormal result makes a woman more likely to choose annual screening next,
+and annual screening makes a later abnormal result more likely.
+A tendency to develop tumors, which nobody measured,
+raises both the chance of an abnormal result and the risk of death.
+
+Should the analyst add the results of rounds 1 and 2 to the regression?
+
+:::

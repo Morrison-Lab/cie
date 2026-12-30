@@ -1,0 +1,45 @@
+:::{#exm-treatment-confounder-feedback}
+
+#### Feedback between results and intervals
+
+@fig-feedback-dag draws the first two rounds of the simulated cohort,
+without family history and age.
+The result $L_1$ is a [confounder](confounding.qmd#def-confounder) for the choice $\Trtvar_1$,
+because the [path](causal-diagrams.qmd#def-path) $\Trtvar_1 \leftarrow L_1 \leftarrow \Unmconf \to \Outvar$ is a [backdoor path](confounding.qmd#def-backdoor-path).
+The same result is affected by the earlier choice $\Trtvar_0$.
+So there is [treatment-confounder feedback](#def-treatment-confounder-feedback).
+
+```{r}
+#| label: fig-feedback-dag
+#| fig-cap: >-
+#|   Causal diagram of the first two rounds.
+#|   L0 and L1 are the results, A0 and A1 the intervals chosen,
+#|   Y is death from breast cancer,
+#|   and U is the unmeasured tendency to develop tumors.
+#| fig-alt: >-
+#|   Causal diagram with L0, A0, L1, A1 and Y from left to right and U below.
+#|   Arrows run from L0 to A0, from A0 to L1, from A0 to A1, from L1 to A1,
+#|   from A0 to Y and from A1 to Y. Arrows also run from U to L0, to L1 and
+#|   to Y. No arrow runs from U to A0 or A1.
+library(ggdag)
+feedback_dag <- dagify(
+  A0 ~ L0,
+  L1 ~ A0 + U,
+  A1 ~ L1 + A0,
+  Y ~ A0 + A1 + U,
+  L0 ~ U,
+  coords = list(
+    x = c(L0 = 0, A0 = 1, L1 = 2, A1 = 3, Y = 4.2, U = 2),
+    y = c(L0 = 0, A0 = 1, L1 = 0, A1 = 0.7, Y = 0, U = -1)
+  )
+)
+ggdag(feedback_dag, text_size = 4) + theme_dag()
+```
+
+On the path $\Trtvar_0 \to L_1 \leftarrow \Unmconf \to \Outvar$,
+the result $L_1$ is a [collider](causal-diagrams.qmd#def-collider).
+Holding $L_1$ fixed opens that path,
+which is [collider bias](collider-bias.qmd#def-collider-bias).
+Leaving $L_1$ out leaves the [backdoor path](confounding.qmd#def-backdoor-path) from $\Trtvar_1$ open.
+
+:::

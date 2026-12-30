@@ -26,6 +26,7 @@ project:
     - effect-modification.qmd
     - competing-events.qmd
     - negative-controls.qmd
+    - strategies-over-time.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -75,6 +76,8 @@ website:
             href: competing-events.qmd
           - text: "Negative controls"
             href: negative-controls.qmd
+          - text: "Treatment strategies over time"
+            href: strategies-over-time.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -97,6 +100,7 @@ website:
       - effect-modification.qmd
       - competing-events.qmd
       - negative-controls.qmd
+      - strategies-over-time.qmd
       - further-resources.qmd
       - references.qmd
 

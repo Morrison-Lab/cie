@@ -3,7 +3,7 @@
 #### augmented IP weighted estimator
 
 The **augmented [IP weighted](ip-weighting.qmd#def-ip-weighting) (AIPW) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator)** $\eExpf{\meanfnoff{\predvar}{\vZ}}$
-estimates the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for strategy $\predvar$.
+estimates the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$.
 It starts from each person's predicted outcome $\emean_{\predvar}\paren{\vZ_\iobs}$ under strategy $\predvar$.
 If the person followed strategy $\predvar$,
 it adds the error $\Outvar_\iobs - \emean_{\predvar}\paren{\vZ_\iobs}$ of that prediction,

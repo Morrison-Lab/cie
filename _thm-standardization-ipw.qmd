@@ -4,7 +4,7 @@
 
 Suppose [positivity](intro-causal.qmd#def-positivity),
 and let $\ipw$ denote the [IP weight](ip-weighting.qmd#def-ip-weights).
-Then the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for strategy $\predvar$
+Then the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$
 equals the IP weighted mean for that strategy
 [@hernan2020causal, chapter 2]:
 
