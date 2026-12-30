@@ -6,7 +6,7 @@ An analyst wants the [effect](intro-causal.qmd#def-effect) on death of annual sc
 compared with biennial screening in all three.
 To estimate it, the analyst fits a regression of death
 on the interval of each round, family history, age, and the first result.
-In this cohort,
+In the simulated cohort of this chapter,
 an abnormal result makes a woman more likely to choose annual screening next,
 and annual screening makes a later abnormal result more likely.
 A tendency to develop tumors, which nobody measured,

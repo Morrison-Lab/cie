@@ -1,6 +1,7 @@
 :::{#sol-adjust-for-results}
 <!-- no-figure: the causal diagram follows the definition -->
-Neither choice gives the [effect](intro-causal.qmd#def-effect).
+Neither leaving the later results out of the regression nor putting them in
+gives the [effect](intro-causal.qmd#def-effect) of the screening interval.
 
 **If the later results are left out,**
 they confound the comparison.
