@@ -29,7 +29,10 @@ followers <- group |>
 fh_shares <- c(
   group = mean(group$fh),
   followers = mean(followers$fh),
-  weighted_followers = weighted.mean(followers$fh, w = 1 / followers$p_chosen)
+  weighted_followers = with(
+    followers,
+    weighted.mean(fh, w = 1 / p_chosen)
+  )
 )
 fh_shares
 total_weight <- sum(1 / followers$p_chosen)
