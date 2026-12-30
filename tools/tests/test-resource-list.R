@@ -1,8 +1,11 @@
-# Tests for tools/resource_list.R, which writes the home page's resource lists.
+# Tests for the functions in tools/resource-list/, which write the home page's resource lists.
 # Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
-sys.source(testthat::test_path("..", "resource_list.R"), envir = environment())
+folder <- testthat::test_path("..", "resource-list")
+for (f in list.files(folder, full.names = TRUE)) {
+  sys.source(f, envir = environment())
+}
 
 # Three rows, one for each kind of bullet: a plain link, a link with authors
 # and extra links, and a citation with a description.
