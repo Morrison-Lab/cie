@@ -1,0 +1,28 @@
+::: {#thm-synthetic-identification}
+
+#### The gap from a matching synthetic control is the effect in the exposed place
+
+Consider a time $\runvar \ge \cutoff$ after one place becomes [exposed](intro-causal.qmd#def-action).
+If [consistency](intro-causal.qmd#def-consistency) holds
+and the [synthetic control](#def-synthetic-control) equals the outcome
+that the exposed place would have had without that [exposure](intro-causal.qmd#def-action), as @eq-synthetic-match says,
+then the outcome minus the synthetic control
+equals the [effect](intro-causal.qmd#def-effect) of the exposure in that place at that time:
+
+$$\Outvar_{\runvar} - \est{\potout{0, \runvar}}
+= \potout{1, \runvar} - \potout{0, \runvar}$$ {#eq-synthetic-identification}
+
+:::
+
+::: {.proof}
+By @sol-synthetic-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
+:::
+
+::: {.notes}
+Nobody can check @eq-synthetic-match after the start,
+because nobody sees $\potout{0, \runvar}$ then.
+Before the start nobody is [exposed](intro-causal.qmd#def-action),
+so the match is visible.
+@abadie2010synthetic give a model in which a close match over many years before the start
+keeps the bias small afterward.
+:::

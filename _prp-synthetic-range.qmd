@@ -1,0 +1,20 @@
+::: {#prp-synthetic-range}
+
+#### A synthetic control is never above the largest outcome in the donor pool
+
+If the weights are at least 0 and add up to 1,
+the [synthetic control](#def-synthetic-control) at time $\runvar$
+is at most the largest outcome in the [donor pool](#def-donor-pool) at that time:
+
+$$\est{\potout{0, \runvar}} \le \max_{\iobs} \Outvar_{\iobs \runvar}$$ {#eq-synthetic-bound}
+
+:::
+
+::: {.proof}
+By @sol-synthetic-range. <!-- check-solution-citations: allow: the exercise asks for this proof -->
+:::
+
+::: {.notes}
+The steps of @sol-synthetic-range also show, with the smallest outcome in place of the largest,
+that a [synthetic control](#def-synthetic-control) is never below the smallest outcome.
+:::

@@ -1,0 +1,42 @@
+::: {#exm-synthetic-control}
+
+#### A synthetic California
+
+@tbl-synthetic-weights gives the weights that match California's sales from 1970 to 1988.
+Every other state has a weight below 0.001.
+
+```{r}
+#| label: tbl-synthetic-weights
+#| code-fold: true
+#| tbl-cap: "Weights of the states in the synthetic California"
+weights <- synthetic_weights(sales, "California", last = 1988)
+largest <- sort(weights[weights >= 0.001], decreasing = TRUE)
+knitr::kable(
+  data.frame(names(largest), sprintf("%.3f", largest)),
+  col.names = c("State", "Weight"), row.names = FALSE, align = "lr"
+)
+```
+
+---
+
+In @fig-synthetic-control the two lines are close until 1988.
+Afterward California is lower.
+
+```{r}
+#| label: fig-synthetic-control
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Cigarette sales in California (solid) and in its synthetic control (dashed).
+#|   The dotted line is the start of the program.
+#| fig-alt: >-
+#|   Two lines from 1970 to 2000 that almost coincide until 1986,
+#|   at about 120 packs per person falling to 100.
+#|   After 1988 the solid line falls faster.
+#|   In 2000 California is at 42 and the synthetic control at 68.
+gap <- gap_by_year(sales, "California", last = 1988)
+synthetic <- sales["California", ] - gap
+plot_by_place(sales["California", ], synthetic, "Packs per person")
+```
+
+:::

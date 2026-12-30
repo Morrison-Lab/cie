@@ -1,0 +1,27 @@
+::: {#def-synthetic-control}
+
+#### synthetic control
+
+Let $\Outvar_{\iobs \runvar}$ be the outcome of place $\iobs$ of the [donor pool](#def-donor-pool) at time $\runvar$.
+Give each place a weight $\synwt{\iobs} \ge 0$, with weights that add up to 1.
+The **synthetic control** at time $\runvar$ is the weighted average [@abadie2010synthetic]:
+
+$$\est{\potout{0, \runvar}}
+= \sumin \synwt{\iobs} \Outvar_{\iobs \runvar}$$ {#eq-synthetic-control}
+
+:::
+
+::: {.notes}
+The value in @eq-synthetic-control stands in for $\potout{0, \runvar}$,
+the [potential outcome](intro-causal.qmd#def-potential-outcome) of the [exposed](intro-causal.qmd#def-action) place without that [exposure](intro-causal.qmd#def-action).
+
+In a [synthetic control](#def-synthetic-control) the weights are chosen to match the exposed place
+before the start $\cutoff$.
+Here they minimize the sum of the squared gaps over those years,
+where $\Outvar_{\runvar}$ is the outcome of the exposed place:
+
+$$\sumover{\runvar < \cutoff}
+\sqf{\Outvar_{\runvar} - \est{\potout{0, \runvar}}}$$ {#eq-synthetic-weights}
+
+@abadie2010synthetic match other characteristics of the places too, such as income and the price of cigarettes.
+:::

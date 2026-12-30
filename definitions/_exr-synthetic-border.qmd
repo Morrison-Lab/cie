@@ -1,0 +1,11 @@
+::: {#exr-synthetic-border}
+
+#### Cigarettes bought across the border
+
+Nevada borders California, and has a weight of `r sprintf("%.3f", weights[["Nevada"]])` in @tbl-synthetic-weights.
+Suppose that after 1989 some Californians bought their cigarettes in Nevada
+to avoid the higher tax.
+
+In which direction would these trips move the estimated [effect](intro-causal.qmd#def-effect) on sales in California?
+
+:::

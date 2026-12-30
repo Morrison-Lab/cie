@@ -1,0 +1,35 @@
+::: {#exm-placebo-test}
+
+#### California among the other states
+
+@fig-placebo-test repeats the analysis for each of the `r nrow(sales)` states.
+
+```{r}
+#| label: fig-placebo-test
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Sales minus the synthetic control in California (dark)
+#|   and in each other state (gray).
+#|   The dotted line is the start of the program.
+#|   Gaps of New Hampshire above 60 are off the plot.
+#| fig-alt: >-
+#|   One line per state from 1970 to 2000.
+#|   Most gray lines stay near 0 until 1988 and spread out afterward,
+#|   from about 35 below to 54 above.
+#|   The dark line for California stays near 0 until 1988 and falls to 27 below,
+#|   lower than every gray line in 2000.
+gaps <- t(vapply(
+  rownames(sales), function(state) gap_by_year(sales, state, last = 1988),
+  numeric(ncol(sales))
+))
+matplot(
+  years, t(gaps),
+  type = "l", lty = 1, col = "gray75", ylim = c(-60, 60),
+  xlab = "Year", ylab = "Gap (packs per person)"
+)
+lines(years, gaps["California", ], lwd = 2)
+abline(v = 1989, lty = 3)
+```
+
+:::
