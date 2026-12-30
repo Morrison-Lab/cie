@@ -2,8 +2,8 @@ Each pair of [strategies](#def-treatment-strategy) has its own [effect](intro-ca
 so "the effect of screening frequency" is not one number
 until the two strategies are named
 [@hernan2020causal, sec. 19.2].
-The simulation knows the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that generated the cohort,
-so it can compute the exact risk of death from breast cancer, $\Expf{\potout{g}}$,
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that generated the cohort are known.
+They give the exact risk of death from breast cancer, $\Expf{\potout{g}}$,
 if every woman followed strategy $g$ (@tbl-true-strategy-risks):
 
 ```{r}

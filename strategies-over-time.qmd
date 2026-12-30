@@ -76,6 +76,14 @@ which counts times, such as months, where this chapter counts rounds.
 
 ---
 
+{{< include definitions/_def-covariate-history.qmd >}}
+
+---
+
+{{< include definitions/_exm-covariate-history.qmd >}}
+
+---
+
 {{< include definitions/_exr-describe-plans.qmd >}}
 
 ---

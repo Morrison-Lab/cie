@@ -34,4 +34,5 @@ A [later section](#deaths-during-the-rounds) says what changes without the first
 and the chapter on [competing events](competing-events.qmd) deals with the second.
 As in the other cohort,
 the risks are far higher than real ones,
-and only the simulation knows the true [effects](intro-causal.qmd#def-effect).
+and the true [effects](intro-causal.qmd#def-effect) are known
+only because the data are simulated.

@@ -4,7 +4,7 @@
 
 Fix a [strategy](#def-treatment-strategy) $g$ and a round $\tidx$.
 Suppose [sequential exchangeability](#def-sequential-exchangeability) and [positivity over time](#def-positivity-over-time) hold for $g$.
-Consider the people with covariate history $\covhist{\tidx} = \covvalhist{\tidx}$ who have followed $g$ through round $\tidx - 1$.
+Consider the people with [covariate history](#def-covariate-history) $\covhist{\tidx} = \covvalhist{\tidx}$ who have followed $g$ through round $\tidx - 1$.
 Some of them follow $g$ in round $\tidx$ too.
 Weight each of those by the inverse of her [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of doing so,
 and give the others weight 0.

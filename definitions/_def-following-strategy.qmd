@@ -7,7 +7,7 @@ if every [treatment](intro-causal.qmd#def-action) that she has received so far i
 
 $$\trthist{\tidx} = \hist{g}{\tidx}$$ {#eq-following-strategy}
 
-A person who does so through the last round,
-so that $\trtfullhist = \fullhist{g}$, is a **follower** of $g$.
+When no round is named, it is the last one:
+a person who follows $g$, or a follower of $g$, has $\trtfullhist = \fullhist{g}$.
 
 :::

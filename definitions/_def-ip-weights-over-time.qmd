@@ -2,7 +2,7 @@
 
 #### IP weight over time
 
-The **IP weight over time** of a person with [treatment history](#def-treatment-history) $\trtvalfullhist$ and covariate history $\covvalfullhist$
+The **IP weight over time** of a person with [treatment history](#def-treatment-history) $\trtvalfullhist$ and [covariate history](#def-covariate-history) $\covvalfullhist$
 is the inverse of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each [treatment](intro-causal.qmd#def-action) that she received, given her past,
 multiplied over the rounds:
 
