@@ -1,0 +1,11 @@
+:::{#sol-unmeasured-tendency}
+<!-- no-figure: a question about a condition, answered in words -->
+[Sequential exchangeability](#def-sequential-exchangeability) fails.
+Among women with the same measured history,
+those who choose annual screening would more often have the variant,
+and so a higher risk of death under any [strategy](#def-treatment-strategy).
+In @fig-feedback-dag,
+the variant would add an arrow from $\Unmconf$ to each interval.
+The [g-formula](#def-g-formula-over-time) uses the same condition,
+so it would be biased too.
+:::

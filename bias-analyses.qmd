@@ -62,6 +62,10 @@ can leave confounding by variables that it did not measure.
 
 ---
 
+{{< include definitions/_exm-sensitivity-analysis.qmd >}}
+
+---
+
 {{< include definitions/_def-bias-parameter.qmd >}}
 
 ---

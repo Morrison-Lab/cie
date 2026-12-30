@@ -1,0 +1,26 @@
+:::{#exm-factual-outcome}
+
+#### The four adults make their choices
+<!-- no-figure: a table of invented binary values, with nothing to plot -->
+
+Suppose that persons 1 and 3 of @tbl-four-adults took aspirin ($\Trtvar = 1$),
+and that persons 2 and 4 did not ($\Trtvar = 0$).
+The [factual outcome](#def-factual-outcome) is $\potout{1}$ for persons 1 and 3
+and $\potout{0}$ for persons 2 and 4 (@tbl-factual-outcomes).
+
+::: {#tbl-factual-outcomes}
+
+| Person | $\Trtvar$ | $\potout{1}$ | $\potout{0}$ | [Factual outcome](#def-factual-outcome) |
+|:------:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 0 | 1 | $\potout{1} = 0$ |
+| 2 | 0 | 0 | 0 | $\potout{0} = 0$ |
+| 3 | 1 | 1 | 1 | $\potout{1} = 1$ |
+| 4 | 0 | 1 | 0 | $\potout{0} = 0$ |
+
+The choice and the factual outcome of each of the four adults.
+
+:::
+
+Only person 3 has a heart attack.
+
+:::
