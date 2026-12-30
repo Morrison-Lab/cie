@@ -1,0 +1,11 @@
+::: {#exr-double-robustness}
+
+#### One right model
+
+By @eq-aipw-error, the large-sample error of the [AIPW estimator](#def-aipw)
+is an average product.
+
+Show that the error is 0
+if at least one of the two fitted models is right.
+
+:::

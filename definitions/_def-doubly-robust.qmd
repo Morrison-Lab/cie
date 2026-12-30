@@ -1,0 +1,18 @@
+:::{#def-doubly-robust}
+
+#### doubly robust estimator
+
+A **doubly robust estimator** is an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eExpf{\meanfnoff{\predvar}{\vZ}}$
+of a [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$
+that has two properties.
+It uses two models:
+one for the outcome and one for the [propensity score](ip-weighting.qmd#def-propensity-score). <!-- check-serial-comma: allow: two items -->
+It is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent)
+if at least one of the two models is right
+[@bang2005doubly; @funk2011doubly].
+A model is right
+if the true function is one of the functions that it can fit.
+
+<!-- def-prose-ok: a property of an estimator; the theorem on double robustness gives an equation for AIPW -->
+
+:::

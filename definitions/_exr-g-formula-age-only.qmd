@@ -1,0 +1,10 @@
+::: {#exr-g-formula-age-only}
+
+#### An outcome model that leaves out a confounder
+
+The outcome model of @exm-parametric-g-formula uses family history, a [confounder](confounding.qmd#def-confounder), and age.
+
+Compute the [g-formula](#def-parametric-g-formula) [risk difference](intro-causal.qmd#def-causal-rd)
+with an outcome model that leaves out family history.
+
+:::

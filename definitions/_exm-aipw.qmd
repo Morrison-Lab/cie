@@ -1,0 +1,31 @@
+:::{#exm-aipw}
+
+#### Correcting the predictions for screening
+
+The function below computes the [AIPW estimator](#def-aipw) for each strategy:
+
+```{r}
+#| label: aipw-function
+#| file: tools/standardization/aipw_risks.R
+```
+
+The next chunk compares its estimates
+with those of the [parametric g-formula](#def-parametric-g-formula),
+in percent, from the same outcome model:
+
+```{r}
+#| label: aipw-screening
+#| collapse: false
+aipw <- aipw_risks(cohort, outcome_model, propensity_model)
+# How far did the weighted errors move the average predictions?
+round(100 * rbind(gformula, correction = aipw - gformula, aipw), 2)
+```
+
+The corrections are at most
+`r sprintf("%.2f", max(abs(100 * (aipw - gformula))))` percentage points,
+which suggests that the outcome model predicts the average risks well.
+The [risk difference](intro-causal.qmd#def-causal-rd) is `r sprintf("%.2f", percentage_points(aipw))` percentage points.
+
+<!-- no-figure: two estimates; the figure of the double robustness example shows the risk difference beside others -->
+
+:::

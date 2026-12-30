@@ -1,0 +1,95 @@
+:::{#exm-extrapolation}
+
+#### Predictions for the missing group
+
+For the [parametric g-formula](#def-parametric-g-formula),
+fit two outcome models to the remaining women of @exm-gap-weights:
+one with a straight line in age on the log-odds scale,
+and one with a curve in age for each strategy and family-history group.
+@fig-extrapolation shows their predictions for the group with the gap.
+
+```{r}
+#| label: fig-extrapolation
+#| fig-cap: >-
+#|   Risk of breast-cancer death under biennial screening
+#|   for women with a family history:
+#|   predictions of two models with 95% confidence bands,
+#|   and the true risk in the simulation (dashed).
+#|   No woman in the shaded range was observed under biennial screening.
+#| fig-alt: >-
+#|   Two panels of risk against age, one per model, with the same dashed
+#|   curve for the true risk, which rises to about 33 percent at age 74. The
+#|   model with a line in age predicts about 35 percent at 74, with a narrow
+#|   band. The model with a curve in age has a narrow band up to age 60; in
+#|   the shaded range from 60 to 74 its band widens until it covers almost
+#|   every risk from 0 to 100 percent.
+#| fig-height: 3.6
+gap_models <- list(
+  "Line in age" = died ~ annual + fh + age,
+  "Curve in age" = died ~ annual * fh * poly(age, 2)
+)
+# Predict for the group with the gap, below and above age 60.
+group <- data.frame(annual = 0, fh = 1, age = 40:74)
+predict_group <- function(formula) {
+  fit <- stats::glm(formula, family = stats::binomial, data = gap_cohort)
+  link <- stats::predict(fit, group, se.fit = TRUE)
+  # Compute the band on the log-odds scale, so that it stays between 0 and 1.
+  margin <- stats::qnorm(0.975) * link$se.fit
+  data.frame(
+    age = group$age,
+    risk = 100 * stats::plogis(link$fit),
+    lower = 100 * stats::plogis(link$fit - margin),
+    upper = 100 * stats::plogis(link$fit + margin)
+  )
+}
+curves <- dplyr::bind_rows(lapply(gap_models, predict_group), .id = "model")
+curves$model <- factor(curves$model, levels = names(gap_models))
+# The simulation has a hidden trait that half the women have: average over it.
+group$truth <- vapply(group$age, function(age) {
+  women <- data.frame(fh = 1, age = age, u = 0:1)
+  100 * true_screening_risk(women, 0, params)
+}, numeric(1))
+ggplot2::ggplot(curves) +
+  ggplot2::aes(x = age, y = risk) +
+  ggplot2::facet_wrap(ggplot2::vars(model)) +
+  ggplot2::annotate(
+    "rect",
+    xmin = 60, xmax = 74, ymin = 0, ymax = 100, alpha = 0.12
+  ) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lower, ymax = upper),
+    fill = strategy_colors[["Biennial"]], alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    color = strategy_colors[["Biennial"]], linewidth = 1
+  ) +
+  ggplot2::geom_line(
+    data = group, ggplot2::aes(y = truth), linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = "Age at the index mammogram (years)", y = "10-year risk (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+```{r}
+#| label: gap-at-74
+#| include: false
+at_74 <- curves[curves$age == 74, ]
+rownames(at_74) <- as.character(at_74$model)
+band_74 <- function(model) {
+  sprintf("%.0f%% to %.0f%%", at_74[model, "lower"], at_74[model, "upper"])
+}
+```
+
+At age 74 the band of the curve model runs from `r band_74("Curve in age")`:
+the data say almost nothing there.
+The band of the line model runs from `r band_74("Line in age")`.
+That band is narrow only because the model assumes
+that the same line continues past age 60.
+Here the assumption is nearly true,
+but no woman in the data could have shown that it was false.
+
+<!-- check-example-placement: allow: it applies the positivity condition of another chapter, which it links -->
+
+:::

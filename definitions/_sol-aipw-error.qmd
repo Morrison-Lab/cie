@@ -1,0 +1,32 @@
+::: {#sol-aipw-error}
+
+Given $\vZ$, the fitted functions are constants.
+Only people who followed strategy $\predvar$ contribute to the correction term,
+so its mean is:
+
+$$
+\begin{aligned}
+&\Expf{\frac{\indicp{\Predvar = \predvar}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Outvar - \emean_{\predvar}(\vZ)} \given \vZ}
+\\ &= \frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} \Expf{\Outvar - \emean_{\predvar}(\vZ) \given \Predvar = \predvar, \vZ}
+&& \text{(split by strategy)}
+\\ &= \frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Expf{\Outvar \given \Predvar = \predvar, \vZ} - \emean_{\predvar}(\vZ)}
+&& \text{(linearity)}
+\\ &= \frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}(\vZ)}
+&& \text{(definition)}
+\end{aligned}
+$$ {#eq-aipw-correction}
+
+Add the prediction $\emean_{\predvar}(\vZ)$ and subtract the true mean $\meanfnoff{\predvar}{\vZ}$.
+Together, those two terms are minus the bracket in the last line,
+so the error given $\vZ$ is:
+
+$$
+\begin{aligned}
+&\frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}(\vZ)} - \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}(\vZ)}
+\\ &= \paren{\frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} - 1} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}(\vZ)}
+\end{aligned}
+$$ {#eq-aipw-collect}
+
+By the law of total expectation, the error is the average of @eq-aipw-collect over $\vZ$.
+
+:::

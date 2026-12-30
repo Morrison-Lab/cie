@@ -1,0 +1,13 @@
+::: {#exr-unmeasured-density}
+
+#### Density left out of both models
+
+Women with dense breast tissue have a higher risk of breast cancer,
+including cancers that appear between two screens [@boyd2007mammographic].
+Suppose that women with dense tissue also choose annual screening more often,
+and that a study did not record density,
+so that both of its models leave density out.
+
+Explain whether an [AIPW estimator](#def-aipw) would remove the [confounding](confounding.qmd#def-confounder) by density.
+
+:::

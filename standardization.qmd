@@ -48,6 +48,7 @@ This chapter removes it with a model for the outcome:
 estimate each kind of woman's risk under each strategy,
 then average those risks over the whole cohort
 [@robins1986new; @hernan2020causal, chapter 13].
+The last part of the chapter combines the two models.
 
 ::: {.notes}
 [What If notes, chapter 13](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html)
@@ -215,15 +216,6 @@ which is another name for the same method.
 
 ---
 
-When you can, fit more than one method.
-The [g-formula](#def-parametric-g-formula) and [IP weighting](ip-weighting.qmd#def-ip-weighting) target the same number (@eq-standardization-ipw),
-so estimates that differ by more than sampling error
-show that at least one model is wrong [@hernan2020causal, chapter 13].
-Estimates that agree do not show that both models are right,
-because both may leave out the same [confounder](confounding.qmd#def-confounder).
-
----
-
 Here the outcome is one yes-or-no answer per woman:
 did she die of breast cancer within ten years?
 This choice of outcome works
@@ -234,6 +226,131 @@ or when the whole risk curve matters,
 model the monthly hazards instead.
 A later chapter, on [competing events](competing-events.qmd), does so.
 
+# Predicting where nobody was observed
+
+[Standardization](#def-standardization) needs [positivity](intro-causal.qmd#def-positivity)
+as much as [IP weighting](ip-weighting.qmd#def-ip-weighting) does.
+If nobody with covariates $\vz$ followed strategy $\predvar$,
+the data cannot show the [outcome regression function](#def-outcome-regression) there.
+Neither method is sure to give a warning.
+
+---
+
+{{< include definitions/_exm-gap-weights.qmd >}}
+
+---
+
+{{< include definitions/_exm-extrapolation.qmd >}}
+
+---
+
+Before you estimate an [effect](intro-causal.qmd#def-effect),
+count the women under each strategy in each group of the covariates.
+An empty group has no weight at all,
+so the weights cannot show it.
+A flexible outcome model gives wide intervals there,
+and a rigid model gives narrow ones.
+
+# Combining an outcome model with a propensity model
+
+---
+
+{{< include definitions/_exr-g-formula-age-only.qmd >}}
+
+---
+
+{{< include definitions/_sol-g-formula-age-only.qmd >}}
+
+---
+
+{{< include definitions/_def-doubly-robust.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[doubly robust estimator in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-doubly-robust),
+which targets the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+and so also assumes the conditions of @thm-standardization-identification.
+:::
+
+---
+
+{{< include definitions/_exm-doubly-robust.qmd >}}
+
+---
+
+{{< include definitions/_def-aipw.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[AIPW estimator in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-aipw),
+which gives the formula for the treated group only.
+:::
+
+---
+
+{{< include definitions/_exm-aipw.qmd >}}
+
+---
+
+{{< include definitions/_exr-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_sol-aipw-error.qmd >}}
+
+---
+
+{{< include _thm-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_exm-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_exr-double-robustness.qmd >}}
+
+---
+
+{{< include definitions/_sol-double-robustness.qmd >}}
+
+---
+
+{{< include _thm-double-robustness.qmd >}}
+
+---
+
+{{< include definitions/_exm-double-robustness.qmd >}}
+
+---
+
+Two models do not guarantee a good estimate.
+@kang2007demystifying simulated data for which both models were wrong,
+but not grossly.
+None of the [doubly robust estimators](#def-doubly-robust) that they tried
+did better than predictions from the wrong outcome model alone.
+@funk2011doubly explain the method for epidemiologists.
+
+# Choosing a method
+
+| Method | Models | [Consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) when |
+|:-------|:-------|:----------------|
+| [IP weighting](ip-weighting.qmd#def-ip-weighting) | Strategy | The strategy model is right |
+| [Parametric g-formula](#def-parametric-g-formula) | Outcome | The outcome model is right |
+| [AIPW](#def-aipw) | Both | At least one model is right |
+
+: Models and conditions of the three methods for estimating a [standardized mean](#def-standardized-mean).
+All three also need [positivity](intro-causal.qmd#def-positivity). {#tbl-choose-method}
+
+---
+
+When you can, fit more than one method.
+The [g-formula](#def-parametric-g-formula) and [IP weighting](ip-weighting.qmd#def-ip-weighting) target the same number (@eq-standardization-ipw),
+so estimates that differ by more than sampling error
+show that at least one model is wrong [@hernan2020causal, chapter 13].
+Estimates that agree do not show that both models are right,
+because both may leave out the same [confounder](confounding.qmd#def-confounder).
+
 # Exercises
 
 ---
@@ -243,3 +360,11 @@ A later chapter, on [competing events](competing-events.qmd), does so.
 ---
 
 {{< include definitions/_sol-standardize-annual-screeners.qmd >}}
+
+---
+
+{{< include definitions/_exr-unmeasured-density.qmd >}}
+
+---
+
+{{< include definitions/_sol-unmeasured-density.qmd >}}
