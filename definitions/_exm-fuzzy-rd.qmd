@@ -3,8 +3,8 @@
 #### The mammogram as the exposure
 
 Take the [exposure](intro-causal.qmd#def-action) to be the mammogram itself,
-instead of having reached the starting age.
-At the [cutoff](#def-rd-cutoff) the share of women with a mammogram in the past year jumps
+instead of a year under the rules of @exm-sharp-rd.
+At the [cutoff](#def-rd-cutoff) the estimated share of women with a mammogram in the past year jumps
 from about `r points(start)`% to about `r points(end)`%.
 Some women have one before 40,
 and many have none after 40,

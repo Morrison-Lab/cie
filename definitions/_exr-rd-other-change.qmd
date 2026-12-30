@@ -1,12 +1,11 @@
 ::: {#exr-rd-other-change}
 
-#### A second program at age 40
+#### Naming the cause of the jump
 
-Suppose that a health insurer offers every member a free check-up in the month she turns 40,
-whatever the cancer guidelines say,
-and that doctors at the check-up often order a mammogram.
+A news story about @exm-rd-identification says:
+"The American Cancer Society's guideline raised the share of women with a yearly mammogram
+by `r round(jump[["estimate"]])` points."
 
-Among the insurer's members,
-is the jump in mammograms at age 40 still the [effect](intro-causal.qmd#def-effect) of the guideline's starting age?
+Is the jump at age 40 the [effect](intro-causal.qmd#def-effect) of that guideline alone?
 
 :::

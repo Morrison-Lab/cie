@@ -29,7 +29,8 @@ The estimated jump in @fig-rd-insurance is
 (95% confidence interval `r points(insurance_jump[["lower"]])`
 to `r points(insurance_jump[["upper"]])`),
 against `r points(jump[["estimate"]])` points for mammograms.
-That supports [continuity at the cutoff](#def-continuity-at-cutoff) without proving it,
-since other variables could still jump.
+So there is no sign that having insurance jumps at age 40.
+That removes one threat to [continuity at the cutoff](#def-continuity-at-cutoff),
+and other variables could still jump.
 
 :::

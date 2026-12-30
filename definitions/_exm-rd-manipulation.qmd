@@ -2,7 +2,8 @@
 
 #### Counting women at each reported age
 
-[Manipulation](#def-rd-manipulation) leaves too many people on one side of the [cutoff](#def-rd-cutoff) and too few on the other.
+[Manipulation](#def-rd-manipulation) in one direction leaves too many people on one side of the [cutoff](#def-rd-cutoff)
+and too few on the other.
 @mccrary2008manipulation turns that sign into a test for a jump in the density of the [running variable](#def-running-variable).
 @fig-rd-manipulation counts the women in the survey by the age they reported.
 
@@ -33,6 +34,7 @@ against `r format(at_age(39, "women"), big.mark = ",")` at age 39
 and `r format(at_age(41, "women"), big.mark = ",")` at age 41.
 Ages 39 and 41 have about the same count,
 so the extra women at 40 do not look like women moved across the cutoff.
+Equal counts would not show manipulation in both directions at once.
 Age 50 has a similar excess,
 which suggests that some people round their age.
 Leaving out age 40 also keeps those rounded answers out of the estimate.

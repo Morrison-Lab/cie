@@ -14,6 +14,8 @@ $$\abs{\lim_{\runvar \downarrow \cutoff} \Prf{\Predvar = 1 \given \Runvar = \run
 :::
 
 ::: {.notes}
-The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) define the same design as a
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) also define a
 [fuzzy regression discontinuity design](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-fuzzy-regression-discontinuity).
+They say in words that the probability jumps, but not from 0 to 1.
+The display here also covers a probability that falls at the cutoff.
 :::

@@ -1,11 +1,14 @@
 ::: {#sol-rd-other-change .solution}
-<!-- no-figure: the second program is a supposition with no data -->
-The jump is no longer the [effect](intro-causal.qmd#def-effect) of the guideline alone.
-Without the guideline, the share with a mammogram would still jump at age 40,
-because the check-up starts there.
-So the mean of $\potout{0}$ is not continuous at the [cutoff](#def-rd-cutoff),
-and [continuity at the cutoff](#def-continuity-at-cutoff) fails.
-The jump then combines the effects of the guideline and of the check-up.
+<!-- no-figure: no data separate the two rules, which start at the same age -->
+The jump is not the [effect](intro-causal.qmd#def-effect) of the guideline alone.
+As @exm-sharp-rd says, insurance plans must also pay the full cost of mammograms from age 40.
+Suppose that the exposure were the guideline only.
+Without it, free mammograms would still start at age 40,
+and the share with a mammogram could still jump there.
+So the mean of $\potout{0}$ need not be continuous at the [cutoff](#def-rd-cutoff),
+and [continuity at the cutoff](#def-continuity-at-cutoff) can fail.
+
+The jump combines the effects of the two rules.
 No choice of [bandwidth](#def-rd-bandwidth) separates them,
 since both start at the same age.
 :::
