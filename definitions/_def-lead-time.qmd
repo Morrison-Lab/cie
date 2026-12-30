@@ -1,6 +1,7 @@
 ::: {#def-lead-time}
 
 #### Lead time
+<!-- wiktionary-link: wrong-sense: lead time -->
 
 Let $\potout{1}$ and $\potout{0}$ denote a woman's ages at diagnosis
 if she is screened and if she is not,
