@@ -35,10 +35,11 @@ dplyr::mutate(
 #|   by which of its two models include family history.
 #|   The dashed line marks the true effect in the cohort.
 #| fig-alt: >-
-#|   Four points in percentage points. With both models, or either one,
-#|   including family history, the estimates are between minus 2.6 and minus
-#|   2.8, near the dashed line at the truth, minus 2.80. With neither, the
-#|   estimate is plus 0.30.
+#|   Four points in percentage points beside a dashed line at the truth,
+#|   minus 2.80. With family history in both models the estimate is minus
+#|   2.81, with it in the propensity model only minus 2.78, and with it in
+#|   the outcome model only minus 2.60. With it in neither, the estimate is
+#|   plus 0.30.
 #| fig-height: 2.4
 four_ways$history_in <- factor(
   four_ways$history_in, levels = rev(four_ways$history_in)

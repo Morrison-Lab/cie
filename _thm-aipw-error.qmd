@@ -13,8 +13,8 @@ times how far off the predicted outcome is
 
 $$
 \begin{aligned}
-&\Expf{\emean_{\predvar}(\vZ) + \frac{\indicp{\Predvar = \predvar}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Outvar - \emean_{\predvar}(\vZ)}} - \Expf{\meanfnoff{\predvar}{\vZ}}
-\\ &= \Expf{\paren{\frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} - 1} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}(\vZ)}}
+&\Expf{\emean_{\predvar}\paren{\vZ} + \frac{\indicp{\Predvar = \predvar}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Outvar - \emean_{\predvar}\paren{\vZ}}} - \Expf{\meanfnoff{\predvar}{\vZ}}
+\\ &= \Expf{\paren{\frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} - 1} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}\paren{\vZ}}}
 \end{aligned}
 $$ {#eq-aipw-error}
 
