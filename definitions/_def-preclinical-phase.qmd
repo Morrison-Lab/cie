@@ -6,7 +6,7 @@ The **preclinical phase** of a cancer is the period
 from the age when a screen could first find it
 to the age when symptoms would lead to its diagnosis
 [@zelen1969theory; @ryser2022overdiagnosis].
-<!-- def-prose-ok: a period of time, whose length @def-sojourn-time gives as an equation -->
+<!-- def-prose-ok: a period of time, whose length the next definition gives as an equation -->
 
 :::
 
