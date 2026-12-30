@@ -51,7 +51,8 @@ because a woman who dies before a second mammogram cannot join the annual one.
 #|   when screening frequency has no effect
 #|   and groups are defined by a second mammogram within 15 months.
 #|   Women can join the annual group in the shaded months.
-#|   Each annual screener's months before her second mammogram are immortal time.
+#|   Each annual screener's months before her second mammogram
+#|   are immortal time.
 #| fig-alt: >-
 #|   Two rising curves. The biennial curve rises quickly during the first 15
 #|   months, while the annual curve stays close to zero. After month 15 the two
