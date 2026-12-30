@@ -5,8 +5,10 @@
 A doctor suggests one of two plans to a patient at her index mammogram:
 
 - choose biennial screening in every round;
-- choose annual screening in a round if the latest result was abnormal,
-  and biennial screening if it was normal.
+- choose annual screening in a round
+  if the latest result was abnormal,
+  and biennial screening
+  if it was normal.
 
 For which plan can the patient write down her three future intervals on the first day?
 
