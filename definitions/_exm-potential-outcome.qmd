@@ -9,8 +9,10 @@ Let $\Outvar = 1$ for a person who has a heart attack in those years,
 and $\Outvar = 0$ for a person who does not.
 Each person has two [potential outcomes](#def-potential-outcome):
 
-- $\potout{1}$ is the outcome that would occur if the person took aspirin, and
-- $\potout{0}$ is the outcome that would occur if the person did not.
+- $\potout{1}$ is the outcome that would occur
+  if the person took aspirin, and
+- $\potout{0}$ is the outcome that would occur
+  if the person did not.
 
 Two binary potential outcomes can combine in four ways,
 and @tbl-four-adults has one person for each.

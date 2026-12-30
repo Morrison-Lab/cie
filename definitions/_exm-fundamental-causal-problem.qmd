@@ -22,7 +22,8 @@ with a question mark for each missing value.
 :::
 
 Persons 2 and 4 have the same recorded data:
-neither took aspirin, and neither had a heart attack.
+neither took aspirin,
+and neither had a heart attack.
 @tbl-four-adults shows that aspirin has no effect on person 2
 and would [cause](#def-cause) a heart attack in person 4.
 By the [fundamental problem of causal inference](#def-fund-causal-problem),

@@ -10,7 +10,8 @@ It is $\potout{1}$ for persons 1 and 3,
 and $\potout{0}$ for persons 2 and 4.
 The recorded outcomes of persons 1 to 4 are therefore 0, 0, 1, and 0.
 
-Consistency can fail when the recorded [action](#def-action) covers more than one choice.
+Consistency can fail
+when the recorded [action](#def-action) covers more than one choice.
 Suppose that the study records $\Trtvar = 1$ for anyone who took any aspirin,
 while $\potout{1}$ is still the outcome with a low dose every day.
 If person 1 took a single tablet in five years and had a heart attack,

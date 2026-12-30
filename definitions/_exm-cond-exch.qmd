@@ -9,7 +9,8 @@ and the Physicians' Health Study assigned `r round(100 * 11037 / 22071)`% [@xie2
 Suppose that we combine the two data sets.
 Let $\vZ$ be a doctor's trial,
 let $\Predvar = 1$ for a doctor assigned to aspirin,
-and let $\potout{0} = 1$ for a doctor who would have a heart attack within five years without aspirin.
+and let $\potout{0}$ be 1 for a doctor who would have a heart attack within five years without aspirin,
+and 0 for the others.
 A placebo counts as no aspirin.
 
 Within each trial, assignment was random.

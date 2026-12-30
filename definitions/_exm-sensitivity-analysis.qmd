@@ -13,11 +13,12 @@ so a [sensitivity analysis](#def-sensitivity-analysis) assumes one.
 
 - One question assumes a value and asks for the [effect](intro-causal.qmd#def-effect).
   If smoking multiplied the true ratio by 0.9,
-  the corrected estimate of the true ratio is $0.78 / 0.9$, about `r sprintf("%.2f", published$hr / 0.9)`.
+  the corrected estimate of the true ratio is $`r published$hr` / 0.9$, about `r sprintf("%.2f", published$hr / 0.9)`.
 - The other question assumes an effect and asks for the value.
-  If screening had no effect, the true ratio would be 1.
+  If screening had no effect,
+  the true ratio would be 1.
   To explain the whole estimate,
-  smoking would have to multiply that ratio by $0.78 / 1 = 0.78$.
+  smoking would have to multiply that ratio by $`r published$hr` / 1 = `r published$hr`$.
 
 Neither answer says how much confounding by smoking there was.
 

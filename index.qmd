@@ -18,9 +18,11 @@ and the later ones fit [regression models](https://morrison-lab.github.io/rme/).
 
 # Guide to the chapters
 
-Read the chapters in this order, which is also the order of the menu.
+Read the chapters in this order,
+which is also the order of the menu.
 Every later group uses the definitions of the first two groups.
-The last two groups do not use each other, so they can come in either order.
+The last two groups do not use each other,
+so they can come in either order.
 Each chapter also comes as slides, a PDF, and a Word document,
 with links on its page.
 
