@@ -14,6 +14,16 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| label: setup-target-trial
+#| include: false
+library(dplyr)
+library(ggplot2)
+for (f in list.files("tools/screening-schedule", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+```
+
 An observational study of a [treatment](intro-causal.qmd#def-action)
 answers a causal question best
 when it is designed as an attempt to emulate
@@ -276,6 +286,12 @@ the comparison favors annual screening
 even if screening frequency has no [effect](intro-causal.qmd#def-effect).
 :::
 
+---
+
+{{< include definitions/_exm-immortal-time-computed.qmd >}}
+
+---
+
 The fix is not to start the annual group's follow-up at the second mammogram:
 that compares people who have survived longer against people who have not.
 The fix the target trial suggests is to start everyone's follow-up
@@ -291,40 +307,6 @@ is following both strategies so far:
 neither the annual nor the biennial strategy calls for a screen yet.
 She cannot be assigned to one group on the basis of what she does later,
 because that is the [immortal time](#def-immortal-time) problem again.
-
-::: {#def-cloning-censoring-weighting}
-### Cloning, censoring, and weighting
-
-To emulate a comparison of strategies
-when a person's early data are compatible with more than one of them:
-
-1. **Clone:** copy each person once per strategy
-   that her data are compatible with at time zero.
-2. **Censor:** censor each clone
-   at the first time her data stop being compatible with that clone's strategy.
-3. **Weight:** correct for the selection the censoring causes <!-- check-term-links: allow: the verb, not the defined noun cause -->
-   with inverse probability of censoring weights,
-   which use the time-varying factors that predict deviation
-   [@cain2010; @hernan2018].
-:::
-
-::: {#exm-cloning-screening}
-### Cloning in the screening comparison
-
-<!-- no-figure: two clones of one woman, described in words -->
-
-A woman who is screened again at month 12
-keeps her annual clone and has her biennial clone
-[censored](#def-cloning-censoring-weighting) at month 12,
-because a 12-month screen deviates from the biennial schedule.
-A woman who is not screened again by the end of the annual window
-has her annual clone censored then.
-A death before either clone is censored is counted under both strategies,
-which is what keeps early deaths from being pushed into one group.
-Because each person appears more than once,
-confidence intervals come from a bootstrap that resamples people,
-not rows.
-:::
 
 ::: {#def-grace-period}
 ### Grace period
@@ -344,13 +326,42 @@ so the annual strategy might allow any screen between months 9 and 15.
 A woman screened at month 10 follows the annual strategy,
 and a woman not yet screened at month 14 still follows it.
 A woman still unscreened at the end of month 15 has deviated from it.
+In the same way, the biennial strategy might allow any screen between months 21 and 27.
 :::
+
+::: {#def-cloning-censoring-weighting}
+### Cloning, censoring, and weighting
+
+To emulate a comparison of strategies
+when a person's early data are compatible with more than one of them:
+
+1. **Clone:** copy each person once per strategy
+   that her data are compatible with at time zero.
+2. **Censor:** censor each clone
+   at the first time her data stop being compatible with that clone's strategy.
+3. **Weight:** correct for the selection the censoring causes <!-- check-term-links: allow: the verb, not the defined noun cause -->
+   with inverse probability of censoring weights,
+   which use the time-varying factors that predict deviation
+   [@cain2010; @hernan2018].
+:::
+
+---
+
+{{< include definitions/_exm-cloning-screening.qmd >}}
+
+---
 
 During a [grace period](#def-grace-period)
 a person's data are compatible with more than one strategy,
 so grace periods are another reason to clone.
 With grace periods, nearly everyone contributes a clone to every strategy
 at [time zero](#def-time-zero), so the clones, not the people, are compared.
+
+---
+
+{{< include definitions/_exm-immortal-time-aligned.qmd >}}
+
+---
 
 The simulated cohort in the next chapters has neither grace periods nor deviations.
 Each woman's strategy is fixed at time zero and she follows it perfectly,
