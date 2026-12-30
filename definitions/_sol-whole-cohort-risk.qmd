@@ -1,4 +1,4 @@
-::: {.solution}
+::: {#sol-whole-cohort-risk}
 <!-- no-figure: a weighted average of two numbers -->
 
 ```{r}

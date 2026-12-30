@@ -1,4 +1,4 @@
-::: {.solution}
+::: {#sol-standardize-annual-screeners}
 <!-- no-figure: one estimate -->
 
 Fit the model to all the women, but average the predictions over the annual screeners only.

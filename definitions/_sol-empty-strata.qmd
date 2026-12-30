@@ -1,4 +1,4 @@
-::: {.solution}
+::: {#sol-empty-strata}
 <!-- no-figure: one count -->
 
 ```{r}

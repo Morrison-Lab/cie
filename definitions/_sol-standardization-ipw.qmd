@@ -20,8 +20,8 @@ $$ {#eq-standardization-ipw-steps}
 The weight leaves the inner mean in the second step,
 because it is the same for everyone with covariates $\vZ$ who followed strategy $\predvar$.
 In the third step, people who followed another strategy contribute 0.
-[Positivity](intro-causal.qmd#def-positivity) makes the denominator greater than 0,
-so the weight is finite and the last step can cancel it.
+[Positivity](intro-causal.qmd#def-positivity) makes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the denominator greater than 0,
+so the weight is finite and the last step can cancel that probability.
 No step mentions a [potential outcome](intro-causal.qmd#def-potential-outcome),
 so [consistency](intro-causal.qmd#def-consistency) and [exchangeability](intro-causal.qmd#def-cond-exch) are not needed.
 

@@ -103,7 +103,7 @@ the same expectation is an integral over the values of $\vZ$ instead of a sum.
 
 ---
 
-The same estimate can be computed one woman at a time,
+The stratified estimates of @exm-standardized-mean can also be computed one woman at a time,
 which is how [standardization](#def-standardization) works without strata.
 
 ---
