@@ -13,7 +13,7 @@ the line through ages 35 to 39 is carried on to age 40, where it stands for that
 The line through ages 41 to 45 is carried back to age 40 in the same way.
 Each line is a weighted least-squares fit to the five shares,
 with weights of one over the squared standard error.
-Each share is placed at the middle of its year of age, such as 39.5.
+Each share is placed at the middle of its year of age.
 
 ```{r}
 #| label: fig-continuity-at-cutoff

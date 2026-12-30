@@ -8,10 +8,10 @@ In the United States two rules about mammograms start at age 40:
   should have the opportunity to begin yearly mammograms at 40.
   It strongly recommends regular mammograms only from 45 [@oeffinger2015breast].
 - The Affordable Care Act makes most private insurance plans pay the full cost of the mammograms
-  that a national task force recommended in 2002 [@carlos2019breast],
+  that the U.S. Preventive Services Task Force recommended in 2002 [@carlos2019breast],
   which started at age 40 [@uspstf2002breast].
 
-In 2016 the same task force recommended routine mammograms only from age 50 [@siu2016breast].
+In 2016 the task force recommended routine mammograms only from age 50 [@siu2016breast].
 
 ---
 

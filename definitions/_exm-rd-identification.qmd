@@ -20,7 +20,7 @@ by about `r round(jump[["estimate"]])` points.
 
 @thm-rd-identification needs values of the [running variable](#def-running-variable)
 as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
-Here the nearest ages with complete exposure or none are 41 and 39,
+Here the nearest ages with complete [exposure](intro-causal.qmd#def-action) or none are 41 and 39,
 so the theorem does not apply directly.
 The estimate needs one more assumption:
 the share without exposure follows the left line up to age 40,
