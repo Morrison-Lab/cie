@@ -1,0 +1,19 @@
+:::{#exm-rv}
+
+#### Treatment and heart attack in the aspirin trial
+<!-- no-figure: defines two binary variables, with one count and nothing to plot -->
+
+Two [random variables](#def-rv) describe each physician in the trial of @exm-action:
+
+- $\Trtvar$ is the assigned [treatment](#def-action),
+  which is 1 for aspirin and 0 for the placebo.
+- $\Outvar$ is 1 if the physician had a heart attack during the study,
+  and 0 if not.
+
+Both differ between physicians.
+For example, $\Outvar = 1$ for `r 139 + 239` of the physicians [@kurth2003inhibition],
+and $\Outvar = 0$ for the others.
+For one physician,
+$\Outvar$ might also differ between the two [actions](#def-action).
+
+:::

@@ -1,0 +1,68 @@
+:::{#exm-cond-exch}
+
+#### Two aspirin trials in one data set
+
+Another trial, the British Doctors' Trial,
+assigned 5,139 male doctors at random to take aspirin or not [@peto1988aspirin].
+It assigned `r round(100 * 3429 / 5139)`% of them to aspirin,
+and the Physicians' Health Study assigned `r round(100 * 11037 / 22071)`% [@xie2014aspirin, table 1].
+Suppose that we combine the two data sets.
+Let $\vZ$ be a doctor's trial,
+let $\Predvar = 1$ for a doctor assigned to aspirin,
+and let $\potout{0}$ be 1 for a doctor who would have a heart attack within five years without aspirin,
+and 0 for the others.
+A placebo counts as no aspirin.
+
+Within each trial, assignment was random.
+So the aspirin group and the other group are [conditionally exchangeable](#def-cond-exch) given the trial:
+$\potout{0} \ind \Predvar \given \vZ$.
+
+In the combined data, the two groups are probably not [exchangeable](#def-exch).
+The British doctors make up `r round(100 * 3429 / (3429 + 11037))`% of the aspirin group
+but only `r round(100 * 1710 / (1710 + 11034))`% of the other group (@fig-aspirin-trials).
+They were also older,
+with a mean age of 61 years against 53 [@gelbenegger2019aspirin, table 2],
+so more of them would probably have a heart attack without aspirin.
+
+```{r}
+#| label: fig-aspirin-trials
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   Doctors from two aspirin trials, by assigned group.
+#|   The British Doctors' Trial makes up a larger share of the aspirin group.
+#| fig-alt: >-
+#|   Two horizontal bars that each add up to 100%.
+#|   The British Doctors' Trial is 24% of the aspirin group
+#|   and 13% of the group without aspirin.
+#|   The Physicians' Health Study is the rest of each bar.
+trial_counts <- data.frame(
+  trial = rep(
+    c("British Doctors' Trial", "Physicians' Health Study"),
+    each = 2
+  ),
+  group = rep(c("Aspirin", "No aspirin"), times = 2),
+  # Doctors without aspirin: each trial's total minus its aspirin group.
+  doctors = c(3429, 5139 - 3429, 11037, 22071 - 11037)
+)
+
+ggplot2::ggplot(trial_counts) +
+  ggplot2::aes(x = doctors, y = group, fill = trial) +
+  ggplot2::geom_col(
+    position = ggplot2::position_fill(reverse = TRUE),
+    width = 0.6
+  ) +
+  ggplot2::scale_x_continuous(
+    labels = function(share) paste0(100 * share, "%")
+  ) +
+  ggplot2::scale_y_discrete(limits = c("No aspirin", "Aspirin")) +
+  ggplot2::scale_fill_manual(values = c("#D55E00", "#0072B2")) +
+  ggplot2::labs(
+    x = "Share of the group",
+    y = "Assigned group",
+    fill = "Trial"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-effect}
+
+#### The effect of aspirin on each of the four adults
+<!-- no-figure: four differences of 0 and 1, with nothing to plot -->
+
+For the four adults of @tbl-four-adults,
+consider the [effect](#def-effect) of taking aspirin on heart attack,
+relative to not taking it.
+Use the difference $\potout{1} - \potout{0}$ as the contrast.
+
+- For person 1 the effect is $0 - 1 = -1$:
+  aspirin prevents a heart attack.
+- For person 2 the effect is $0 - 0 = 0$.
+- For person 3 the effect is $1 - 1 = 0$.
+- For person 4 the effect is $1 - 0 = 1$:
+  aspirin brings on a heart attack.
+
+Swapping the [action](#def-action) and the alternative reverses the sign.
+The effect of not taking aspirin, relative to taking it,
+is $\potout{0} - \potout{1}$,
+which is 1 for person 1 and $-1$ for person 4.
+
+:::
