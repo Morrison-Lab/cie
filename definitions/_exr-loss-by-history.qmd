@@ -28,7 +28,7 @@ by_history |>
   )
 ```
 
-Compute the [risk difference](intro-causal.qmd#def-causal-rd) among the women who stay,
-and compare it with the true difference in the whole trial. <!-- single-ask-ok: the comparison is the point of the computation -->
+Compute the [risk difference](intro-causal.qmd#def-causal-rd) among the women who stay, <!-- single-ask-ok: the comparison is the point of the computation -->
+and compare it with the true difference in the whole trial.
 
 :::

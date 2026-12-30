@@ -6,11 +6,11 @@ A person is **lost to follow-up**
 if the study stops observing them
 before their outcome is known
 [@howe2016selection; @wikipedia_lost_to_follow_up].
-The indicator $\Selvar$ is 1 for a person whose outcome the study learns
+The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $\Selvar$ is 1 for a person whose outcome the study learns
 and 0 for a person who is lost.
 
 Other names for loss to follow-up are dropout and attrition.
-It is one source of right censoring. <!-- check-term-links: allow: censoring in the survival-analysis sense, not cloning -->
+It is one source of [right censoring](https://morrison-lab.github.io/rme/chapters/intro-to-survival-analysis.html#def-right-censor).
 
 <!-- def-prose-ok: the indicator only records which case holds, so a display would repeat the sentence -->
 

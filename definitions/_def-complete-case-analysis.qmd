@@ -2,7 +2,7 @@
 
 #### complete-case analysis
 
-A **complete-case analysis** uses only the people whose data are complete.
+A **complete-case analysis** is an analysis that uses only the people whose data are complete.
 In a study with [loss to follow-up](#def-loss-to-follow-up),
 it leaves out everybody who was lost.
 
