@@ -1,0 +1,100 @@
+::: {#exm-length-bias}
+
+#### Length bias in the simulated cohort
+
+```{r}
+#| label: length-bias-sojourn
+#| include: false
+sojourn_found <- mean(with_screening$sojourn[has_lead_time])
+between_screens <- with_screening$route == "clinical" &
+  with_screening$diagnosis < max(screen_ages)
+sojourn_missed <- mean(with_screening$sojourn[between_screens])
+# Shuffling the time from symptoms to death among cancers that give symptoms
+# makes later survival unrelated to sojourn time, and changes nothing else.
+set.seed(3)
+shuffled <- women
+progressive <- which(is.finite(women$clinical))
+symptoms_to_death <- (women$cancer_death - women$clinical)[progressive]
+shuffled$cancer_death[progressive] <- women$clinical[progressive] +
+  sample(symptoms_to_death)
+shuffled <- apply_screening(shuffled, numeric(0), params)
+shuffled_gap <- 100 * (
+  compute_case_survival(
+    shuffled[has_lead_time, ], shuffled$diagnosis[has_lead_time], 10
+  ) - compute_case_survival(
+    shuffled[in_program_years, ], shuffled$diagnosis[in_program_years], 10
+  )
+)
+length_gap <- at_ten[["screen_from_symptoms"]] -
+  at_ten[["clinical_program_years"]]
+stopifnot(
+  sojourn_found > sojourn_missed,
+  abs(shuffled_gap) < length_gap / 10
+)
+```
+
+Among cancers that would give symptoms,
+those that the program finds have an average [sojourn time](#def-sojourn-time) of `r round(sojourn_found, 1)` years.
+Those that give symptoms before age `r max(screen_ages)` despite the program average `r round(sojourn_missed, 1)` years.
+
+@fig-length-bias counts from the start of symptoms in both groups, so [lead time](#def-lead-time) plays no part.
+The comparison group holds every cancer that became detectable by age `r max(screen_ages)`,
+when the program ends, and would give symptoms.
+It includes the cancers that became detectable and gave symptoms between two screens.
+Ten-year survival is `r sprintf("%.1f", at_ten[["screen_from_symptoms"]])`% for the cancers that the program found.
+It is `r sprintf("%.1f", at_ten[["clinical_program_years"]])`% for the comparison group.
+Screening changed no death, so this gap is not a benefit of the program:
+it is `r round(length_gap, 1)` percentage points of [length bias](#def-length-bias).
+If we shuffle the times from symptoms to death among the cancers,
+so that slow cancers no longer kill later,
+the gap all but vanishes (`r round(shuffled_gap, 1)` percentage points).
+
+```{r}
+#| label: fig-length-bias
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   Breast cancer survival from the start of symptoms
+#|   in the simulated cohort.
+#| fig-alt: >-
+#|   Two falling survival curves over 20 years, both starting at 100
+#|   percent. The curve for cancers that the program finds stays well above
+#|   the curve for all cancers detectable by age 74.
+from_symptoms <- data.frame(
+  years = rep(years, 2),
+  survival = 100 * c(
+    curves$screen_from_symptoms,
+    curves$clinical_program_years
+  ),
+  cancers = rep(
+    c("Found by the program", "All detectable by age 74"),
+    each = length(years)
+  )
+)
+ggplot2::ggplot(from_symptoms) +
+  ggplot2::aes(
+    x = years, y = survival, color = cancers, linetype = cancers
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(values = c("#D55E00", "#0072B2")) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Years since symptoms start",
+    y = "Breast cancer survival (%)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+::: {.notes}
+A simulated gap depends on how strongly [sojourn time](#def-sojourn-time) and later survival go together,
+which we chose.
+In real data the link may be weaker.
+@lawrence2009population compared women with screen-detected and symptomatic breast cancers.
+The ratio of their ten-year risks of dying of the cancer was 0.34 before any correction.
+Correcting for [lead time](#def-lead-time) moved it to 0.49,
+but correcting for [length bias](#def-length-bias) as well moved it only to a median of 0.51.
+:::

@@ -1,0 +1,11 @@
+::: {#sol-fast-and-slow .solution}
+The screen finds a cancer only during its [preclinical phase](#def-preclinical-phase).
+
+- A fast cancer is in that phase if it became detectable within the last year.
+  There are 10 such fast cancers.
+- A slow cancer is in that phase if it became detectable within the last four years.
+  There are $4 \cdot 10 = 40$ such slow cancers.
+
+The screen finds four slow cancers for each fast one,
+although equal numbers of the two arise.
+:::

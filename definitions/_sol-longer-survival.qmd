@@ -1,0 +1,16 @@
+::: {#sol-longer-survival .solution}
+Survival and mortality follow different women from different starting points.
+Survival follows the diagnosed women from diagnosis.
+Mortality follows all randomized women from randomization.
+
+Mammography changes who is diagnosed and when.
+During the screening years, `r cnbss$cases_screening_years[["mammography"]]` women were diagnosed in the mammography arm
+and `r cnbss$cases_screening_years[["control"]]` in the control arm [@miller2014cnbss].
+So the survival comparison is not between similar groups of women.
+
+Three changes lengthen survival without preventing a death:
+
+- a cancer is found earlier, so the count of years starts earlier;
+- a screen finds mostly slow cancers;
+- a screen finds some cancers that would never have been noticed.
+:::

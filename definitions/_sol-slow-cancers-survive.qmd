@@ -1,0 +1,8 @@
+::: {#sol-slow-cancers-survive .solution}
+Among the cancers that the screen finds, one fifth are fast and four fifths are slow.
+Their ten-year survival is $\frac{1}{5} \cdot 40\% + \frac{4}{5} \cdot 80\% = 72\%$.
+Among the others, it is $\frac{1}{2} \cdot 40\% + \frac{1}{2} \cdot 80\% = 60\%$.
+The difference is 12 percentage points,
+although screening changed nobody's survival.
+Both figures count from the start of symptoms, so [lead time](#def-lead-time) does not explain the difference.
+:::

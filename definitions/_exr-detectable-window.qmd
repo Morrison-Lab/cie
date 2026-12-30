@@ -1,0 +1,11 @@
+::: {#exr-detectable-window}
+
+#### The window for a screen
+
+Suppose a mammogram could first have found a woman's cancer when she was 56 years old.
+She was never screened.
+The cancer gave her symptoms at age 63, which led to its diagnosis.
+
+During which window of ages could a screen have found her cancer before her symptoms did?
+
+:::

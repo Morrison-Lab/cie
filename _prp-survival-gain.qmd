@@ -1,0 +1,20 @@
+::: {#prp-survival-gain}
+
+#### Lead time adds to survival even if nobody lives longer
+
+Suppose a woman would be diagnosed with or without screening,
+at ages $\potout{1}$ and $\potout{0}$,
+and that she dies at the same age, $\text{death}$, either way.
+Then her [lead time](#def-lead-time) adds to her survival from diagnosis, year for year:
+
+$$\paren{\text{death} - \potout{1}} - \paren{\text{death} - \potout{0}} = \potout{0} - \potout{1}$$ {#eq-survival-gain}
+
+:::
+
+---
+
+::: {.proof}
+Her age at death is the same in both terms on the left side of @eq-survival-gain, so it cancels.
+What remains is $\potout{0} - \potout{1}$,
+which is the [lead time](#def-lead-time) by @eq-lead-time.
+:::

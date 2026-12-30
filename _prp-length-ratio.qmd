@@ -1,0 +1,38 @@
+::: {#prp-length-ratio}
+
+#### The expected yield of one screen equals the rate times the sojourn time
+
+Suppose cancers of kind $\groupidx$ become detectable in a cohort at a constant rate of $\rate_{\groupidx}$ per year,
+each with [sojourn time](#def-sojourn-time) $\text{sojourn}_{\groupidx}$.
+Everyone is screened once, more than $\text{sojourn}_{\groupidx}$ years after these cancers began to arise,
+by a test that misses no cancer.
+Ignore deaths before the screen.
+Then the expected yield of the screen, the number of cancers of kind $\groupidx$ that it finds,
+equals the rate times the sojourn time:
+
+$$\Expf{\text{found}_{\groupidx}} = \rate_{\groupidx} \, \text{sojourn}_{\groupidx}$$ {#eq-length-count}
+
+For two kinds of cancer,
+the ratio of the expected numbers found is the ratio of their rates
+times the ratio of their sojourn times:
+
+$$\frac{\Expf{\text{found}_2}}{\Expf{\text{found}_1}} = \frac{\rate_2}{\rate_1} \cdot \frac{\text{sojourn}_2}{\text{sojourn}_1}$$ {#eq-length-ratio}
+
+:::
+
+---
+
+::: {.proof}
+A screen that misses no cancer finds one of kind $\groupidx$ exactly when
+the cancer became detectable within the $\text{sojourn}_{\groupidx}$ years before the screen,
+because its [preclinical phase](#def-preclinical-phase) lasts that long.
+At a constant rate of $\rate_{\groupidx}$ per year,
+the expected number of such cancers is $\rate_{\groupidx} \, \text{sojourn}_{\groupidx}$, which is @eq-length-count.
+Dividing @eq-length-count for kind 2 by the same equation for kind 1 gives @eq-length-ratio.
+:::
+
+::: {.notes}
+Sampling in proportion to length also arises outside screening.
+@zelen2004forward gives the theory for early detection,
+with [sojourn times](#def-sojourn-time) that vary and rates that depend on age.
+:::
