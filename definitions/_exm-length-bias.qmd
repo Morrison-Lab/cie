@@ -11,12 +11,11 @@ between_screens <- with_screening$route == "clinical" &
 sojourn_missed <- mean(with_screening$sojourn[between_screens])
 # Shuffling the time from symptoms to death among cancers that give symptoms
 # makes later survival unrelated to sojourn time, and changes nothing else.
-set.seed(3)
 shuffled <- women
 progressive <- which(is.finite(women$clinical))
 symptoms_to_death <- (women$cancer_death - women$clinical)[progressive]
 shuffled$cancer_death[progressive] <- women$clinical[progressive] +
-  sample(symptoms_to_death)
+  withr::with_seed(3, sample(symptoms_to_death))
 shuffled <- apply_screening(shuffled, numeric(0), params)
 shuffled_gap <- 100 * (
   compute_case_survival(
