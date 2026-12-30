@@ -1,0 +1,58 @@
+:::{#exm-g-formula-over-time}
+
+#### Averaging over the results of two rounds
+
+<!-- no-figure: a worked sum with four terms, shown as a table -->
+
+Take the women whose first result was normal and who had no family history,
+ignore age,
+and take the always-annual [strategy](#def-treatment-strategy).
+After round 0, a woman can have one of four pairs of results.
+Proportions in the cohort estimate each part of the [g-formula](#def-g-formula-over-time) (@tbl-g-formula):
+
+```{r}
+#| label: tbl-g-formula
+#| tbl-cap: >-
+#|   The four terms of the g-formula for always annual screening,
+#|   among women with a normal first result and no family history
+stratum <- cohort |>
+  filter(abnormal_0 == 0, fh == 0)
+followed_0 <- filter(stratum, annual_0 == 1)
+followed_1 <- filter(followed_0, annual_1 == 1)
+followed_2 <- filter(followed_1, annual_2 == 1)
+p_result_1 <- followed_0 |>
+  count(abnormal_1) |>
+  mutate(p_1 = n / sum(n), n = NULL)
+p_result_2 <- followed_1 |>
+  count(abnormal_1, abnormal_2) |>
+  mutate(p_2 = n / sum(n), n = NULL, .by = abnormal_1)
+terms <- followed_2 |>
+  summarize(risk = mean(death), .by = c(abnormal_1, abnormal_2)) |>
+  left_join(p_result_1, by = "abnormal_1") |>
+  left_join(p_result_2, by = c("abnormal_1", "abnormal_2")) |>
+  arrange(abnormal_1, abnormal_2) |>
+  mutate(product = p_1 * p_2 * risk) |>
+  select(abnormal_1, abnormal_2, p_1, p_2, risk, product)
+g_by_hand <- sum(terms$product)
+true_stratum <- true_strategy_risk(stratum, always_annual)
+knitr::kable(
+  terms,
+  digits = 3,
+  col.names = c(
+    "Result 1", "Result 2", "Prob. of result 1",
+    "Prob. of result 2", "Risk", "Product"
+  )
+)
+```
+
+The products add up to `r sprintf("%.1f", 100 * g_by_hand)`%,
+against a true risk of `r sprintf("%.1f", 100 * true_stratum)`% for these women.
+The sum is too high because it ignores age:
+older women choose annual screening more often and have a higher risk of death.
+A later example uses models to bring age in.
+
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the second result is taken among women
+who had the first result and annual intervals so far,
+because the strategy itself affects how often results are abnormal.
+
+:::

@@ -1,0 +1,17 @@
+:::{#sol-g-formula-over-time}
+<!-- no-figure: a derivation -->
+[Sequential exchangeability](#def-sequential-exchangeability) lets the condition include [following](#def-following-strategy) $g$ in round $\tidx$ as well,
+and [positivity over time](#def-positivity-over-time) says that some people do.
+Then average over the next covariate:
+
+$$
+\begin{aligned}
+\obsmean{\covvalhist{\tidx}}
+&= \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}} \\
+&= \sum_{l_{\tidx + 1}} \obsmean{\covvalhist{\tidx + 1}} \, \condPr{L_{\tidx + 1} = l_{\tidx + 1}}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}}
+\end{aligned}
+$$ {#eq-g-formula-step}
+
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the sum involve only observed variables.
+<!-- restated-ok: the theorem that follows states the result of repeating this step -->
+:::

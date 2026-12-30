@@ -1,0 +1,17 @@
+:::{#def-g-formula-over-time}
+
+#### The g-formula over time
+
+Suppose the covariates are discrete.
+The **g-formula over time** for the [strategy](#def-treatment-strategy) $g$ averages the mean outcome given each covariate history,
+weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of that history when everyone follows $g$:
+
+$$\obsmean{g} \eqdef \sum_{\covvalfullhist} \Expf{\Outvar \given \covfullhist = \covvalfullhist, \trtfullhist = \fullhist{g}} \prod_{\tidx = 0}^{K} \condPr{L_\tidx = l_\tidx}{\covhist{\tidx - 1} = \covvalhist{\tidx - 1}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}$$ {#eq-g-formula-over-time}
+
+[@hernan2020causal, sec. 21.1].
+The sum runs over the covariate histories that can occur under $g$,
+and $\hist{g}{\tidx}$ holds the [treatments](intro-causal.qmd#def-action) that $g$ assigns to a person with history $\covvalfullhist$.
+The factor for round 0 is $\Prf{L_0 = l_0}$.
+With a single round, the g-formula is [standardization](competing-events.qmd#def-standardization) over $L_0$.
+
+:::

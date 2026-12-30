@@ -1,0 +1,92 @@
+:::{#exm-g-formula-estimate}
+
+#### Estimating the g-formula with models
+
+Age has too many values for a table like the one in @exm-g-formula-over-time,
+so models estimate the parts of the [g-formula](#def-g-formula-over-time):
+two logistic regressions for the results of rounds 1 and 2, given the past,
+and one for death, given the whole history.
+
+```{r}
+#| label: fit-rounds-models-function
+#| file: tools/gformula/fit_rounds_models.R
+```
+
+The next function adds up the g-formula for each woman,
+starting from her own first result, family history, and age,
+and averages over the women:
+
+```{r}
+#| label: gformula-risk-function
+#| file: tools/gformula/gformula_risk.R
+```
+
+@fig-g-formula-estimates shows that
+the estimates nearly coincide with the true risks.
+
+```{r}
+#| label: fig-g-formula-estimates
+#| fig-cap: >-
+#|   Risk of death from breast cancer if every woman followed each strategy:
+#|   estimates from the g-formula, and the true risks.
+#| fig-alt: >-
+#|   Dot plot with three strategies. For each one, the g-formula estimate
+#|   nearly covers the true risk: about 6 percent for always annual, 9 for
+#|   annual after abnormal, and 12 for always biennial.
+#| fig-height: 2.8
+models <- fit_rounds_models(cohort)
+g_risk <- vapply(
+  strategies,
+  function(strategy) {
+    gformula_risk(
+      cohort,
+      strategy = strategy,
+      p_abnormal = models$p_abnormal,
+      p_death = models$p_death
+    )
+  },
+  numeric(1)
+)
+rd_g <- g_risk[["Always annual"]] - g_risk[["Always biennial"]]
+rd_observed_results <- mean(
+  models$p_death(assign_interval(cohort, 1)) -
+    models$p_death(assign_interval(cohort, 0))
+)
+tibble(
+  strategy = names(strategies),
+  "g-formula" = g_risk,
+  "true" = true_risk
+) |>
+  pivot_longer(cols = !strategy, names_to = "kind", values_to = "risk") |>
+  ggplot() +
+  aes(x = 100 * risk, y = strategy, color = kind, shape = kind) +
+  geom_point(size = 3) +
+  expand_limits(x = 0) +
+  scale_color_manual(
+    values = c("g-formula" = "#009E73", true = "#000000")
+  ) +
+  scale_shape_manual(values = c("g-formula" = "circle", true = "cross")) +
+  labs(
+    x = "Ten-year risk (%)",
+    y = NULL,
+    color = NULL,
+    shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The estimated [risk difference](intro-causal.qmd#def-causal-rd) between always annual and always biennial
+is `r sprintf("%.1f", 100 * rd_g)` percentage points,
+against a true `r sprintf("%.1f", 100 * true_rd)`.
+
+The g-formula conditions on the results too,
+so conditioning on them is not the mistake by itself.
+The difference is in the averaging.
+The g-formula averages over the results that women would have under the [strategy](#def-treatment-strategy).
+Averaging the predictions of the same model for death
+over the results that women in fact had
+gives `r sprintf("%.1f", 100 * rd_observed_results)`,
+about as far off as the second regression of @fig-regression-misses.
+
+:::

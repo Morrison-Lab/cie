@@ -242,6 +242,45 @@ The model there is one example, for a mean outcome that is linear in the amount 
 
 {{< include definitions/_exm-marginal-structural-model.qmd >}}
 
+# The g-formula over time
+
+{{< include definitions/_def-g-formula-over-time.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[the g-formula for time-varying treatments in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-g-formula-tv).
+:::
+
+---
+
+{{< include definitions/_exm-g-formula-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exr-g-formula-over-time.qmd >}}
+
+---
+
+{{< include definitions/_sol-g-formula-over-time.qmd >}}
+
+---
+
+{{< include _thm-g-formula-over-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-g-formula-estimate.qmd >}}
+
+# Using the methods
+
+## Comparing the estimates
+
+{{< include _sec-compare-strategy-estimates.qmd >}}
+
+## Deaths during the rounds
+
+{{< include _sec-deaths-during-rounds.qmd >}}
+
 # Exercises
 
 {{< include definitions/_exr-weight-by-hand.qmd >}}
@@ -257,3 +296,11 @@ The model there is one example, for a mean outcome that is linear in the amount 
 ---
 
 {{< include definitions/_sol-weights-without-results.qmd >}}
+
+---
+
+{{< include definitions/_exr-unmeasured-tendency.qmd >}}
+
+---
+
+{{< include definitions/_sol-unmeasured-tendency.qmd >}}

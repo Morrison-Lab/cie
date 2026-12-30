@@ -29,7 +29,8 @@ They play the parts of $X$ and $\vZ$ in the [IP weighting](ip-weighting.qmd) cha
 The simulation is simpler than real life in two ways.
 No woman dies before the last choice is made at year 4,
 and nobody dies of anything but breast cancer.
-The chapter on [competing events](competing-events.qmd) deals with the second simplification.
+A [later section](#deaths-during-the-rounds) says what changes without the first simplification,
+and the chapter on [competing events](competing-events.qmd) deals with the second.
 As in the other cohort,
 the risks are far higher than real ones,
 and only the simulation knows the true [effects](intro-causal.qmd#def-effect).
