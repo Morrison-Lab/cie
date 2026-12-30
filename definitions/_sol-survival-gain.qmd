@@ -1,0 +1,15 @@
+::: {#sol-survival-gain .solution}
+With the screen, she survives $\text{death} - \potout{1}$ years from diagnosis.
+Without it, she survives $\text{death} - \potout{0}$ years.
+The difference is
+
+$$
+\ba
+\paren{\text{death} - \potout{1}} - \paren{\text{death} - \potout{0}}
+&= \text{death} - \potout{1} - \text{death} + \potout{0}
+\\&= \potout{0} - \potout{1}
+\ea
+$$ {#eq-survival-gain-steps}
+
+By @eq-lead-time, this difference is her [lead time](#def-lead-time).
+:::

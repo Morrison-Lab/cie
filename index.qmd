@@ -80,6 +80,13 @@ and each estimate can be compared with them.
     compares plans that last for years,
     when each mammogram's result can change the next choice.
 
+## Survival after screening finds a cancer
+
+14. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+    shows why people whose cancer was found by screening
+    can live longer after diagnosis,
+    even if screening prevents no deaths.
+
 The [Further resources](further-resources.qmd) page describes the Catalog of Bias.
 
 # Related sites

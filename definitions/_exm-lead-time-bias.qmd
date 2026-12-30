@@ -1,0 +1,58 @@
+::: {#exm-lead-time-bias}
+
+#### Lead-time bias in the simulated cohort
+
+@fig-lead-time-bias follows one group of simulated women twice.
+The program found their cancers,
+which would later have given symptoms.
+Both curves show the same women and the same deaths.
+Only the starting point differs.
+
+Survival here counts deaths from breast cancer only.
+It is the share of the diagnosed women who would not die of their cancer within ten years
+if nothing else could kill them first.
+The simulation gives the age at which each cancer would kill,
+so no [competing event](competing-events.qmd#def-competing-event) hides it.
+
+Counted from the screen, their ten-year survival is `r sprintf("%.1f", at_ten[["screen_symptoms_later"]])`%.
+Counted from the age when symptoms would have appeared,
+it is `r sprintf("%.1f", at_ten[["screen_from_symptoms"]])`%.
+The gap between the curves is [lead-time bias](#def-lead-time-bias).
+
+```{r}
+#| label: fig-lead-time-bias
+#| fig-height: 3
+#| fig-cap: >-
+#|   Breast cancer survival of the same simulated women,
+#|   counted from two starting points.
+#| fig-alt: >-
+#|   Two falling survival curves over 20 years. The curve counted from
+#|   the screen stays above the curve counted from the age when symptoms
+#|   would have appeared, most clearly in the first ten years.
+same_women <- data.frame(
+  years = rep(years, 2),
+  survival = 100 * c(
+    curves$screen_symptoms_later,
+    curves$screen_from_symptoms
+  ),
+  start = rep(
+    c("Diagnosis by the screen", "When symptoms would appear"),
+    each = length(years)
+  )
+)
+ggplot2::ggplot(same_women) +
+  ggplot2::aes(x = years, y = survival, color = start, linetype = start) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#009E73")) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Years since the starting point",
+    y = "Breast cancer survival (%)",
+    color = "Counted from",
+    linetype = "Counted from"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
