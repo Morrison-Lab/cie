@@ -14,6 +14,6 @@ of $\Expf{\potout{\predvar} \given \vZ}$.
 :::
 
 Show that the mean [potential outcome](intro-causal.qmd#def-potential-outcome) $\Expf{\potout{\predvar}}$
-equals the [standardized mean](#def-standardized-mean) for strategy $\predvar$.
+equals the [standardized mean](#def-standardized-mean) for [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$.
 
 :::

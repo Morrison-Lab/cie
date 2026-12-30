@@ -4,7 +4,7 @@
 
 The [standardized mean](#def-standardized-mean) weights each stratum's risk
 by the share of all the women who are in that stratum.
-The crude risk of a strategy instead weights the same risks
+The crude risk of a [strategy](strategies-over-time.qmd#def-treatment-strategy) instead weights the same risks
 by the shares among the women who followed that strategy.
 @fig-stratum-shares compares the two sets of weights.
 

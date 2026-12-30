@@ -6,7 +6,7 @@ The [percentile bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def
 repeats the whole analysis in each resample of the women, including the model fit.
 For comparison, the code also bootstraps the
 [IP weighted](ip-weighting.qmd#def-ip-weighting) estimate,
-with a logistic model of the strategy on family history and age.
+with a logistic model of the [strategy](strategies-over-time.qmd#def-treatment-strategy) on family history and age.
 
 ```{r}
 #| label: ipw-function
