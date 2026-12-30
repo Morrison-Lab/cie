@@ -1,4 +1,5 @@
-# Tests for the functions in tools/resource-list/, which write the home page's resource lists.
+# Tests for the functions in tools/resource-list/,
+# which write the resource lists of the home page.
 # Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
