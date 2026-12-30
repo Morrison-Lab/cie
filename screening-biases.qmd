@@ -387,9 +387,10 @@ Emulation does not fix everything:
   screening raises the risk at first, even if the design is right.
   That rise is a real [effect](intro-causal.qmd#def-effect) of screening on diagnosis,
   made of lead time and [overdiagnosis](#def-overdiagnosis).
-- **Short follow-up.** The excess of diagnoses
-  [equals the risk of overdiagnosis over a lifetime](#prp-excess-diagnoses).
-  Before that, it also contains lead time.
+- **Short follow-up.** Over a lifetime,
+  the excess of diagnoses [equals the risk of overdiagnosis](#prp-excess-diagnoses),
+  if screening prevents no cancers.
+  Before that, the excess also contains lead time.
 - **[Confounding](confounding.qmd#def-confounder).** Women choose whether to be screened,
   which leads to [healthy screenee bias](#sec-healthy-screenee-bias), the subject of the next section.
 
