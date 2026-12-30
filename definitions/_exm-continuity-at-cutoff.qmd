@@ -9,7 +9,8 @@ the share with a mammogram would then pass through age 40 without a jump,
 because a woman's health, worries, and doctors do not change suddenly on her 40th birthday.
 
 In @fig-continuity-at-cutoff,
-the line through ages 35 to 39 is carried on to age 40, where it stands for that missing share.
+the line through ages 35 to 39 is carried on to age 40,
+where it stands for that missing share.
 The line through ages 41 to 45 is carried back to age 40 in the same way.
 Each line is a weighted least-squares fit to the five shares,
 with weights of one over the squared standard error.
