@@ -18,16 +18,14 @@ with a logistic model of the strategy on family history and age.
 #| collapse: false
 propensity_model <- annual ~ fh + age
 ipw <- ipw_risks(cohort, propensity_model)
-both_differences <- function(dat) {
-  c(
-    gformula = percentage_points(gformula_risks(dat, outcome_model)),
-    ipw = percentage_points(ipw_risks(dat, propensity_model))
-  )
-}
 set.seed(2)
 # Few resamples, to keep the page quick to render: use 1000 or more in practice.
 resampled <- replicate(200, {
-  both_differences(cohort[sample.int(nrow(cohort), replace = TRUE), ])
+  resample <- cohort[sample.int(nrow(cohort), replace = TRUE), ]
+  c(
+    gformula = percentage_points(gformula_risks(resample, outcome_model)),
+    ipw = percentage_points(ipw_risks(resample, propensity_model))
+  )
 })
 intervals <- apply(resampled, 1, stats::quantile, probs = c(0.025, 0.975))
 round(intervals, 2)
@@ -75,7 +73,8 @@ ggplot2::ggplot(estimates) +
 ```
 
 Every adjusted estimate is closer to the truth than the crude one (@fig-compare-estimates).
-The [g-formula](#def-parametric-g-formula) models the outcome, while IP weighting models the strategy.
+The [g-formula](#def-parametric-g-formula) models the outcome,
+while IP weighting models the strategy.
 Their estimates are
 `r sprintf("%.2f", percentage_points(gformula))` and `r sprintf("%.2f", percentage_points(ipw))`.
 The difference between them is much smaller than the width of either interval.

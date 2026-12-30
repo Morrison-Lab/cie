@@ -7,8 +7,10 @@ The mean of $\Outvar$ in a group is the group's risk.
 With family history and four age groups as the covariates $\vZ$,
 the [outcome regression function](#def-outcome-regression) of each strategy has eight values.
 @fig-outcome-regression shows their estimates, the observed risks.
-The age groups are ten years wide, except the last, because the cohort stops at age 74.
-Narrower groups would describe age better, but they would hold fewer women.
+The age groups are ten years wide, except the last,
+because the cohort stops at age 74.
+Narrower groups would describe age better,
+but they would hold fewer women.
 
 ```{r}
 #| label: fig-outcome-regression

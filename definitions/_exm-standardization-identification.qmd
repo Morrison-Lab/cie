@@ -2,7 +2,8 @@
 
 #### Checking the conditions in the simulated cohort
 
-We know how the cohort was simulated, so we can check the conditions of @thm-standardization-identification.
+We know how the cohort was simulated,
+so we can check the conditions of @thm-standardization-identification.
 
 - [Consistency](intro-causal.qmd#def-consistency):
   each woman's outcome was drawn from her hazards under the strategy that she followed.
@@ -14,7 +15,8 @@ We know how the cohort was simulated, so we can check the conditions of @thm-sta
   that chance is always strictly between 0 and 1.
 
 So the conditions hold given family history and exact age.
-Given family history and the age groups of @exm-standardized-mean, [exchangeability](intro-causal.qmd#def-cond-exch) only holds approximately:
+Given family history and the age groups of @exm-standardized-mean,
+[exchangeability](intro-causal.qmd#def-cond-exch) only holds approximately:
 within an age group,
 the older women are more likely both to follow annual screening and to die of breast cancer.
 In a real cohort nobody can check exchangeability in this way,

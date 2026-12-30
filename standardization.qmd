@@ -104,7 +104,7 @@ the same expectation is an integral over the values of $\vZ$ instead of a sum.
 ---
 
 The stratified estimates of @exm-standardized-mean can also be computed one woman at a time,
-which is how [standardization](#def-standardization) works without strata.
+which is how [standardization](#def-standardization), defined next, works without strata.
 
 ---
 
@@ -215,7 +215,7 @@ which is another name for the same method.
 
 ---
 
-Fit more than one method when you can.
+When you can, fit more than one method.
 The [g-formula](#def-parametric-g-formula) and [IP weighting](ip-weighting.qmd#def-ip-weighting) target the same number (@eq-standardization-ipw),
 so estimates that differ by more than sampling error
 show that at least one model is wrong [@hernan2020causal, chapter 13].
@@ -226,7 +226,9 @@ because both may leave out the same [confounder](confounding.qmd#def-confounder)
 
 Here the outcome is one yes-or-no answer per woman:
 did she die of breast cancer within ten years?
-This choice of outcome works because the simulation follows every woman for ten years or until she dies.
+This choice of outcome works
+because the simulation follows every woman for ten years
+or until she dies.
 When some people are lost to follow-up,
 or when the whole risk curve matters,
 model the monthly hazards instead.
