@@ -4,11 +4,11 @@
 
 Fit one straight line on each side of the [cutoff](#def-rd-cutoff),
 to the data within the [bandwidth](#def-rd-bandwidth).
-Let $\est{\coef{\text{below}}}$ and $\est{\coef{\text{above}}}$
+Let $\ecoef{\text{below}}$ and $\ecoef{\text{above}}$
 be the heights of the two fitted lines at the cutoff.
 The **local linear estimate** of the jump is their difference [@lee2010regression]:
 
 $$\text{jump estimate}
-= \est{\coef{\text{above}}} - \est{\coef{\text{below}}}$$ {#eq-local-linear}
+= \ecoef{\text{above}} - \ecoef{\text{below}}$$ {#eq-local-linear}
 
 :::

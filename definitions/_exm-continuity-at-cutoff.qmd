@@ -1,8 +1,8 @@
 ::: {#exm-continuity-at-cutoff}
 
-#### A guideline with a later starting age
+#### Rules with a later starting age
 
-Imagine that the guideline of @exm-sharp-rd started at age 45 instead of 40.
+Imagine that no rule in @exm-sharp-rd applied before age 45.
 Women of 41 would then be unexposed.
 [Continuity at the cutoff](#def-continuity-at-cutoff) says that
 the share with a mammogram would then pass through age 40 without a jump,
@@ -11,6 +11,9 @@ because a woman's health, worries, and doctors do not change suddenly on her 40t
 In @fig-continuity-at-cutoff,
 the line through ages 35 to 39 is carried on to age 40, where it stands for that missing share.
 The line through ages 41 to 45 is carried back to age 40 in the same way.
+Each line is a weighted least-squares fit to the five shares,
+with weights of one over the squared standard error.
+Each share is placed at the middle of its year of age.
 
 ```{r}
 #| label: fig-continuity-at-cutoff
@@ -18,7 +21,8 @@ The line through ages 41 to 45 is carried back to age 40 in the same way.
 #| fig-height: 3
 #| fig-cap: >-
 #|   Under continuity, each side's line can be carried to the cutoff (dashes).
-#|   The arrow is the jump between the two lines at age 40.
+#|   The arrow is the jump between the two lines at age 40,
+#|   for women exposed during the whole past year.
 #| fig-alt: >-
 #|   The dots of the previous figure with two straight lines.
 #|   One goes through ages 35 to 39 and reaches about 10 percent at age 40.

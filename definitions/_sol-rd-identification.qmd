@@ -1,6 +1,6 @@
 ::: {#sol-rd-identification .solution}
 <!-- no-figure: a derivation, which @fig-continuity-at-cutoff draws for one data set -->
-Above the [cutoff](#def-rd-cutoff) everyone is exposed,
+In this design everyone above the [cutoff](#def-rd-cutoff) is exposed,
 so [consistency](intro-causal.qmd#def-consistency) gives $\Outvar = \potout{1}$ there.
 Below it no one is,
 so $\Outvar = \potout{0}$ there.

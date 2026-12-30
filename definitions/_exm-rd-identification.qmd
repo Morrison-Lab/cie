@@ -1,6 +1,6 @@
 ::: {#exm-rd-identification}
 
-#### The effect of reaching the starting age
+#### The effect of a year under the rules
 
 ```{r}
 #| include: false
@@ -11,18 +11,22 @@ In @fig-continuity-at-cutoff the line from the left reaches `r points(start)`% a
 and the line from the right reaches `r points(end)`%.
 The estimated jump is `r points(jump[["estimate"]])` percentage points
 (95% confidence interval `r points(jump[["lower"]])` to `r points(jump[["upper"]])`).
-@thm-rd-identification reads that jump as an [effect](intro-causal.qmd#def-effect):
-at age 40, reaching the starting age raises the share of women
-with a mammogram in the past year by about `r round(jump[["estimate"]])` points.
+It estimates an [effect](intro-causal.qmd#def-effect) at age 40:
+a full year under the rules, compared with a year without them,
+raises the share of women with a mammogram in that year
+by about `r round(jump[["estimate"]])` points.
 
 ---
 
-The theorem uses values of the [running variable](#def-running-variable) that come arbitrarily close to the [cutoff](#def-rd-cutoff).
-The survey records age in whole years,
-and age 40 is left out,
-so the nearest ages are 39 and 41.
-The straight lines bridge that gap.
-The estimate therefore also assumes that the shares follow those lines between age 39 and age 41.
+@thm-rd-identification needs values of the [running variable](#def-running-variable)
+as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
+Here the nearest ages with complete [exposure](intro-causal.qmd#def-action) or none are 41 and 39,
+so the theorem does not apply directly.
+The estimate needs one more assumption:
+the share without exposure follows the left line up to age 40,
+and the share with a full year of exposure follows the right line back to age 40.
+The observed share at age 40 lies between the lines,
+because those women were exposed for part of the year.
 
 <!-- no-figure: the arrow in @fig-continuity-at-cutoff is this estimate -->
 :::

@@ -1,16 +1,33 @@
 ::: {#exm-sharp-rd}
 
-#### The starting age for mammograms
+#### Rules that start at age 40
 
-Women at average risk should have the opportunity to begin yearly mammograms at age 40,
-according to the American Cancer Society [@oeffinger2015breast].
-Take the [exposure](intro-causal.qmd#def-action) to be
-having reached the age at which the guideline offers yearly mammograms.
-Age decides it completely,
-so the design is [sharp](#def-sharp-rd), with a [cutoff](#def-rd-cutoff) of 40.
+In the United States two rules about mammograms start at age 40:
+
+- The American Cancer Society says that women at average risk
+  should have the opportunity to begin yearly mammograms at 40.
+  It strongly recommends regular mammograms only from 45 [@oeffinger2015breast].
+- The Affordable Care Act makes most private insurance plans pay the full cost of the mammograms
+  that the U.S. Preventive Services Task Force recommended in 2002 [@carlos2019breast],
+  which started at age 40 [@uspstf2002breast].
+
+In 2016 the task force recommended routine mammograms only from age 50 [@siu2016breast].
+
+---
 
 The outcome is a mammogram in the past year.
-@fig-sharp-rd shows its share by age
+So take the [exposure](intro-causal.qmd#def-action) to be
+having lived under the rules that start at age 40 for the whole past year.
+A woman of 39 or younger is unexposed,
+and a woman of 41 or older is exposed.
+A woman of 40 was covered by the rules for part of the year,
+so we leave out that age.
+Among the other women, age decides the exposure completely.
+The design is [sharp](#def-sharp-rd), with a [cutoff](#def-rd-cutoff) of 40.
+
+---
+
+@fig-sharp-rd shows the share of women with the outcome by age
 in the 2022 Behavioral Risk Factor Surveillance System,
 a telephone survey of adults in the United States [@cdc2022brfss].
 
@@ -35,9 +52,7 @@ plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
 
 The share is `r points(at_age(39, "mammogram"))`% at age 39
 and `r points(at_age(41, "mammogram"))`% at age 41.
-At age 40 it is in between, at `r points(at_age(40, "mammogram"))`%.
-A woman who turned 40 three months ago spent nine months of the past year below the cutoff,
-so her answer mixes the two sides.
-The estimates in this chapter leave out age 40.
+At age 40 it is in between, at `r points(at_age(40, "mammogram"))`%,
+as we expect of women who were exposed for part of the year.
 
 :::

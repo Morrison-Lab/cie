@@ -51,7 +51,9 @@ answers <- data.frame(
 # Weighted percentage of `outcome` among women of each age, and its standard
 # error. The survey samples people within strata, so the variance of a weighted
 # mean is the sum over strata of the variance of its linearized terms
-# (Taylor linearization, as in survey::svymean()).
+# (Taylor linearization, as in survey::svymean()). A stratum with one person has
+# no variance of its own and adds nothing, like the survey package's option
+# survey.lonely.psu = "certainty".
 stratum_size <- table(answers$stratum)
 percent_at <- function(this_age, outcome) {
   y <- answers[[outcome]]

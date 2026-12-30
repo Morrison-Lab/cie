@@ -3,7 +3,8 @@
 #### cutoff
 
 The **cutoff** $\cutoff$ of a study is the value of the [running variable](#def-running-variable) $\Runvar$
-at which the [exposure](intro-causal.qmd#def-action) changes [@bor2014regression].
+at which the [exposure](intro-causal.qmd#def-action) changes,
+or at which it becomes more or less common [@bor2014regression].
 <!-- def-prose-ok: a rule outside the study sets this number, so no expression defines it -->
 
 :::

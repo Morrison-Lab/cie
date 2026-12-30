@@ -1,0 +1,17 @@
+:::{#lem-one-round-of-weighting}
+
+#### The weighted mean potential outcome equals the mean for the whole group
+
+Suppose [sequential exchangeability](#def-sequential-exchangeability) and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $g$.
+Let $H$ denote the event that $\covhist{\tidx} = \covvalhist{\tidx}$ and $\trthist{\tidx - 1} = \hist{g}{\tidx - 1}$,
+for a round $\tidx$ and a [covariate history](#def-covariate-history) $\covvalhist{\tidx}$ for which $H$ can occur.
+Then weighting the people who follow $g$ in round $\tidx$ by the inverse of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\condPr{\Trtvar_\tidx = g_\tidx}{H}$ of that choice
+leaves the mean [potential outcome](intro-causal.qmd#def-potential-outcome) given $H$ unchanged:
+
+$$\Expf{\frac{\indicp{\Trtvar_\tidx = g_\tidx} \potout{g}}{\condPr{\Trtvar_\tidx = g_\tidx}{H}} \given H} = \Expf{\potout{g} \given H}$$ {#eq-one-round-of-weighting}
+
+:::
+
+::: {.proof}
+By @sol-one-round-of-weighting.
+:::
