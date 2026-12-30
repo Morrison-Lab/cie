@@ -38,3 +38,6 @@ Software,,software,DAGitty,,https://dagitty.net/,"a browser-based tool for drawi
 Software,,software,cStructure,,https://cstructure.dev/,"a web platform for drawing causal diagrams that highlights biasing and unbiased paths, with real-time collaboration and no coding required",,,
 Papers,,paper,,,,argues that observational studies should name their causal goal instead of describing causal effect estimates as associations,,,hernan2018cword
 Papers,,paper,,,,"proves that causal inference without substantial assumptions is possible only for a meager set of structural causal models, so the assumptions that license causal conclusions cannot be verified from data",,,ibeling2021topological
+Papers,,paper,,,,"compares the potential outcomes framework with structural causal models, and shows which assumptions about potential outcomes a structural causal model builds in",,,ibeling2023comparing
+Papers,,paper,,,,"formalizes the hierarchy of observational, interventional, and counterfactual questions, and proves that answers at one level almost never settle the level above",,,bareinboim2022hierarchy
+Papers,,paper,,,,"asks in what sense race can cause worse treatment if race is socially constructed, and models race as an abstraction of lower-level features",,,mosse2025discrimination
