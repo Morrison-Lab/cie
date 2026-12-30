@@ -1,0 +1,24 @@
+:::{#sol-one-round-of-weighting}
+<!-- no-figure: a derivation -->
+Let $H$ denote the event that $\covhist{\tidx} = \covvalhist{\tidx}$ and $\trthist{\tidx - 1} = \hist{g}{\tidx - 1}$.
+[Positivity over time](#def-positivity-over-time) makes the denominator positive.
+Given $H$, that denominator is a constant,
+and [sequential exchangeability](#def-sequential-exchangeability) splits the mean of the product:
+
+$$
+\begin{aligned}
+\Expf{\frac{\indicp{\Trtvar_\tidx = g_\tidx} \potout{g}}{\condPr{\Trtvar_\tidx = g_\tidx}{H}} \given H}
+&= \frac{\Expf{\indicp{\Trtvar_\tidx = g_\tidx} \potout{g} \given H}}{\condPr{\Trtvar_\tidx = g_\tidx}{H}} && \text{(constant denominator)} \\
+&= \frac{\condPr{\Trtvar_\tidx = g_\tidx}{H} \, \Expf{\potout{g} \given H}}{\condPr{\Trtvar_\tidx = g_\tidx}{H}} && \text{(sequential exchangeability)} \\
+&= \Expf{\potout{g} \given H} && \text{(cancel)}
+\end{aligned}
+$$ {#eq-one-round-derivation}
+
+The same steps with the constant 1 in place of $\potout{g}$ show that the weights have mean 1,
+so no division by their mean is needed.
+The steps also work for any quantity that the past fixes, such as family history.
+Averaging over different pasts then gives the same result for a mixed group,
+if each person has the weight for her own past.
+The weighted mean is the mean of $\potout{g}$ over the whole group,
+as if everyone in it had followed $g$ in round $\tidx$.
+:::

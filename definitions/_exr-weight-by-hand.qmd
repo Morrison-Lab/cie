@@ -1,0 +1,16 @@
+:::{#exr-weight-by-hand}
+
+#### One woman's weight
+
+A woman chooses biennial screening in round 0,
+when women with her history choose annual screening with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.2.
+Her next result is abnormal,
+and she chooses annual screening in round 1,
+when women with her history choose it with probability 0.5.
+Her next result is normal,
+and she chooses biennial screening in round 2,
+when women with her history choose annual screening with probability 0.6.
+
+Compute her [IP weight over time](#def-ip-weights-over-time).
+
+:::
