@@ -16,6 +16,7 @@ Imports:
     dplyr,
     ggdag,
     ggplot2,
+    ggraph,
     plotly,
     qte (>= 2.1.0),
     tidyr,
