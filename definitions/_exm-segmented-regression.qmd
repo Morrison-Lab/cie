@@ -33,7 +33,7 @@ knitr::kable(
 
 ```{r}
 #| include: false
-first <- effect_in_year(segments, 2003, start = 2003)
+first <- effect_in_year(segments, 2003)
 ```
 
 By @sol-segmented-regression the estimated [effect](intro-causal.qmd#def-effect) of the report in 2003
@@ -44,8 +44,8 @@ Stopping hormones may prevent some cancers.
 Women who stop hormones may also see a doctor less often,
 and then fewer of their cancers are found.
 
-@ravdin2007decrease found the same drop in a smaller set of registries.
-It was mainly in cancers with estrogen receptors.
+@ravdin2007decrease found a similar drop in a smaller set of registries.
+It was larger in cancers whose cells have estrogen receptors.
 
 ---
 
@@ -56,8 +56,9 @@ The interval rests on more than the data:
   and @bernal2017interrupted show how to check for that and allow for it.
 - It assumes that both lines are straight.
   The rate kept falling until 2005 and then rose,
-  so the second line misses that bend:
-  it starts below the dot for 2003,
+  so the second line misses that bend.
+  The misfit widens every interval in the table.
+  The second line also starts below the dot for 2003,
   which is `r rate(coef(segments)[[1]] - older$rate[older$year == 2003])` below the first line.
 - Three years before the start cannot show whether the first line is straight.
 

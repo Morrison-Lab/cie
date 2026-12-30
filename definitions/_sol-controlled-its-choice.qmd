@@ -3,7 +3,7 @@
 
 ```{r}
 #| include: false
-change_oldest <- effect_in_year(fit_segments(oldest, 2003), 2003, 2003)
+change_oldest <- effect_in_year(fit_segments(oldest, 2003), 2003)
 ```
 
 Many women aged 70 to 79 may have taken hormones and stopped after the report.

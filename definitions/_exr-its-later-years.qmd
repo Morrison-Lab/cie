@@ -4,7 +4,7 @@
 
 ```{r}
 #| include: false
-last <- effect_in_year(segments, 2008, start = 2003)
+last <- effect_in_year(segments, 2008)
 ```
 
 The coefficients in @tbl-segmented-regression give an estimated [effect](intro-causal.qmd#def-effect) in 2008

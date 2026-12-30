@@ -1,6 +1,7 @@
 # Estimated effect in one year from a fit of fit_segments(), with its 95%
 # confidence interval: the second line minus the first line in that year.
-effect_in_year <- function(fit, year, start) {
+effect_in_year <- function(fit, year) {
+  start <- attr(fit, "start")
   stopifnot(year >= start)
   contrast <- c(0, 0, 1, year - start)
   estimate <- sum(contrast * stats::coef(fit))

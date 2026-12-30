@@ -7,16 +7,17 @@ If [consistency](intro-causal.qmd#def-consistency)
 and [continued trend](#def-continued-trend) hold,
 then at each time $\runvar \ge \cutoff$
 the mean outcome minus the height of the continued line
-equals the [average causal effect](intro-causal.qmd#def-ace) at that time [@bernal2017interrupted]:
+equals the [average causal effect](intro-causal.qmd#def-ace) at that time:
 
 $$\Expf{\Outvar \given \Runvar = \runvar} - \cb{\intcoef + \coef{1} (\runvar - \cutoff)}
 = \Expf{\potout{1} - \potout{0} \given \Runvar = \runvar}$$ {#eq-its-identification}
 
 <!-- check-example-placement: allow: the example needs the regression of the next section -->
 
-*Proof.*
-By @sol-its-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
+:::
 
+::: {.proof}
+By @sol-its-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
 :::
 
 ::: {.notes}

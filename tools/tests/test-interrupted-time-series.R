@@ -21,7 +21,7 @@ two_lines <- function(wave = 0) {
 testthat::test_that("the gap between two known lines is recovered", {
   fit <- fit_segments(two_lines(wave = 1e-6), start = 2003)
   for (year in c(2003, 2008)) {
-    effect <- effect_in_year(fit, year, start = 2003)
+    effect <- effect_in_year(fit, year)
     testthat::expect_equal(
       effect[["estimate"]], 3 * (year - 2003) - 20,
       tolerance = 1e-5
@@ -48,7 +48,7 @@ testthat::test_that("the interval agrees with confint() at any year", {
     centered$after <- as.numeric(centered$year >= 2003)
     reference <- stats::lm(rate ~ time * after, data = centered)
     testthat::expect_equal(
-      unname(effect_in_year(fit, year, start = 2003)[c("lower", "upper")]),
+      unname(effect_in_year(fit, year)[c("lower", "upper")]),
       unname(stats::confint(reference)["after", ])
     )
   }
@@ -58,16 +58,17 @@ testthat::test_that("a change in the age mix does not change the rate", {
   by_age <- data.frame(
     year = rep(c(2000, 2001), each = 3),
     ages = rep(c("45-49", "50-54", "55-59"), 2),
-    cases = c(7, 100, 600, 9, 300, 200),
-    population = c(1e5, 1e5, 3e5, 1e5, 3e5, 1e5)
+    cases = c(7, 100, 1200, 9, 300, 400),
+    population = c(1e5, 1e5, 6e5, 1e5, 3e5, 2e5)
   )
   rates <- yearly_rate(by_age, 50, 59)
-  # The rates are 100 and 200 per 100,000 in both years, with equal weights.
-  testthat::expect_equal(rates$rate, c(150, 150))
+  # The rates are 100 and 200 per 100,000 in both years, and the weights are
+  # 4/12 and 8/12.
+  testthat::expect_equal(rates$rate, c(500, 500) / 3)
   testthat::expect_equal(rates$year, c(2000, 2001))
 })
 
 testthat::test_that("a year before the start is refused", {
   fit <- fit_segments(two_lines(wave = 1), start = 2003)
-  testthat::expect_error(effect_in_year(fit, 2001, start = 2003))
+  testthat::expect_error(effect_in_year(fit, 2001))
 })

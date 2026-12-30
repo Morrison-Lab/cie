@@ -15,7 +15,7 @@ without the report the later years would have followed the dashed part.
 #|   without the report.
 #| fig-alt: >-
 #|   The dots of the previous figure, with a line through 1999 to 2001.
-#|   Its dashed part falls from about 324 per 100,000 in 2003
+#|   Its dashed part falls from about 328 per 100,000 in 2001
 #|   to about 315 in 2008.
 #|   Every dot from 2003 to 2008 is below it,
 #|   by about 26 in 2003 and about 17 in 2008.

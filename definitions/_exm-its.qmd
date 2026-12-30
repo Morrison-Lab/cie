@@ -15,9 +15,9 @@ toward a projected 57 million for 2003 [@hersh2004national].
 The [exposure](intro-causal.qmd#def-action) is that the report is public for the whole year,
 so it starts for the whole country in 2003.
 Therefore $\cutoff = 2003$.
-In 2002 the report was public for half of the year.
-That year belongs to neither side,
-so we leave it out.
+@eq-its would count 2002 as unexposed,
+although the report was public for half of that year,
+so we leave 2002 out.
 
 The outcome is a new diagnosis of invasive breast cancer during the year.
 Its mean, times 100,000, is the yearly rate per 100,000 women.
@@ -26,10 +26,11 @@ Its mean, times 100,000, is the yearly rate per 100,000 women.
 
 @fig-its shows that rate for women aged 50 to 69,
 from the national cancer registries [@cdc2026uscs].
-Every year has the same mix of ages,
-so an aging population cannot change the rate.
-The registries of Mississippi joined these data in 2003,
-which matters little, because the state had fewer than 1% of that year's cases.
+We gave every year the same mix of five-year age groups,
+so a change in that mix cannot change the rate.
+The registries of South Dakota joined these data in 2001 and those of Mississippi in 2003.
+That matters little,
+because each state had fewer than 1% of the cases [@cdc2026uscs].
 We stop at 2008,
 because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
 [@uspstf2009breast].

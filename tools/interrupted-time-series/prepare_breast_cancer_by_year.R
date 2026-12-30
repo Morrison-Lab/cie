@@ -35,6 +35,8 @@ by_year <- data.frame(
   population = as.integer(women$POPULATION)
 )
 by_year <- by_year[order(by_year$year, by_year$ages), ]
+# The chapter stops at 2008, before the advice on mammograms changed.
+by_year <- by_year[by_year$year <= 2008, ]
 utils::write.csv(
   by_year, "tools/interrupted-time-series/breast_cancer_by_year.csv",
   row.names = FALSE

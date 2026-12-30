@@ -7,6 +7,6 @@ A student compares two averages in @exm-its:
 and `r rate(after)` over 2003 to 2008.
 The student says that the report lowered the rate by `r rate(before - after)` per 100,000.
 
-What does @fig-its show that this comparison ignores?
+What does this comparison ignore?
 
 :::

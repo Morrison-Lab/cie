@@ -26,21 +26,21 @@ for (f in file.path(folder, paste0(functions, ".R"))) {
 }
 # Made from the national registry tables by prepare_breast_cancer_by_year.R.
 by_age <- read.csv(file.path(folder, "breast_cancer_by_year.csv"))
-by_age <- by_age[by_age$year <= 2008, ]
 older <- yearly_rate(by_age, 50, 69)
 younger <- yearly_rate(by_age, 40, 49)
 oldest <- yearly_rate(by_age, 70, 79)
 rate <- function(x) sprintf("%.1f", x)
-shape_of <- function(year) ifelse(year == 2002, 1, 19)
 before <- mean(older$rate[older$year < 2002])
 after <- mean(older$rate[older$year > 2002])
+apart <- mean(2003:2008) - mean(1999:2001)
 trend <- coef(lm(rate ~ year, older[older$year < 2002, ]))[["year"]]
 ```
 
 # Introduction
 
 Some events reach a whole country at once.
-A law starts, or a trial reports a harm of a common [treatment](intro-causal.qmd#def-action).
+A law starts,
+or a trial reports a harm of a common [treatment](intro-causal.qmd#def-action).
 No comparison group is left without the event,
 so [difference in differences](d_in_d.qmd#def-did) has no one to compare with.
 Many years of data on the same population can stand in for that group,

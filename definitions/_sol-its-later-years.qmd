@@ -1,12 +1,15 @@
 ::: {#sol-its-later-years .solution}
 <!-- no-figure: @fig-continued-trend shows the dashed line and the 2008 rate -->
-No, because the interval for 2008 is too wide.
-It reaches from a large decrease to an increase.
-So the data are consistent with an [effect](intro-causal.qmd#def-effect) in 2008 larger than the one in 2003,
-and with none.
+No, these data do not support the story.
+The story is about how the [effect](intro-causal.qmd#def-effect) changed,
+which is the last coefficient in @tbl-segmented-regression:
+`r rate(coef(segments)[[4]])` per 100,000 each year.
+Its interval, `r rate(interval[4, 1])` to `r rate(interval[4, 2])`, holds negative values, zero, and positive values.
+So the data are consistent with an effect that faded, stayed the same, or grew.
 
-The estimate for 2008 also needs the line through three years, 1999 to 2001,
+The interval for 2008 is wide too: it reaches from a large decrease to an increase.
+That estimate needs the line through three years, 1999 to 2001,
 to hold seven years after the last of them.
-A small error in the slope of that line grows with each year.
+A small error in the slope moves the line further from the truth with each year.
 More years before the start would make the line more certain.
 :::

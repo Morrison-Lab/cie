@@ -3,8 +3,8 @@
 #### Women in their forties
 
 Hormone therapy treats symptoms of menopause,
-and most women aged 40 to 49 have not reached it.
-Suppose that so few of them took hormones that the report did not change their rate.
+and the median age at natural menopause was 51.4 years in a study in the United States [@gold2001menopause]. <!-- check-hardcoded-values: allow: median from the cited study -->
+Suppose that so few women in their forties took hormones that the report did not change their rate.
 Their rate can then show events that affect both age groups,
 such as a change in how registries count cases.
 
@@ -21,10 +21,7 @@ such as a change in how registries count cases.
 #|   drops by about 24 per 100,000 from 2002 to 2003.
 #|   The lower row, ages 40 to 49, stays between about 150 and 157.
 plot_by_year(older, "Cases per 100,000 women", c(0, 350), "#0072B2")
-points(
-  younger$year, younger$rate,
-  pch = shape_of(younger$year), col = "#D55E00"
-)
+plot_by_year(younger, col = "#D55E00", add = TRUE)
 ```
 
 @fig-controlled-its shows no drop at ages 40 to 49.
@@ -34,11 +31,11 @@ points(
 ```{r}
 #| include: false
 segments_younger <- fit_segments(younger, 2003)
-change_younger <- effect_in_year(segments_younger, 2003, 2003)
+change_younger <- effect_in_year(segments_younger, 2003)
 bend <- c(coef(segments_younger)[[4]], confint(segments_younger)[4, ])
 difference <- older
 difference$rate <- older$rate - younger$rate
-change_difference <- effect_in_year(fit_segments(difference, 2003), 2003, 2003)
+change_difference <- effect_in_year(fit_segments(difference, 2003), 2003)
 ```
 
 [Segmented regression](#def-segmented-regression) of the rate at ages 40 to 49
@@ -49,14 +46,14 @@ The same regression of the older rate minus the younger rate
 gives `r rate(change_difference[["estimate"]])`
 (`r rate(change_difference[["lower"]])` to `r rate(change_difference[["upper"]])`).
 
-The second number is an [effect](intro-causal.qmd#def-effect) of the report under two conditions:
+The second number estimates the [effect](intro-causal.qmd#def-effect) of the report in 2003 under two conditions:
 
 - the report did not change the younger rate;
 - without the report, the difference between the two rates would have stayed on one line.
 
 ---
 
-The second condition holds for an event that adds the same number of cases per 100,000 at both ages.
+An event that adds the same number of cases per 100,000 at both ages does not break the second condition.
 An event that changes both rates by the same percentage changes the higher rate more,
 and the subtraction does not remove it.
 

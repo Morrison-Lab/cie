@@ -4,7 +4,7 @@
 
 Let $\potout{0}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome) without the [exposure](intro-causal.qmd#def-action).
 **Continued trend** holds in an [interrupted time series design](#def-its)
-when the mean of $\potout{0}$ follows one straight line,
+when the mean of $\potout{0}$ follows one straight line at every time $\runvar$ of the study,
 both before and after the [exposure](intro-causal.qmd#def-action) starts [@bernal2017interrupted]:
 
 $$\Expf{\potout{0} \given \Runvar = \runvar}
