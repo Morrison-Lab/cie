@@ -2,7 +2,7 @@
 <!-- no-figure: no data separate the two rules, which start at the same age -->
 The jump is not the [effect](intro-causal.qmd#def-effect) of the guideline alone.
 As @exm-sharp-rd says, insurance plans must also pay the full cost of mammograms from age 40.
-Suppose that the exposure were the guideline only.
+Suppose that the [exposure](intro-causal.qmd#def-action) were the guideline only.
 Without it, free mammograms would still start at age 40,
 and the share with a mammogram could still jump there.
 So the mean of $\potout{0}$ need not be continuous at the [cutoff](#def-rd-cutoff),

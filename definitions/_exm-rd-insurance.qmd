@@ -30,7 +30,7 @@ The estimated jump in @fig-rd-insurance is
 to `r points(insurance_jump[["upper"]])`),
 against `r points(jump[["estimate"]])` points for mammograms.
 So there is no sign that having insurance jumps at age 40.
-That removes one threat to [continuity at the cutoff](#def-continuity-at-cutoff),
+This result makes one threat to [continuity at the cutoff](#def-continuity-at-cutoff) less likely,
 and other variables could still jump.
 
 :::

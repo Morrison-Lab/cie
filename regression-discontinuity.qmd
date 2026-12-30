@@ -213,12 +213,12 @@ and two steps help [@lee2010regression]:
 ## The effect of the exposure
 
 Suppose that in a [fuzzy design](#def-fuzzy-rd) nothing else changes at the [cutoff](#def-rd-cutoff):
-the mean outcome and the probability of exposure under the rule on either side
+the mean outcome and the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [exposure](intro-causal.qmd#def-action) under the rule on either side
 would both be continuous there.
 Then the jump in the mean outcome is the [effect](intro-causal.qmd#def-effect) of crossing the cutoff.
-The effect of the [exposure](intro-causal.qmd#def-action) itself needs one more step.
+The effect of the exposure itself needs one more step.
 Divide the jump in the mean outcome by the jump
-in the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of exposure
+in the probability of exposure
 [@hahn2001identification]:
 
 $$\frac{\text{jump in the mean of } \Outvar \text{ at } \cutoff}
@@ -228,7 +228,7 @@ $$\frac{\text{jump in the mean of } \Outvar \text{ at } \cutoff}
 
 @eq-fuzzy-rd gives the [average causal effect](intro-causal.qmd#def-ace)
 among the people at the cutoff whose exposure depends on which side they are on.
-That holds under these conditions [@hahn2001identification]:
+The ratio has that meaning under these conditions:
 
 - nothing else changes at the cutoff;
 - crossing the cutoff affects the outcome only through the exposure;
