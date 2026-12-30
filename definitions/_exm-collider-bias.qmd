@@ -1,0 +1,54 @@
+:::{#exm-collider-bias}
+
+#### Sackett's hospitalized patients
+
+A classic example comes from @sackett1979bias,
+and @catalogofbias_collider discusses it.
+Among 257 hospitalized people,
+locomotor disease and respiratory disease were associated (odds ratio 4.06). <!-- check-hardcoded-values: allow: reported by Sackett 1979 --> <!-- check-term-links: allow: measures an association between two diseases, not a causal odds ratio -->
+Among 2,783 people from the general population,
+they were not (odds ratio 1.06). <!-- check-term-links: allow: measures an association between two diseases, not a causal odds ratio --> <!-- check-hardcoded-values: allow: reported by Sackett 1979 -->
+
+Both diseases can put a person in hospital.
+In @fig-sackett, hospital admission is therefore
+a [collider](causal-diagrams.qmd#def-collider) on the [path](causal-diagrams.qmd#def-path) between the two diseases.
+The first analysis looked only at hospitalized people,
+so its design controlled for that collider.
+The association that it found is [collider bias](#def-collider-bias).
+
+```{r}
+#| label: fig-sackett
+#| fig-width: 6
+#| fig-height: 2.6
+#| fig-cap: >-
+#|   Sackett's example: restricting to hospitalized patients
+#|   conditions on the collider and opens the path
+#|   between the two diseases.
+#|   The square marks the variable that the study conditions on,
+#|   and the dashed curve marks the association that this creates.
+#| fig-alt: >-
+#|   A DAG with one arrow from Locomotor to Admitted
+#|   and one from Respiratory to Admitted.
+#|   Admitted is a square and the two diseases are circles.
+#|   A dashed curve joins Locomotor and Respiratory.
+dag_sackett <- dagify(
+  Admitted ~ Locomotor + Respiratory,
+  coords = list(
+    x = c(Locomotor = 0, Admitted = 1, Respiratory = 2),
+    y = c(Locomotor = 1, Admitted = 0.45, Respiratory = 1)
+  )
+)
+
+ggdag_dseparated(
+  dag_sackett,
+  from = "Locomotor",
+  to = "Respiratory",
+  controlling_for = "Admitted",
+  text_size = 1.9
+) +
+  theme_dag() +
+  ggplot2::expand_limits(y = c(-0.4, 1.4)) +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::

@@ -2,11 +2,23 @@
 
 ---
 
+{{< include definitions/_exm-action.qmd >}}
+
+---
+
 {{< include definitions/_def-random-variable.qmd >}}
 
 ---
 
+{{< include definitions/_exm-random-variable.qmd >}}
+
+---
+
 {{< include definitions/_def-potential-outcome.qmd >}}
+
+---
+
+{{< include definitions/_exm-potential-outcome.qmd >}}
 
 ::: {.notes}
 Counterparts in the lab's other notes:
@@ -18,13 +30,31 @@ and the one in win for a binary outcome too.
 
 ---
 
+{{< include definitions/_def-factual-outcome.qmd >}}
+
+---
+
+{{< include definitions/_exm-factual-outcome.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[observed outcome in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-observed-outcome).
+The rme definition is the outcome value that is recorded,
+and the one here is a [potential outcome](#def-potential-outcome).
+:::
+
+---
+
 {{< include definitions/_def-counterfactual-outcome.qmd >}}
+
+---
+
+{{< include definitions/_exm-counterfactual-outcome.qmd >}}
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome),
-[potential outcomes in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-potential-outcomes),
-and [observed outcome in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-observed-outcome).
+[counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome)
+and [potential outcomes in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-potential-outcomes).
 Both sites use "[counterfactual outcome](#def-counterfactual)"
 as another name for any [potential outcome](#def-potential-outcome).
 Here it means only a potential outcome of an [action](#def-action) that was not taken.
@@ -33,6 +63,10 @@ Here it means only a potential outcome of an [action](#def-action) that was not 
 ---
 
 {{< include definitions/_def-cause.qmd >}}
+
+---
+
+{{< include definitions/_exm-cause.qmd >}}
 
 ::: {.notes}
 Counterparts in the lab's other notes:
@@ -44,6 +78,10 @@ if that person's two [potential outcomes](#def-potential-outcome) differ.
 ---
 
 {{< include definitions/_def-effect.qmd >}}
+
+---
+
+{{< include definitions/_exm-effect.qmd >}}
 
 ::: {.notes}
 Counterparts in the lab's other notes:
@@ -58,6 +96,10 @@ and does not require the contrast to be a difference.
 
 {{< include definitions/_def-consistency.qmd >}}
 
+---
+
+{{< include definitions/_exm-consistency.qmd >}}
+
 ::: {.notes}
 Counterparts in the lab's other notes:
 [consistency in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-consistency-ch1)
@@ -67,6 +109,10 @@ and [consistency in rme](https://morrison-lab.github.io/rme/chapters/causal-infe
 ---
 
 {{< include definitions/_def-exch.qmd >}}
+
+---
+
+{{< include definitions/_exm-exch.qmd >}}
 
 ::: {.notes}
 Counterparts in the lab's other notes:
@@ -88,6 +134,10 @@ In win, that joint version is [full exchangeability](https://morrison-lab.github
 
 {{< include definitions/_def-cond-exch.qmd >}}
 
+---
+
+{{< include definitions/_exm-cond-exch.qmd >}}
+
 ::: {.notes}
 Counterparts in the lab's other notes:
 [conditional exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-conditional-exchangeability)
@@ -105,3 +155,14 @@ and it applies to the potential outcomes jointly.
 ---
 
 {{< include definitions/_def-fundamental-causal-problem.qmd >}}
+
+---
+
+{{< include definitions/_exm-fundamental-causal-problem.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[the fundamental problem in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-fundamental-problem).
+The rme definition is for a unit with two [potential outcomes](#def-potential-outcome),
+and the one here allows more than two.
+:::

@@ -63,6 +63,10 @@ The definition here names the structure itself.
 
 {{< include definitions/_def-collider-bias.qmd >}}
 
+---
+
+{{< include definitions/_exm-collider-bias.qmd >}}
+
 ::: {.notes}
 Counterparts in the lab's other notes:
 [collider bias in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-collider-bias),
@@ -91,40 +95,7 @@ and shows how weighting can remove the bias from losing participants.
 
 *Video:* Waernbaum discusses selection bias and multiple inclusion criteria in observational studies [@waernbaum2023selection].
 
-## Classic example: Sackett's hospitalized patients
-
-A classic example of collider bias was provided by @sackett1979bias and discussed by @catalogofbias_collider. He analyzed data from 257 hospitalized individuals and detected an association between locomotor disease and respiratory disease (odds ratio 4.06). However, when he repeated the analysis in a sample of 2,783 individuals from the general population, he found no association (odds ratio 1.06). The original analysis of hospitalized individuals was biased because both diseases caused individuals to be hospitalized. By looking only within the stratum of hospitalized individuals, Sackett had observed a distorted association. In this example, locomotor disease and respiratory disease are independent causes of hospitalization—the collider. Controlling for the collider by study design (selection bias) induced a distorted association between the two diseases.
-@fig-sackett draws this example with hospital admission as the collider.
-
-```{r}
-#| label: fig-sackett
-#| fig-cap: >-
-#|   Sackett's example: restricting to hospitalized patients
-#|   conditions on the collider and opens the path
-#|   between the two diseases.
-#| fig-alt: >-
-#|   A DAG with arrows from Locomotor disease
-#|   and from Respiratory disease to Admitted,
-#|   with Admitted marked as conditioned on
-#|   and the path between the two diseases highlighted as open.
-dag_sackett <- dagify(
-  Admitted ~ Locomotor + Respiratory,
-  coords = list(
-    x = c(Locomotor = 0, Admitted = 1, Respiratory = 2),
-    y = c(Locomotor = 1, Admitted = 0, Respiratory = 1)
-  )
-)
-
-ggdag_dseparated(
-  dag_sackett,
-  from = "Locomotor",
-  to = "Respiratory",
-  controlling_for = "Admitted",
-  text_size = 1.9
-) +
-  theme_dag() +
-  ggplot2::expand_limits(y = c(-0.4, 1.4))
-```
+## Selection into a hospital
 
 ---
 
