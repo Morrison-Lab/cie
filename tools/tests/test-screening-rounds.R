@@ -69,6 +69,23 @@ testthat::test_that("the g-formula weights each sequence of results", {
   testthat::expect_equal(risk, mean(0.1 * (p_1 + p_2)))
 })
 
+testthat::test_that("the g-formula sets the interval of every round", {
+  # The input intervals are all annual, and the strategy must replace each one.
+  # The risk has its own amount for each round, so that no round can hide.
+  dat <- data.frame(
+    abnormal_0 = c(0, 1), annual_0 = 1, annual_1 = 1, annual_2 = 1
+  )
+  risk <- gformula_risk(
+    dat,
+    strategy = annual_after_abnormal,
+    p_abnormal = function(k, history) c(0.2, 0.4)[k],
+    p_death = function(history) {
+      0.1 * history$annual_0 + 0.2 * history$annual_1 + 0.4 * history$annual_2
+    }
+  )
+  testthat::expect_equal(risk, 0.1 * 0.5 + 0.2 * 0.2 + 0.4 * 0.4)
+})
+
 testthat::test_that("the fitted models recover the exact effect", {
   cohort <- simulate_screening_rounds(200000, seed = 5)
   models <- fit_rounds_models(cohort)
