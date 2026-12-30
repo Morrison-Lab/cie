@@ -1,0 +1,11 @@
+:::{#exr-unmeasured-tendency}
+
+#### Choices that depend on the unmeasured tendency
+
+Suppose some women in the cohort knew of a gene variant that raises the tendency to develop tumors,
+and chose annual screening because of it.
+The variant is not in the data.
+
+Which condition of @thm-ipw-over-time fails?
+
+:::

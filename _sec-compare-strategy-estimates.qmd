@@ -1,0 +1,64 @@
+@fig-compare-estimates puts the estimates of the always-annual against always-biennial [risk difference](intro-causal.qmd#def-causal-rd) side by side.
+
+```{r}
+#| label: fig-compare-estimates
+#| fig-cap: >-
+#|   Estimates of the risk difference, always annual minus always biennial,
+#|   in the simulated cohort.
+#|   The dashed line marks the true value.
+#| fig-alt: >-
+#|   Six points on a risk difference axis with a dashed line at the true value
+#|   of about minus 6.2 percentage points. IP weighting, the marginal
+#|   structural model and the g-formula lie on or near the line. The unadjusted
+#|   difference is near 0, the regression without the later results is at about
+#|   minus 4, and the regression with the later results is at about minus 8.
+#| fig-height: 3.2
+rd_crude <- ipw_annual$unweighted - ipw_biennial$unweighted
+estimates <- tribble(
+  ~method, ~rd, ~works,
+  "No adjustment", rd_crude, FALSE,
+  "Regression, later results left out", rd_without, FALSE,
+  "Regression, later results adjusted for", rd_with, FALSE,
+  "IP weighting over time", rd_ipw, TRUE,
+  "Marginal structural model", rd_msm, TRUE,
+  "g-formula over time", rd_g, TRUE
+) |>
+  mutate(
+    method = factor(method, levels = rev(method)),
+    group = if_else(works, "Method for strategies over time", "Other")
+  )
+ggplot(estimates) +
+  aes(x = 100 * rd, y = method, color = group, shape = group) +
+  geom_vline(xintercept = 100 * true_rd, linetype = "dashed") +
+  geom_point(size = 3) +
+  expand_limits(x = 0) +
+  scale_color_manual(
+    values = c(
+      "Method for strategies over time" = "#0072B2",
+      Other = "#D55E00"
+    )
+  ) +
+  labs(
+    x = "Risk difference (percentage points)",
+    y = NULL,
+    color = NULL,
+    shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+---
+
+[IP weighting](ip-weighting.qmd#def-ip-weighting) and the [g-formula](#def-g-formula-over-time) rest on the same conditions but on different models.
+IP weighting needs a correct model for each choice of [treatment](intro-causal.qmd#def-action).
+The g-formula needs correct models for the outcome and for the covariates of each round.
+Estimates that disagree by more than sampling error
+show that at least one set of models is wrong
+[@hernan2020causal, sec. 21.2].
+Estimates that agree do not show that the conditions hold,
+because an unmeasured common [cause](intro-causal.qmd#def-cause) of the choices and the outcome
+would bias both.
+
+A confidence interval for the g-formula needs a bootstrap that resamples women
+and refits every model.
