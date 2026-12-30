@@ -85,8 +85,6 @@ as in @exr-loss-by-history.
 
 {{< include definitions/_exm-selection-bias.qmd >}}
 
----
-
 {{< include _sec-selection-vs-confounding.qmd >}}
 
 # Entering a screening study
@@ -183,8 +181,6 @@ so it needs the [selection weight](#def-selection-weight) alone.
 ---
 
 {{< include definitions/_exm-selection-weighting.qmd >}}
-
----
 
 {{< include _sec-weighting-limits.qmd >}}
 
