@@ -2,7 +2,7 @@
 
 A common [effect](intro-causal.qmd#def-effect) of two variables is a [collider](causal-diagrams.qmd#def-collider)
 on the [path](causal-diagrams.qmd#def-path) that joins them through it.
-So [selection bias](#def-selection-bias) is a form of [collider bias](collider-bias.qmd#def-collider-bias):
+So [selection bias](#def-selection-bias), as defined here, is a form of [collider bias](collider-bias.qmd#def-collider-bias):
 the form that distorts the association between an [exposure](intro-causal.qmd#def-action) and an outcome.
 Sackett's [hospital sample](collider-bias.qmd#fig-sackett) is an example.
 

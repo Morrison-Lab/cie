@@ -76,10 +76,9 @@ and mentions a descendant of the common [effect](intro-causal.qmd#def-effect) in
 @lu2022toward use the term more widely,
 for any bias that comes from selecting the sample.
 Their type 1 is close to the definition here.
-Their type 2 comes from restricting a study
-to some levels of a variable that changes the size of the effect,
-which needs no [collider](causal-diagrams.qmd#def-collider)
-(@exr-loss-by-history shows one).
+Their type 2 needs no [collider](causal-diagrams.qmd#def-collider).
+It arises when selection is related to a variable that changes the size of the effect,
+as in @exr-loss-by-history.
 :::
 
 ---

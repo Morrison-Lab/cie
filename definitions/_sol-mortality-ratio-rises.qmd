@@ -7,6 +7,6 @@ As the years pass, some of the participants become ill,
 as people in the population do.
 How healthy they were at enrollment then says less about their risk,
 so their mortality moves toward that of the population.
-At `r plco$smr_year_7`, it was still less than half of it.
+In the seventh year, the ratio of `r plco$smr_year_7` still meant less than half of the population's mortality.
 Lasting differences between volunteers and other people, such as smoking less, could explain that gap.
 :::

@@ -28,8 +28,9 @@ In most studies people leave at different times,
 and what makes them leave can change during follow-up.
 The weight is then calculated for each month:
 one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying through that month,
-which is the product of the monthly probabilities of staying so far.
-Each monthly probability can use whatever the study knew about the person by then
+which is a product with one factor for each month so far.
+The factor for a month is the probability of staying through it, given that the person had stayed until then.
+It can use whatever the study knew about the person by then
 [@robins2000correcting; @howe2016selection].
 
 The same weights correct for the losses that an analysis makes on purpose.
