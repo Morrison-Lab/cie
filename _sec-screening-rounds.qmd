@@ -33,4 +33,5 @@ and nobody dies of anything but breast cancer.
 The chapter on [competing events](competing-events.qmd) deals with the second simplification.
 As in the other cohort,
 the risks are far higher than real ones,
-and only the simulation knows the true [effects](intro-causal.qmd#def-effect).
+and the true [effects](intro-causal.qmd#def-effect) are known
+only because the data are simulated.

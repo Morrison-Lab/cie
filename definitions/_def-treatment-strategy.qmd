@@ -3,7 +3,7 @@
 #### Treatment strategy
 
 A **treatment strategy** $g$ is a rule that assigns a [treatment](intro-causal.qmd#def-action) in every round $\tidx$,
-given the covariate history so far:
+given the [covariate history](#def-covariate-history) so far:
 
 $$g_\tidx = g_\tidx\paren{\covhist{\tidx}}$$ {#eq-treatment-strategy}
 

@@ -3,7 +3,7 @@
 #### Eight screening histories
 
 With two intervals and three rounds,
-a woman in the simulated cohort has one of eight [treatment histories](#def-treatment-history).
+a woman in the simulated cohort of this chapter has one of eight [treatment histories](#def-treatment-history).
 A woman who chooses biennial screening at first
 and then annual screening in the last two rounds
 has $\trtfullhist = (0, 1, 1)$.
