@@ -8,7 +8,7 @@ $$
 \begin{aligned}
 \obsmean{\covvalhist{\tidx}}
 &= \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}} \\
-&= \sum_{l_{\tidx + 1}} \obsmean{\covvalhist{\tidx + 1}} \, \condPr{L_{\tidx + 1} = l_{\tidx + 1}}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}}
+&= \sumover{l_{\tidx + 1}} \obsmean{\covvalhist{\tidx + 1}} \, \condPr{L_{\tidx + 1} = l_{\tidx + 1}}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}}
 \end{aligned}
 $$ {#eq-g-formula-step}
 

@@ -4,7 +4,8 @@ They make no more choices,
 but they cannot be dropped,
 because that would leave out the outcomes of the women at highest risk.
 
-The same methods apply if being alive is part of the covariate history.
+The same methods apply
+if being alive is part of the covariate history.
 A dead woman has nothing left to choose,
 so every [strategy](#def-treatment-strategy) asks nothing more of her:
 
@@ -12,7 +13,8 @@ so every [strategy](#def-treatment-strategy) asks nothing more of her:
 - Her [IP weight over time](#def-ip-weights-over-time) has one factor for each round that she started.
 - [Positivity over time](#def-positivity-over-time) is needed only for the choices of women who are alive.
 - The [g-formula](#def-g-formula-over-time) needs a model for death in each round,
-  and a woman's later covariates matter only while she is alive.
+  and a woman's later covariates matter only
+  while she is alive.
 
 Loss to follow-up is different,
 because the outcome of a woman who leaves the study is not seen.
