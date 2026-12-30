@@ -1,0 +1,40 @@
+::: {#exm-rd-manipulation}
+
+#### Counting women at each reported age
+
+[Manipulation](#def-rd-manipulation) leaves too many people on one side of the [cutoff](#def-rd-cutoff) and too few on the other.
+@mccrary2008manipulation turns that sign into a test for a jump in the density of the [running variable](#def-running-variable).
+@fig-rd-manipulation counts the women in the survey by the age they reported.
+
+```{r}
+#| label: fig-rd-manipulation
+#| code-fold: true
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   More women report the round ages 40 and 50
+#|   than the ages next to them.
+#| fig-alt: >-
+#|   Bars for the number of women at each age from 30 to 50.
+#|   Most bars are near 3,000.
+#|   Age 40 has about 3,500 and age 50 about 3,600.
+par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
+barplot(
+  by_age$women,
+  names.arg = by_age$age, border = NA,
+  col = ifelse(by_age$age %% 10 == 0, "darkorange", "gray70"),
+  xlab = "Reported age (years)", ylab = "Women in the survey"
+)
+```
+
+---
+
+Age 40 has `r format(at_age(40, "women"), big.mark = ",")` women,
+against `r format(at_age(39, "women"), big.mark = ",")` at age 39
+and `r format(at_age(41, "women"), big.mark = ",")` at age 41.
+Ages 39 and 41 have about the same count,
+so the extra women at 40 do not look like women moved across the cutoff.
+Age 50 has a similar excess,
+which suggests that some people round their age.
+Leaving out age 40 also keeps those rounded answers out of the estimate.
+
+:::

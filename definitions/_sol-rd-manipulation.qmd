@@ -1,0 +1,11 @@
+::: {#sol-rd-manipulation .solution}
+<!-- no-figure: the changed records are a supposition with no data -->
+The [manipulation](#def-rd-manipulation) would make [treatment](intro-causal.qmd#def-action) look worse.
+It moves the sickest patients from above the [cutoff](#def-rd-cutoff) to below it.
+The patients a little below the cutoff are eligible for treatment,
+and they would then include more people who are likely to die.
+The patients a little above it would include fewer.
+So the comparison understates the benefit of treatment.
+The two groups differ in how sick they are,
+which breaks [continuity at the cutoff](#def-continuity-at-cutoff).
+:::

@@ -1,0 +1,12 @@
+::: {#exr-rd-manipulation}
+
+#### Helping the sickest patients
+
+In the design of @exm-running-variable,
+suppose that nurses sometimes recorded a CD4 count of 195 for a patient whose count was 205,
+so that the patient could start [treatment](intro-causal.qmd#def-action),
+and that they did so for the sickest patients.
+
+Would this [manipulation](#def-rd-manipulation) make early treatment look better or worse than it is?
+
+:::

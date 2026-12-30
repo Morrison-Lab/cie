@@ -1,0 +1,12 @@
+::: {#exr-fuzzy-rd}
+
+#### Dividing one jump by the other
+
+Suppose that at age 40 the share of women screened in the past year jumps from 20% to 50%,
+and the rate of detected breast cancers jumps from 1.0 to 1.6 per 1,000 women.
+Suppose also that the conditions for @eq-fuzzy-rd hold.
+
+How many more cancers does screening detect per 1,000 women who are screened
+because they reached age 40?
+
+:::
