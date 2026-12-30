@@ -39,4 +39,4 @@ The same weights correct for the losses that an analysis makes on purpose.
 [Cloning, censoring, and weighting](target-trial-emulation.qmd#def-cloning-censoring-weighting)
 stops following a person's clone <!-- check-term-links: allow: the ordinary word, not following a treatment strategy -->
 when the person departs from its [strategy](intro-causal.qmd#def-action),
-and weights the clones that remain.
+and weights the [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) that remain.
