@@ -2,7 +2,8 @@
 
 #### Undoing every choice
 
-Make the assumptions of @exr-one-round-of-weighting, and suppose [consistency](intro-causal.qmd#def-consistency) holds for $g$:
+Make the assumptions of @exr-one-round-of-weighting,
+and suppose [consistency](intro-causal.qmd#def-consistency) holds for $g$:
 a [follower](#def-following-strategy) of $g$ has $\Outvar = \potout{g}$.
 Let $\ipw$ denote the [IP weight over time](#def-ip-weights-over-time).
 

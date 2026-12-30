@@ -11,7 +11,8 @@ of the [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{g}$ 
 $$\potout{g} \ind \Trtvar_\tidx \given \covhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}$$ {#eq-sequential-exchangeability}
 
 [@hernan2020causal, sec. 19.4].
-In round 0 there is no earlier treatment, and the condition is on $L_0$ alone.
+In round 0 there is no earlier treatment,
+and the condition is on $L_0$ alone.
 Another name for it is sequential [conditional exchangeability](intro-causal.qmd#def-cond-exch).
 
 :::

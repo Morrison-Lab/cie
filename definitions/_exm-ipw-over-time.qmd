@@ -7,7 +7,8 @@ keep the women who followed it
 and take the weighted mean of their outcomes.
 This weighted mean is the [Hájek estimator](ip-weighting.qmd#def-hajek) with [weights over time](#def-ip-weights-over-time).
 @fig-ipw-over-time shows that
-the weighted risks are close to the true ones, and the unweighted risks are not.
+the weighted risks are close to the true ones,
+and the unweighted risks are not.
 
 ```{r}
 #| label: ipw-strategy-risk-function

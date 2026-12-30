@@ -7,7 +7,8 @@ estimates the [probability](https://morrison-lab.github.io/pds/probability-basic
 given her past.
 The pooled data have one row for each woman and round.
 @fig-positivity-over-time shows that
-annual screening is likelier after an abnormal result, and likelier after an annual round.
+annual screening is likelier after an abnormal result,
+and likelier after an annual round.
 
 ```{r}
 #| label: fig-positivity-over-time
@@ -52,7 +53,9 @@ rounds |>
   theme_bw()
 ```
 
-In round 0, which has no round before it, the last interval counts as biennial.
+In round 0,
+which has no round before it,
+the last interval counts as biennial.
 The probabilities range from `r round(100 * min(rounds$p_annual))`% to `r round(100 * max(rounds$p_annual))`%,
 so none of them is near 0 or 1.
 Estimates near 0 or 1 would be a warning that some women had no real choice.
