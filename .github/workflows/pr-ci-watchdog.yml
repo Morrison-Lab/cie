@@ -4,7 +4,8 @@
 #
 # `workflows` lists only workflows that run on every pull request with no
 # path filter and accept a `pr_number` dispatch input that checks the PR as
-# its `pull_request` run does. Here those are the two review workflows.
+# its `pull_request` run does. Here those are the two review workflows and
+# four checks, each of which says so beside its `pr_number` input.
 name: PR CI watchdog
 
 on:
@@ -28,4 +29,10 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
     with:
-      workflows: claude-code-review.yml opencode-code-review.yml
+      workflows: >-
+        claude-code-review.yml
+        opencode-code-review.yml
+        check-junk-files.yml
+        check-secrets.yml
+        check-typos.yml
+        lint-workflows.yml
