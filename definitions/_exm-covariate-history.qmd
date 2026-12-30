@@ -6,6 +6,7 @@
 
 ```{r}
 #| label: one-covariate-history
+#| include: false
 one <- cohort |>
   filter(fh == 1, abnormal_0 == 0, abnormal_1 == 1, abnormal_2 == 0) |>
   slice(1)
