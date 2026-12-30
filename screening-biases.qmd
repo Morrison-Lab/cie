@@ -109,9 +109,11 @@ their [sojourn times](#def-sojourn-time),
 and the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of a mammogram
 are estimates from a United States screening cohort [@ryser2022overdiagnosis].
 We chose the remaining values for illustration.
-In particular, a cancer with a longer sojourn time also tends to take longer to kill after symptoms start.
+In particular, a cancer with a longer sojourn time also tends to take longer to kill
+after symptoms start.
 
-Women enter at age 50 and are followed until they die.
+Women enter at age 50
+and are followed until they die.
 The screening program is a mammogram every two years from age 50 to age 74. <!-- check-hardcoded-values: allow: the program's design, which the next chunk sets -->
 In the first version of the cohort,
 finding a cancer early does not change when anyone dies.

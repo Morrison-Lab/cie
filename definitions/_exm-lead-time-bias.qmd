@@ -3,7 +3,8 @@
 #### Lead-time bias in the simulated cohort
 
 @fig-lead-time-bias follows one group of simulated women twice.
-The program found their cancers, which would later have given symptoms.
+The program found their cancers,
+which would later have given symptoms.
 Both curves show the same women and the same deaths.
 Only the starting point differs.
 
@@ -14,7 +15,8 @@ The simulation gives the age at which each cancer would kill,
 so no [competing event](competing-events.qmd#def-competing-event) hides it.
 
 Counted from the screen, their ten-year survival is `r sprintf("%.1f", at_ten[["screen_symptoms_later"]])`%.
-Counted from the age when symptoms would have appeared, it is `r sprintf("%.1f", at_ten[["screen_from_symptoms"]])`%.
+Counted from the age when symptoms would have appeared,
+it is `r sprintf("%.1f", at_ten[["screen_from_symptoms"]])`%.
 The gap between the curves is [lead-time bias](#def-lead-time-bias).
 
 ```{r}
