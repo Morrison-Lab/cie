@@ -29,7 +29,7 @@ from the national cancer registries [@cdc2026uscs].
 Every year has the same mix of ages,
 so an aging population cannot change the rate.
 The registries of Mississippi joined these data in 2003,
-which raises no concern here because the state is small.
+which matters little, because the state had fewer than 1% of that year's cases.
 We stop at 2008,
 because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
 [@uspstf2009breast].
