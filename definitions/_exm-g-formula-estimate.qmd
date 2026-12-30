@@ -83,7 +83,7 @@ against a true `r sprintf("%.1f", 100 * true_rd)`.
 The g-formula conditions on the results too,
 so conditioning on them is not the mistake by itself.
 The difference is in the averaging.
-The g-formula averages over the results that women would have under the [strategy](#def-treatment-strategy).
+In this cohort, the g-formula averages over the results that women would have under the [strategy](#def-treatment-strategy).
 Averaging the predictions of the same model for death
 over the results that women in fact had
 gives `r sprintf("%.1f", 100 * rd_observed_results)`,

@@ -10,9 +10,8 @@
 #|   Six points on a risk difference axis with a dashed line at the true value
 #|   of about minus 6.2 percentage points. IP weighting, the marginal
 #|   structural model and the g-formula lie on or near the line. The unadjusted
-#|   difference is near zero, the regression without the later results is
-#|   between them, and the regression with the later results is to the left of
-#|   the line.
+#|   difference is near 0, the regression without the later results is at about
+#|   minus 4, and the regression with the later results is at about minus 8.
 #| fig-height: 3.2
 rd_crude <- ipw_annual$unweighted - ipw_biennial$unweighted
 estimates <- tribble(

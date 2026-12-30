@@ -3,8 +3,9 @@
 #### The g-formula over time
 
 Suppose the covariates are discrete.
-The **g-formula over time** for the [strategy](#def-treatment-strategy) $g$ averages the mean outcome given each covariate history,
-weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of that history when everyone follows $g$:
+The **g-formula over time** for the [strategy](#def-treatment-strategy) $g$ averages the mean outcome given each covariate history.
+The weight of a history is a product of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), one for each round:
+the probability of that round's covariates, given the past, among people who have [followed](#def-following-strategy) $g$ so far.
 
 $$\obsmean{g} \eqdef \sum_{\covvalfullhist} \Expf{\Outvar \given \covfullhist = \covvalfullhist, \trtfullhist = \fullhist{g}} \prod_{\tidx = 0}^{K} \condPr{L_\tidx = l_\tidx}{\covhist{\tidx - 1} = \covvalhist{\tidx - 1}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}$$ {#eq-g-formula-over-time}
 

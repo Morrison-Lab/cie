@@ -258,7 +258,8 @@ and *structural* because it describes [potential outcomes](intro-causal.qmd#def-
 
 ::: {.notes}
 Counterparts in the lab's other notes:
-[the g-formula for time-varying treatments in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-g-formula-tv).
+[the g-formula for time-varying treatments in win](https://morrison-lab.github.io/win/chapters/21-g-methods-time-varying.html#def-g-formula-tv),
+which is for a [static strategy](#def-static-strategy).
 :::
 
 ---

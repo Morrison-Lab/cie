@@ -8,8 +8,9 @@ and [positivity over time](#def-positivity-over-time) hold for the [strategy](#d
 For each round $\tidx$ and covariate history $\covvalhist{\tidx}$, let
 $$\obsmean{\covvalhist{\tidx}} \eqdef \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}$$ {#eq-round-mean}
 denote the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
-among people with that history who have followed $g$ so far.
+among people with that history who have [followed](#def-following-strategy) $g$ so far.
 
+Consider a round $\tidx < K$.
 Express $\obsmean{\covvalhist{\tidx}}$ in terms of the same quantity for round $\tidx + 1$.
 
 :::
