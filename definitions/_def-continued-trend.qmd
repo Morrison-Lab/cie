@@ -13,6 +13,6 @@ $$\Expf{\potout{0} \given \Runvar = \runvar}
 :::
 
 ::: {.notes}
-The line can be replaced by another shape, such as a curve or a line with seasons,
+Another shape can replace the straight line of [continued trend](#def-continued-trend), such as a curve or a line with seasons,
 if the study states that shape before looking at the later years [@bernal2017interrupted].
 :::

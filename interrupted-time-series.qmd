@@ -38,11 +38,11 @@ trend <- coef(lm(rate ~ year, older[older$year < 2002, ]))[["year"]]
 # Introduction
 
 Some events reach a whole country at once.
-A law takes effect, or a trial reports a harm of a common [treatment](intro-causal.qmd#def-action).
+A law starts, or a trial reports a harm of a common [treatment](intro-causal.qmd#def-action).
 No comparison group is left without the event,
 so [difference in differences](d_in_d.qmd#def-did) has no one to compare with.
 Many years of data on the same population can stand in for that group,
-because the years before the event show where the outcome was heading.
+because the years before the event show how the outcome was changing.
 
 This chapter follows one question about breast cancer:
 did a trial report in July 2002 on hormone therapy for menopause
@@ -62,7 +62,7 @@ lower the number of new diagnoses in the United States?
 
 {{< include definitions/_exm-its.qmd >}}
 
-## Why averages are not enough
+## Comparing averages ignores the trend
 
 ---
 

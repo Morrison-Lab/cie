@@ -1,7 +1,7 @@
 ::: {#sol-its-later-years .solution}
 <!-- no-figure: @fig-continued-trend shows the dashed line and the 2008 rate -->
-The data do not support the story.
-The interval reaches from a large decrease to an increase,
+No: the interval is too wide.
+It reaches from a large decrease to an increase,
 so the data are consistent with an [effect](intro-causal.qmd#def-effect) in 2008 as large as the one in 2003,
 and with none.
 

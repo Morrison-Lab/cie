@@ -1,6 +1,6 @@
 ::: {#thm-its-identification}
 
-#### The gap below the continued line is the average causal effect in that year
+#### The gap below the continued line is the average causal effect in that year <!-- check-example-placement: allow: the example needs the regression of the next section -->
 
 Consider an [interrupted time series design](#def-its) with at least two times before the start.
 If [consistency](intro-causal.qmd#def-consistency)

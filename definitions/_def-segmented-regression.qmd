@@ -2,8 +2,10 @@
 
 #### segmented regression
 
+Consider an [interrupted time series design](#def-its).
 Let $\indicp{\runvar \ge \cutoff}$ be 1 from the start on and 0 before it.
-**Segmented regression** fits one straight line before the start and another from the start on
+**Segmented regression** is a regression model of the outcome on time
+with one straight line before the start and another from the start on
 [@wagner2002segmented; @bernal2017interrupted]:
 
 $$\Expf{\Outvar \given \Runvar = \runvar}

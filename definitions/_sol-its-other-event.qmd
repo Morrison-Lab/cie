@@ -7,5 +7,5 @@ Without the report the rate would still have fallen below the old line,
 and the gap in @fig-continued-trend would mix the [effect](intro-causal.qmd#def-effect) of the report
 with the effect of fewer mammograms.
 
-Any other event that changes the outcome near the start causes the same problem.
+Any other event that changes the outcome near the start raises the same doubt.
 :::

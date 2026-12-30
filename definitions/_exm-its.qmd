@@ -4,8 +4,8 @@
 
 In July 2002 the Women's Health Initiative published the results of a randomized trial.
 Women who took estrogen plus progestin after menopause
-had 1.26 times the hazard of breast cancer of women who took a placebo
-(95% confidence interval 1.00 to 1.59) [@rossouw2002risks].
+had 1.26 times the hazard of breast cancer of women who took a placebo <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
+(95% confidence interval 1.00 to 1.59) [@rossouw2002risks]. <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
 Pharmacies in the United States had filled about 90 million prescriptions for hormone therapy a year.
 The number then fell month after month,
 toward a projected 57 million for 2003 [@hersh2004national].
@@ -13,7 +13,8 @@ toward a projected 57 million for 2003 [@hersh2004national].
 ---
 
 The [exposure](intro-causal.qmd#def-action) is a full year after the report,
-so it starts for the whole country in 2003, and $\cutoff = 2003$.
+so it starts for the whole country in 2003.
+Therefore $\cutoff = 2003$.
 The report came in the middle of 2002,
 so we leave out that year.
 The outcome is a new diagnosis of invasive breast cancer during the year.

@@ -7,6 +7,7 @@ and most women aged 40 to 49 have not reached it.
 Suppose that so few of them took hormones that the report did not change their rate.
 They did have mammograms,
 so a national fall in mammograms should lower their rate too.
+@fig-controlled-its shows no such fall.
 
 ```{r}
 #| label: fig-controlled-its
