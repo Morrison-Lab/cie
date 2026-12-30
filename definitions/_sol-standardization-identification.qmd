@@ -1,0 +1,24 @@
+::: {.solution}
+
+Average over $\vZ$ first.
+Then each condition allows one change to the inner mean:
+
+$$
+\begin{aligned}
+\Expf{\potout{\predvar}}
+&= \Expf{\Expf{\potout{\predvar} \given \vZ}}
+&& \text{(total expectation)}
+\\ &= \Expf{\Expf{\potout{\predvar} \given \Predvar = \predvar, \vZ}}
+&& \text{(exchangeability)}
+\\ &= \Expf{\Expf{\Outvar \given \Predvar = \predvar, \vZ}}
+&& \text{(consistency)}
+\\ &= \Expf{\meanfnoff{\predvar}{\vZ}}
+&& \text{(definition)}
+\end{aligned}
+$$ {#eq-standardization-steps}
+
+[Positivity](intro-causal.qmd#def-positivity) is needed from the second line on:
+it makes sure that some people with each $\vz$ followed strategy $\predvar$,
+so the mean given $\Predvar = \predvar$ and $\vZ = \vz$ exists.
+
+:::

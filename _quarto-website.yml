@@ -22,6 +22,7 @@ project:
     - d_in_d.qmd
     - target-trial-emulation.qmd
     - ip-weighting.qmd
+    - standardization.qmd
     - competing-events.qmd
     - negative-controls.qmd
     - further-resources.qmd
@@ -65,6 +66,8 @@ website:
             href: target-trial-emulation.qmd
           - text: "Inverse probability weighting"
             href: ip-weighting.qmd
+          - text: "Standardization and the g-formula"
+            href: standardization.qmd
           - text: "Competing events"
             href: competing-events.qmd
           - text: "Negative controls"
@@ -87,6 +90,7 @@ website:
       - d_in_d.qmd
       - target-trial-emulation.qmd
       - ip-weighting.qmd
+      - standardization.qmd
       - competing-events.qmd
       - negative-controls.qmd
       - further-resources.qmd

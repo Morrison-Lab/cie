@@ -1,0 +1,75 @@
+:::{#exm-outcome-regression}
+
+#### Risk by strategy, family history, and age
+
+Let $\Outvar$ be 1 for a woman who died of breast cancer within 10 years, and 0 otherwise.
+The mean of $\Outvar$ in a group is the group's risk.
+With family history and four age groups as the covariates $\vZ$,
+the [outcome regression function](#def-outcome-regression) of each strategy has eight values.
+@fig-outcome-regression shows their estimates, the observed risks.
+The age groups are ten years wide, except the last, because the cohort stops at age 74.
+Narrower groups would describe age better, but they would hold fewer women.
+
+```{r}
+#| label: fig-outcome-regression
+#| fig-cap: >-
+#|   Observed 10-year risk of breast-cancer death,
+#|   by strategy, family history, and age group.
+#| fig-alt: >-
+#|   Two panels of points joined by lines. In both, the risk rises with age,
+#|   and the annual points are below the biennial points. Without a family
+#|   history, risks go from about 3 to 4 percent at ages 40 to 49 to about 9
+#|   percent (annual) and 13 percent (biennial) at 70 to 74. With one, they
+#|   go from about 11 and 13 percent to 23 percent (annual) and 61 percent
+#|   (biennial), after a sharp jump from 27 percent at 60 to 69.
+#| fig-height: 3.2
+cohort <- cohort |>
+  dplyr::mutate(
+    age_group = cut(
+      age,
+      breaks = c(40, 50, 60, 70, 75), right = FALSE,
+      labels = c("40-49", "50-59", "60-69", "70-74")
+    ),
+    strategy = factor(annual, levels = 0:1, labels = c("Biennial", "Annual")),
+    history = ifelse(fh == 1, "Family history", "No family history")
+  )
+# One row per strategy and stratum: how many women, and what share of them died.
+stratum_risks <- cohort |>
+  dplyr::summarize(
+    women = dplyr::n(),
+    risk = mean(died),
+    .by = c(strategy, annual, history, fh, age_group)
+  )
+ggplot2::ggplot(stratum_risks) +
+  ggplot2::aes(
+    x = age_group, y = 100 * risk,
+    color = strategy, shape = strategy, group = strategy
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::facet_wrap(ggplot2::vars(history)) +
+  ggplot2::scale_color_manual(values = strategy_colors) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Age at the index mammogram (years)", y = "10-year risk (%)",
+    color = "Strategy followed", shape = "Strategy followed"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: smallest-group
+#| include: false
+smallest <- dplyr::slice_min(stratum_risks, women)
+smallest_truth <- cohort |>
+  dplyr::semi_join(smallest, by = c("strategy", "history", "age_group")) |>
+  true_screening_risk(strategy = 0, params = params)
+```
+
+The smallest group, biennial screeners aged 70 to 74 with a family history,
+holds only `r smallest$women` women.
+Its observed risk of `r sprintf("%.0f", 100 * smallest$risk)`% is mostly chance:
+the true risk of those women in the simulation is `r sprintf("%.0f", 100 * smallest_truth)`%.
+
+:::

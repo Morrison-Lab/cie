@@ -1,0 +1,28 @@
+:::{#exm-standardization-ipw}
+
+#### The same strata, weighted both ways
+
+Estimate each woman's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the strategy that she followed
+by the share of her stratum that followed it,
+in the strata of @exm-standardized-mean:
+
+```{r}
+#| label: ipw-by-stratum
+cohort |>
+  # Within a stratum, everyone on the same strategy gets the same weight.
+  dplyr::mutate(p_annual = mean(annual), .by = c(history, age_group)) |>
+  dplyr::mutate(weight = 1 / ifelse(annual == 1, p_annual, 1 - p_annual)) |>
+  dplyr::summarize(
+    ip_weighted = stats::weighted.mean(died, weight), .by = strategy
+  ) |>
+  dplyr::left_join(stratified, by = "strategy") |>
+  dplyr::rename(standardized = risk)
+```
+
+The two columns are equal, as @thm-standardization-ipw says.
+The estimates of the two methods differ only when each uses its own model
+to replace the strata.
+
+<!-- no-figure: two pairs of equal numbers -->
+
+:::

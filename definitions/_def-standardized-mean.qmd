@@ -1,0 +1,15 @@
+:::{#def-standardized-mean}
+
+#### standardized mean
+
+The **standardized mean** of the outcome for strategy $\predvar$
+is the average of its [outcome regression function](#def-outcome-regression)
+over the covariates of the whole population.
+For discrete covariates:
+
+$$
+\Expf{\meanfnoff{\predvar}{\vZ}}
+= \sumover{\vz \in \rangef{\vZ}} \meanfnoff{\predvar}{\vz} \Prf{\vZ = \vz}
+$$ {#eq-standardized-mean}
+
+:::

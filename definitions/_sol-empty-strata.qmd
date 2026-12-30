@@ -1,0 +1,20 @@
+::: {.solution}
+<!-- no-figure: one count -->
+
+```{r}
+#| label: empty-strata
+#| collapse: false
+narrow_strata <- cohort |>
+  dplyr::mutate(age_months = floor(12 * age)) |>
+  dplyr::summarize(share_annual = mean(annual), .by = c(fh, age_months))
+# A share of 0 or 1 means that everyone in the stratum did the same thing.
+one_sided <- sum(narrow_strata$share_annual %in% c(0, 1))
+c(strata = nrow(narrow_strata), one_sided = one_sided)
+```
+
+In `r one_sided` of the `r nrow(narrow_strata)` strata,
+every woman followed the same strategy.
+The observed risk under the other strategy does not exist there,
+so the sum in @eq-standardized-mean cannot be estimated from stratum risks.
+
+:::

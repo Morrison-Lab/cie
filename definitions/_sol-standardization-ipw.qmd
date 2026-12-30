@@ -1,0 +1,21 @@
+::: {.solution}
+
+Take the mean given $\vZ$, and then split it by whether $\Predvar = \predvar$:
+
+$$
+\begin{aligned}
+\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw}
+&= \Expf{\frac{\Expf{\indicp{\Predvar = \predvar} \Outvar \given \vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&& \text{(total expectation)}
+\\ &= \Expf{\frac{\Prf{\Predvar = \predvar \given \vZ} \meanfnoff{\predvar}{\vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&& \text{(split by strategy)}
+\\ &= \Expf{\meanfnoff{\predvar}{\vZ}}
+&& \text{(cancel)}
+\end{aligned}
+$$ {#eq-standardization-ipw-steps}
+
+People who followed another strategy contribute 0 to the inner mean of the first line.
+No step mentions a [potential outcome](intro-causal.qmd#def-potential-outcome),
+so [consistency](intro-causal.qmd#def-consistency) and [exchangeability](intro-causal.qmd#def-cond-exch) are not needed.
+
+:::

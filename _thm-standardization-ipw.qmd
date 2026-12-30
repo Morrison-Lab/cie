@@ -1,0 +1,30 @@
+:::{#thm-standardization-ipw}
+
+#### the standardized mean equals the IP weighted mean
+
+Suppose [positivity](intro-causal.qmd#def-positivity),
+and let $\ipw$ denote the [IP weight](ip-weighting.qmd#def-ip-weights).
+Then the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for strategy $\predvar$
+equals the IP weighted mean for that strategy
+[@hernan2020causal, chapter 2]:
+
+$$
+\Expf{\meanfnoff{\predvar}{\vZ}}
+= \frac{\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw}}{\Expf{\indicp{\Predvar = \predvar} \ipw}}
+$$ {#eq-standardization-ipw}
+
+:::
+
+---
+
+::: {.proof}
+
+The denominator of @eq-standardization-ipw is 1,
+as the proof in the chapter on [IP weighting](ip-weighting.qmd#thm-ipw-identification) shows.
+In the numerator, take the mean given $\vZ$ first.
+It is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of strategy $\predvar$ given $\vZ$,
+times the mean outcome $\meanfnoff{\predvar}{\vZ}$ of the people who followed it,
+divided by the same probability.
+The probability cancels, which leaves the average of $\meanfnoff{\predvar}{\vZ}$ (@eq-standardization-ipw-steps).
+
+:::

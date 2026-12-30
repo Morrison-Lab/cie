@@ -1,0 +1,90 @@
+:::{#exm-standardized-mean}
+
+#### Standardizing over family history and age group
+
+The [standardized mean](#def-standardized-mean) weights each stratum's risk
+by the share of all the women who are in that stratum.
+The crude risk of a strategy instead weights the same risks
+by the shares among the women who followed that strategy.
+@fig-stratum-shares compares the two sets of weights.
+
+```{r}
+#| label: fig-stratum-shares
+#| fig-cap: >-
+#|   Share of women in each stratum of family history and age group:
+#|   among women who followed each strategy, and in the whole cohort.
+#| fig-alt: >-
+#|   Two panels of grouped bars. Without a family history, the shares of
+#|   biennial screeners fall with age, from 34 percent at 40 to 49, and those
+#|   of annual screeners rise from 14 to 26 percent at 60 to 69. With a
+#|   family history, annual screeners have shares of 7 to 9 percent at ages
+#|   40 to 69, and biennial screeners 1 to 2 percent. The bar for all women
+#|   is always between the other two.
+#| fig-height: 3.4
+all_women <- dplyr::mutate(cohort, strategy = "All women")
+cohort |>
+  dplyr::mutate(strategy = as.character(strategy)) |>
+  dplyr::bind_rows(all_women) |>
+  dplyr::count(strategy, history, age_group) |>
+  # Shares add to 100% within each strategy, and within all the women.
+  dplyr::mutate(share = n / sum(n), .by = strategy) |>
+  dplyr::mutate(
+    strategy = factor(strategy, levels = c("Biennial", "All women", "Annual"))
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age_group, y = 100 * share, fill = strategy) +
+  ggplot2::geom_col(position = "dodge") +
+  ggplot2::facet_wrap(ggplot2::vars(history)) +
+  ggplot2::scale_fill_manual(
+    values = c(strategy_colors, "All women" = "gray50")
+  ) +
+  ggplot2::labs(
+    x = "Age at the index mammogram (years)", y = "Share of women (%)",
+    fill = "Strategy followed"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Applying the weights of the whole cohort to the risks of each strategy gives:
+
+```{r}
+#| label: stratified-risks
+stratified <- stratum_risks |>
+  # The weight of a stratum is its share of all the women, whatever they did.
+  dplyr::mutate(
+    share = sum(women) / nrow(cohort), .by = c(history, age_group)
+  ) |>
+  dplyr::summarize(risk = sum(risk * share), .by = strategy) |>
+  dplyr::arrange(strategy)
+stratified
+```
+
+The [risk difference](intro-causal.qmd#def-causal-rd), annual minus biennial, in percentage points is:
+
+```{r}
+#| label: stratified-difference
+#| collapse: false
+percentage_points <- function(risks) {
+  100 * (risks[["annual"]] - risks[["biennial"]])
+}
+stratified_risks <- c(
+  biennial = stratified$risk[1], annual = stratified$risk[2]
+)
+round(percentage_points(stratified_risks), 2)
+```
+
+```{r}
+#| label: smallest-share
+#| include: false
+smallest_share <- mean(cohort$fh == 1 & cohort$age_group == "70-74")
+```
+
+The crude difference is `r sprintf("%.2f", percentage_points(crude_risks))`,
+and the true one in this cohort is `r sprintf("%.2f", percentage_points(true_risks))`.
+The estimate comes this close partly by chance.
+With the true risk of the smallest group, `r sprintf("%.0f", 100 * smallest_truth)`%,
+in place of its observed `r sprintf("%.0f", 100 * smallest$risk)`% (@exm-outcome-regression),
+it would be `r sprintf("%.2f", percentage_points(stratified_risks) + 100 * smallest_share * (smallest$risk - smallest_truth))`.
+
+:::

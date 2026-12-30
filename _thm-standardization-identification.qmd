@@ -1,0 +1,29 @@
+:::{#thm-standardization-identification}
+
+#### the standardized mean equals the mean potential outcome
+
+Suppose [consistency](intro-causal.qmd#def-consistency),
+[conditional exchangeability](intro-causal.qmd#def-cond-exch) given $\vZ$,
+and [positivity](intro-causal.qmd#def-positivity).
+Then the mean [potential outcome](intro-causal.qmd#def-potential-outcome) $\Expf{\potout{\predvar}}$ under strategy $\predvar$
+equals the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for that strategy
+[@robins1986new; @hernan2020causal, chapter 2]:
+
+$$\Expf{\potout{\predvar}} = \Expf{\meanfnoff{\predvar}{\vZ}}$$ {#eq-standardization-identification}
+
+:::
+
+---
+
+::: {.proof}
+
+By the [law of total expectation](https://en.wikipedia.org/wiki/Law_of_total_expectation),
+$\Expf{\potout{\predvar}}$ is the average over $\vZ$ of $\Expf{\potout{\predvar} \given \vZ}$.
+By [conditional exchangeability](intro-causal.qmd#def-cond-exch),
+that inner mean is the same among the people who followed strategy $\predvar$,
+and by [positivity](intro-causal.qmd#def-positivity) there are such people at every $\vz$.
+By [consistency](intro-causal.qmd#def-consistency), their [potential outcome](intro-causal.qmd#def-potential-outcome) is the outcome that was observed.
+So the inner mean is $\meanfnoff{\predvar}{\vZ}$ (@eq-outcome-regression),
+and @eq-standardization-steps shows the steps in symbols.
+
+:::

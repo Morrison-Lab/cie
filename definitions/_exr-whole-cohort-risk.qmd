@@ -1,0 +1,37 @@
+::: {#exr-whole-cohort-risk}
+
+#### One risk for the whole cohort
+
+@tbl-family-history-risk gives the 10-year risk of breast-cancer death in the simulated cohort,
+by family history and by the strategy followed.
+
+```{r}
+#| label: tbl-family-history-risk
+#| tbl-cap: >-
+#|   Women in the simulated cohort, and their 10-year risk (%)
+#|   of breast-cancer death under each strategy, by family history.
+#| echo: false
+risk_by_history <- cohort |>
+  dplyr::summarize(
+    women = dplyr::n(),
+    biennial = mean(died[annual == 0]),
+    annual = mean(died[annual == 1]),
+    .by = fh
+  ) |>
+  dplyr::arrange(fh)
+risk_by_history |>
+  dplyr::transmute(
+    `Family history` = ifelse(fh == 1, "Yes", "No"),
+    Women = format(women, big.mark = ","),
+    `Biennial risk` = sprintf("%.1f", 100 * biennial),
+    `Annual risk` = sprintf("%.1f", 100 * annual)
+  ) |>
+  knitr::kable(align = "lrrr")
+```
+
+Suppose that all `r format(nrow(cohort), big.mark = ",")` women had followed annual screening,
+and that each family-history group had kept its annual risk from the table.
+
+Compute the 10-year risk of the whole cohort.
+
+:::

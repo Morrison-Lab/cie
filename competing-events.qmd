@@ -511,28 +511,11 @@ given the variables the analysis adjusts for.
 
 # Estimation with pooled logistic hazard models
 
-::: {#def-standardization}
-### Standardization
-
-**Standardization** estimates the average of a quantity under a [policy](intro-causal.qmd#def-action)
-by predicting the quantity $\eoutvar_\iobs$ for every member $\iobs$ of a population of $\nobs$
-as if each had followed the policy,
-and averaging the predictions $\avgin \eoutvar_\iobs$ over that population
-[@wiktionary_standardization].
-With predictions from fitted outcome models,
-it is also called the parametric g-formula
-[@hernan2020causal, chapters 13, 17].
-:::
-
-::: {.notes}
-Counterparts in the lab's other notes:
-[parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula)
-and [G-computation in rme](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-g-computation),
-which is for a binary outcome.
-The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
-it averages the true stratum means over the population,
-rather than predictions from fitted models.
-:::
+[]{#def-standardization}The chapter on [standardization](standardization.qmd)
+predicts one binary outcome for each woman under each strategy.
+Here the outcome model is a pair of hazard models,
+and the prediction for each woman is a risk curve
+[@hernan2020causal, chapter 17].
 
 To estimate both estimands under each strategy:
 
@@ -552,7 +535,8 @@ To estimate both estimands under each strategy:
    Compute her [cumulative incidence](#def-cumulative-incidence) from @eq-cif
    and her [net risk](#def-net-risk).
 4. Average those risks over all the women.
-   Averaging predictions this way is [standardization](#def-standardization).
+   Averaging predictions this way is [standardization](standardization.qmd#def-standardization),
+   and with fitted models it is the [parametric g-formula](standardization.qmd#def-parametric-g-formula).
 5. Get confidence intervals by bootstrapping women, not rows.
 
 The covariates in the hazard models do two jobs.
@@ -571,6 +555,9 @@ they must be multiplied by weights for the [competing event](#def-competing-even
 
 ::: {#exm-screening-cif}
 ### Estimated cumulative incidence
+
+The two functions below apply [standardization](standardization.qmd#def-standardization)
+to the hazard models of the simulated cohort.
 
 ```{r}
 #| label: ce-fit-function

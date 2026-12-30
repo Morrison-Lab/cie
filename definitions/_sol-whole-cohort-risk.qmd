@@ -1,0 +1,34 @@
+::: {.solution}
+<!-- no-figure: a weighted average of two numbers -->
+
+```{r}
+#| label: whole-cohort-risk
+#| collapse: false
+# Each family-history group's share of all the women.
+share <- risk_by_history$women / sum(risk_by_history$women)
+history_risks <- c(
+  biennial = sum(share * risk_by_history$biennial),
+  annual = sum(share * risk_by_history$annual)
+)
+crude_risks <- c(
+  biennial = mean(cohort$died[cohort$annual == 0]),
+  annual = mean(cohort$died[cohort$annual == 1])
+)
+round(100 * rbind(Standardized = history_risks, Crude = crude_risks), 1)
+```
+
+Weight each group's annual risk by its share of the cohort.
+Women without a family history are `r sprintf("%.1f", 100 * share[1])`% of the cohort,
+and women with one are the other `r sprintf("%.1f", 100 * share[2])`%:
+
+$$
+`r sprintf("%.3f", share[1])` \times `r sprintf("%.1f", 100 * risk_by_history$annual[1])`
++ `r sprintf("%.3f", share[2])` \times `r sprintf("%.1f", 100 * risk_by_history$annual[2])`
+= `r sprintf("%.1f", 100 * history_risks[["annual"]])`
+$$ {#eq-whole-cohort-risk}
+
+The risk would be `r sprintf("%.1f", 100 * history_risks[["annual"]])`%.
+The women who did follow annual screening had a crude risk of `r sprintf("%.1f", 100 * crude_risks[["annual"]])`%,
+because `r round(100 * mean(cohort$fh[cohort$annual == 1]))`% of them had a family history.
+
+:::

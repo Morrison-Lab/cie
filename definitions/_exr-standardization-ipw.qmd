@@ -1,0 +1,22 @@
+::: {#exr-standardization-ipw}
+
+#### Two routes to one number
+
+Suppose [positivity](intro-causal.qmd#def-positivity),
+and let $\ipw$ denote the [IP weight](ip-weighting.qmd#def-ip-weights).
+The chapter on [IP weighting](ip-weighting.qmd#thm-ipw-identification) showed that
+the average of $\indicp{\Predvar = \predvar} \ipw$ is 1,
+so the IP weighted mean for strategy $\predvar$
+is $\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw}$.
+
+::: {.callout-tip collapse="true"}
+#### Hint
+Take the mean given $\vZ$ first.
+Among people with covariates $\vz$ who followed strategy $\predvar$,
+the weight is the constant $1 / \Prf{\Predvar = \predvar \given \vZ = \vz}$.
+:::
+
+Show that the IP weighted mean equals the [standardized mean](#def-standardized-mean),
+without assuming [consistency](intro-causal.qmd#def-consistency) or [exchangeability](intro-causal.qmd#def-cond-exch).
+
+:::

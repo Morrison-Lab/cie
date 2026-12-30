@@ -1,0 +1,84 @@
+:::{#exm-parametric-g-formula}
+
+#### The parametric g-formula for screening
+
+Fit a logistic regression of breast-cancer death within 10 years
+on the strategy, family history, and age in years.
+The function below fits this model,
+predicts every woman's risk under each strategy,
+and averages the predictions
+(the [parametric g-formula](#def-parametric-g-formula)).
+
+```{r}
+#| label: gformula-function
+#| file: tools/standardization/gformula_risks.R
+```
+
+```{r}
+#| label: gformula-screening
+#| collapse: false
+outcome_model <- died ~ annual + fh + age
+gformula <- gformula_risks(cohort, outcome_model)
+round(100 * gformula, 2)
+```
+
+The estimated [risk difference](intro-causal.qmd#def-causal-rd) is
+`r sprintf("%.2f", percentage_points(gformula))` percentage points.
+@fig-predicted-risks shows what the average is taken over:
+each woman has two predictions,
+although only one of them is for the strategy that she followed.
+
+```{r}
+#| label: fig-predicted-risks
+#| fig-cap: >-
+#|   Predicted 10-year risk of breast-cancer death under each strategy,
+#|   for each woman in the cohort, by age and family history.
+#|   Dashed lines mark the averages over all the women.
+#| fig-alt: >-
+#|   Predicted risk against age. Two pairs of rising curves: one for women
+#|   with a family history, up to 36 percent (biennial) and 28 percent
+#|   (annual) at 74, and a lower one for women without, up to 13 and 10
+#|   percent. In each pair the annual curve is
+#|   below the biennial curve. Horizontal dashed lines mark the averages, at
+#|   about 10 percent for biennial and 7 percent for annual screening.
+#| fig-height: 3.6
+outcome_fit <- stats::glm(
+  outcome_model, family = stats::binomial, data = cohort
+)
+# Copy the cohort twice: once with everyone biennial, once with everyone annual.
+predicted_risks <- dplyr::bind_rows(
+  Biennial = dplyr::mutate(cohort, annual = 0),
+  Annual = dplyr::mutate(cohort, annual = 1),
+  .id = "strategy"
+)
+predicted_risks$risk <- stats::predict(
+  outcome_fit, predicted_risks, type = "response"
+)
+predicted_risks$strategy <- factor(
+  predicted_risks$strategy, levels = names(strategy_colors)
+)
+average_risks <- dplyr::summarize(
+  predicted_risks, risk = mean(risk), .by = strategy
+)
+ggplot2::ggplot(predicted_risks) +
+  ggplot2::aes(x = age, y = 100 * risk, color = strategy, linetype = history) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::geom_hline(
+    data = average_risks,
+    ggplot2::aes(yintercept = 100 * risk, color = strategy),
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_color_manual(values = strategy_colors) +
+  ggplot2::scale_linetype_manual(
+    values = c("No family history" = "dotted", "Family history" = "solid")
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Age at the index mammogram (years)", y = "Predicted 10-year risk (%)",
+    color = NULL, linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

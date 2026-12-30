@@ -1,0 +1,14 @@
+:::{#def-parametric-g-formula}
+
+#### parametric g-formula
+
+The **parametric g-formula** is [standardization](#def-standardization)
+with predictions from a fitted parametric model
+of the [outcome regression function](#def-outcome-regression)
+[@robins1986new; @hernan2020causal, chapter 13].
+If $\emean_{\predvar}$ denotes the fitted function for strategy $\predvar$,
+the estimate of the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ is:
+
+$$\eExpf{\meanfnoff{\predvar}{\vZ}} \eqdef \avgin \emean_{\predvar}\paren{\vZ_\iobs}$$ {#eq-parametric-g-formula}
+
+:::
