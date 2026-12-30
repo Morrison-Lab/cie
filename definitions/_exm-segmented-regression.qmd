@@ -57,7 +57,8 @@ The interval rests on more than the data:
 - It assumes that both lines are straight.
   The rate kept falling until 2005 and then rose,
   so the second line misses that bend.
-  The misfit widens every interval in the table.
+  The regression counts this misfit as random variation,
+  which widens every interval in the table.
   The second line also starts below the dot for 2003,
   which is `r rate(coef(segments)[[1]] - older$rate[older$year == 2003])` below the first line.
 - Three years before the start cannot show whether the first line is straight.

@@ -7,7 +7,7 @@ Let $\indicp{\runvar \ge \cutoff}$ be 1 from the start on and 0 before it.
 **Segmented regression** is a regression model of the outcome on time
 with one straight line before the start and another from the start on
 [@wagner2002segmented].
-At every time $\runvar$ of the study:
+At every time $\runvar$ of the study, the model says that:
 
 $$\Expf{\Outvar \given \Runvar = \runvar}
 = \intcoef + \coef{1} (\runvar - \cutoff)
