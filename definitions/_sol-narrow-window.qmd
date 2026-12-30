@@ -23,9 +23,17 @@ list(`9 to 15` = c(9, 15), `11 to 13` = c(11, 13)) |>
   )
 ```
 
+```{r}
+#| label: on-time
+second_screen <- cohort |>
+  filter(screened == 1) |>
+  summarize(month = min(month), .by = id)
+on_time <- sum(second_screen$month %in% 11:13) / n_distinct(cohort$id)
+```
+
 The narrow window leaves far fewer [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting), with far larger weights.
-Few women are screened exactly on time,
-so a schedule without a [grace period](target-trial-emulation.qmd#def-grace-period) is hard to study.
+Only `r round(100 * on_time)`% of the women have their next mammogram in months 11 to 13,
+so a schedule with a short [grace period](target-trial-emulation.qmd#def-grace-period) is hard to study.
 The two windows also define two different schedules, with different true risks.
 
 :::

@@ -1,8 +1,8 @@
 # The estimated probability of a screen in each row of the monthly cohort.
 #
-# A logistic regression on the months since the last screen, as a category, on
-# the last result and on family history. Months past 27 share one category.
-# Women with the same values are counted together, so the fit is quick.
+# A logistic regression on the months since the last screen, as a category,
+# on the last result and on family history. Months past 27 share one
+# category. Women with the same values are counted together, for speed.
 #
 # count: how many times each row counts, which a bootstrap uses.
 fit_screen_probability <- function(dat, count = rep(1, nrow(dat))) {

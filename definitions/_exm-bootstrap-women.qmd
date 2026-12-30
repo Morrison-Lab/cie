@@ -9,7 +9,14 @@ so the clones are not [independent](https://morrison-lab.github.io/pds/independe
 and the women are.
 Each bootstrap sample therefore draws women with replacement,
 takes all the clones of each woman drawn,
-and fits the model for screening again:
+and fits the model for screening again.
+The function `fit_screen_probability()` fits the model of @exm-censoring-weight-schedule to counts of women,
+which is faster than one row per month:
+
+```{r}
+#| label: fit-function
+#| file: tools/screening-schedule/fit_screen_probability.R
+```
 
 ```{r}
 #| label: bootstrap-function

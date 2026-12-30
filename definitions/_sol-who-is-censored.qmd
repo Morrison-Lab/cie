@@ -1,33 +1,36 @@
 :::{#sol-who-is-censored}
 
 ```{r}
-#| label: abnormal-among-clones
-first_result <- cohort |>
+#| label: risk-among-clones
+#| echo: true
+index_result <- cohort |>
   filter(month == 1) |>
-  select(id, abnormal_0 = abnormal)
-followed_20 <- with(
-  clones$biennial,
-  id[month == 20 & censored == 0]
-)
-biennial_month_20 <- cohort |>
-  filter(month == 20) |>
-  left_join(first_result, by = "id") |>
-  mutate(followed = id %in% followed_20)
-p_abnormal <- with(
-  biennial_month_20,
-  tapply(abnormal_0, ifelse(followed, "followed", "censored"), mean)
-)
+  select(id, abnormal_index = abnormal)
+params <- default_schedule_params()
+death_probability <- schedule_probabilities(params)$death
+followed_20 <- clones$biennial |>
+  filter(month == 20, censored == 0) |>
+  left_join(index_result, by = "id") |>
+  mutate(p_death = death_probability(since, u, fh))
+true_biennial <- true_curves |>
+  filter(schedule == "biennial") |>
+  pull(risk)
+hazard_true <- 1 - (1 - true_biennial[20]) / (1 - true_biennial[19])
 ```
 
 The risk among the [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who are still followed is lower.
 An abnormal index mammogram brings the next one forward,
 which [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) the biennial [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting).
-Among the women alive in month 20,
-`r round(100 * p_abnormal[["followed"]])`% of those whose biennial clone is still followed had an abnormal index mammogram,
-against `r round(100 * p_abnormal[["censored"]])`% of those whose biennial clone has been censored.
+The index mammogram was abnormal for `r round(100 * mean(index_result$abnormal_index))`% of all women,
+but for only `r round(100 * mean(followed_20$abnormal_index))`% of the women
+whose biennial clone is still followed in month 20.
 Women with an abnormal result more often have the tendency to develop tumors,
-so the biennial clones who are left are healthier than the cohort.
+so that tendency is rarer among the followed clones
+than it would be under the schedule.
+By the coefficients of the simulation,
+their average risk of dying in month 20 is `r sprintf("%.2f", 100 * mean(followed_20$p_death))`%,
+against `r sprintf("%.2f", 100 * hazard_true)`% under the schedule.
 
-<!-- no-figure: two percentages, compared in the text -->
+<!-- no-figure: two pairs of percentages, compared in the text -->
 
 :::

@@ -36,8 +36,7 @@ one_woman |>
 
 ---
 
-The coefficients of the simulation are in the file `default_schedule_params.R`
-of the folder `tools/screening-schedule/`.
+The function `default_schedule_params()` holds the coefficients of the simulation.
 Three features matter here:
 
 - The risk of death rises with the time since the last mammogram.

@@ -2,9 +2,11 @@
 
 #### Risk curves with and without the weights
 
-@thm-clone-weighting shows
-that the weighted proportion of [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who die in a month
-estimates the chance of dying that month under the schedule.
+In @thm-clone-weighting,
+the weighted proportion of [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who die in a month
+is the chance of dying that month under the schedule.
+The weights here use fitted [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+so the weighted proportion estimates that chance.
 One minus the product of the monthly chances of surviving is then the risk so far:
 
 ```{r}
@@ -71,5 +73,10 @@ against a true `r sprintf("%.1f", 100 * rd[["true"]])`.
 Without the weights it is `r sprintf("%.1f", 100 * rd[["unweighted"]])`,
 because [censoring](target-trial-emulation.qmd#def-cloning-censoring-weighting) removes high-risk women from the biennial clones
 and keeps them among the annual ones.
+
+The logistic model has the same form as the simulation,
+so it is correct by design.
+With real data, the weighted estimate also needs a correct model for screening,
+and a measurement of everything that affects both screening and death.
 
 :::

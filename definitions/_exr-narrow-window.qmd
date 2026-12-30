@@ -2,8 +2,11 @@
 
 #### A narrower window
 
-Repeat the analysis with an annual window of months 11 to 13.
+Suppose the annual schedule of this chapter allowed the next mammogram in months 11 to 13 only,
+instead of months 9 to 15.
 
-Compare the annual [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who are still followed in the last month with those of the wider window.
+Compute the number of annual [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) who are still followed in the last month,
+and their largest [weight](#def-censoring-weight-schedule),
+for each of the two windows.
 
 :::

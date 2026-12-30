@@ -8,8 +8,8 @@ windows <- list(annual = c(9, 15), biennial = c(21, 27))
 
 Under the annual schedule, a woman is screened again in one of months 9 to 15 after each mammogram,
 and under the biennial one in one of months 21 to 27.
-Within the window, each woman is screened
-when she would have been anyway.
+Within the window, she is screened with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+as the women in the cohort who share her history.
 In the last month of the window, she is screened
 if she has not been yet.
 
