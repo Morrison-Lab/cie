@@ -1,7 +1,7 @@
 # Shared by every chapter through `metadata-files:` in its front matter.
-# A chapter renders as a web page, a slide deck, a PDF handout and, where its
-# math converts, a Word handout. The chapter's own front matter lists the
-# formats and names the deck and handout files.
+# A chapter renders as a web page, a slide deck, a PDF handout and a Word
+# handout. The chapter's own front matter lists the formats and names the deck
+# and handout files.
 format:
   html: default
   revealjs:
@@ -70,6 +70,9 @@ format:
     number-depth: 3
   docx:
     filters:
+      # Word's math converter cannot read the tilde under a vector, and prints
+      # the whole formula as raw LaTeX: this draws the tilde over the letter.
+      - latex-macros/docx-vecf.lua
       # A handout is read away from the site: this gives each link to another
       # chapter its published address, as in the PDF.
       - _extensions/Morrison-Lab/qwx/cross-page-refs.lua

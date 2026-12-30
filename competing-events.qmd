@@ -8,7 +8,8 @@ format:
     output-file: competing-events-slides.html
   pdf:
     output-file: competing-events-handout.pdf
-  # No Word handout yet: pandoc cannot convert the \vecf macro (cie#85).
+  docx:
+    output-file: competing-events-handout.docx
 ---
 
 {{< include latex-macros/macros.qmd >}}
