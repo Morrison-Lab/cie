@@ -32,7 +32,7 @@ jobs:
           use-public-rspm: true
 
       - name: Install the packages the tests use
-        run: install.packages(c("knitr", "testthat", "withr"))
+        run: install.packages(c("dplyr", "knitr", "testthat", "withr"))
         shell: Rscript {0}
 
       - name: Run the tests
