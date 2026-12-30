@@ -11,7 +11,7 @@ A curve can follow the shares more closely than a line can.
 #| fig-height: 3
 #| fig-cap: >-
 #|   A polynomial of degree 5 (orange) follows the dots more closely
-#|   than a straight line (blue) and swings away at the cutoff.
+#|   than a straight line (blue) and meets the cutoff at different heights.
 #| fig-alt: >-
 #|   The dots by age with two fits on each side of age 40.
 #|   The straight lines pass near the dots.

@@ -12,7 +12,8 @@ $$\Predvar =
 0 & \text{if } \Runvar < \cutoff
 \end{cases}$$ {#eq-sharp-rd}
 
-When people below the [cutoff](#def-rd-cutoff) are the exposed ones, the two cases trade places.
+When people below the [cutoff](#def-rd-cutoff) are the exposed ones,
+the two cases swap.
 
 :::
 
