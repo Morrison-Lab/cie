@@ -1,0 +1,12 @@
+:::{#def-following-strategy}
+
+#### Following a strategy
+
+A person is **following a strategy** $g$ through round $\tidx$
+if every [treatment](intro-causal.qmd#def-action) that she has received so far is the one that $g$ assigns to her:
+
+$$\trthist{\tidx} = \hist{g}{\tidx}$$ {#eq-following-strategy}
+
+A person who does so through the last round, so that $\trtfullhist = \fullhist{g}$, is a **follower** of $g$.
+
+:::
