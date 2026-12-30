@@ -1,4 +1,4 @@
-::: {.solution}
+::: {#sol-standardization-identification}
 
 Average over $\vZ$ first.
 Then each condition allows one change to the inner mean:
@@ -13,7 +13,7 @@ $$
 \\ &= \Expf{\Expf{\Outvar \given \Predvar = \predvar, \vZ}}
 && \text{(consistency)}
 \\ &= \Expf{\meanfnoff{\predvar}{\vZ}}
-&& \text{(definition)}
+&& \text{(outcome regression function)}
 \end{aligned}
 $$ {#eq-standardization-steps}
 

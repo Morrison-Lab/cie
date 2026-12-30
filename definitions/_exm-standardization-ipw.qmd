@@ -20,6 +20,9 @@ cohort |>
 ```
 
 The two columns are equal, as @thm-standardization-ipw says.
+The theorem holds exactly here, and not just approximately,
+because the shares and observed risks are the true probabilities and means
+of a population that consists of these women.
 The estimates of the two methods differ only when each uses its own model
 to replace the strata.
 

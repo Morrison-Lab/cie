@@ -1,0 +1,31 @@
+:::{#exm-standardization}
+
+#### One prediction for each woman
+
+Take the observed risk of a woman's own stratum under each strategy (@exm-outcome-regression)
+as her prediction for that strategy.
+[Standardization](#def-standardization) averages the predictions of all the women:
+
+```{r}
+#| label: standardize-one-by-one
+#| collapse: false
+stratum_predictions <- stratum_risks |>
+  dplyr::select(history, age_group, strategy, prediction = risk)
+cohort |>
+  dplyr::select(id, history, age_group) |>
+  # Every woman gets two rows: one prediction for each strategy.
+  dplyr::left_join(
+    stratum_predictions, by = c("history", "age_group"),
+    relationship = "many-to-many"
+  ) |>
+  dplyr::summarize(risk = mean(prediction), .by = strategy) |>
+  dplyr::arrange(strategy)
+```
+
+These are the risks of @exm-standardized-mean.
+A stratum with twice as many women enters the average twice as often,
+so averaging over women gives each stratum the weight of its share.
+
+<!-- no-figure: two averages that equal those of an earlier example -->
+
+:::

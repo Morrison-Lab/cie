@@ -103,7 +103,27 @@ the same expectation is an integral over the values of $\vZ$ instead of a sum.
 
 ---
 
-## Standardization identifies the mean potential outcome
+The same estimate can be computed one woman at a time,
+which is how standardization works without strata.
+
+---
+
+{{< include definitions/_def-standardization.qmd >}}
+
+::: {.notes}
+The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
+it averages the true stratum means over the population,
+which is the [standardized mean](#def-standardized-mean) here,
+rather than predictions.
+:::
+
+---
+
+{{< include definitions/_exm-standardization.qmd >}}
+
+---
+
+## The standardized mean equals the mean potential outcome
 
 ---
 
@@ -130,7 +150,7 @@ both for discrete covariates.
 
 ---
 
-## Standardization and IP weighting target the same number
+## The standardized mean equals the IP weighted mean
 
 ---
 
@@ -175,17 +195,6 @@ Its predictions take the place of the stratum risks.
 
 ---
 
-{{< include definitions/_def-standardization.qmd >}}
-
-::: {.notes}
-The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
-it averages the true stratum means over the population,
-which is the [standardized mean](#def-standardized-mean) here,
-rather than predictions.
-:::
-
----
-
 {{< include definitions/_def-parametric-g-formula.qmd >}}
 
 ::: {.notes}
@@ -222,27 +231,6 @@ When some people are lost to follow-up,
 or when the whole risk curve matters,
 model the monthly hazards instead.
 A later chapter, on [competing events](competing-events.qmd), does so.
-
-# Predicting where nobody was observed
-
-[Standardization](#def-standardization) needs [positivity](intro-causal.qmd#def-positivity)
-as much as [IP weighting](ip-weighting.qmd#def-ip-weighting) does.
-If nobody with covariates $\vz$ followed strategy $\predvar$,
-the data cannot show the [outcome regression function](#def-outcome-regression) there.
-The two methods fail differently.
-IP weighting often gives a sign of trouble, such as a few very large weights.
-A regression model gives a prediction with no warning.
-
----
-
-{{< include definitions/_exm-extrapolation.qmd >}}
-
----
-
-Before standardizing over a population,
-check that each kind of person in it was observed under each strategy.
-The [propensity scores](ip-weighting.qmd#def-propensity-score) of the two groups show this
-in the same way as they do for IP weighting.
 
 # Exercises
 

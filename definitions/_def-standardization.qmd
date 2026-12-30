@@ -7,8 +7,9 @@ by predicting the quantity for every member of a population
 as if each had followed the policy,
 and averaging the predictions over that population
 [@wiktionary_standardization].
-If $\eoutvar_\iobs$ denotes the prediction for member $\iobs$ of a population of $\nobs$, the estimate is:
+If $\eoutvar_\iobs$ denotes the prediction for member $\iobs$ of a population of $\nobs$ under policy $\predvar$,
+the estimate is:
 
-$$\emean \eqdef \avgin \eoutvar_\iobs$$ {#eq-standardization-estimate}
+$$\eExpf{\potout{\predvar}} \eqdef \avgin \eoutvar_\iobs$$ {#eq-standardization-estimate}
 
 :::

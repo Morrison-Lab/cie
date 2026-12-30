@@ -19,12 +19,6 @@ $$ {#eq-standardization-ipw}
 
 ::: {.proof}
 
-The denominator of @eq-standardization-ipw is 1,
-as the proof in the chapter on [IP weighting](ip-weighting.qmd#thm-ipw-identification) shows.
-In the numerator, take the mean given $\vZ$ first.
-It is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of strategy $\predvar$ given $\vZ$,
-times the mean outcome $\meanfnoff{\predvar}{\vZ}$ of the people who followed it,
-divided by the same probability.
-The probability cancels, which leaves the average of $\meanfnoff{\predvar}{\vZ}$ (@eq-standardization-ipw-steps).
+By @sol-standardization-ipw.
 
 :::

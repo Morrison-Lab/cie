@@ -1,12 +1,15 @@
-::: {.solution}
+::: {#sol-standardization-ipw}
 
-Take the mean given $\vZ$, and then split it by whether $\Predvar = \predvar$:
+The denominator of the IP weighted mean is 1, as the exercise recalls.
+For the numerator, take the mean given $\vZ$, and then split it by whether $\Predvar = \predvar$:
 
 $$
 \begin{aligned}
 \Expf{\indicp{\Predvar = \predvar} \Outvar \ipw}
-&= \Expf{\frac{\Expf{\indicp{\Predvar = \predvar} \Outvar \given \vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&= \Expf{\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw \given \vZ}}
 && \text{(total expectation)}
+\\ &= \Expf{\frac{\Expf{\indicp{\Predvar = \predvar} \Outvar \given \vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&& \text{(IP weight)}
 \\ &= \Expf{\frac{\Prf{\Predvar = \predvar \given \vZ} \meanfnoff{\predvar}{\vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
 && \text{(split by strategy)}
 \\ &= \Expf{\meanfnoff{\predvar}{\vZ}}
@@ -14,7 +17,11 @@ $$
 \end{aligned}
 $$ {#eq-standardization-ipw-steps}
 
-People who followed another strategy contribute 0 to the inner mean of the first line.
+The weight leaves the inner mean in the second step,
+because it is the same for everyone with covariates $\vZ$ who followed strategy $\predvar$.
+In the third step, people who followed another strategy contribute 0.
+[Positivity](intro-causal.qmd#def-positivity) makes the denominator greater than 0,
+so the weight is finite and the last step can cancel it.
 No step mentions a [potential outcome](intro-causal.qmd#def-potential-outcome),
 so [consistency](intro-causal.qmd#def-consistency) and [exchangeability](intro-causal.qmd#def-cond-exch) are not needed.
 

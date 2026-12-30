@@ -69,7 +69,7 @@ smallest_truth <- cohort |>
 
 The smallest group, biennial screeners aged 70 to 74 with a family history,
 holds only `r smallest$women` women.
-Its observed risk of `r sprintf("%.0f", 100 * smallest$risk)`% is mostly chance:
+Its observed risk of `r sprintf("%.0f", 100 * smallest$risk)`% is far too high by chance:
 the true risk of those women in the simulation is `r sprintf("%.0f", 100 * smallest_truth)`%.
 
 :::
