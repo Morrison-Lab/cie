@@ -1,0 +1,16 @@
+:::{#exm-counterfactual}
+
+#### The outcomes that the four adults did not have
+<!-- no-figure: reads four values from a table, with nothing to plot -->
+
+In @tbl-factual-outcomes, person 1 took aspirin and had no heart attack.
+The [counterfactual outcome](#def-counterfactual) of person 1 is $\potout{0} = 1$:
+without aspirin, person 1 would have had one.
+Person 4 did not take aspirin,
+so the counterfactual outcome of person 4 is $\potout{1} = 1$.
+
+A counterfactual outcome can equal the [factual outcome](#def-factual-outcome).
+For person 2 both are 0,
+and for person 3 both are 1.
+
+:::

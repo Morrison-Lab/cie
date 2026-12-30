@@ -1,0 +1,18 @@
+:::{#exm-action}
+
+#### Two actions in an aspirin trial
+<!-- no-figure: names two choices, with no quantities to plot -->
+
+A trial called the Physicians' Health Study gave each of 22,071 physicians
+either 325 mg of aspirin or a placebo, every other day [@phs1989aspirin].
+The trial compared two [actions](#def-action):
+
+- give the physician aspirin, and
+- give the physician a placebo.
+
+The first action states a dose and how often to take it,
+so another investigator could take the same action.
+"Keep the physician's risk of a heart attack low" is not one of the actions.
+It is a result that the investigators hoped for, not a choice that they could make.
+
+:::
