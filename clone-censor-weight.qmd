@@ -33,7 +33,7 @@ library(dplyr)
 library(ggplot2)
 library(tidyr)
 for (f in list.files("tools/screening-schedule", full.names = TRUE)) {
-  source(f)
+  sys.source(f, envir = globalenv())
 }
 ```
 
