@@ -1,0 +1,259 @@
+---
+title: "Lead time, length bias, and overdiagnosis"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: screening-biases-slides.html
+  pdf:
+    output-file: screening-biases-handout.pdf
+  docx:
+    output-file: screening-biases-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-screening-biases
+#| include: false
+for (f in list.files("tools/natural-history", full.names = TRUE)) {
+  sys.source(f, envir = knitr::knit_global())
+}
+
+# Okabe-Ito colors, which readers with color blindness can tell apart.
+screening_colors <- c("Screening" = "#0072B2", "No screening" = "#D55E00")
+
+# Canadian National Breast Screening Study, 25-year follow-up:
+# Miller et al. (2014), doi:10.1136/bmj.g366, abstract and results.
+cnbss <- list(
+  women = c(mammography = 44925, control = 44910),
+  deaths = c(mammography = 500, control = 505),
+  survival = c(mammography = 70.6, control = 62.8),
+  cases_screening_years = c(mammography = 666, control = 524)
+)
+```
+
+{{< include definitions/_exr-longer-survival.qmd >}}
+
+---
+
+{{< include definitions/_sol-longer-survival.qmd >}}
+
+---
+
+This chapter simulates a cohort in which the size of each problem is known.
+So far, it covers the first two of the three changes.
+
+# The natural history of a cancer
+
+## The time before symptoms
+
+{{< include definitions/_exr-detectable-window.qmd >}}
+
+---
+
+{{< include definitions/_sol-detectable-window.qmd >}}
+
+---
+
+{{< include definitions/_def-preclinical-phase.qmd >}}
+
+---
+
+{{< include definitions/_exm-preclinical-phase.qmd >}}
+
+---
+
+{{< include definitions/_exr-window-length.qmd >}}
+
+---
+
+{{< include definitions/_sol-window-length.qmd >}}
+
+---
+
+{{< include definitions/_def-sojourn-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-sojourn-time.qmd >}}
+
+## A simulated cohort
+
+The simulation gives each woman the ages at which
+
+- a mammogram could first find a cancer,
+- symptoms would lead to its diagnosis,
+- the cancer would kill her, and
+- she would die of something else.
+
+A screen never changes the first two ages or the last one.
+So every difference that screening makes in the simulation is known.
+
+---
+
+The rates at which cancers become detectable,
+their [sojourn times](#def-sojourn-time),
+and the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of a mammogram
+are estimates from a United States screening cohort [@ryser2022overdiagnosis].
+We chose the remaining values for illustration.
+In particular, a cancer with a longer sojourn time also tends to take longer to kill
+after symptoms start.
+
+Women enter at age 50
+and are followed until they die.
+The screening program is a mammogram every two years from age 50 to age 74. <!-- check-hardcoded-values: allow: the program's design, which the next chunk sets -->
+In the first version of the cohort,
+finding a cancer early does not change when anyone dies.
+
+---
+
+```{r}
+#| label: simulate-natural-history
+#| code-fold: show
+screen_ages <- seq(50, 74, by = 2)
+params <- default_natural_history_params(survival_gain = 1)
+women <- simulate_natural_history(400000, params, seed = 152)
+with_screening <- apply_screening(women, screen_ages, params, seed = 2026)
+no_screening <- apply_screening(women, numeric(0), params)
+table(
+  "With the program" = with_screening$route,
+  "Without it" = no_screening$route
+)
+```
+
+```{r}
+#| label: summarize-natural-history
+#| include: false
+screen_detected <- with_screening$route == "screen"
+found_clinically <- no_screening$route == "clinical"
+# Women whom the program diagnoses and who would also have had symptoms.
+has_lead_time <- screen_detected & found_clinically
+# Women who would have symptoms from a cancer detectable by the last screen.
+# Screening cannot change the age at which a cancer becomes detectable.
+in_program_years <- found_clinically & women$onset <= max(screen_ages)
+lead_time <- no_screening$diagnosis - with_screening$diagnosis
+stopifnot(
+  identical(with_screening$death, no_screening$death),
+  all(lead_time[has_lead_time] > 0)
+)
+years <- 0:20
+# Survival curves that later examples share. Each one counts time from the
+# age that `start` names, in the women that the subset names.
+curves <- list(
+  screen_symptoms_later = compute_case_survival(
+    with_screening[has_lead_time, ],
+    with_screening$diagnosis[has_lead_time], years
+  ),
+  screen_from_symptoms = compute_case_survival(
+    with_screening[has_lead_time, ],
+    no_screening$diagnosis[has_lead_time], years
+  ),
+  clinical_program_years = compute_case_survival(
+    no_screening[in_program_years, ],
+    no_screening$diagnosis[in_program_years], years
+  )
+)
+at_ten <- 100 * vapply(curves, `[`, numeric(1), which(years == 10))
+stopifnot(
+  at_ten[["screen_symptoms_later"]] > at_ten[["screen_from_symptoms"]],
+  at_ten[["screen_from_symptoms"]] > at_ten[["clinical_program_years"]]
+)
+```
+
+The two data frames hold the same women.
+They describe what would happen to each woman with the program and without it,
+which no real study can observe for the same woman.
+The table counts the women by how they would be diagnosed:
+by a screen, by symptoms ("clinical"), or never ("none").
+
+# Problems with survival from diagnosis
+
+## Lead time
+
+{{< include definitions/_exr-earlier-diagnosis.qmd >}}
+
+---
+
+{{< include definitions/_sol-earlier-diagnosis.qmd >}}
+
+---
+
+{{< include definitions/_def-lead-time.qmd >}}
+
+---
+
+{{< include definitions/_exm-lead-time.qmd >}}
+
+---
+
+{{< include definitions/_exr-survival-gain.qmd >}}
+
+---
+
+{{< include definitions/_sol-survival-gain.qmd >}}
+
+---
+
+{{< include _prp-survival-gain.qmd >}}
+
+---
+
+{{< include definitions/_exm-survival-gain.qmd >}}
+
+---
+
+{{< include definitions/_exr-ten-year-survivor.qmd >}}
+
+---
+
+{{< include definitions/_sol-ten-year-survivor.qmd >}}
+
+---
+
+{{< include definitions/_def-lead-time-bias.qmd >}}
+
+---
+
+{{< include definitions/_exm-lead-time-bias.qmd >}}
+
+## Length bias
+
+{{< include definitions/_exr-fast-and-slow.qmd >}}
+
+---
+
+{{< include definitions/_sol-fast-and-slow.qmd >}}
+
+---
+
+{{< include definitions/_exr-length-ratio.qmd >}}
+
+---
+
+{{< include definitions/_sol-length-ratio.qmd >}}
+
+---
+
+{{< include _prp-length-ratio.qmd >}}
+
+---
+
+{{< include definitions/_exm-length-ratio.qmd >}}
+
+---
+
+{{< include definitions/_exr-slow-cancers-survive.qmd >}}
+
+---
+
+{{< include definitions/_sol-slow-cancers-survive.qmd >}}
+
+---
+
+{{< include definitions/_def-length-bias.qmd >}}
+
+---
+
+{{< include definitions/_exm-length-bias.qmd >}}

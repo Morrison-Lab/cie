@@ -1,0 +1,21 @@
+::: {#exr-longer-survival}
+
+#### Longer survival, same mortality
+
+Researchers in the Canadian National Breast Screening Study randomized
+`r format(sum(cnbss$women), big.mark = ",")` women aged 40 to 59 years
+to five annual mammograms or to no mammograms [@miller2014cnbss].
+Women in the mammography arm also had a physical breast examination every year.
+So did control women aged 50 to 59 years,
+while younger control women had a single examination at entry.
+Among women whose breast cancer was diagnosed during the screening years,
+25-year survival was `r cnbss$survival[["mammography"]]`% in the mammography arm
+and `r cnbss$survival[["control"]]`% in the control arm.
+Over 25 years, breast cancer killed
+`r cnbss$deaths[["mammography"]]` of the `r format(cnbss$women[["mammography"]], big.mark = ",")` women in the mammography arm
+and `r cnbss$deaths[["control"]]` of the `r format(cnbss$women[["control"]], big.mark = ",")` women in the control arm.
+
+Explain how survival can be longer in the mammography arm
+when mortality is almost the same.
+
+:::

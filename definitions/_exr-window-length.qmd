@@ -1,0 +1,10 @@
+::: {#exr-window-length}
+
+#### The length of the window
+
+Consider again the woman of @exr-detectable-window,
+whose cancer was detectable from age 56 and gave symptoms at age 63.
+
+How many years long was the window in which her cancer was detectable but gave no symptoms?
+
+:::
