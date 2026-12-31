@@ -1,0 +1,166 @@
+---
+title: "Synthetic control"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: synthetic-control-slides.html
+  pdf:
+    output-file: synthetic-control-handout.pdf
+  docx:
+    output-file: synthetic-control-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-synthetic-control
+#| include: false
+folder <- "tools/synthetic-control"
+functions <- c(
+  "synthetic_weights", "gap_by_year", "gap_ratio", "plot_by_place", "plot_gaps"
+)
+for (f in file.path(folder, paste0(functions, ".R"))) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Made from the tidysynth package by prepare_cigarette_sales.R.
+sales <- as.matrix(read.csv(
+  file.path(folder, "cigarette_sales.csv"),
+  row.names = "state", check.names = FALSE
+))
+years <- as.numeric(colnames(sales))
+later <- years > 1988
+others <- colMeans(sales[rownames(sales) != "California", ])
+packs <- function(x) sprintf("%.1f", x)
+```
+
+# Introduction
+
+Some [policies](intro-causal.qmd#def-action) start in one place only,
+such as one state or one city.
+[Difference in differences](d_in_d.qmd#def-did) can compare that place with others,
+but only if their outcomes would have changed by the same amount.
+Often no single place, and no simple average of places, fits that description.
+A [synthetic control](#def-synthetic-control) is a weighted average that is built to fit.
+
+This chapter follows one question about smoking:
+did California's tobacco control program of 1989 lower cigarette sales in the state?
+@abadie2003economic first used the method, to study a conflict in the Basque Country.
+@abadie2010synthetic developed it with the example of this chapter,
+and @bouttell2018synthetic explain it for public health.
+
+# The design
+
+## Places to compare with
+
+---
+
+{{< include definitions/_def-donor-pool.qmd >}}
+
+---
+
+{{< include definitions/_exm-donor-pool.qmd >}}
+
+---
+
+{{< include definitions/_exr-average-of-donors.qmd >}}
+
+---
+
+{{< include definitions/_sol-average-of-donors.qmd >}}
+
+## A weighted average of places
+
+---
+
+{{< include definitions/_def-synthetic-control.qmd >}}
+
+---
+
+{{< include definitions/_def-synthetic-gap.qmd >}}
+
+---
+
+{{< include definitions/_exm-synthetic-control.qmd >}}
+
+---
+
+{{< include definitions/_exr-synthetic-range.qmd >}}
+
+---
+
+{{< include definitions/_sol-synthetic-range.qmd >}}
+
+---
+
+{{< include _prp-synthetic-range.qmd >}}
+
+---
+
+{{< include definitions/_exm-synthetic-range.qmd >}}
+
+# The effect that the design identifies
+
+---
+
+{{< include definitions/_exr-synthetic-identification.qmd >}}
+
+---
+
+{{< include definitions/_sol-synthetic-identification.qmd >}}
+
+---
+
+{{< include _thm-synthetic-identification.qmd >}}
+
+---
+
+{{< include definitions/_exm-synthetic-effect.qmd >}}
+
+# Judging the estimate
+
+## The same analysis in every other place
+
+---
+
+{{< include definitions/_def-placebo-test.qmd >}}
+
+---
+
+{{< include definitions/_exm-placebo-test.qmd >}}
+
+---
+
+{{< include definitions/_exr-placebo-ratio.qmd >}}
+
+---
+
+{{< include definitions/_sol-placebo-ratio.qmd >}}
+
+## An earlier start
+
+---
+
+{{< include definitions/_exr-synthetic-earlier-start.qmd >}}
+
+---
+
+{{< include definitions/_sol-synthetic-earlier-start.qmd >}}
+
+## Effects that reach other places
+
+---
+
+{{< include definitions/_exr-synthetic-border.qmd >}}
+
+---
+
+{{< include definitions/_sol-synthetic-border.qmd >}}
+
+# Further resources
+
+- @bouttell2018synthetic review how health studies have used the method, and what makes its results credible.
+- @abadie2021using gives advice on when the method suits a question and what data it needs.
+- The R package [tidysynth](https://github.com/edunford/tidysynth) fits [synthetic controls](#def-synthetic-control) that also match other characteristics of the places.
+- Athey's talk presents a method that combines synthetic control with [difference in differences](d_in_d.qmd#def-did) [@athey2021sdid].

@@ -22,6 +22,7 @@ project:
     - d_in_d.qmd
     - regression-discontinuity.qmd
     - interrupted-time-series.qmd
+    - synthetic-control.qmd
     - target-trial-emulation.qmd
     - ip-weighting.qmd
     - standardization.qmd
@@ -77,6 +78,8 @@ website:
             href: regression-discontinuity.qmd
           - text: "Interrupted time series"
             href: interrupted-time-series.qmd
+          - text: "Synthetic control"
+            href: synthetic-control.qmd
           - text: "Target trial emulation"
             href: target-trial-emulation.qmd
           - text: "Inverse probability weighting"
@@ -115,6 +118,7 @@ website:
       - d_in_d.qmd
       - regression-discontinuity.qmd
       - interrupted-time-series.qmd
+      - synthetic-control.qmd
       - target-trial-emulation.qmd
       - ip-weighting.qmd
       - standardization.qmd

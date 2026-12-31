@@ -1,0 +1,10 @@
+::: {#sol-average-of-donors .solution}
+
+@fig-average-of-donors makes [parallel trends](d_in_d.qmd#def-parallel-trends) hard to believe.
+The two lines were already moving apart before the program.
+From 1970 to 1988 sales fell by `r packs(sales["California", "1970"] - sales["California", "1988"])` packs per person in California,
+and by `r packs(others[["1970"]] - others[["1988"]])` in the average of the other states.
+Without the program the difference would probably have kept growing,
+and the student would count that growth as an [effect](intro-causal.qmd#def-effect) of the program.
+<!-- no-figure: @fig-average-of-donors, in the exercise, is the evidence -->
+:::

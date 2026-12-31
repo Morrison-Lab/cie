@@ -1,0 +1,15 @@
+::: {#exm-donor-pool}
+
+#### States without a large tobacco program
+
+California's voters passed Proposition 99 in November 1988.
+From January 1989 it raised the state's tax by 25 cents per pack,
+and it paid for health education and campaigns against smoking [@abadie2010synthetic, pp. 497-498].
+The [exposure](intro-causal.qmd#def-action) is this program, so $\cutoff = 1989$.
+The outcome is the number of packs of cigarettes sold per person in a year.
+
+@abadie2010synthetic [pp. 498-499] left out the states that began a large tobacco program of their own from 1989 to 2000
+and those that raised their tax by 50 cents or more in that time.
+The [donor pool](#def-donor-pool) is the other `r nrow(sales) - 1` states. <!-- no-figure: the next exercise plots the sales in the donor pool -->
+
+:::

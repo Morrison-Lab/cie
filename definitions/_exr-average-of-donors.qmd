@@ -1,0 +1,38 @@
+::: {#exr-average-of-donors}
+
+#### The average of the donor pool as a comparison
+
+@fig-average-of-donors shows cigarette sales in California
+and the average of the `r nrow(sales) - 1` states in the [donor pool](#def-donor-pool).
+
+```{r}
+#| label: fig-average-of-donors
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Cigarette sales in California (solid)
+#|   and on average in the other states (dashed).
+#|   The dotted line is the start of the program.
+#| fig-alt: !expr alt_donors
+chosen <- c("1970", "1976", "1988", "2000")
+alt_donors <- do.call(sprintf, c(
+  paste(
+    "Two lines from 1970 to 2000. California is at %.0f packs per person",
+    "in 1970, rises to %.0f in 1976, then falls to %.0f in 1988 and %.0f",
+    "in 2000. The average of the other states is at %.0f in 1970, rises",
+    "to %.0f in 1976, then falls to %.0f in 1988 and %.0f in 2000."
+  ),
+  as.list(unname(c(sales["California", chosen], others[chosen])))
+))
+plot_by_place(
+  sales["California", ], others, "Packs per person",
+  labels = c("California", paste("Average of", nrow(sales) - 1, "states"))
+)
+```
+
+A student plans a [difference in differences](d_in_d.qmd#def-did) analysis
+of California and that average.
+
+Does @fig-average-of-donors make [parallel trends](d_in_d.qmd#def-parallel-trends) believable?
+
+:::

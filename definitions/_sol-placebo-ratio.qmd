@@ -1,0 +1,29 @@
+::: {#sol-placebo-ratio .solution}
+<!-- no-figure: @fig-placebo-test shows the gaps before and after -->
+
+```{r}
+#| include: false
+misfit <- rowMeans(gaps[, !later]^2)
+```
+
+The [synthetic control](#def-synthetic-control) of Rhode Island matched it less well before 1989.
+The mean squared gap was `r packs(misfit[["Rhode Island"]])` there and `r packs(misfit[["California"]])` in California.
+A place whose gaps were already large can have a large gap afterward without any [effect](intro-causal.qmd#def-effect).
+Dividing by the gaps before the start takes that into account.
+
+California's ratio is number `r place_rank` among the `r length(ratio)` states.
+If the program had been given to a state at random and had no effect,
+a ratio that ranks this high would have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+`r place_rank`/`r length(ratio)`, or `r sprintf("%.2f", place_rank / length(ratio))`.
+California was not chosen at random,
+so this number only describes how unusual its ratio is.
+
+The ratio has weaknesses too:
+
+- A very close match before the start makes it large.
+  The mean squared gap of `r names(ratio)[1]`, which ranks first, was only `r packs(misfit[[names(ratio)[1]]])`.
+- It ignores the direction.
+  In `r names(ratio)[1]` sales rose above the synthetic control.
+- It depends on how the weights are chosen.
+  With the matching of @abadie2010synthetic [p. 503] California ranked first.
+:::

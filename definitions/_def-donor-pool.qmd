@@ -1,0 +1,11 @@
+::: {#def-donor-pool}
+
+#### donor pool
+
+Suppose that an [exposure](intro-causal.qmd#def-action) starts in one place at a known time $\cutoff$.
+The **donor pool** is the set of places $\iobs = 1, \ldots, \nobs$
+that stay unexposed during the whole study
+and that the analysis may compare with the exposed place [@abadie2010synthetic].
+<!-- def-prose-ok: the definition names a set of places, so no expression defines it -->
+
+:::

@@ -1,0 +1,56 @@
+::: {#exm-synthetic-control}
+
+#### A synthetic California
+
+@tbl-synthetic-weights gives the weights that match California's sales from 1970 to 1988.
+Every other state has a weight below 0.001.
+
+```{r}
+#| label: tbl-synthetic-weights
+#| code-fold: true
+#| tbl-cap: "Weights of the states in the synthetic California"
+weights <- synthetic_weights(sales, "California", last = 1988)
+largest <- sort(weights[weights >= 0.001], decreasing = TRUE)
+knitr::kable(
+  data.frame(names(largest), sprintf("%.3f", largest)),
+  col.names = c("State", "Weight"), row.names = FALSE, align = "lr"
+)
+```
+
+```{r}
+#| include: false
+gap <- gap_by_year(sales, "California", last = 1988)
+```
+
+In @fig-synthetic-control the two lines are close until 1988.
+Afterward California is lower.
+In 2000 the [gap from the synthetic control](#def-synthetic-gap) is `r packs(gap[["2000"]])` packs per person.
+
+```{r}
+#| label: fig-synthetic-control
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Cigarette sales in California (solid)
+#|   and in its synthetic control (dashed).
+#|   The dotted line is the start of the program.
+#| fig-alt: !expr alt_synthetic
+synthetic <- sales["California", ] - gap
+california <- sales["California", ]
+alt_synthetic <- sprintf(
+  paste(
+    "Two lines from 1970 to 2000 that almost coincide until 1986,",
+    "falling from about %.0f packs per person to %.0f. After 1988 the",
+    "solid line falls faster. In 2000 California is at %.0f and the",
+    "synthetic control at %.0f."
+  ),
+  california[["1970"]], california[["1986"]],
+  california[["2000"]], synthetic[["2000"]]
+)
+plot_by_place(
+  sales["California", ], synthetic, "Packs per person",
+  labels = c("California", "Synthetic control")
+)
+```
+
+:::
