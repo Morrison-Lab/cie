@@ -31,6 +31,7 @@ jobs:
         any::ggdag
         any::did
         any::qte
+        any::quadprog
         any::downlit
         any::xml2
       tinytex: true
