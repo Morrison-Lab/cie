@@ -24,6 +24,7 @@ project:
     - ip-weighting.qmd
     - standardization.qmd
     - effect-modification.qmd
+    - selection-bias.qmd
     - competing-events.qmd
     - negative-controls.qmd
     - strategies-over-time.qmd
@@ -74,6 +75,8 @@ website:
             href: standardization.qmd
           - text: "Effect modification and interaction"
             href: effect-modification.qmd
+          - text: "Selection bias"
+            href: selection-bias.qmd
           - text: "Competing events"
             href: competing-events.qmd
           - text: "Negative controls"
@@ -104,6 +107,7 @@ website:
       - ip-weighting.qmd
       - standardization.qmd
       - effect-modification.qmd
+      - selection-bias.qmd
       - competing-events.qmd
       - negative-controls.qmd
       - strategies-over-time.qmd

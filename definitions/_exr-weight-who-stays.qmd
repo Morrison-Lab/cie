@@ -1,0 +1,11 @@
+::: {#exr-weight-who-stays}
+
+#### Letting each woman who stays stand in for others
+
+In @exr-who-stays, 900 out of every 1000 annual screeners with a family history stay.
+So each one who stays can stand in for $1 / 0.9$ women like her.
+
+Count each woman who stays as one over the proportion who stay in her cell of @tbl-who-stays,
+and compute the [risk ratio](bias-analyses.qmd#def-observed-rr) again.
+
+:::
