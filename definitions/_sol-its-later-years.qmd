@@ -5,7 +5,7 @@ The story is about how the [effect](intro-causal.qmd#def-effect) changed,
 which is the last coefficient in @tbl-segmented-regression:
 `r rate(coef(segments)[[4]])` per 100,000 each year.
 Its interval, `r rate(interval[4, 1])` to `r rate(interval[4, 2])`, holds negative values, zero, and positive values.
-So the data are consistent with an effect that faded, stayed the same, or grew.
+So the data do not rule out an effect that faded, stayed the same, or grew.
 
 The interval for 2008 is wide too,
 and reaches from a large decrease to an increase.

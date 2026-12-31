@@ -62,9 +62,6 @@ with links on its page.
 
 9. The [Regression discontinuity](regression-discontinuity.qmd) chapter
    compares people slightly younger and slightly older than the age at which a rule begins to cover them.
-
-## Events that start at one time
-
 10. The [Interrupted time series](interrupted-time-series.qmd) chapter
     compares an outcome after an event with the line that it followed before.
 11. The [Synthetic control](synthetic-control.qmd) chapter
