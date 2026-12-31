@@ -58,7 +58,7 @@ with links on its page.
 8. The [Difference in differences analyses](d_in_d.qmd) chapter
    compares how an outcome changed in places that did and did not adopt a [policy](intro-causal.qmd#def-action).
 
-## Rules that start at a cutoff
+## Rules and events that start at a known point
 
 9. The [Regression discontinuity](regression-discontinuity.qmd) chapter
    compares people slightly younger and slightly older than the age at which a rule begins to cover them.
