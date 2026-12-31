@@ -42,6 +42,10 @@ website:
   repo-actions: [edit, issue, source]
   back-to-top-navigation: true
   page-navigation: true
+  # Quarto opens search on a bare "f" or "s" keyup, which also fires after
+  # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
+  search:
+    keyboard-shortcut: ["/"]
   navbar:
     left:
       - text: "Home"
