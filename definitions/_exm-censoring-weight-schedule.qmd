@@ -3,21 +3,30 @@
 #### The weights of one woman's annual clone
 
 A logistic regression estimates the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a mammogram in each month
-from the months since the last one, its result, and family history:
+from the months since the last one, its result, and family history.
+The function `fit_screen_probability()` fits it to counts of rows with the same values,
+which is faster than one row per woman and month:
+
+```{r}
+#| label: fit-function
+#| file: tools/screening-schedule/fit_screen_probability.R
+```
+
+Each [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) has one row per month of follow-up,
+and a clone that is [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting) keeps the row of that month.
+The output is the number of rows for each schedule:
 
 ```{r}
 #| label: fit-screening
 #| echo: true
-screening_model <- glm(
-  screened ~ factor(pmin(since, 28)) + abnormal + fh,
-  family = binomial,
-  data = cohort
-)
-cohort$p_screen <- fitted(screening_model)
+#| collapse: false
+cohort$p_screen <- fit_screen_probability(cohort)
 clones <- lapply(windows, clone_for_schedule, dat = cohort)
+vapply(clones, nrow, integer(1))
 ```
 
-The weights follow from @eq-censoring-weight-schedule:
+The weights follow from @eq-censoring-weight-schedule.
+The output is the largest weight for each schedule:
 
 ```{r}
 #| label: weight-function
@@ -27,16 +36,18 @@ The weights follow from @eq-censoring-weight-schedule:
 ```{r}
 #| label: weight-clones
 #| echo: true
+#| collapse: false
 for (schedule in names(windows)) {
   clones[[schedule]]$weight <- censoring_weights(
     clones[[schedule]],
     window = windows[[schedule]]
   )
 }
+vapply(clones, \(clone) max(clone$weight), numeric(1))
 ```
 
 The woman of @tbl-one-woman was screened in months 13, 28, and 39,
-so her annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is never [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+so her annual clone is never censored.
 @fig-one-weight shows that
 her [weight](#def-censoring-weight-schedule) changes little until month 28,
 the last month of her second window.
@@ -46,11 +57,20 @@ the last month of her second window.
 #| fig-cap: >-
 #|   The censoring weight of one woman's annual clone.
 #|   The dotted lines mark her mammograms.
-#| fig-alt: >-
-#|   A step curve that stays near 1 until month 27, jumps to a value between
-#|   4 and 5 in month 28, and then rises slowly.
+#| fig-alt: !expr alt_one_weight
 #| fig-height: 3
 one_clone <- filter(clones$annual, id == 188)
+alt_one_weight <- with(
+  one_clone,
+  sprintf(
+    paste(
+      "A step curve of the weight. It is %.2f in month 27, %.2f in month",
+      "28, and %.2f in month %d, the last one."
+    ),
+    weight[month == 27], weight[month == 28],
+    weight[month == max(month)], max(month)
+  )
+)
 ggplot(one_clone) +
   aes(x = month, y = weight) +
   geom_vline(
