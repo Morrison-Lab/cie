@@ -1,0 +1,217 @@
+---
+title: "Selection bias"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: selection-bias-slides.html
+  pdf:
+    output-file: selection-bias-handout.pdf
+  docx:
+    output-file: selection-bias-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-selection
+#| include: false
+for (folder in c("tools/screening", "tools/selection-bias")) {
+  for (f in list.files(folder, full.names = TRUE)) {
+    sys.source(f, envir = knitr::knit_global())
+  }
+}
+# Published inputs, each from the abstract of the cited paper.
+plco <- list( # pinsky2007evidence
+  randomized = 155000, smr = 43, smr_year_1 = 31, smr_year_7 = 48
+)
+other_cause_hr <- 0.43 # lousdal2020negative
+# The two strategies keep one color each in every figure of the chapter.
+strategy_colors <- c(Biennial = "#D55E00", Annual = "#0072B2")
+```
+
+A large trial of cancer screening in the United States
+randomized about `r format(plco$randomized, big.mark = ",")` people aged 55 to 74.
+In the first years of the trial,
+its participants died far less often than the general population.
+Their standardized mortality ratio was `r plco$smr`,
+where 100 would mean the same mortality as in the population
+[@pinsky2007evidence].
+The count left out deaths from the four cancers that the trial screened for,
+so fewer deaths from those cancers cannot explain it.
+People who volunteer for a trial are healthier than people who do not.
+
+Who enters an analysis, and who stays in it,
+can change what the analysis shows.
+Sometimes that change is a bias,
+and sometimes weighting can remove the bias.
+
+::: {.notes}
+[What If notes, chapter 8](https://morrison-lab.github.io/win/chapters/08-selection-bias.html)
+covers [selection bias](#def-selection-bias) in more depth,
+including its place in case-control studies and in hazard ratios.
+:::
+
+# Selecting on a common effect
+
+---
+
+{{< include definitions/_exr-who-stays.qmd >}}
+
+---
+
+{{< include definitions/_sol-who-stays.qmd >}}
+
+---
+
+{{< include definitions/_def-selection-bias.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[selection bias in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias),
+which states the same definition for a [treatment](intro-causal.qmd#def-action)
+and mentions a descendant of the common [effect](intro-causal.qmd#def-effect) in a separate note.
+
+@lu2022toward use the term more widely,
+for any bias that comes from selecting the sample.
+Their type 1 is close to the definition here.
+Their type 2 needs no [collider](causal-diagrams.qmd#def-collider).
+It arises when selection is related to a variable that changes the size of the effect,
+as in @exr-loss-by-history.
+:::
+
+---
+
+{{< include definitions/_exm-selection-bias.qmd >}}
+
+{{< include _sec-selection-vs-confounding.qmd >}}
+
+# Entering a screening study
+
+---
+
+{{< include definitions/_def-healthy-volunteer-effect.qmd >}}
+
+---
+
+{{< include definitions/_exm-healthy-volunteer-effect.qmd >}}
+
+---
+
+The [healthy volunteer effect](#def-healthy-volunteer-effect) is a fact about who takes part.
+It confounds the comparison in @exm-attenders-nonattenders,
+is one source of the [selection bias](#def-selection-bias) in @exm-screening-cohort,
+and does not bias the randomized comparison in @exm-volunteers-randomized.
+
+---
+
+{{< include definitions/_exm-attenders-nonattenders.qmd >}}
+
+::: {.notes}
+A later chapter gives this bias its own name,
+[healthy screenee bias](screening-biases.qmd#def-healthy-screenee-bias),
+and measures it in a simulated cohort.
+:::
+
+---
+
+{{< include definitions/_exm-screening-cohort.qmd >}}
+
+---
+
+{{< include definitions/_exm-volunteers-randomized.qmd >}}
+
+# Staying in a study
+
+---
+
+{{< include definitions/_def-loss-to-follow-up.qmd >}}
+
+---
+
+{{< include definitions/_exm-loss-to-follow-up.qmd >}}
+
+---
+
+{{< include definitions/_def-complete-case-analysis.qmd >}}
+
+---
+
+{{< include definitions/_exm-complete-cases.qmd >}}
+
+# Weighting the people who stay
+
+---
+
+{{< include definitions/_exr-weight-who-stays.qmd >}}
+
+---
+
+{{< include definitions/_sol-weight-who-stays.qmd >}}
+
+---
+
+{{< include definitions/_def-selection-weight.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[IP weights for selection in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-censoring-ip-weights),
+which uses an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of being left out
+where the definition here uses the indicator $\Selvar$ of being included.
+:::
+
+---
+
+{{< include definitions/_exm-selection-weight.qmd >}}
+
+---
+
+{{< include definitions/_exr-selection-weighting.qmd >}}
+
+---
+
+{{< include definitions/_sol-selection-weighting.qmd >}}
+
+---
+
+{{< include _thm-selection-weighting.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[identifiability conditions for IP weighting of selection in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#prp-ipw-selection-identification),
+which assumes that nothing confounds the [treatment](intro-causal.qmd#def-action),
+so it needs the [selection weight](#def-selection-weight) alone.
+:::
+
+---
+
+{{< include definitions/_exm-selection-weighting.qmd >}}
+
+{{< include _sec-weighting-limits.qmd >}}
+
+# Exercises
+
+---
+
+{{< include definitions/_exr-loss-model.qmd >}}
+
+---
+
+{{< include definitions/_sol-loss-model.qmd >}}
+
+---
+
+{{< include definitions/_exr-loss-by-history.qmd >}}
+
+---
+
+{{< include definitions/_sol-loss-by-history.qmd >}}
+
+---
+
+{{< include definitions/_exr-mortality-ratio-rises.qmd >}}
+
+---
+
+{{< include definitions/_sol-mortality-ratio-rises.qmd >}}

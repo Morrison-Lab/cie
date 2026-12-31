@@ -1,0 +1,10 @@
+::: {#exr-loss-model}
+
+#### A model for staying that leaves out the interaction
+
+The model in @exm-selection-weight lets the difference between the [strategies](intro-causal.qmd#def-action) depend on family history.
+
+Compute the weighted [risk difference](intro-causal.qmd#def-causal-rd)
+with a logistic model for staying that has strategy and family history but not their interaction.
+
+:::
