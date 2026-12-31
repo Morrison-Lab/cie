@@ -1,0 +1,15 @@
+:::{#def-selection-bias}
+
+#### selection bias
+
+**Selection bias** is the bias that results
+from conditioning on a common [effect](intro-causal.qmd#def-effect) of two variables,
+or on a descendant of that common effect,
+where the first variable is the [exposure](intro-causal.qmd#def-action) or one of its [causes](intro-causal.qmd#def-cause),
+and the second is the outcome or one of its causes
+[@hernan2004structural; @hernan2020causal, p. 111; @wikipedia_selection_bias].
+
+<!-- wiktionary-link: wrong-sense: Selection bias -->
+<!-- def-prose-ok: this names a structure in a causal diagram, which has no single formula -->
+
+:::
