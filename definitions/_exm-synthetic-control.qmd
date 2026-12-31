@@ -34,12 +34,19 @@ In 2000 the [gap from the synthetic control](#def-synthetic-gap) is `r packs(gap
 #|   Cigarette sales in California (solid)
 #|   and in its synthetic control (dashed).
 #|   The dotted line is the start of the program.
-#| fig-alt: >-
-#|   Two lines from 1970 to 2000 that almost coincide until 1986,
-#|   at about 120 packs per person falling to 100.
-#|   After 1988 the solid line falls faster.
-#|   In 2000 California is at 42 and the synthetic control at 68.
+#| fig-alt: !expr alt_synthetic
 synthetic <- sales["California", ] - gap
+california <- sales["California", ]
+alt_synthetic <- sprintf(
+  paste(
+    "Two lines from 1970 to 2000 that almost coincide until 1986,",
+    "falling from about %.0f packs per person to %.0f. After 1988 the",
+    "solid line falls faster. In 2000 California is at %.0f and the",
+    "synthetic control at %.0f."
+  ),
+  california[["1970"]], california[["1986"]],
+  california[["2000"]], synthetic[["2000"]]
+)
 plot_by_place(
   sales["California", ], synthetic, "Packs per person",
   labels = c("California", "Synthetic control")

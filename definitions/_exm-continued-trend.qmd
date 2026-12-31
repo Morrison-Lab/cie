@@ -13,12 +13,20 @@ without the report the later years would have followed the dashed part.
 #| fig-cap: >-
 #|   The dashed line is the rate that continued trend expects
 #|   without the report.
-#| fig-alt: >-
-#|   The dots of the previous figure, with a line through 1999 to 2001.
-#|   Its dashed part falls from about 328 per 100,000 in 2001
-#|   to about 315 in 2008.
-#|   Every dot from 2003 to 2008 is below it,
-#|   by about 26 in 2003 and about 17 in 2008.
+#| fig-alt: !expr alt_trend
+expected <- predict(lm(rate ~ year, older[older$year < 2002, ]), older)
+names(expected) <- older$year
+alt_trend <- sprintf(
+  paste(
+    "The dots of the previous figure, with a line through 1999 to 2001.",
+    "Its dashed part falls from about %.0f per 100,000 in 2001 to about",
+    "%.0f in 2008. Every dot from 2003 to 2008 is below it, by about",
+    "%.0f in 2003 and about %.0f in 2008."
+  ),
+  expected[["2001"]], expected[["2008"]],
+  expected[["2003"]] - rate_in[["2003"]],
+  expected[["2008"]] - rate_in[["2008"]]
+)
 plot_by_year(older, "Cases per 100,000 women", c(0, 350))
 draw_trend(older, start = 2003)
 ```

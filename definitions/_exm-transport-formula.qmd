@@ -26,7 +26,7 @@ risk_in <- vapply(
       women$annual <- strategy
       100 * mean(stats::predict(outcome_fit, women, type = "response"))
     }, numeric(1))
-  }, numeric(2)
+  }, c(biennial = 0, annual = 0)
 )
 estimates <- risk_in["annual", ] - risk_in["biennial", ]
 round(estimates, 1)

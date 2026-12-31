@@ -13,12 +13,17 @@ and the average of the `r nrow(sales) - 1` states in the [donor pool](#def-donor
 #|   Cigarette sales in California (solid)
 #|   and on average in the other states (dashed).
 #|   The dotted line is the start of the program.
-#| fig-alt: >-
-#|   Two lines from 1970 to 2000.
-#|   Both start near 120 packs per person.
-#|   California rises to 128 in 1976, then falls to 90 in 1988 and 42 in 2000.
-#|   The average of the other states rises to 141 in 1976,
-#|   then falls to 114 in 1988 and 92 in 2000.
+#| fig-alt: !expr alt_donors
+chosen <- c("1970", "1976", "1988", "2000")
+alt_donors <- do.call(sprintf, c(
+  paste(
+    "Two lines from 1970 to 2000. California is at %.0f packs per person",
+    "in 1970, rises to %.0f in 1976, then falls to %.0f in 1988 and %.0f",
+    "in 2000. The average of the other states is at %.0f in 1970, rises",
+    "to %.0f in 1976, then falls to %.0f in 1988 and %.0f in 2000."
+  ),
+  as.list(unname(c(sales["California", chosen], others[chosen])))
+))
 plot_by_place(
   sales["California", ], others, "Packs per person",
   labels = c("California", paste("Average of", nrow(sales) - 1, "states"))

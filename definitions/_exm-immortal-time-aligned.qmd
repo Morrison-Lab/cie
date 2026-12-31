@@ -6,12 +6,12 @@ Take the cohort of @exm-immortal-time-computed,
 whose screening frequency has no [effect](intro-causal.qmd#def-effect).
 [Clone](#def-cloning-censoring-weighting) each woman at [time zero](#def-time-zero),
 [censor](#def-cloning-censoring-weighting) each clone when it deviates,
-and estimate the risk among the clones still followed:
+and estimate the risk among the clones still followed,
+with the windows of @exm-cloning-screening:
 
 ```{r}
 #| label: aligned-risks
 #| echo: true
-windows <- list(annual = c(9, 15), biennial = c(21, 27))
 aligned_risk <- vapply(
   windows,
   function(window) {

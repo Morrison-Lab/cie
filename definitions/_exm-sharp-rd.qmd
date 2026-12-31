@@ -36,11 +36,16 @@ a telephone survey of adults in the United States [@cdc2022brfss].
 #|   rises steeply at age 40.
 #|   Each dot is one year of age, weighted to represent the country.
 #|   The open circle is age 40.
-#| fig-alt: >-
-#|   Dots from age 30 to 50.
-#|   The share stays near or below 12 percent through age 39,
-#|   is about 29 percent at age 40, about 42 percent at age 41,
-#|   and climbs slowly to about 54 percent at age 50.
+#| fig-alt: !expr alt_sharp_rd
+alt_sharp_rd <- sprintf(
+  paste(
+    "Dots from age 30 to 50. The share is at most %.0f percent through",
+    "age 39, about %.0f percent at age 40, about %.0f percent at age 41,",
+    "and climbs slowly to about %.0f percent at age 50."
+  ),
+  max(by_age$mammogram[by_age$age < 40]), at_age(40, "mammogram"),
+  at_age(41, "mammogram"), at_age(50, "mammogram")
+)
 plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
 ```
 

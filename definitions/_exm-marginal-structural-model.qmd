@@ -25,11 +25,7 @@ the risks from the weighted regression are close to the true ones.
 #|   Risk of death from breast cancer by the number of annual rounds:
 #|   the marginal structural model, the same regression without weights,
 #|   and the true risks.
-#| fig-alt: >-
-#|   Risk against the number of annual rounds, from 0 to 3. The line of the
-#|   marginal structural model falls from about 12 to 6 percent and passes
-#|   close to the four true risks. The unweighted line is nearly flat, at about
-#|   8 to 9 percent.
+#| fig-alt: !expr alt_msm
 #| fig-height: 3.5
 cohort <- cohort |>
   mutate(n_annual = annual_0 + annual_1 + annual_2)
@@ -59,6 +55,20 @@ msm_risks <- msm_risks |>
       numeric(1)
     )
   )
+alt_msm <- with(
+  msm_risks,
+  sprintf(
+    paste(
+      "Risk against the number of annual rounds, from 0 to 3. The line",
+      "of the marginal structural model goes from %.1f%% to %.1f%%, and",
+      "the true risks go from %.1f%% to %.1f%%. The unweighted line goes",
+      "from %.1f%% to %.1f%%."
+    ),
+    100 * `Weighted (MSM)`[1], 100 * `Weighted (MSM)`[4],
+    100 * true[1], 100 * true[4],
+    100 * Unweighted[1], 100 * Unweighted[4]
+  )
+)
 msm_risks |>
   pivot_longer(
     cols = c("Weighted (MSM)", "Unweighted"),

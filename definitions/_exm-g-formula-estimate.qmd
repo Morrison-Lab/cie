@@ -29,10 +29,7 @@ the estimates nearly coincide with the true risks.
 #| fig-cap: >-
 #|   Risk of death from breast cancer if every woman followed each strategy:
 #|   estimates from the g-formula, and the true risks.
-#| fig-alt: >-
-#|   Dot plot with three strategies. For each one, the g-formula estimate
-#|   nearly covers the true risk: about 6 percent for always annual, 9 for
-#|   annual after abnormal, and 12 for always biennial.
+#| fig-alt: !expr alt_g_formula
 #| fig-height: 2.8
 models <- fit_rounds_models(cohort)
 g_risk <- vapply(
@@ -51,6 +48,15 @@ rd_g <- g_risk[["Always annual"]] - g_risk[["Always biennial"]]
 rd_observed_results <- mean(
   models$p_death(assign_interval(cohort, 1)) -
     models$p_death(assign_interval(cohort, 0))
+)
+alt_g_formula <- paste(
+  "Dot plot of the g-formula estimate and the true risk for three",
+  "strategies.",
+  paste0(
+    names(strategies), ": ",
+    sprintf("%.1f%% and %.1f%%.", 100 * g_risk, 100 * true_risk),
+    collapse = " "
+  )
 )
 tibble(
   strategy = names(strategies),
