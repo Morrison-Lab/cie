@@ -1,0 +1,34 @@
+::: {#sol-standardize-annual-screeners}
+<!-- no-figure: one estimate -->
+
+Fit the model to all the women,
+but average the predictions over the annual screeners only.
+
+```{r}
+#| label: att-gformula
+#| collapse: false
+annual_screeners <- cohort[cohort$annual == 1, ]
+risks_among_annual <- vapply(c(biennial = 0, annual = 1), function(strategy) {
+  annual_screeners$annual <- strategy
+  mean(stats::predict(outcome_fit, annual_screeners, type = "response"))
+}, numeric(1))
+round(percentage_points(risks_among_annual), 2)
+```
+
+```{r}
+#| label: att-truth
+#| include: false
+att_truth <- 100 * (
+  true_screening_risk(annual_screeners, 1, params) -
+    true_screening_risk(annual_screeners, 0, params)
+)
+```
+
+The true value is `r sprintf("%.2f", att_truth)` percentage points.
+The [effect](intro-causal.qmd#def-effect) is larger than in the whole cohort,
+`r sprintf("%.2f", percentage_points(true_risks))`,
+because the annual screeners are older
+and more often have a family history,
+so they have more risk to remove.
+
+:::
