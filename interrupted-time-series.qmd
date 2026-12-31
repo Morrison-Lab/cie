@@ -1,0 +1,176 @@
+---
+title: "Interrupted time series"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: interrupted-time-series-slides.html
+  pdf:
+    output-file: interrupted-time-series-handout.pdf
+  docx:
+    output-file: interrupted-time-series-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-interrupted-time-series
+#| include: false
+folder <- "tools/interrupted-time-series"
+functions <- c(
+  "yearly_rate", "plot_by_year", "draw_trend", "fit_segments", "effect_in_year"
+)
+for (f in file.path(folder, paste0(functions, ".R"))) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Made from the national registry tables by prepare_breast_cancer_by_year.R.
+by_age <- read.csv(file.path(folder, "breast_cancer_by_year.csv"))
+older <- yearly_rate(by_age, 50, 69)
+younger <- yearly_rate(by_age, 40, 49)
+oldest <- yearly_rate(by_age, 70, 79)
+rate <- function(x) sprintf("%.1f", x)
+before <- mean(older$rate[older$year < 2002])
+after <- mean(older$rate[older$year > 2002])
+apart <- mean(2003:2008) - mean(1999:2001)
+trend <- coef(lm(rate ~ year, older[older$year < 2002, ]))[["year"]]
+```
+
+# Introduction
+
+Some events reach a whole country at once.
+A law starts,
+or a trial reports a harm of a common [treatment](intro-causal.qmd#def-action).
+No comparison group is left without the event,
+so [difference in differences](d_in_d.qmd#def-did) has no one to compare with.
+Many years of data on the same population can stand in for that group,
+because the years before the event show how the outcome was changing.
+
+This chapter follows one question about breast cancer:
+did a trial report in July 2002 on hormone therapy for menopause
+lower the rate of new diagnoses in the United States?
+
+@bernal2017interrupted introduce the design for epidemiologists, with a worked example.
+
+# The design
+
+## One population over many years
+
+---
+
+{{< include definitions/_def-its.qmd >}}
+
+---
+
+{{< include definitions/_exm-its.qmd >}}
+
+## Comparing averages ignores the trend
+
+---
+
+{{< include definitions/_exr-its-before-after.qmd >}}
+
+---
+
+{{< include definitions/_sol-its-before-after.qmd >}}
+
+# The effect that the design identifies
+
+## Continued trend
+
+---
+
+{{< include definitions/_def-continued-trend.qmd >}}
+
+---
+
+{{< include definitions/_exm-continued-trend.qmd >}}
+
+## The difference from the continued line
+
+---
+
+{{< include definitions/_exr-its-identification.qmd >}}
+
+---
+
+{{< include definitions/_sol-its-identification.qmd >}}
+
+---
+
+{{< include _thm-its-identification.qmd >}}
+
+# Estimating the effect
+
+## Two lines in one regression
+
+---
+
+{{< include definitions/_def-segmented-regression.qmd >}}
+
+---
+
+{{< include definitions/_exr-segmented-regression.qmd >}}
+
+---
+
+{{< include definitions/_sol-segmented-regression.qmd >}}
+
+---
+
+{{< include definitions/_exm-segmented-regression.qmd >}}
+
+## Years far from the start
+
+---
+
+{{< include definitions/_exr-its-later-years.qmd >}}
+
+---
+
+{{< include definitions/_sol-its-later-years.qmd >}}
+
+# Judging the assumptions
+
+## Other events near the start
+
+---
+
+{{< include definitions/_exr-its-other-event.qmd >}}
+
+---
+
+{{< include definitions/_sol-its-other-event.qmd >}}
+
+## A second series
+
+---
+
+{{< include definitions/_def-controlled-its.qmd >}}
+
+---
+
+{{< include definitions/_exm-controlled-its.qmd >}}
+
+---
+
+{{< include definitions/_exr-controlled-its-mammograms.qmd >}}
+
+---
+
+{{< include definitions/_sol-controlled-its-mammograms.qmd >}}
+
+---
+
+{{< include definitions/_exr-controlled-its-choice.qmd >}}
+
+---
+
+{{< include definitions/_sol-controlled-its-choice.qmd >}}
+
+# Further resources
+
+- @bernal2017interrupted treat seasons, counts that vary more than a Poisson model allows, and [confounders](confounding.qmd#def-confounder) that change over time.
+  A correction of 2020 changes the regression equation and the code of that paper [@bernal2020corrigendum].
+- @lopezbernal2018controls compare the kinds of second series and their risks.
+- @wagner2002segmented give examples from studies of medicines.

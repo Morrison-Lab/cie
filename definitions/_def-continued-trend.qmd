@@ -1,0 +1,20 @@
+::: {#def-continued-trend}
+
+#### continued trend
+
+Let $\potout{0}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome) without the [exposure](intro-causal.qmd#def-action).
+**Continued trend** holds in an [interrupted time series design](#def-its)
+when the mean of $\potout{0}$ follows one straight line at every time $\runvar$ of the study,
+both before and after the [exposure](intro-causal.qmd#def-action) starts [@bernal2017interrupted]:
+
+$$\Expf{\potout{0} \given \Runvar = \runvar}
+= \intcoef + \coef{1} (\runvar - \cutoff)$$ {#eq-continued-trend}
+
+:::
+
+::: {.notes}
+Another shape can replace the straight line of [continued trend](#def-continued-trend),
+such as a curve or a line with seasons [@bernal2017interrupted].
+Choose the shape from the years before the start,
+because the later years contain the [effect](intro-causal.qmd#def-effect).
+:::

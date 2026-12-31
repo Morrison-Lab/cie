@@ -1,0 +1,17 @@
+::: {#exr-controlled-its-mammograms}
+
+#### Whether fewer mammograms explain the drop
+
+The survey in @exr-its-other-event gives these shares of women
+with a mammogram within the past two years [@nchs2018health, table 70]:
+
+- 64.3% in 2000 and 63.5% in 2005 at ages 40 to 49; <!-- check-hardcoded-values: allow: percentages from the cited table -->
+- 78.7% in 2000 and 71.8% in 2005 at ages 50 to 64. <!-- check-hardcoded-values: allow: percentages from the cited table -->
+
+A colleague says:
+"The rate at ages 40 to 49 did not drop,
+so fewer mammograms cannot explain the drop at ages 50 to 69."
+
+Is the colleague right?
+
+:::

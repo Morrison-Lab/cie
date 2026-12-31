@@ -1,0 +1,10 @@
+::: {#exr-controlled-its-choice}
+
+#### Choosing the second series
+
+A colleague proposes to use women aged 70 to 79 as the second series in @exm-controlled-its.
+More than a third of the women who were prescribed hormones were older than 60 [@hersh2004national].
+
+Why is that group a poor choice?
+
+:::

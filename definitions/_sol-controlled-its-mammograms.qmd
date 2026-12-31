@@ -1,0 +1,13 @@
+::: {#sol-controlled-its-mammograms .solution}
+<!-- no-figure: the four percentages in the exercise carry the argument -->
+The colleague in @exr-controlled-its-mammograms is wrong.
+Mammograms became less common at ages 50 to 64,
+and hardly changed at ages 40 to 49.
+Fewer mammograms could therefore lower the older rate and leave the younger rate alone,
+which is what @fig-controlled-its shows.
+
+A second series can rule out only an event that would have changed it too.
+The drop in mammograms remains a possible explanation for part of the drop in diagnoses.
+@ravdin2007decrease judge that other explanations probably did not play a major role,
+and say that the data do not exclude them.
+:::

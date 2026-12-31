@@ -1,0 +1,12 @@
+::: {#exr-its-before-after}
+
+#### Averaging the years before and after
+
+A student compares two averages in @exm-its:
+`r rate(before)` new cases per 100,000 women over 1999 to 2001,
+and `r rate(after)` over 2003 to 2008.
+The student says that the report lowered the rate by `r rate(before - after)` per 100,000.
+
+What does this comparison ignore?
+
+:::
