@@ -8,6 +8,6 @@ under a [static strategy](#def-static-strategy) $\trtvalfullhist$ depends on $\t
 $$\Expf{\potout{\trtvalfullhist}} = m\paren{\trtvalfullhist ; \vcoef}$$ {#eq-marginal-structural-model}
 
 for a known function $m$ and unknown coefficients $\vcoef$
-[@robins2000; @hernan2020causal, sec. 21.2].
+[@robins2000; @hernan2020causal, sec. 21.2; @wikipedia_marginal_structural_model].
 
 :::

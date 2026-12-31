@@ -1,5 +1,5 @@
 ::: {#sol-g-formula-age-only}
-<!-- no-figure: one estimate; the figure of the double robustness example shows it beside the others -->
+<!-- no-figure: one estimate, which the code prints -->
 
 ```{r}
 #| label: gformula-age-only

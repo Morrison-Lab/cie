@@ -50,7 +50,7 @@ against a true risk of `r sprintf("%.1f", 100 * true_stratum)`% for these women.
 The sum is too high
 because it ignores age:
 older women choose annual screening more often and have a higher risk of death.
-A later example uses models to bring age in.
+[A later example](#exm-g-formula-estimate) uses models to bring age in.
 
 The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the second result is taken among women
 who had the first result and annual intervals so far,

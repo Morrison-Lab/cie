@@ -19,6 +19,6 @@ the estimate is `r sprintf("%.2f", percentage_points(ipw_age_only))`.
 Each method depends on one model,
 so neither is [doubly robust](#def-doubly-robust).
 
-<!-- no-figure: two numbers, shown in the figure of the double robustness example -->
+<!-- no-figure: two estimates and the truth, all stated in the text -->
 
 :::

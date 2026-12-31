@@ -302,3 +302,10 @@ An [exposure](intro-causal.qmd#def-action) measured after the outcome period wou
 people who died during the winter could not have it,
 so it would be associated with winter mortality by construction.
 :::
+
+# Further reading
+
+- [Lecture 18](https://artowen.su.domains/courses/305a-2627/lec18_wrapup.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  discusses a study of lead [exposure](intro-causal.qmd#def-action)
+  as an example of a [negative control](#def-negative-control) [@owen2026stats305a].
