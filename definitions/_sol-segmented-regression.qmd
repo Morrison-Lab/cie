@@ -1,7 +1,7 @@
 ::: {#sol-segmented-regression .solution}
 <!-- no-figure: algebra on the regression equation -->
 By @thm-its-identification the [effect](intro-causal.qmd#def-effect) is the mean outcome minus the continued line.
-From the start on, the indicator is 1.
+From the start on, the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 1.
 Therefore:
 
 $$
