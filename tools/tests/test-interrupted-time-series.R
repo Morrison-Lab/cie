@@ -2,8 +2,13 @@
 # interrupted time series chapter. Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
-for (file in c("yearly_rate.R", "fit_segments.R", "effect_in_year.R")) {
-  path <- testthat::test_path("..", "interrupted-time-series", file)
+functions <- c(
+  "yearly_rate", "fit_segments", "effect_in_year", "plot_by_year", "draw_trend"
+)
+for (name in functions) {
+  path <- testthat::test_path(
+    "..", "interrupted-time-series", paste0(name, ".R")
+  )
   sys.source(path, envir = environment())
 }
 
@@ -71,4 +76,22 @@ testthat::test_that("a change in the age mix does not change the rate", {
 testthat::test_that("a year before the start is refused", {
   fit <- fit_segments(two_lines(wave = 1), start = 2003)
   testthat::expect_error(effect_in_year(fit, 2001))
+})
+
+testthat::test_that("the drawn trend follows the first line to the last year", {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  series <- two_lines()
+  shapes <- plot_by_year(series, "Rate", c(0, 350))
+  # Only the year that the fit leaves out is an open circle (symbol 1).
+  testthat::expect_identical(names(shapes)[shapes == 1], "2002")
+  testthat::expect_true(all(shapes[names(shapes) != "2002"] == 19))
+  # A wrong rate in that year must not move the line.
+  series$rate[series$year == 2002] <- 999
+  trend <- draw_trend(series, start = 2003)
+  testthat::expect_equal(trend$solid$year, c(1995, 2001))
+  testthat::expect_equal(trend$dashed$year, c(2001, 2010))
+  for (part in trend) {
+    testthat::expect_equal(part$rate, 300 - 2 * (part$year - 2003))
+  }
 })
