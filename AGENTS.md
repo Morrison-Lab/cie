@@ -69,8 +69,9 @@ What is specific to cie:
   (Ezra, 2026-12-22, [#113](https://github.com/Morrison-Lab/cie/issues/113)).
   <!-- repo-only: "Keep copies, cross-link them", chosen on a card about cie, win, and rme -->
   Put the links in a `::: {.notes}` div after the definition, and say how the other site's version differs.
-- **Alt text with numbers:** cie's figures use `#| fig-alt: !expr alt_weights`, with `alt_weights` assigned in the same chunk.
-  This works because [knitr evaluates `fig.alt` after the chunk](https://yihui.org/knitr/options/#package-options).
+- **Alt text with numbers:** compute them in the figure's chunk,
+  as ai-config's [`alt-text` skill](https://github.com/Morrison-Lab/ai-config/blob/main/skills/alt-text/references/quarto.md) shows.
+  [knitr evaluates `fig.alt` after the chunk](https://yihui.org/knitr/options/#package-options), so the text can use its results.
 - **Citations:** cite each claim where you make it, with the most specific source,
   as [`.github/copilot-instructions.md`](.github/copilot-instructions.md) says.
 
