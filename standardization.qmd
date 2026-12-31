@@ -89,7 +89,7 @@ Counterparts in the lab's other notes:
 [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization),
 which is the same quantity,
 and [the standardized mean in win's chapter 13](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-standardization-ch13),
-which also requires that the person was not lost to follow-up.
+which also requires that the person was not [lost to follow-up](selection-bias.qmd#def-loss-to-follow-up).
 :::
 
 ---
@@ -229,7 +229,7 @@ did she die of breast cancer within ten years?
 This choice of outcome works
 because the simulation follows every woman for ten years
 or until she dies.
-When some people are lost to follow-up,
+When some people are [lost to follow-up](selection-bias.qmd#def-loss-to-follow-up),
 or when the whole risk curve matters,
 model the monthly hazards instead.
 A later chapter, on [competing events](competing-events.qmd), does so.
