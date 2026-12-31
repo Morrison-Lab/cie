@@ -69,6 +69,10 @@ What is specific to cie:
   (Ezra, 2026-12-22, [#113](https://github.com/Morrison-Lab/cie/issues/113)).
   <!-- repo-only: "Keep copies, cross-link them", chosen on a card about cie, win, and rme -->
   Put the links in a `::: {.notes}` div after the definition, and say how the other site's version differs.
+- **Alt text with numbers:** compute them, as in `#| fig-alt: !expr alt_weights`,
+  and assign `alt_weights` anywhere in the same chunk.
+  knitr evaluates `fig.alt` after the chunk has run,
+  because it is one of the options in [`eval.after`](https://yihui.org/knitr/options/#package-options).
 - **Citations:** cite each claim where you make it, with the most specific source,
   as [`.github/copilot-instructions.md`](.github/copilot-instructions.md) says.
 

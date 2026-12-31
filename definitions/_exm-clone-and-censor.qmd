@@ -39,7 +39,7 @@ n_left <- with(
 largest_drops <- clones_left |>
   arrange(schedule, month) |>
   mutate(before = lag(n), .by = schedule) |>
-  slice_max(before - n, by = schedule) |>
+  slice_max(before - n, by = schedule, with_ties = FALSE) |>
   arrange(schedule)
 alt_clones_left <- paste(
   "Two falling curves, one per schedule.",
