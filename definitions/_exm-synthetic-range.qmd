@@ -17,14 +17,19 @@ because it shows that the [donor pool](#def-donor-pool) holds no fair comparison
 #|   Cigarette sales in New Hampshire (solid)
 #|   and in the closest synthetic control (dashed).
 #|   The dotted line is 1989.
-#| fig-alt: >-
-#|   Two lines from 1970 to 2000.
-#|   New Hampshire falls from 266 packs per person in 1970
-#|   to 180 in 1988 and 147 in 2000.
-#|   The synthetic control is lower, at 161 in 1970 and 165 in 1988,
-#|   and crosses New Hampshire's line several times after 1989.
+#| fig-alt: !expr alt_range
 highest <- sales["New Hampshire", ]
 closest <- highest - gap_by_year(sales, "New Hampshire", last = 1988)
+alt_range <- sprintf(
+  paste(
+    "Two lines from 1970 to 2000. New Hampshire falls from %.0f packs",
+    "per person in 1970 to %.0f in 1988 and %.0f in 2000. The synthetic",
+    "control is lower, at %.0f in 1970 and %.0f in 1988, and crosses New",
+    "Hampshire's line several times after 1989."
+  ),
+  highest[["1970"]], highest[["1988"]], highest[["2000"]],
+  closest[["1970"]], closest[["1988"]]
+)
 plot_by_place(
   highest, closest, "Packs per person",
   labels = c("New Hampshire", "Synthetic control")

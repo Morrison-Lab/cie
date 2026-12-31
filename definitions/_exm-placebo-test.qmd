@@ -14,18 +14,23 @@ California joins the [donor pool](#def-donor-pool) of the other states here, as 
 #|   and in each other state (gray).
 #|   The dotted line is the start of the program.
 #|   Gaps of New Hampshire above 60 are off the plot.
-#| fig-alt: >-
-#|   One line per state from 1970 to 2000.
-#|   Most gray lines stay near 0 until 1988 and spread out afterward,
-#|   from about 35 below to 54 above.
-#|   The dark line for California stays near 0 until 1988 and falls to 27 below,
-#|   lower than every gray line in 2000.
-#|   The line of New Hampshire comes down from above 60
-#|   and is above the others until 1988.
+#| fig-alt: !expr alt_placebo
 gaps <- t(vapply(
   rownames(sales), function(state) gap_by_year(sales, state, last = 1988),
   numeric(ncol(sales))
 ))
+donor_gaps <- gaps[rownames(gaps) != "California", later]
+alt_placebo <- sprintf(
+  paste(
+    "One line per state from 1970 to 2000. Most gray lines stay near 0",
+    "until 1988 and spread out afterward, from about %.0f below to %.0f",
+    "above. The dark line for California stays near 0 until 1988 and",
+    "falls to %.0f below, lower than every gray line in 2000. The line",
+    "of New Hampshire comes down from above 60 and is above the others",
+    "until 1988."
+  ),
+  -min(donor_gaps), max(donor_gaps), -gaps["California", "2000"]
+)
 plot_gaps(gaps, "California", ylim = c(-60, 60))
 ```
 
