@@ -86,7 +86,8 @@ What is specific to cie:
 
 ## Shared files
 
-`dependency-graph.js`, `tools/build_dependency_graph.py`, its test, `offwhite.scss`, and `theme-picker.html`
+`dependency-graph.js`, `tools/build_dependency_graph.py`, its test, `offwhite.scss`, `theme-picker.html`,
+`tools/install-extensions.py`, and `tools/install_extensions/`
 are copies of files that Morrison-Lab/gha and Morrison-Lab/qwt own.
 Edit them there, not here:
 `.github/workflows/sync-site-scaffolding.yml` brings each change in by pull request.

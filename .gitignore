@@ -28,5 +28,6 @@ _freeze
 __pycache__/
 *.pyc
 
-# Fetched at a pinned commit by tools/install-extensions.py: it publishes no license.
+# Fetched at a pinned commit by tools/install-extensions.py: a committed copy
+# would have to ship the text of the extension's license, the AGPL 3.0.
 _extensions/coatless-quarto/custom-callout/
