@@ -1,0 +1,91 @@
+:::{#exm-immortal-time-computed}
+
+#### Immortal time bias with no effect to find
+
+Simulate 20,000 women who can be screened in any month for four years,
+and whose screening frequency has no [effect](intro-causal.qmd#def-effect) on death from breast cancer.
+Nothing in this cohort affects both screening and death:
+
+```{r}
+#| label: simulate-no-effect
+#| echo: true
+no_effect <- modifyList(
+  default_schedule_params(),
+  list(
+    death_since = 0, death_int = -7,
+    screen_abnormal = 0, screen_fh = 0
+  )
+)
+null_cohort <- simulate_screening_months(
+  20000,
+  params = no_effect, seed = 2
+)
+```
+
+Now define "annual screeners" as in @exm-immortal-time-screening,
+by a second mammogram within 15 months:
+
+```{r}
+#| label: naive-groups
+#| echo: true
+women <- null_cohort |>
+  summarize(
+    annual = any(screened == 1 & month <= 15),
+    died = any(died == 1),
+    .by = id
+  )
+naive_risk <- tapply(women$died, women$annual, mean)
+```
+
+The four-year risk is `r sprintf("%.1f", 100 * naive_risk[["TRUE"]])`% among the annual screeners
+and `r sprintf("%.1f", 100 * naive_risk[["FALSE"]])`% among the others,
+although the true difference is zero.
+@fig-immortal-time shows where the gap comes from:
+most deaths of the first 15 months fall in the biennial group,
+because a woman who dies before a second mammogram cannot join the annual one.
+
+```{r}
+#| label: fig-immortal-time
+#| fig-cap: >-
+#|   Risk of death from breast cancer by group,
+#|   when screening frequency has no effect
+#|   and groups are defined by a second mammogram within 15 months.
+#|   Women can join the annual group in the shaded months.
+#|   Each annual screener's months before her second mammogram
+#|   are immortal time.
+#| fig-alt: >-
+#|   Two rising curves. The biennial curve rises quickly during the first 15
+#|   months, while the annual curve stays close to zero. After month 15 the two
+#|   curves are nearly parallel, with the biennial one higher.
+#| fig-height: 3
+naive_curves <- null_cohort |>
+  left_join(women, by = "id", suffix = c("", "_ever")) |>
+  mutate(group = if_else(annual, "Annual", "Biennial")) |>
+  summarize(deaths = sum(died), .by = c(group, month)) |>
+  left_join(
+    count(women, group = if_else(annual, "Annual", "Biennial")),
+    by = "group"
+  ) |>
+  arrange(group, month) |>
+  mutate(risk = cumsum(deaths) / n, .by = group)
+ggplot(naive_curves) +
+  aes(x = month, y = 100 * risk, color = group, linetype = group) +
+  annotate(
+    "rect",
+    xmin = 0, xmax = 15, ymin = -Inf, ymax = Inf, alpha = 0.15
+  ) +
+  geom_line() +
+  scale_color_manual(
+    values = c(Annual = "#0072B2", Biennial = "#D55E00")
+  ) +
+  labs(
+    x = "Months since the index mammogram",
+    y = "Risk (%)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+:::

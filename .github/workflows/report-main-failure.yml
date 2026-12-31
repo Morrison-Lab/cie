@@ -21,6 +21,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Spellcheck
       - Clean up PR Previews
       - Lint Workflows
+      - PR CI watchdog
       - Quarto Publish
       - Sync site scaffolding
       - Test Tools
