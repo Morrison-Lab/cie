@@ -21,17 +21,22 @@ from adding up the [effects](intro-causal.qmd#def-effect) of the two exposures (
 #|   Lung-cancer death rates by asbestos work and smoking.
 #|   The dashed line marks the rate with both exposures
 #|   if their separate excesses added up.
-#| fig-alt: >-
-#|   Four bars of deaths per 100,000 man-years. Neither exposure, 11.3;
-#|   asbestos only, 58.4; smoking only, 122.6; both, 601.6. A dashed line
-#|   across the last bar at 169.7, the sum of the baseline and the separate
-#|   excesses, is far below the top of that bar.
+#| fig-alt: !expr alt_asbestos
 #| fig-height: 2.8
 rates <- data.frame(
   exposures = c("Neither", "Asbestos only", "Smoking only", "Both"),
   rate = c(neither, asbestos_only, smoking_only, both)
 )
 rates$exposures <- factor(rates$exposures, levels = rates$exposures)
+alt_asbestos <- sprintf(
+  paste(
+    "Four bars of deaths per 100,000 man-years. Neither exposure, %.1f;",
+    "asbestos only, %.1f; smoking only, %.1f; both, %.1f. A dashed line",
+    "across the last bar at %.1f, the sum of the baseline and the",
+    "separate excesses, is far below the top of that bar."
+  ),
+  neither, asbestos_only, smoking_only, both, expected_sum
+)
 ggplot2::ggplot(rates) +
   ggplot2::aes(x = exposures, y = rate) +
   ggplot2::geom_col(fill = "#0072B2", width = 0.6) +

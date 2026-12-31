@@ -16,11 +16,7 @@ and likelier after an annual round.
 #|   Estimated probability of choosing annual screening,
 #|   for each woman and round,
 #|   by the latest result and the interval of the round before.
-#| fig-alt: >-
-#|   Four histograms of the probability of choosing annual screening. The
-#|   probabilities are lowest after a normal result and a biennial round, mostly
-#|   between 15 and 45 percent, and highest after an abnormal result and an
-#|   annual round, between 80 and 100 percent.
+#| fig-alt: !expr alt_choices
 #| fig-height: 4
 rounds <- cohort |>
   pivot_longer(
@@ -38,13 +34,25 @@ choice_model <- glm(
 )
 rounds <- rounds |>
   mutate(p_annual = fitted(choice_model))
-rounds |>
+choices_by_past <- rounds |>
   mutate(
     result = if_else(abnormal == 1, "Abnormal result", "Normal result"),
     before = if_else(previous == 1, "after annual", "after biennial"),
     past = paste(result, before, sep = ", ")
-  ) |>
-  ggplot() +
+  )
+medians <- choices_by_past |>
+  summarize(percent = round(100 * median(p_annual)), .by = past) |>
+  arrange(percent)
+alt_choices <- paste0(
+  "Four histograms of the probability of choosing annual screening. ",
+  "The medians, from lowest to highest, are ",
+  paste0(
+    medians$percent, "% (", tolower(medians$past), ")",
+    collapse = ", "
+  ),
+  "."
+)
+ggplot(choices_by_past) +
   aes(x = 100 * p_annual) +
   geom_histogram(binwidth = 5, boundary = 0, fill = "#0072B2") +
   facet_wrap(vars(past), scales = "free_y") +
