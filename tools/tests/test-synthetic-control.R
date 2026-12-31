@@ -79,17 +79,53 @@ testthat::test_that("a single other place gets all the weight", {
   )
 })
 
-testthat::test_that("the plots show every year and the whole range", {
+# The lines on the open plot, in the order drawn: one list of `y` and `width`
+# per line, read from the calls that the graphics device recorded.
+drawn_lines <- function() {
+  calls <- lapply(grDevices::recordPlot()[[1]], function(call) call[[2]])
+  calls <- Filter(function(call) call[[1]]$name == "C_plotXY", calls)
+  lapply(calls, function(call) {
+    list(y = unname(call[[2]]$y), width = call[[9]])
+  })
+}
+
+# Open a plot that is never shown, and keep the calls that draw on it.
+open_plot <- function() {
   grDevices::pdf(NULL)
+  grDevices::dev.control(displaylist = "enable")
+}
+
+# The ends of the axes, without the 4% that base graphics adds at each end.
+axis_ends <- function() {
+  ends <- graphics::par("usr") # nolint: undesirable_function_linter.
+  size <- c(ends[2] - ends[1], ends[4] - ends[3]) * 0.04 / 1.08
+  ends + c(size[1], -size[1], size[2], -size[2])
+}
+
+testthat::test_that("the outcome plot draws the place and its comparison", {
+  open_plot()
   on.exit(grDevices::dev.off())
-  # Base graphics adds 4% of the range at each end of an axis.
-  shown <- function() {
-    ends <- graphics::par("usr") # nolint: undesirable_function_linter.
-    size <- c(ends[2] - ends[1], ends[4] - ends[3]) * 0.04 / 1.08
-    ends + c(size[1], -size[1], size[2], -size[2])
-  }
   plot_by_place(places["a", ], places["b", ], "Packs", c("a", "b"), start = 7)
-  testthat::expect_equal(shown(), c(1, 10, 0, max(places[c("a", "b"), ])))
-  plot_gaps(places - places["b", ], "a", ylim = c(-50, 60), start = 7)
-  testthat::expect_equal(shown(), c(1, 10, -50, 60))
+  y <- lapply(drawn_lines(), function(line) line$y)
+  testthat::expect_equal(
+    y, list(unname(places["a", ]), unname(places["b", ]))
+  )
+  testthat::expect_equal(
+    axis_ends(), c(1, 10, 0, max(places[c("a", "b"), ]))
+  )
+})
+
+testthat::test_that("the gap plot draws every place and marks the chosen one", {
+  open_plot()
+  on.exit(grDevices::dev.off())
+  gaps <- sweep(places, 2, places["b", ])
+  plot_gaps(gaps, "a", ylim = c(-50, 60), start = 7)
+  lines <- drawn_lines()
+  y <- lapply(lines, function(line) line$y)
+  testthat::expect_equal(
+    y, lapply(c(rownames(gaps), "a"), function(name) unname(gaps[name, ]))
+  )
+  width <- vapply(lines, function(line) line$width, numeric(1))
+  testthat::expect_equal(which(width == max(width)), nrow(gaps) + 1)
+  testthat::expect_equal(axis_ends(), c(1, 10, -50, 60))
 })
