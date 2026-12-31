@@ -1,0 +1,11 @@
+::: {#def-length-bias}
+
+#### Length bias
+
+**Length bias** is the bias in a comparison of screen-detected with symptom-detected cancers
+that arises because a screen is more likely to find a cancer with a longer [sojourn time](#def-sojourn-time),
+and such cancers also tend to progress more slowly after diagnosis
+[@morrison1982effects; @duffy2008correcting; @wikipedia_length_time_bias].
+<!-- def-prose-ok: a source of bias in many comparisons; @prp-length-ratio gives the sampling behind it -->
+
+:::

@@ -2,7 +2,10 @@
 # regression discontinuity chapter. Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
-for (file in c("fit_side.R", "jump_at_cutoff.R")) {
+for (file in c(
+  "fit_side.R", "jump_at_cutoff.R", "draw_side.R", "plot_by_age.R",
+  "weighted_percent.R"
+)) {
   path <- testthat::test_path("..", "regression-discontinuity", file)
   sys.source(path, envir = environment())
 }
@@ -50,4 +53,38 @@ testthat::test_that("the fit agrees with lm()", {
 
 testthat::test_that("a bandwidth beyond the data is refused", {
   testthat::expect_error(jump_at_cutoff(two_lines(), "share", 11))
+})
+
+testthat::test_that("the drawn curves follow the lines and meet the cutoff", {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  plot_by_age(two_lines(), "share", "Share (%)", c(0, 50))
+  below <- draw_side(two_lines(), "share", FALSE, bandwidth = 5)
+  above <- draw_side(two_lines(), "share", TRUE, bandwidth = 5)
+  testthat::expect_equal(below$solid$height, 10 + 0.5 * (below$solid$age - 40))
+  testthat::expect_equal(above$solid$height, 30 + 1.5 * (above$solid$age - 40))
+  testthat::expect_equal(range(below$solid$age), c(35.5, 39.5))
+  testthat::expect_equal(range(above$solid$age), c(41.5, 45.5))
+  testthat::expect_equal(below$dashed$height[below$dashed$age == 40], 10)
+  testthat::expect_equal(above$dashed$height[above$dashed$age == 40], 30)
+})
+
+testthat::test_that("the standard error is the stratified linearized one", {
+  survey <- data.frame(
+    y = c(1, 0, 1, 1, 0, 1, 0, 0, 1),
+    weight = c(2, 1, 3, 1, 2, 2, 1, 4, 5),
+    stratum = c(1, 1, 1, 1, 2, 2, 2, 2, 3),
+    chosen = c(TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE, TRUE)
+  )
+  group <- survey[survey$chosen, ]
+  result <- weighted_percent(
+    group$y, group$weight, group$stratum, table(survey$stratum)
+  )
+  p <- sum(group$y * group$weight) / sum(group$weight)
+  testthat::expect_equal(result[["percent"]], 100 * p)
+  # The same variance from the whole survey, with 0 for people left out.
+  # The third stratum has one person, so it adds nothing.
+  term <- survey$chosen * survey$weight * (survey$y - p) / sum(group$weight)
+  variance <- 4 * stats::var(term[1:4]) + 4 * stats::var(term[5:8])
+  testthat::expect_equal(result[["se"]], 100 * sqrt(variance))
 })

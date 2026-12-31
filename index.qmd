@@ -58,6 +58,16 @@ with links on its page.
 8. The [Difference in differences analyses](d_in_d.qmd) chapter
    compares how an outcome changed in places that did and did not adopt a [policy](intro-causal.qmd#def-action).
 
+## Rules that start at a cutoff
+
+9. The [Regression discontinuity](regression-discontinuity.qmd) chapter
+   compares people slightly younger and slightly older than the age at which a rule begins to cover them.
+
+## Events that start at one time
+
+10. The [Interrupted time series](interrupted-time-series.qmd) chapter
+    compares an outcome after an event with the line that it followed before.
+
 ## One question about screening, in simulated cohorts
 
 These five chapters ask whether annual mammography
@@ -66,17 +76,24 @@ They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
 and each estimate can be compared with them.
 
-9. The [Target trial emulation](target-trial-emulation.qmd) chapter
-   states the question as a randomized trial that the study tries to copy.
-10. The [Inverse probability weighting](ip-weighting.qmd) chapter
+11. The [Target trial emulation](target-trial-emulation.qmd) chapter
+    states the question as a randomized trial that the study tries to copy.
+12. The [Inverse probability weighting](ip-weighting.qmd) chapter
     removes the [confounding](confounding.qmd#def-confounder) by measured variables.
-11. The [Competing events](competing-events.qmd) chapter
+13. The [Competing events](competing-events.qmd) chapter
     handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
-12. The [Negative controls](negative-controls.qmd) chapter
+14. The [Negative controls](negative-controls.qmd) chapter
     looks for confounding by variables that nobody measured.
-13. The [Treatment strategies over time](strategies-over-time.qmd) chapter
+15. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
+
+## Survival after screening finds a cancer
+
+16. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+    shows why people whose cancer was found by screening
+    can live longer after diagnosis,
+    even if screening prevents no deaths.
 
 The [Further resources](further-resources.qmd) page describes the Catalog of Bias.
 

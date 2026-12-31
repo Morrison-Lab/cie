@@ -1,0 +1,42 @@
+::: {#exm-lead-time}
+
+#### Lead times in the simulated cohort
+
+Both ages at diagnosis are known for every simulated woman.
+Among women whose cancer the program found and who would later have had symptoms,
+the average [lead time](#def-lead-time) is `r round(mean(lead_time[has_lead_time]), 1)` years.
+The median is `r round(median(lead_time[has_lead_time]), 1)` years.
+In @fig-lead-time each bar covers one year of lead time (`binwidth = 1`),
+the unit in which we report the average.
+Short lead times are the most common,
+because the [sojourn times](#def-sojourn-time) are exponential.
+The time left after a screen is then exponential too,
+and its density is highest at zero.
+
+```{r}
+#| label: fig-lead-time
+#| fig-height: 3
+#| fig-cap: >-
+#|   Lead times of simulated screen-detected cancers
+#|   that would later have given symptoms.
+#| fig-alt: >-
+#|   A histogram of lead time in years. The tallest bar is the first year,
+#|   and the bars fall steadily to near zero by 25 years.
+lead_times <- data.frame(lead_time = lead_time[has_lead_time])
+ggplot2::ggplot(lead_times) +
+  ggplot2::aes(
+    x = lead_time,
+    y = 100 * ggplot2::after_stat(count) / sum(ggplot2::after_stat(count))
+  ) +
+  # One bar per year, the unit in which the text reports lead time.
+  ggplot2::geom_histogram(
+    binwidth = 1, boundary = 0, fill = "#56B4E9", color = "white"
+  ) +
+  ggplot2::labs(
+    x = "Lead time (years)",
+    y = "Screen-detected cancers (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+:::

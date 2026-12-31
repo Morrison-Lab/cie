@@ -1,0 +1,7 @@
+::: {#sol-no-symptoms .solution}
+Her cancer would never have been diagnosed.
+She dies at 78,
+three years before the symptoms would have started.
+She has no [lead time](#def-lead-time),
+because there is no later diagnosis to compare with.
+:::

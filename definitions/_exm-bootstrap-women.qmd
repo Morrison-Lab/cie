@@ -1,0 +1,70 @@
+:::{#exm-bootstrap-women}
+
+#### A bootstrap that resamples women
+
+<!-- check-example-placement: allow: it applies the last step of the analysis to the weighted risks of the section before -->
+
+Both [clones](target-trial-emulation.qmd#def-cloning-censoring-weighting) of a woman share her months until one is [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting),
+so the clones are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and the women are.
+Each bootstrap sample therefore draws women with replacement,
+takes all the clones of each woman drawn,
+and fits the model for screening again.
+The function `fit_screen_probability()` fits the model of @exm-censoring-weight-schedule to counts of women,
+which is faster than one row per month:
+
+```{r}
+#| label: fit-function
+#| file: tools/screening-schedule/fit_screen_probability.R
+```
+
+```{r}
+#| label: bootstrap-function
+#| file: tools/screening-schedule/bootstrap_schedule_risks.R
+```
+
+---
+
+```{r}
+#| label: bootstrap-women
+#| echo: true
+boot_risks <- bootstrap_schedule_risks(
+  cohort, windows, n_boot = 200, seed = 2
+)
+boot_rd <- boot_risks[, "annual"] - boot_risks[, "biennial"]
+ci_rd <- quantile(boot_rd, c(0.025, 0.975))
+```
+
+@fig-bootstrap-women shows the `r length(boot_rd)` estimates.
+The histogram uses 20 bins,
+because each one then holds about 10 estimates on average:
+the shape is visible,
+and single estimates do not stand out.
+
+```{r}
+#| label: fig-bootstrap-women
+#| fig-cap: >-
+#|   Bootstrap estimates of the four-year risk difference,
+#|   annual minus biennial.
+#|   The dashed line marks the true value,
+#|   and the dotted lines mark the 95% interval.
+#| fig-alt: >-
+#|   A histogram with one peak, centered between minus 7 and minus 6 percentage
+#|   points. The true value lies between the two ends of the interval.
+#| fig-height: 3
+ggplot(data.frame(rd = boot_rd)) +
+  aes(x = 100 * rd) +
+  geom_histogram(bins = 20, fill = "grey75", color = "white") +
+  geom_vline(xintercept = 100 * true_rd, linetype = "dashed") +
+  geom_vline(xintercept = 100 * ci_rd, linetype = "dotted") +
+  labs(
+    x = "Risk difference (percentage points)",
+    y = "Bootstrap samples"
+  ) +
+  theme_bw()
+```
+
+The 95% interval runs from `r sprintf("%.1f", 100 * ci_rd[[1]])` to `r sprintf("%.1f", 100 * ci_rd[[2]])` percentage points.
+Refitting the model in every sample carries the uncertainty of the weights into the interval.
+
+:::

@@ -1,0 +1,15 @@
+::: {#exr-mayo-lung}
+
+#### Survival in the Mayo Lung Project
+
+Researchers in the Mayo Lung Project randomized 9211 male smokers
+to a chest x-ray and sputum test every four months or to usual care.
+Among men diagnosed with lung cancer during the study,
+survival was better in the screened arm.
+After a median of more than 20 years of follow-up,
+lung cancer mortality was 4.4 deaths per 1000 person-years in the screened arm
+and 3.9 in the usual-care arm [@marcus2000lung].
+
+Does the better survival show that screening prevented lung cancer deaths?
+
+:::

@@ -33,8 +33,6 @@ segments(widths, jumps["lower", ], widths, jumps["upper", ],
          lwd = 2, col = "steelblue")
 ```
 
----
-
 The estimates run from `r points(min(jumps["estimate", ]))`
 to `r points(max(jumps["estimate", ]))` percentage points.
 The confidence interval is `r points(diff(jumps[c("lower", "upper"), 1]))` points wide with three years of age on each side,

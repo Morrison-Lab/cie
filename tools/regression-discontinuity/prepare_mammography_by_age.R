@@ -49,27 +49,21 @@ answers <- data.frame(
 )
 
 # Weighted percentage of `outcome` among women of each age, and its standard
-# error. The survey samples people within strata, so the variance of a weighted
-# mean is the sum over strata of the variance of its linearized terms
-# (Taylor linearization, as in survey::svymean()). A stratum with one person has
-# no variance of its own and adds nothing, like the survey package's option
-# survey.lonely.psu = "certainty".
+# error.
+sys.source(
+  "tools/regression-discontinuity/weighted_percent.R",
+  envir = environment()
+)
 stratum_size <- table(answers$stratum)
+# nolint start: object_usage_linter. The file above defines weighted_percent().
 percent_at <- function(this_age, outcome) {
   y <- answers[[outcome]]
   chosen <- which(answers$female & answers$age == this_age & !is.na(y))
-  w <- answers$weight[chosen]
-  p <- stats::weighted.mean(y[chosen], w)
-  term <- w * (y[chosen] - p) / sum(w)
-  stratum <- as.character(answers$stratum[chosen])
-  # People outside the chosen group have terms equal to 0 in every stratum.
-  total <- tapply(term, stratum, sum)
-  squares <- tapply(term^2, stratum, sum)
-  n <- as.vector(stratum_size[names(total)])
-  several <- n > 1
-  variance <- sum((n / (n - 1) * (squares - total^2 / n))[several])
-  c(percent = 100 * p, se = 100 * sqrt(variance))
+  weighted_percent(
+    y[chosen], answers$weight[chosen], answers$stratum[chosen], stratum_size
+  )
 }
+# nolint end
 ages <- 30:50
 mammogram <- vapply(ages, percent_at, numeric(2), outcome = "past_year")
 insured <- vapply(ages, percent_at, numeric(2), outcome = "insured")

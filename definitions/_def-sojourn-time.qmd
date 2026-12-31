@@ -1,0 +1,12 @@
+::: {#def-sojourn-time}
+
+#### Sojourn time
+
+The **sojourn time** of a cancer is the length of its [preclinical phase](#def-preclinical-phase)
+[@ryser2022overdiagnosis; @wiktionary_sojourn_time]:
+
+$$\text{sojourn} \eqdef \text{age at symptoms} - \text{age when first detectable}$$ {#eq-sojourn-time}
+
+The sojourn time is infinite for a cancer that would never give symptoms, however long the woman lived.
+
+:::
