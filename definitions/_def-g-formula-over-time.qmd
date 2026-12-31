@@ -13,6 +13,6 @@ $$\obsmean{g} \eqdef \sumover{\covvalfullhist} \Expf{\Outvar \given \covfullhist
 The sum runs over the covariate histories that can occur under $g$,
 and $\hist{g}{\tidx}$ holds the [treatments](intro-causal.qmd#def-action) that $g$ assigns to a person with history $\covvalfullhist$.
 The factor for round 0 is $\Prf{L_0 = l_0}$.
-With a single round, the g-formula is [standardization](competing-events.qmd#def-standardization) over $L_0$.
+With a single round, the g-formula is [standardization](standardization.qmd#def-standardization) over $L_0$.
 
 :::

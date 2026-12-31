@@ -1,0 +1,47 @@
+:::{#exm-selection-weight}
+
+#### Selection weights in the simulated trial
+
+A logistic regression estimates each woman's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying
+in the trial of @exm-loss-to-follow-up.
+The losses depend on [strategy](intro-causal.qmd#def-action) and family history together,
+so the model includes their interaction.
+
+```{r}
+#| label: fit-retention
+retention_model <- stats::glm(
+  stayed ~ annual * fh, family = stats::binomial, data = trial
+)
+trial$weight <- trial$stayed / stats::fitted(retention_model)
+stayers <- dplyr::filter(trial, stayed == 1)
+```
+
+@fig-selection-weights shows the four estimated [selection weights](#def-selection-weight).
+The women with the largest weight are biennial screeners with a family history,
+because the trial lost the largest share of them.
+
+```{r}
+#| label: fig-selection-weights
+#| fig-cap: >-
+#|   Estimated selection weights of the women who stay in the simulated trial,
+#|   by strategy and family history.
+#|   The dashed line marks a weight of 1,
+#|   which counts a woman as herself only.
+#| fig-alt: >-
+#|   Two panels of bars with a dashed line at 1. Without a family history, the
+#|   weights are about 1.1 for biennial and 2.0 for annual screeners. With one,
+#|   they are about 2.4 for biennial and 1.1 for annual screeners.
+#| fig-height: 3
+stayers |>
+  dplyr::distinct(strategy, history, weight) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = strategy, y = weight, fill = strategy) +
+  ggplot2::geom_col() +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::facet_wrap(ggplot2::vars(history)) +
+  ggplot2::scale_fill_manual(values = strategy_colors, guide = "none") +
+  ggplot2::labs(x = "Strategy", y = "Selection weight") +
+  ggplot2::theme_bw()
+```
+
+:::

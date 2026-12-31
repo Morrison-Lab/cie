@@ -90,6 +90,8 @@ Because [collider bias](#def-collider-bias) can be induced by sampling
 (restricting the study to certain values of the collider),
 selection bias can sometimes be considered
 to be a form of collider bias [@hernan2004structural].
+The later chapter on [selection bias](selection-bias.qmd#sec-selection-vs-confounding) compares the two,
+and shows how weighting can remove the bias from losing participants.
 
 *Video:* Waernbaum discusses selection bias and multiple inclusion criteria in observational studies [@waernbaum2023selection].
 

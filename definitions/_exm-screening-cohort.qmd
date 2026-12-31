@@ -1,0 +1,60 @@
+:::{#exm-screening-cohort}
+
+#### Comparing strategies among women who attend
+
+An observational study recruits women at a screening clinic
+and compares the women who then screen annually with the women who screen biennially.
+Suppose that a woman attends
+if she has at least one of two traits,
+and only then,
+as in @fig-screening-cohort-dag:
+
+- a habit of seeking preventive care,
+  which also leads to annual screening;
+- good health,
+  which also lowers the risk of death.
+
+Suppose also that the habit and good health are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the whole population,
+that the habit affects death only through the [strategy](intro-causal.qmd#def-action),
+and that good health does not affect the strategy.
+Then nothing confounds the two strategies in the population.
+Among women who attend, the habit and good health are associated.
+A woman in the study without the habit must be in good health,
+because she would not have attended otherwise.
+A woman with the habit may or may not be.
+So the study has [selection bias](#def-selection-bias).
+Its diagram is an [M-structure](collider-bias.qmd#def-m-structure).
+
+```{r}
+#| label: fig-screening-cohort-dag
+#| fig-cap: >-
+#|   Comparing screening strategies among women who attend:
+#|   the study conditions on attending,
+#|   which opens a noncausal path through the habit and health.
+#| fig-alt: >-
+#|   A causal diagram shaped like an M. Preventive habit has arrows to Annual
+#|   strategy and to Attends screening. Good health has arrows to Attends
+#|   screening and to Death. Attends screening is in a box. These four arrows
+#|   are dashed, because they form the noncausal path. A solid arrow goes
+#|   from Annual strategy to Death.
+#| fig-height: 2.4
+draw_selection_dag(
+  nodes = data.frame(
+    name = c("h", "u", "x", "s", "y"),
+    label = c(
+      "Preventive\nhabit", "Good\nhealth", "Annual\nstrategy",
+      "Attends\nscreening", "Death"
+    ),
+    x = c(0.5, 2.5, 0, 1.5, 3),
+    y = c(2, 2, 0, 1, 0)
+  ),
+  edges = data.frame(
+    from = c("h", "h", "u", "u", "x"),
+    to = c("x", "s", "s", "y", "y"),
+    noncausal = c(TRUE, TRUE, TRUE, TRUE, FALSE)
+  ),
+  selected = "s"
+)
+```
+
+:::

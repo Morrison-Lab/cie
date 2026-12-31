@@ -1,0 +1,31 @@
+::: {#sol-standardization-ipw}
+
+The [IP weighted](ip-weighting.qmd#def-ip-weights) mean has denominator 1,
+as @exr-standardization-ipw recalls.
+For its numerator, take the mean given $\vZ$,
+and then split that mean by whether $\Predvar = \predvar$:
+
+$$
+\begin{aligned}
+\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw}
+&= \Expf{\Expf{\indicp{\Predvar = \predvar} \Outvar \ipw \given \vZ}}
+&& \text{(total expectation)}
+\\ &= \Expf{\frac{\Expf{\indicp{\Predvar = \predvar} \Outvar \given \vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&& \text{(IP weight)}
+\\ &= \Expf{\frac{\Prf{\Predvar = \predvar \given \vZ} \meanfnoff{\predvar}{\vZ}}{\Prf{\Predvar = \predvar \given \vZ}}}
+&& \text{(split by strategy)}
+\\ &= \Expf{\meanfnoff{\predvar}{\vZ}}
+&& \text{(cancel)}
+\end{aligned}
+$$ {#eq-standardization-ipw-steps}
+
+The weight leaves the inner mean in the second step,
+because it is the same for everyone with covariates $\vZ$ who followed [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$.
+In the third step, people who followed another strategy contribute 0.
+[Positivity](intro-causal.qmd#def-positivity) makes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the denominator greater than 0,
+so the weight is finite
+and the last step can cancel that probability.
+No step mentions a [potential outcome](intro-causal.qmd#def-potential-outcome),
+so [consistency](intro-causal.qmd#def-consistency) and [exchangeability](intro-causal.qmd#def-cond-exch) are not needed.
+
+:::

@@ -1,0 +1,282 @@
+---
+title: "Effect modification and interaction"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: effect-modification-slides.html
+  pdf:
+    output-file: effect-modification-handout.pdf
+  docx:
+    output-file: effect-modification-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-effect-modification
+#| include: false
+for (folder in c("tools/screening", "tools/standardization")) {
+  for (f in list.files(folder, full.names = TRUE)) {
+    sys.source(f, envir = knitr::knit_global())
+  }
+}
+params <- default_screening_params()
+cohort <- simulate_screening_cohort(20000, params, seed = 1)
+cohort$died <- as.integer(cohort$event == 1)
+cohort$history <- ifelse(cohort$fh == 1, "Family history", "No family history")
+# Exact risks (%) in each group, from the simulation.
+groups <- split(cohort, cohort$fh)
+true_by_history <- data.frame(
+  history = c("No family history", "Family history"),
+  fh = 0:1,
+  biennial = 100 * vapply(
+    groups, true_screening_risk, numeric(1), strategy = 0, params = params
+  ),
+  annual = 100 * vapply(
+    groups, true_screening_risk, numeric(1), strategy = 1, params = params
+  )
+)
+true_by_history$difference <- true_by_history$annual - true_by_history$biennial
+true_by_history$ratio <- true_by_history$annual / true_by_history$biennial
+none <- true_by_history[true_by_history$fh == 0, ]
+some <- true_by_history[true_by_history$fh == 1, ]
+```
+
+The chapter on [standardization](standardization.qmd) averaged
+the [effect](intro-causal.qmd#def-effect) of annual screening
+over the [simulated cohort](ip-weighting.qmd#exm-screening-crude) of 20,000 women.
+An average can hide differences:
+a [strategy](strategies-over-time.qmd#def-treatment-strategy) may help some women much more than others.
+This chapter compares effects between groups of people,
+asks how two [exposures](intro-causal.qmd#def-action) act together,
+and carries an effect from one population to another.
+
+::: {.notes}
+What If notes,
+[chapter 4](https://morrison-lab.github.io/win/chapters/04-effect-modification.html) on [effect modification](#def-additive-effect-modification)
+and [chapter 5](https://morrison-lab.github.io/win/chapters/05-interaction.html) on [interaction](#def-additive-interaction),
+cover the theory in more depth.
+:::
+
+# Comparing effects between groups
+
+---
+
+{{< include definitions/_exr-difference-by-history.qmd >}}
+
+---
+
+{{< include definitions/_sol-difference-by-history.qmd >}}
+
+---
+
+{{< include definitions/_def-additive-effect-modification.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification),
+which covers both scales in one definition,
+and [effect measure modification in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-effect-measure-modification),
+which compares outcomes that were observed instead of [potential outcomes](intro-causal.qmd#def-potential-outcome).
+:::
+
+---
+
+{{< include definitions/_exm-additive-effect-modification.qmd >}}
+
+---
+
+{{< include definitions/_exr-ratio-by-history.qmd >}}
+
+---
+
+{{< include definitions/_sol-ratio-by-history.qmd >}}
+
+---
+
+{{< include definitions/_def-multiplicative-effect-modification.qmd >}}
+
+---
+
+{{< include definitions/_exm-multiplicative-effect-modification.qmd >}}
+
+---
+
+{{< include definitions/_exr-modification-scale.qmd >}}
+
+---
+
+{{< include definitions/_sol-modification-scale.qmd >}}
+
+---
+
+{{< include _thm-modification-scale.qmd >}}
+
+---
+
+{{< include definitions/_exm-modification-scale.qmd >}}
+
+---
+
+So "does the [effect](intro-causal.qmd#def-effect) differ between groups?" has no answer
+until you name a scale.
+Report the risks in every group under every [strategy](strategies-over-time.qmd#def-treatment-strategy),
+so that a reader can compute either measure.
+@knol2012recommendations recommend comparing every combination of group and [exposure](intro-causal.qmd#def-action) with one reference category,
+and reporting measures on both scales.
+To choose whom to treat, use the additive scale,
+because differences in risk count the people who are helped [@vanderweele2014tutorial].
+
+---
+
+{{< include definitions/_exm-estimate-modification.qmd >}}
+
+# Combining two exposures
+
+---
+
+## Measuring interaction on two scales
+
+A second [exposure](intro-causal.qmd#def-action) can change the [effect](intro-causal.qmd#def-effect) of the first one.
+As with groups of people,
+whether it does can depend on the scale.
+
+---
+
+{{< include definitions/_exr-asbestos-sum.qmd >}}
+
+---
+
+{{< include definitions/_sol-asbestos-sum.qmd >}}
+
+---
+
+{{< include definitions/_def-additive-interaction.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[interaction on the additive scale in win](https://morrison-lab.github.io/win/chapters/05-interaction.html#def-interaction-additive),
+for two binary [treatments](intro-causal.qmd#def-action) and a binary outcome.
+:::
+
+---
+
+{{< include definitions/_exm-additive-interaction.qmd >}}
+
+---
+
+{{< include definitions/_exr-asbestos-ratio.qmd >}}
+
+---
+
+{{< include definitions/_sol-asbestos-ratio.qmd >}}
+
+---
+
+{{< include definitions/_def-multiplicative-interaction.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[interaction on the multiplicative scale in win](https://morrison-lab.github.io/win/chapters/05-interaction.html#def-interaction-multiplicative),
+which compares the joint [risk ratio](intro-causal.qmd#def-causal-rr) with the product of the two separate ones,
+for binary [treatments](intro-causal.qmd#def-action) and a binary outcome.
+:::
+
+---
+
+{{< include definitions/_exm-multiplicative-interaction.qmd >}}
+
+---
+
+## Telling interaction from effect modification
+
+[Effect modification](#def-additive-effect-modification) compares the [effect](intro-causal.qmd#def-effect) of one [exposure](intro-causal.qmd#def-action) between groups of people.
+[Interaction](#def-additive-interaction) compares the effect of one exposure
+between two settings of another exposure that we could also change
+[@vanderweele2009distinction].
+
+---
+
+{{< include definitions/_exr-interaction-modification.qmd >}}
+
+---
+
+{{< include definitions/_sol-interaction-modification.qmd >}}
+
+---
+
+{{< include _thm-interaction-modification.qmd >}}
+
+---
+
+{{< include definitions/_exm-interaction-modification.qmd >}}
+
+# Carrying an effect to another population
+
+---
+
+{{< include definitions/_exr-transport-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_sol-transport-by-hand.qmd >}}
+
+---
+
+{{< include definitions/_def-transportability.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[transportability in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-transportability),
+where the word names the act of carrying an [average effect](intro-causal.qmd#def-ace) to another population,
+and not the condition that justifies it.
+:::
+
+---
+
+{{< include definitions/_exm-transportability.qmd >}}
+
+---
+
+{{< include definitions/_exr-transport-formula.qmd >}}
+
+---
+
+{{< include definitions/_sol-transport-formula.qmd >}}
+
+---
+
+{{< include _thm-transport-formula.qmd >}}
+
+---
+
+{{< include definitions/_exm-transport-formula.qmd >}}
+
+---
+
+Weighting gives another way to estimate the same [effect](intro-causal.qmd#def-effect):
+give each person in the study a weight
+that makes the study's covariates look like the target population's
+[@westreich2017transportability].
+In a study without randomization,
+multiply it by the [weight for the choice of strategy](ip-weighting.qmd#def-ip-weights).
+
+# Exercises
+
+---
+
+{{< include definitions/_exr-referral-card.qmd >}}
+
+---
+
+{{< include definitions/_sol-referral-card.qmd >}}
+
+---
+
+{{< include definitions/_exr-transport-hidden-trait.qmd >}}
+
+---
+
+{{< include definitions/_sol-transport-hidden-trait.qmd >}}

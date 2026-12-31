@@ -1,0 +1,14 @@
+::: {.solution}
+<!-- no-figure: the arithmetic restores the four original counts -->
+Counting each woman who stays as one over the proportion who stay turns each cell back into its original size.
+
+- Annual: $180 / 0.9 = 200$ women with a family history
+  and $400 / 0.5 = 800$ without.
+  They have $200 \cdot 0.10 + 800 \cdot 0.05 = 60$ deaths among 1000 women.
+- Biennial: $80 / 0.4 = 200$ women with a family history
+  and $720 / 0.9 = 800$ without.
+  They also have 60 deaths among 1000 women.
+
+The weighted [risk ratio](bias-analyses.qmd#def-observed-rr) is 1,
+which is the truth.
+:::

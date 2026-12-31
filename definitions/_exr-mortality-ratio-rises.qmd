@@ -1,0 +1,13 @@
+::: {#exr-mortality-ratio-rises}
+
+#### A mortality ratio that rises
+
+In the United States trial of @exm-healthy-volunteer-effect,
+the standardized mortality ratio,
+which leaves out deaths from the four cancers that the trial screened for,
+rose from `r plco$smr_year_1` in the first year to `r plco$smr_year_7` in the seventh
+[@pinsky2007evidence].
+
+Explain how the [healthy volunteer effect](#def-healthy-volunteer-effect) can produce this rise.
+
+:::

@@ -1,0 +1,30 @@
+::: {#exr-asbestos-sum}
+
+#### Adding up the excesses from asbestos and smoking
+
+@hammond1979asbestos followed men who worked with asbestos insulation and men who did not.
+@tbl-asbestos gives their death rates from lung cancer by smoking.
+
+```{r}
+#| label: tbl-asbestos
+#| tbl-cap: >-
+#|   Deaths from lung cancer per 100,000 man-years, standardized for age
+#|   [@hammond1979asbestos].
+#| echo: false
+asbestos <- data.frame(
+  work = c("No asbestos work", "Asbestos work"),
+  nonsmokers = c(11.3, 58.4),
+  smokers = c(122.6, 601.6)
+)
+knitr::kable(asbestos, col.names = c("", "Did not smoke", "Smoked"))
+neither <- asbestos$nonsmokers[1]
+asbestos_only <- asbestos$nonsmokers[2]
+smoking_only <- asbestos$smokers[1]
+both <- asbestos$smokers[2]
+expected_sum <- asbestos_only + smoking_only - neither
+```
+
+Compute the rate that men with both [exposures](intro-causal.qmd#def-action) would have
+if each exposure added the same number of deaths as it does alone.
+
+:::

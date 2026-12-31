@@ -1,0 +1,12 @@
+:::{#def-healthy-volunteer-effect}
+
+#### healthy volunteer effect
+
+The **healthy volunteer effect** is the tendency of people who take part in a study or a screening program
+to be healthier, and to have lower mortality,
+than the population that they come from
+[@pinsky2007evidence].
+
+<!-- def-prose-ok: this names a tendency, which has no mathematical form -->
+
+:::
