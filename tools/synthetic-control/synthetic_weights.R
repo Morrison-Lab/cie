@@ -9,7 +9,8 @@
 synthetic_weights <- function(outcomes, place, last) {
   early <- as.numeric(colnames(outcomes)) <= last
   target <- outcomes[place, early]
-  donors <- t(outcomes[rownames(outcomes) != place, early])
+  # With one other place, `drop = FALSE` keeps the matrix.
+  donors <- t(outcomes[rownames(outcomes) != place, early, drop = FALSE])
   n <- ncol(donors)
   cross <- crossprod(donors)
   # solve.QP() needs a matrix that can be inverted, and there can be more places

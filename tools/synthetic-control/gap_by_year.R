@@ -5,5 +5,5 @@ gap_by_year <- function(outcomes, place, last) {
   # nolint start: object_usage_linter.
   weights <- synthetic_weights(outcomes, place, last)
   # nolint end
-  outcomes[place, ] - drop(weights %*% outcomes[names(weights), ])
+  outcomes[place, ] - drop(weights %*% outcomes[names(weights), , drop = FALSE])
 }

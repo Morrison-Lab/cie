@@ -2,8 +2,11 @@
 # control chapter. Run from the repository root:
 # Rscript -e 'testthat::test_dir("tools/tests", stop_on_warning = TRUE)'
 
-for (file in c("synthetic_weights.R", "gap_by_year.R", "gap_ratio.R")) {
-  path <- testthat::test_path("..", "synthetic-control", file)
+functions <- c(
+  "synthetic_weights", "gap_by_year", "gap_ratio", "plot_by_place", "plot_gaps"
+)
+for (name in functions) {
+  path <- testthat::test_path("..", "synthetic-control", paste0(name, ".R"))
   sys.source(path, envir = environment())
 }
 
@@ -66,4 +69,27 @@ testthat::test_that("the gap is the known change", {
 testthat::test_that("the ratio divides the later gaps by the earlier ones", {
   gap <- c(`1` = 1, `2` = -1, `3` = 2, `4` = 4)
   testthat::expect_equal(gap_ratio(gap, last = 2), (4 + 16) / 2)
+})
+
+testthat::test_that("a single other place gets all the weight", {
+  pair <- places[c("a", "mix"), ]
+  testthat::expect_equal(synthetic_weights(pair, "mix", last = 6), c(a = 1))
+  testthat::expect_equal(
+    gap_by_year(pair, "mix", last = 6), pair["mix", ] - pair["a", ]
+  )
+})
+
+testthat::test_that("the plots show every year and the whole range", {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  # Base graphics adds 4% of the range at each end of an axis.
+  shown <- function() {
+    ends <- graphics::par("usr") # nolint: undesirable_function_linter.
+    size <- c(ends[2] - ends[1], ends[4] - ends[3]) * 0.04 / 1.08
+    ends + c(size[1], -size[1], size[2], -size[2])
+  }
+  plot_by_place(places["a", ], places["b", ], "Packs", c("a", "b"), start = 7)
+  testthat::expect_equal(shown(), c(1, 10, 0, max(places[c("a", "b"), ])))
+  plot_gaps(places - places["b", ], "a", ylim = c(-50, 60), start = 7)
+  testthat::expect_equal(shown(), c(1, 10, -50, 60))
 })
