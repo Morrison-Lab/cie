@@ -17,8 +17,6 @@ knitr::kable(
 )
 ```
 
----
-
 ```{r}
 #| include: false
 gap <- gap_by_year(sales, "California", last = 1988)

@@ -67,6 +67,8 @@ with links on its page.
 
 10. The [Interrupted time series](interrupted-time-series.qmd) chapter
     compares an outcome after an event with the line that it followed before.
+11. The [Synthetic control](synthetic-control.qmd) chapter
+    compares one place with a weighted average of other places.
 
 ## One question about screening, in simulated cohorts
 
@@ -76,21 +78,21 @@ They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
 and each estimate can be compared with them.
 
-11. The [Target trial emulation](target-trial-emulation.qmd) chapter
+12. The [Target trial emulation](target-trial-emulation.qmd) chapter
     states the question as a randomized trial that the study tries to copy.
-12. The [Inverse probability weighting](ip-weighting.qmd) chapter
+13. The [Inverse probability weighting](ip-weighting.qmd) chapter
     removes the [confounding](confounding.qmd#def-confounder) by measured variables.
-13. The [Competing events](competing-events.qmd) chapter
+14. The [Competing events](competing-events.qmd) chapter
     handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
-14. The [Negative controls](negative-controls.qmd) chapter
+15. The [Negative controls](negative-controls.qmd) chapter
     looks for confounding by variables that nobody measured.
-15. The [Treatment strategies over time](strategies-over-time.qmd) chapter
+16. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
 
 ## Survival after screening finds a cancer
 
-16. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+17. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
     shows why people whose cancer was found by screening
     can live longer after diagnosis,
     even if screening prevents no deaths.

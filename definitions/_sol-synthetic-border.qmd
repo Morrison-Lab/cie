@@ -21,8 +21,6 @@ goes from `r packs(mean(gap[later]))` to `r packs(mean(without_nevada[later]))` 
 Single years change more:
 the gap in 1990 goes from `r packs(gap[["1990"]])` to `r packs(without_nevada[["1990"]])`.
 
----
-
 The trips also separate sales from smoking.
 Sales in California would fall by more than smoking did.
 

@@ -6,8 +6,6 @@ Instead they grow to `r packs(pretend[["1988"]])` packs per person by the fourth
 So sales in California were already falling faster than in its [synthetic control](#def-synthetic-control),
 and part of the later gap may have the same explanation.
 
----
-
 The gaps that followed the real start are larger, at the same distance from the years that were matched:
 
 - In the first year the gap was `r packs(pretend[["1985"]])` here and `r packs(gap[["1989"]])` in 1989.
