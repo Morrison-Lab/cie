@@ -31,31 +31,31 @@ $$\frac{\Expf{\Stayind_\tidx \ipw_\tidx \outevent{\tidx}}}{\Expf{\Stayind_\tidx 
 ---
 
 ::: {.proof}
-Let $\fullhist{\pasthist}$ denote a full history through the decision of month $\tidx$,
+Let $\hist{\pasthist}{\tidx}$ denote a history through the decision of month $\tidx$,
 for a woman who is alive then.
 Her chance of that history is a product, over the months, of a factor for each choice of a mammogram
 and a factor for everything else: her covariates, her results, and her survival.
 By [consistency](intro-causal.qmd#def-consistency) and [sequential exchangeability](strategies-over-time.qmd#def-sequential-exchangeability),
 drawing the choices from the schedule changes only the factors for the choices,
 from $\condPr{\Trtvar_\tidxalt = \trtvar}{\Pasthist_\tidxalt = \pasthist}$ to $\trtstratatf{\tidxalt}{\trtvar \given \pasthist}$.
-Let $\pf{\fullhist{\pasthist}}$ and $\p_{\trtstrat}\paren{\fullhist{\pasthist}}$ denote the two products.
+Let $\pf{\hist{\pasthist}{\tidx}}$ and $\p_{\trtstrat}\paren{\hist{\pasthist}{\tidx}}$ denote the two products.
 Their ratio is a product of one factor per month,
 and @lem-choice-ratio gives each factor:
 $1 / \stayprob_\tidxalt$ if that month's choice keeps the [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) uncensored, and 0 otherwise.
 So
 
-$$\frac{\p_{\trtstrat}\paren{\fullhist{\pasthist}}}{\pf{\fullhist{\pasthist}}} = \Stayind_\tidx \ipw_\tidx$$ {#eq-history-ratio}
+$$\frac{\p_{\trtstrat}\paren{\hist{\pasthist}{\tidx}}}{\pf{\hist{\pasthist}{\tidx}}} = \Stayind_\tidx \ipw_\tidx$$ {#eq-history-ratio}
 
 By [positivity](strategies-over-time.qmd#def-positivity-over-time), every history that can occur under the schedule also occurs in the cohort,
 so a sum over the histories of the cohort leaves none out.
 
-The chance of dying in month $\tidx$ given $\fullhist{\pasthist}$ is the same in the cohort and under the schedule, so
+The chance of dying in month $\tidx$ given $\hist{\pasthist}{\tidx}$ is the same in the cohort and under the schedule, so
 
 $$
 \begin{aligned}
 \Expf{\Stayind_\tidx \ipw_\tidx \outevent{\tidx}}
-&= \sumover{\fullhist{\pasthist}} \pf{\fullhist{\pasthist}} \, \frac{\p_{\trtstrat}\paren{\fullhist{\pasthist}}}{\pf{\fullhist{\pasthist}}} \, \condPr{\outevent{\tidx} = 1}{\fullhist{\pasthist}} && \text{(iterated expectations)} \\
-&= \sumover{\fullhist{\pasthist}} \p_{\trtstrat}\paren{\fullhist{\pasthist}} \, \condPr{\outevent{\tidx} = 1}{\fullhist{\pasthist}} && \text{(cancel } \pf{\fullhist{\pasthist}} \text{)} \\
+&= \sumover{\hist{\pasthist}{\tidx}} \pf{\hist{\pasthist}{\tidx}} \, \frac{\p_{\trtstrat}\paren{\hist{\pasthist}{\tidx}}}{\pf{\hist{\pasthist}{\tidx}}} \, \condPr{\outevent{\tidx} = 1}{\hist{\pasthist}{\tidx}} && \text{(iterated expectations)} \\
+&= \sumover{\hist{\pasthist}{\tidx}} \p_{\trtstrat}\paren{\hist{\pasthist}{\tidx}} \, \condPr{\outevent{\tidx} = 1}{\hist{\pasthist}{\tidx}} && \text{(cancel } \pf{\hist{\pasthist}{\tidx}} \text{)} \\
 &= \Prf{\outeventunder{1}{\trtstrat} = \cdots = \outeventunder{\tidx - 1}{\trtstrat} = 0, \outeventunder{\tidx}{\trtstrat} = 1} && \text{(add up the histories)}
 \end{aligned}
 $$ {#eq-clone-numerator}
