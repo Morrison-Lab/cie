@@ -1,6 +1,6 @@
 :::{#lem-choice-ratio}
 
-#### The probability ratio of an uncensored choice equals its factor in the censoring weight
+#### Each factor of the censoring weight is a probability ratio
 
 <!-- check-example-placement: allow: the theorem that follows applies it -->
 

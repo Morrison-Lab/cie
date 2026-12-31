@@ -25,7 +25,7 @@ Among women with a family history in the simulated cohort,
 annual screening changes the risk by
 `r sprintf("%.1f", effect_by_age[["young"]])` percentage points under age 50
 and by `r sprintf("%.1f", effect_by_age[["old"]])` points from age 60.
-So an older group with the same share of family history has a larger [average effect](intro-causal.qmd#def-ace).
+So an older group with the same share of family history has an [average effect](intro-causal.qmd#def-ace) farther from zero.
 Transportability given family history and age is easier to defend.
 
 <!-- no-figure: two numbers -->

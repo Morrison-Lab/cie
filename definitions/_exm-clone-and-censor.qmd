@@ -26,15 +26,32 @@ clones <- lapply(windows, clone_for_schedule, dat = cohort)
 #| label: fig-clones-left
 #| fig-cap: >-
 #|   Clones who are alive and still following each schedule, by month
-#| fig-alt: >-
-#|   Two falling curves that start near 20,000 clones. The annual curve
-#|   halves in month 15 and drops again in months 23 to 30. The biennial curve
-#|   falls steadily from month 9 to 15 and drops again in month 27.
+#| fig-alt: !expr alt_clones_left
 #| fig-height: 3
 clones_left <- clones |>
   lapply(FUN = filter, censored == 0) |>
   bind_rows(.id = "schedule") |>
   count(schedule, month)
+n_left <- with(
+  filter(clones_left, month == last_month),
+  setNames(n, schedule)
+)
+largest_drops <- clones_left |>
+  arrange(schedule, month) |>
+  mutate(before = lag(n), .by = schedule) |>
+  slice_max(before - n, by = schedule, with_ties = FALSE) |>
+  arrange(schedule)
+alt_clones_left <- paste(
+  "Two falling curves, one per schedule.",
+  paste0(
+    "The largest drop of the ", largest_drops$schedule,
+    " curve is in month ", largest_drops$month, ", from ",
+    format(largest_drops$before, big.mark = ","), " to ",
+    format(largest_drops$n, big.mark = ","), " clones, and it ends at ",
+    format(n_left[largest_drops$schedule], big.mark = ","), ".",
+    collapse = " "
+  )
+)
 ggplot(clones_left) +
   aes(x = month, y = n, color = schedule, linetype = schedule) +
   geom_line() +
@@ -50,10 +67,6 @@ ggplot(clones_left) +
   ) +
   theme_bw() +
   theme(legend.position = "bottom")
-n_left <- with(
-  filter(clones_left, month == last_month),
-  setNames(n, schedule)
-)
 ```
 
 In month `r last_month`,

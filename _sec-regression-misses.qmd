@@ -15,11 +15,7 @@ and average the differences.
 #|   always annual minus always biennial,
 #|   from two regressions in the simulated cohort.
 #|   The dashed line marks the true value.
-#| fig-alt: >-
-#|   Two points on a risk difference axis with a dashed line at the true value
-#|   of about minus 6.2 percentage points. The regression without the later
-#|   results is about 2 points to the right of the line, nearer zero. The
-#|   regression with them is about 2 points to the left of it.
+#| fig-alt: !expr alt_regressions
 #| fig-height: 2.2
 assign_interval <- function(dat, interval) {
   dat[paste0("annual_", 0:2)] <- interval
@@ -41,6 +37,14 @@ rd_with <- standardized_rd(
   death ~ annual_0 + annual_1 + annual_2 + abnormal_0 + fh + age +
     abnormal_1 + abnormal_2,
   dat = cohort
+)
+alt_regressions <- sprintf(
+  paste(
+    "Two points on a risk difference axis, with a dashed line at the",
+    "true value of %.1f percentage points. The regression without the",
+    "later results is at %.1f, and the regression with them is at %.1f."
+  ),
+  100 * true_rd, 100 * rd_without, 100 * rd_with
 )
 tibble(
   model = c("Later results left out", "Later results adjusted for"),

@@ -48,11 +48,16 @@ of its `r format(nrow(trial), big.mark = ",")` women.
 #| fig-cap: >-
 #|   Women lost to follow-up in the simulated trial,
 #|   by strategy and family history.
-#| fig-alt: >-
-#|   Two panels of bars. Without a family history, about 10 percent of
-#|   biennial screeners and 50 percent of annual screeners are lost. With
-#|   one, the pattern reverses: about 60 percent of biennial screeners and 10
-#|   percent of annual screeners are lost.
+#| fig-alt: !expr |-
+#|   do.call(sprintf, c(
+#|     list(paste(
+#|       "Two panels of bars. Without a family history, about %.0f percent",
+#|       "of biennial screeners and %.0f percent of annual screeners are",
+#|       "lost. With one, the pattern reverses: about %.0f percent of",
+#|       "biennial screeners and %.0f percent of annual screeners are lost."
+#|     )),
+#|     with(trial, 100 * tapply(!stayed, list(strategy, history), mean))
+#|   ))
 #| fig-height: 3
 trial |>
   dplyr::summarize(
