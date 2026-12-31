@@ -6,7 +6,7 @@ Let the [running variable](regression-discontinuity.qmd#def-running-variable) $\
 An **interrupted time series design** is a study
 that measures the outcome in one population at many times,
 both before and after an [exposure](intro-causal.qmd#def-action) that starts for everyone at a known time $\cutoff$
-[@bernal2017interrupted]:
+[@bernal2017interrupted; @wikipedia_interrupted_time_series]:
 
 $$\Predvar =
 \begin{cases}

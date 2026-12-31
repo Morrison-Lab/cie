@@ -11,7 +11,7 @@ and the average of the `r nrow(sales) - 1` states in the [donor pool](#def-donor
 #| fig-height: 3.5
 #| fig-cap: >-
 #|   Cigarette sales in California (solid)
-#|   and on average in the 38 other states (dashed).
+#|   and on average in the other states (dashed).
 #|   The dotted line is the start of the program.
 #| fig-alt: >-
 #|   Two lines from 1970 to 2000.
@@ -21,7 +21,7 @@ and the average of the `r nrow(sales) - 1` states in the [donor pool](#def-donor
 #|   then falls to 114 in 1988 and 92 in 2000.
 plot_by_place(
   sales["California", ], others, "Packs per person",
-  names = c("California", "Average of 38 states")
+  labels = c("California", paste("Average of", nrow(sales) - 1, "states"))
 )
 ```
 

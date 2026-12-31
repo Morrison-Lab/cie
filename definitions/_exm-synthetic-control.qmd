@@ -42,7 +42,7 @@ In 2000 the [gap from the synthetic control](#def-synthetic-gap) is `r packs(gap
 synthetic <- sales["California", ] - gap
 plot_by_place(
   sales["California", ], synthetic, "Packs per person",
-  names = c("California", "Synthetic control")
+  labels = c("California", "Synthetic control")
 )
 ```
 

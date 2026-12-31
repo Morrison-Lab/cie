@@ -4,7 +4,7 @@
 
 Let $\Outvar_{\iobs \runvar}$ be the outcome of place $\iobs$ of the [donor pool](#def-donor-pool) at time $\runvar$.
 Give each place a weight $\synwt{\iobs} \ge 0$, with weights that add up to 1.
-The **synthetic control** at time $\runvar$ is the weighted average [@abadie2010synthetic]:
+The **synthetic control** at time $\runvar$ is the weighted average [@abadie2010synthetic; @wikipedia_synthetic_control]:
 
 $$\est{\Outvar}_{0, \runvar}
 = \sumin \synwt{\iobs} \Outvar_{\iobs \runvar}$$ {#eq-synthetic-control}
