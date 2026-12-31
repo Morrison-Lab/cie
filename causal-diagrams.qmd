@@ -18,7 +18,7 @@ format:
 
 A causal diagram draws our assumptions about
 which variables cause which others.
-The chapters on confounding and selection bias
+The chapters on [confounding](confounding.qmd) and [selection bias](selection-bias.qmd)
 use these diagrams to show where an association
 can differ from a causal effect.
 
