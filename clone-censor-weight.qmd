@@ -1,0 +1,135 @@
+---
+title: "Cloning, censoring, and weighting"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: clone-censor-weight-slides.html
+  pdf:
+    output-file: clone-censor-weight-handout.pdf
+  docx:
+    output-file: clone-censor-weight-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The chapter on [target trials](target-trial-emulation.qmd) describes
+how to compare [strategies](strategies-over-time.qmd#def-treatment-strategy)
+when a woman's early data fit more than one of them:
+[clone, censor, and weight](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+This chapter carries out the three steps in R,
+from the raw cohort to a confidence interval.
+
+To run the code, start in a copy of [the repository of this site](https://github.com/Morrison-Lab/cie),
+whose folder `tools/screening-schedule/` holds the functions:
+
+```{r}
+#| label: setup-clones
+#| echo: true
+#| message: false
+#| warning: false
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+for (f in list.files("tools/screening-schedule", full.names = TRUE)) {
+  sys.source(f, envir = globalenv())
+}
+```
+
+::: {.notes}
+[Chapter 22 of the What If notes](https://morrison-lab.github.io/win/chapters/22-target-trial-emulation.html) covers the theory.
+
+The R package [TrialEmulation](https://github.com/Causal-LDA/TrialEmulation) emulates a sequence of [target trials](target-trial-emulation.qmd#def-target-trial),
+each of which compares being treated with not being treated
+[@su2024trialemulation].
+In a per-protocol analysis, it [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) a person
+when her [treatment](intro-causal.qmd#def-action) stops being the one she had at the trial's baseline.
+A screening schedule does not fit that form,
+because a woman who follows it has no mammogram in most months,
+so this chapter uses its own short functions.
+:::
+
+# The cohort and the schedules
+
+{{< include _sec-monthly-cohort.qmd >}}
+
+---
+
+{{< include _sec-screening-schedules.qmd >}}
+
+---
+
+{{< include definitions/_def-random-strategy.qmd >}}
+
+---
+
+{{< include definitions/_exm-random-strategy.qmd >}}
+
+# Cloning and censoring
+
+{{< include definitions/_exm-clone-and-censor.qmd >}}
+
+---
+
+{{< include definitions/_exr-who-is-censored.qmd >}}
+
+---
+
+{{< include definitions/_sol-who-is-censored.qmd >}}
+
+# Weighting
+
+{{< include definitions/_def-stay-probability.qmd >}}
+
+---
+
+{{< include definitions/_exm-stay-probability.qmd >}}
+
+---
+
+{{< include definitions/_def-censoring-weight-schedule.qmd >}}
+
+---
+
+{{< include definitions/_exm-censoring-weight-schedule.qmd >}}
+
+---
+
+{{< include definitions/_exr-why-weight-works.qmd >}}
+
+---
+
+{{< include definitions/_sol-why-weight-works.qmd >}}
+
+---
+
+{{< include _lem-choice-ratio.qmd >}}
+
+---
+
+{{< include _thm-clone-weighting.qmd >}}
+
+---
+
+{{< include definitions/_exm-clone-weighting.qmd >}}
+
+# Confidence intervals
+
+{{< include definitions/_exm-bootstrap-women.qmd >}}
+
+# Exercises
+
+{{< include definitions/_exr-one-clones-weight.qmd >}}
+
+---
+
+{{< include definitions/_sol-one-clones-weight.qmd >}}
+
+---
+
+{{< include definitions/_exr-narrow-window.qmd >}}
+
+---
+
+{{< include definitions/_sol-narrow-window.qmd >}}
