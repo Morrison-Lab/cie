@@ -221,7 +221,7 @@ which also gives the stabilized version.
 
 ---
 
-{{< include _thm-one-round-of-weighting.qmd >}}
+{{< include _lem-one-round-of-weighting.qmd >}}
 
 ---
 

@@ -15,10 +15,7 @@ has $\trtfullhist = (0, 1, 1)$.
 #|   Share of the simulated cohort with each screening history.
 #|   Each label gives the intervals of rounds 0, 1, and 2:
 #|   A for annual and B for biennial.
-#| fig-alt: >-
-#|   Bar chart of eight screening histories. Always biennial is the most common
-#|   at about a third of the women, and always annual is second at about a
-#|   sixth. The other six histories, with a change of interval, share the rest.
+#| fig-alt: !expr alt_histories
 #| fig-height: 3
 histories <- cohort |>
   mutate(
@@ -29,7 +26,19 @@ histories <- cohort |>
   mutate(
     share = n / sum(n),
     changed = !history %in% c("A-A-A", "B-B-B")
-  )
+  ) |>
+  arrange(desc(share))
+alt_histories <- sprintf(
+  paste(
+    "Bar chart of the %d screening histories. The most common is %s, with",
+    "%.0f%% of the women, and the second is %s, with %.0f%%. The histories",
+    "with a change of interval add up to %.0f%%."
+  ),
+  nrow(histories),
+  histories$history[1], 100 * histories$share[1],
+  histories$history[2], 100 * histories$share[2],
+  100 * sum(histories$share[histories$changed])
+)
 ggplot(histories) +
   aes(x = 100 * share, y = reorder(history, share)) +
   geom_col(fill = "#0072B2") +

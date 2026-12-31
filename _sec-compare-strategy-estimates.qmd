@@ -6,12 +6,7 @@
 #|   Estimates of the risk difference, always annual minus always biennial,
 #|   in the simulated cohort.
 #|   The dashed line marks the true value.
-#| fig-alt: >-
-#|   Six points on a risk difference axis with a dashed line at the true value
-#|   of about minus 6.2 percentage points. IP weighting, the marginal
-#|   structural model and the g-formula lie on or near the line. The unadjusted
-#|   difference is near 0, the regression without the later results is at about
-#|   minus 4, and the regression with the later results is at about minus 8.
+#| fig-alt: !expr alt_estimates
 #| fig-height: 3.2
 rd_crude <- ipw_annual$unweighted - ipw_biennial$unweighted
 estimates <- tribble(
@@ -27,6 +22,15 @@ estimates <- tribble(
     method = factor(method, levels = rev(method)),
     group = if_else(works, "Method for strategies over time", "Other")
   )
+alt_estimates <- paste0(
+  "Six points on a risk difference axis, with a dashed line at the true value",
+  sprintf(" of %.1f percentage points. ", 100 * true_rd),
+  paste0(
+    estimates$method, ": ", sprintf("%.1f", 100 * estimates$rd),
+    collapse = "; "
+  ),
+  "."
+)
 ggplot(estimates) +
   aes(x = 100 * rd, y = method, color = group, shape = group) +
   geom_vline(xintercept = 100 * true_rd, linetype = "dashed") +
