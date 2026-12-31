@@ -26,7 +26,7 @@ We gave every year the same mix of five-year age groups,
 so a change in that mix cannot change the rate.
 The registries of South Dakota joined these data in 2001 and those of Mississippi in 2003.
 That matters little,
-because each state had fewer than 1% of the cases [@cdc2026uscs].
+because each state had fewer than 1% of the cases in these data.
 We stop at 2008,
 because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
 [@uspstf2009breast].
