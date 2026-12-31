@@ -23,8 +23,6 @@ which is faster than one row per month:
 #| file: tools/screening-schedule/bootstrap_schedule_risks.R
 ```
 
----
-
 ```{r}
 #| label: bootstrap-women
 #| echo: true
