@@ -1,0 +1,75 @@
+:::{#exm-cloning-screening}
+
+#### Cloning in the screening comparison
+
+```{r}
+#| label: one-womans-screens
+one_woman <- simulate_screening_months(20000, seed = 1) |>
+  filter(id == 188, screened == 1)
+screens <- c(0, one_woman$month)
+```
+
+A woman in another simulated cohort was screened again
+`r knitr::combine_words(screens[-1])` months after her index mammogram.
+She enters the analysis as two [clones](#def-cloning-censoring-weighting), one for each [strategy](strategies-over-time.qmd#def-treatment-strategy) (@fig-two-clones).
+
+```{r}
+#| label: fig-two-clones
+#| fig-cap: >-
+#|   One woman's two clones.
+#|   Circles mark mammograms,
+#|   shaded bars mark the [grace periods](#def-grace-period),
+#|   and the cross marks where the biennial clone is censored.
+#| fig-alt: >-
+#|   Two horizontal timelines over 48 months. The annual clone runs to the end,
+#|   with mammograms in months 0, 13, 28 and 39, each of the last three inside
+#|   a shaded window. The biennial clone stops with a cross at month 13, before
+#|   its only shaded window, which runs from month 21 to month 27.
+#| fig-height: 2.6
+timeline <- tibble(
+  clone = c("Annual clone", "Biennial clone"),
+  end = c(48, screens[2])
+)
+grace <- tibble(
+  clone = c(rep("Annual clone", 3), "Biennial clone"),
+  start = c(screens[1:3] + 9, 21),
+  end = c(screens[1:3] + 15, 27)
+)
+marks <- tibble(
+  clone = c(rep("Annual clone", 4), "Biennial clone", "Biennial clone"),
+  month = c(screens, 0, screens[2]),
+  kind = c(rep("Mammogram", 5), "Censored")
+)
+ggplot(timeline) +
+  geom_segment(
+    data = grace,
+    aes(x = start, xend = end, y = clone, yend = clone),
+    linewidth = 9, color = "grey80"
+  ) +
+  geom_segment(aes(x = 0, xend = end, y = clone, yend = clone)) +
+  geom_point(
+    data = marks,
+    aes(x = month, y = clone, shape = kind),
+    size = 3
+  ) +
+  scale_shape_manual(values = c(Mammogram = 16, Censored = 4)) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Months since the index mammogram", y = NULL, shape = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Each mammogram comes 9 to 15 months after the one before,
+so the annual clone is followed to the end.
+The biennial clone is [censored](#def-cloning-censoring-weighting) at month `r screens[2]`,
+because a mammogram then deviates from the biennial schedule.
+A woman who is not screened again by the end of the annual window
+has her annual clone censored then.
+
+A death before either clone is censored is counted under both strategies,
+which is what keeps early deaths from being pushed into one group.
+Because each person appears more than once,
+confidence intervals come from a bootstrap that resamples people,
+not rows.
+
+:::

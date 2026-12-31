@@ -1,0 +1,9 @@
+::: {#sol-length-ratio .solution}
+The screen of @exr-length-ratio finds a cancer of kind $\groupidx$
+exactly when its [preclinical phase](#def-preclinical-phase) includes the screen.
+The phase lasts $\text{sojourn}_{\groupidx}$ years,
+so it includes the screen
+exactly when it began within the $\text{sojourn}_{\groupidx}$ years before the screen.
+Cancers of kind $\groupidx$ begin that phase at $\rate_{\groupidx}$ per year.
+So the expected number that began it within those $\text{sojourn}_{\groupidx}$ years is $\rate_{\groupidx} \, \text{sojourn}_{\groupidx}$.
+:::

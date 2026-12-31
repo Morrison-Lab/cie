@@ -1,0 +1,9 @@
+::: {#sol-mayo-lung .solution}
+Better survival from diagnosis does not show that screening prevented deaths.
+[Lead-time bias](#def-lead-time-bias), [length bias](#def-length-bias), and [overdiagnosis](#def-overdiagnosis)
+each lengthen survival from diagnosis without preventing a death.
+The mortality rates compare all randomized men from randomization,
+so they avoid those problems.
+They show no reduction:
+the rate was slightly higher in the screened arm.
+:::

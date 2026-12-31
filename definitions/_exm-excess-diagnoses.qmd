@@ -1,0 +1,66 @@
+::: {#exm-excess-diagnoses}
+
+#### The excess shrinks as lead time runs out
+
+```{r}
+#| label: excess-diagnoses
+#| include: false
+ages <- 50:100
+risk_screening <- compute_cumulative_risk(with_screening$diagnosis, ages)
+risk_none <- compute_cumulative_risk(no_screening$diagnosis, ages)
+excess_at_74 <- (risk_screening - risk_none)[ages == 74]
+lifetime_excess <- 1000 * (
+  mean(is.finite(with_screening$diagnosis)) -
+    mean(is.finite(no_screening$diagnosis))
+)
+overdiagnosed_risk <- 1000 * mean(overdiagnosed)
+stopifnot(
+  all.equal(lifetime_excess, overdiagnosed_risk),
+  excess_at_74 > lifetime_excess
+)
+```
+
+@fig-excess-diagnoses follows the simulated cohort through life.
+At the last screen, at age 74,
+the program has added `r round(excess_at_74, 1)` diagnoses per 1000 women.
+Some of those women are [overdiagnosed](#def-overdiagnosis).
+The others have their diagnosis early, by their [lead time](#def-lead-time).
+After the screens stop, the group without screening catches up in part.
+The excess that stays for life is `r round(lifetime_excess, 1)` per 1000 women.
+The number of overdiagnosed women per 1000 is also `r round(overdiagnosed_risk, 1)`,
+as @prp-excess-diagnoses says.
+
+```{r}
+#| label: fig-excess-diagnoses
+#| fig-height: 3.4
+#| fig-cap: >-
+#|   Simulated women diagnosed with breast cancer by each age.
+#|   The dashed line marks the last screen.
+#| fig-alt: >-
+#|   Two rising curves from age 50 to 100. The curve with screening rises
+#|   faster and is well above the other at age 74. After that the gap
+#|   narrows but does not close.
+diagnosed <- data.frame(
+  age = rep(ages, 2),
+  risk = c(risk_screening, risk_none),
+  world = rep(c("Screening", "No screening"), each = length(ages))
+)
+ggplot2::ggplot(diagnosed) +
+  ggplot2::aes(x = age, y = risk, color = world, linetype = world) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_vline(
+    xintercept = max(screen_ages),
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_color_manual(values = screening_colors) +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Diagnosed (per 1000 women)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

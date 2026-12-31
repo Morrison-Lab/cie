@@ -1,0 +1,5 @@
+::: {#sol-detectable-window .solution}
+A screen could have found her cancer between ages 56 and 63.
+Before 56, a mammogram would have shown nothing.
+After 63, the cancer was already diagnosed.
+:::
