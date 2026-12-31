@@ -10,8 +10,6 @@ Pharmacies in the United States had filled about 90 million prescriptions for ho
 The number then fell month after month,
 toward a projected 57 million for 2003 [@hersh2004national].
 
----
-
 The [exposure](intro-causal.qmd#def-action) is that the report is public for the whole year,
 so it starts for the whole country in 2003.
 Therefore $\cutoff = 2003$.
@@ -21,8 +19,6 @@ so we leave 2002 out.
 
 The outcome is a new diagnosis of invasive breast cancer during the year.
 Its mean, times 100,000, is the yearly rate per 100,000 women.
-
----
 
 @fig-its shows that rate for women aged 50 to 69,
 from the national cancer registries [@cdc2026uscs].

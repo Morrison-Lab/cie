@@ -26,8 +26,6 @@ plot_by_year(younger, col = "#D55E00", add = TRUE)
 
 @fig-controlled-its shows no drop at ages 40 to 49.
 
----
-
 ```{r}
 #| include: false
 segments_younger <- fit_segments(younger, 2003)
@@ -50,8 +48,6 @@ The second number estimates the [effect](intro-causal.qmd#def-effect) of the rep
 
 - the report did not change the younger rate;
 - without the report, the difference between the two rates would have stayed on one line.
-
----
 
 An event that adds the same number of cases per 100,000 at both ages does not break the second condition.
 An event that changes both rates by the same percentage changes the higher rate more,

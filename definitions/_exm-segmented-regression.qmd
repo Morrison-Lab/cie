@@ -29,8 +29,6 @@ knitr::kable(
 )
 ```
 
----
-
 ```{r}
 #| include: false
 first <- effect_in_year(segments, 2003)
@@ -46,8 +44,6 @@ and then fewer of their cancers are found.
 
 @ravdin2007decrease found a similar drop in a smaller set of registries.
 It was larger in cancers whose cells have estrogen receptors.
-
----
 
 The interval rests on more than the data:
 
