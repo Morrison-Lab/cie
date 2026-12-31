@@ -5,16 +5,11 @@ rules:
   unpinned-uses:
     config:
       policies:
-        # Accept any `@ref` pin rather than demanding a commit SHA.
-        #
-        # zizmor's default demands a commit-SHA pin for every action. This
-        # repo pins actions and the Morrison-Lab/gha reusable workflows to
-        # tags on purpose, and `.github/dependabot.yml` keeps those tags
-        # current.
-        #
-        # `ref-pin` does NOT tell a tag from a branch: `actions/checkout@main`
-        # passes it too (checked with zizmor 1.28.0, offline). rme's copy of
-        # this file says otherwise, and is wrong. So a branch pin such as
-        # `@main`, which moves with no review and no dependabot PR, is left
-        # to code review to catch.
-        "*": ref-pin
+        # The lab's own actions and reusable workflows are used at a moving
+        # tag such as `@v3` on purpose, so that a fix reaches every site.
+        # `ref-pin` accepts any tag, and a branch such as `@main` too.
+        "Morrison-Lab/*": ref-pin
+        # Every other action names the full commit of a release, with the
+        # version in a comment, because its owner can move a tag to other code.
+        # Dependabot's weekly `github-actions` update changes both.
+        "*": hash-pin
