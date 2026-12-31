@@ -18,7 +18,9 @@ format:
 #| label: setup-synthetic-control
 #| include: false
 folder <- "tools/synthetic-control"
-functions <- c("synthetic_weights", "gap_by_year", "gap_ratio", "plot_by_place")
+functions <- c(
+  "synthetic_weights", "gap_by_year", "gap_ratio", "plot_by_place", "plot_gaps"
+)
 for (f in file.path(folder, paste0(functions, ".R"))) {
   sys.source(f, envir = knitr::knit_global())
 }
@@ -44,7 +46,8 @@ A [synthetic control](#def-synthetic-control) is a weighted average that is buil
 
 This chapter follows one question about smoking:
 did California's tobacco control program of 1989 lower cigarette sales in the state?
-@abadie2010synthetic introduced the method for groups of states with this example,
+@abadie2003economic first used the method, to study a conflict in the Basque Country.
+@abadie2010synthetic developed it with the example of this chapter,
 and @bouttell2018synthetic explain it for public health.
 
 # The design
@@ -72,6 +75,10 @@ and @bouttell2018synthetic explain it for public health.
 ---
 
 {{< include definitions/_def-synthetic-control.qmd >}}
+
+---
+
+{{< include definitions/_def-synthetic-gap.qmd >}}
 
 ---
 
@@ -109,7 +116,7 @@ and @bouttell2018synthetic explain it for public health.
 
 ---
 
-{{< include definitions/_exm-synthetic-gap.qmd >}}
+{{< include definitions/_exm-synthetic-effect.qmd >}}
 
 # Judging the estimate
 

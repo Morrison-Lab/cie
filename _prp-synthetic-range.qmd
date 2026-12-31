@@ -6,7 +6,7 @@ If the weights are at least 0 and add up to 1,
 the [synthetic control](#def-synthetic-control) at time $\runvar$
 is at most the largest outcome in the [donor pool](#def-donor-pool) at that time:
 
-$$\est{\potout{0, \runvar}} \le \max_{\iobs} \Outvar_{\iobs \runvar}$$ {#eq-synthetic-bound}
+$$\est{\Outvar}_{0, \runvar} \le \max_{\iobs} \Outvar_{\iobs \runvar}$$ {#eq-synthetic-bound}
 
 :::
 

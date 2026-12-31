@@ -19,12 +19,16 @@ because it shows that the [donor pool](#def-donor-pool) holds no fair comparison
 #|   The dotted line is 1989.
 #| fig-alt: >-
 #|   Two lines from 1970 to 2000.
-#|   New Hampshire falls from 266 packs per person in 1970 to 180 in 1988 and 147 in 2000.
+#|   New Hampshire falls from 266 packs per person in 1970
+#|   to 180 in 1988 and 147 in 2000.
 #|   The synthetic control is lower, at 161 in 1970 and 165 in 1988,
 #|   and crosses New Hampshire's line several times after 1989.
 highest <- sales["New Hampshire", ]
 closest <- highest - gap_by_year(sales, "New Hampshire", last = 1988)
-plot_by_place(highest, closest, "Packs per person")
+plot_by_place(
+  highest, closest, "Packs per person",
+  names = c("New Hampshire", "Synthetic control")
+)
 ```
 
 :::

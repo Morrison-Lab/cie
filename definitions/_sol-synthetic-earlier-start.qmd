@@ -2,12 +2,17 @@
 <!-- no-figure: the four gaps in the exercise carry the argument -->
 The gaps in @exr-synthetic-earlier-start should be close to 0,
 because the program had not started.
-Instead they reach `r packs(pretend[["1988"]])` packs per person in 1988.
-The gap in 1989 in @exm-synthetic-gap is `r packs(gap[["1989"]])`, which is no larger.
-So a gap of that size can appear without the program,
-and the estimate for 1989 is weak evidence of an [effect](intro-causal.qmd#def-effect).
+Instead they grow to `r packs(pretend[["1988"]])` packs per person by the fourth year.
+So sales in California were already falling faster than in its [synthetic control](#def-synthetic-control),
+and part of the later gap may have the same explanation.
 
-The gap of `r packs(gap[["2000"]])` in 2000 is much larger.
-Even so, sales in California may have been falling faster than in the comparison states for other reasons,
-and part of the later gap may come from them.
+---
+
+The gaps that followed the real start are larger, at the same distance from the years that were matched:
+
+- In the first year the gap was `r packs(pretend[["1985"]])` here and `r packs(gap[["1989"]])` in 1989.
+- In the fourth year it was `r packs(pretend[["1988"]])` here and `r packs(gap[["1992"]])` in 1992.
+
+So the check weakens the evidence for an [effect](intro-causal.qmd#def-effect) of the program,
+and does not remove it.
 :::

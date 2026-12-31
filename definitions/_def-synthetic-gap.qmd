@@ -1,0 +1,23 @@
+::: {#def-synthetic-gap}
+
+#### gap from a synthetic control
+
+Let $\Outvar_{\runvar}$ be the outcome of the exposed place at time $\runvar$.
+Its **gap** from the [synthetic control](#def-synthetic-control) is the difference:
+
+$$\text{gap}_{\runvar} = \Outvar_{\runvar} - \est{\Outvar}_{0, \runvar}$$ {#eq-synthetic-gap}
+<!-- check-example-placement: allow: the example needs the rule for the weights, which comes first -->
+
+:::
+
+---
+
+The weights are chosen to make each [gap from the synthetic control](#def-synthetic-gap) small before the start $\cutoff$.
+Here they minimize the sum of the squared gaps over those years:
+
+$$\sumover{\runvar < \cutoff} \sqf{\text{gap}_{\runvar}}$$ {#eq-synthetic-weights}
+
+::: {.notes}
+@abadie2010synthetic [p. 499] instead match sales in three of the years,
+together with income, the price of cigarettes, the share of young people, and beer sales.
+:::

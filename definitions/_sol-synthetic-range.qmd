@@ -1,18 +1,18 @@
 ::: {#sol-synthetic-range .solution}
 <!-- no-figure: an inequality on the definition -->
-Let $\max_{\iobs} \Outvar_{\iobs \runvar}$ be the largest outcome in the [donor pool](#def-donor-pool).
+Let $\text{largest}_{\runvar}$ be the largest outcome in the [donor pool](#def-donor-pool) at time $\runvar$.
 Then:
 
 $$
 \begin{aligned}
-\est{\potout{0, \runvar}}
+\est{\Outvar}_{0, \runvar}
 &= \sumin \synwt{\iobs} \Outvar_{\iobs \runvar}
 && \text{(definition)}
 \\
-&\le \sumin \synwt{\iobs} \max_{\iobs} \Outvar_{\iobs \runvar}
+&\le \sumin \synwt{\iobs} \, \text{largest}_{\runvar}
 && \text{(no weight is negative)}
 \\
-&= \max_{\iobs} \Outvar_{\iobs \runvar}
+&= \text{largest}_{\runvar}
 && \text{(the weights add up to 1)}
 \end{aligned}
 $$ {#eq-synthetic-range}

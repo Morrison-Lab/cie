@@ -9,7 +9,7 @@ ratio <- sort(apply(gaps, 1, gap_ratio, last = 1988), decreasing = TRUE)
 rank <- match("California", names(ratio))
 ```
 
-The average gap over 1989 to 2000 was `r packs(average_gap[["Rhode Island"]])` packs per person in Rhode Island,
+The average [gap from the synthetic control](#def-synthetic-gap) over 1989 to 2000 was `r packs(average_gap[["Rhode Island"]])` packs per person in Rhode Island,
 which had no large program,
 and `r packs(average_gap[["California"]])` in California.
 

@@ -9,10 +9,11 @@ pretend <- gap_by_year(sales[, years <= 1988], "California", last = 1984)
 
 An analyst chooses the weights again, from the years 1970 to 1984 only.
 Nothing special happened in California in 1985, as far as the analyst knows.
-The gaps in the next four years, all before the program, are
+Each [gap from the synthetic control](#def-synthetic-gap) from 1985 to 1988 is still before the program.
+The four gaps are
 `r packs(pretend[["1985"]])`, `r packs(pretend[["1986"]])`,
 `r packs(pretend[["1987"]])`, and `r packs(pretend[["1988"]])` packs per person.
 
-What do these gaps say about the estimate for 1989?
+What do these gaps say about the estimated [effect](intro-causal.qmd#def-effect) of the program?
 
 :::

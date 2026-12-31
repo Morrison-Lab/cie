@@ -19,24 +19,33 @@ knitr::kable(
 
 ---
 
+```{r}
+#| include: false
+gap <- gap_by_year(sales, "California", last = 1988)
+```
+
 In @fig-synthetic-control the two lines are close until 1988.
 Afterward California is lower.
+In 2000 the [gap from the synthetic control](#def-synthetic-gap) is `r packs(gap[["2000"]])` packs per person.
 
 ```{r}
 #| label: fig-synthetic-control
 #| code-fold: true
 #| fig-height: 3.5
 #| fig-cap: >-
-#|   Cigarette sales in California (solid) and in its synthetic control (dashed).
+#|   Cigarette sales in California (solid)
+#|   and in its synthetic control (dashed).
 #|   The dotted line is the start of the program.
 #| fig-alt: >-
 #|   Two lines from 1970 to 2000 that almost coincide until 1986,
 #|   at about 120 packs per person falling to 100.
 #|   After 1988 the solid line falls faster.
 #|   In 2000 California is at 42 and the synthetic control at 68.
-gap <- gap_by_year(sales, "California", last = 1988)
 synthetic <- sales["California", ] - gap
-plot_by_place(sales["California", ], synthetic, "Packs per person")
+plot_by_place(
+  sales["California", ], synthetic, "Packs per person",
+  names = c("California", "Synthetic control")
+)
 ```
 
 :::

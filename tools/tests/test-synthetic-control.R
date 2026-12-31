@@ -40,6 +40,24 @@ testthat::test_that("a place above all others gets the highest one", {
   testthat::expect_equal(weights[["mix"]], 1, tolerance = 1e-6)
 })
 
+testthat::test_that("the last year is matched and later years are not", {
+  # The target equals a until year 5 and b in year 6, where they are far apart.
+  target <- c(places["a", 1:5], places["b", 6:10])
+  outcomes <- rbind(places[c("a", "b"), ], target = target)
+  before <- synthetic_weights(outcomes, "target", last = 5)
+  testthat::expect_equal(before[["a"]], 1, tolerance = 1e-6)
+  with_last <- synthetic_weights(outcomes, "target", last = 6)
+  testthat::expect_lt(with_last[["a"]], 0.99)
+})
+
+testthat::test_that("more places than years still give an exact match", {
+  outcomes <- withr::with_seed(1, matrix(stats::runif(20 * 5, 50, 150), 20))
+  dimnames(outcomes) <- list(paste0("place", 1:20), 1:5)
+  target <- colMeans(outcomes[1:3, ])
+  gap <- gap_by_year(rbind(outcomes, target = target), "target", last = 5)
+  testthat::expect_equal(unname(gap), rep(0, 5), tolerance = 0.01)
+})
+
 testthat::test_that("the gap is the known change", {
   gap <- gap_by_year(places, "mix", last = 6)
   testthat::expect_equal(unname(gap), rep(c(0, -5), c(6, 4)), tolerance = 0.01)

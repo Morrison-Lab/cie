@@ -3,13 +3,13 @@
 #### Causal meaning of the gap
 
 Let $\potout{1, \runvar}$ and $\potout{0, \runvar}$ be the [potential outcomes](intro-causal.qmd#def-potential-outcome)
-of the [exposed](intro-causal.qmd#def-action) place at time $\runvar \ge \cutoff$, with and without the [exposure](intro-causal.qmd#def-action).
+of the exposed place at time $\runvar \ge \cutoff$, with and without the [exposure](intro-causal.qmd#def-action).
 Suppose that [consistency](intro-causal.qmd#def-consistency) holds
 and that the [synthetic control](#def-synthetic-control) is what that place would have had without the exposure:
 
-$$\est{\potout{0, \runvar}} = \potout{0, \runvar}$$ {#eq-synthetic-match}
+$$\est{\Outvar}_{0, \runvar} = \potout{0, \runvar}$$ {#eq-synthetic-match}
 
-Show that the place's outcome minus its synthetic control
+Show that the [gap from the synthetic control](#def-synthetic-gap)
 is the [effect](intro-causal.qmd#def-effect) $\potout{1, \runvar} - \potout{0, \runvar}$.
 
 :::

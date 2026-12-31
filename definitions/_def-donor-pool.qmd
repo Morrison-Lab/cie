@@ -2,7 +2,7 @@
 
 #### donor pool
 
-Suppose that one place becomes [exposed](intro-causal.qmd#def-action) at a known time $\cutoff$.
+Suppose that an [exposure](intro-causal.qmd#def-action) starts in one place at a known time $\cutoff$.
 The **donor pool** is the set of places $\iobs = 1, \ldots, \nobs$
 that stay unexposed during the whole study
 and that the analysis may compare with the exposed place [@abadie2010synthetic].

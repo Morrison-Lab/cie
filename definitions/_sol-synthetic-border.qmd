@@ -14,11 +14,19 @@ They raise sales in Nevada above what they would have been without the program.
 Nevada is part of the [synthetic control](#def-synthetic-control),
 so the synthetic control rises too, and California looks lower beside it.
 
-The program would then have reached a place in the [donor pool](#def-donor-pool), which should hold only unexposed places.
+The program would then have changed an outcome in the [donor pool](#def-donor-pool).
 Leaving Nevada out checks how much depends on it.
-The average gap over 1989 to 2000 changes from `r packs(mean(gap[later]))`
-to `r packs(mean(without_nevada[later]))` packs per person, so little does.
+The average [gap from the synthetic control](#def-synthetic-gap) over 1989 to 2000
+goes from `r packs(mean(gap[later]))` to `r packs(mean(without_nevada[later]))` packs per person.
+Single years change more:
+the gap in 1990 goes from `r packs(gap[["1990"]])` to `r packs(without_nevada[["1990"]])`.
+
+---
 
 The trips also separate sales from smoking.
 Sales in California would fall by more than smoking did.
+
+@abadie2010synthetic [p. 501] cite evidence that few people make such trips from California.
+They also name changes in other states that would make the estimated decrease too small.
+Feeling against tobacco may have spread from California, for example.
 :::

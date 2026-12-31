@@ -2,15 +2,17 @@
 
 #### The gap from a matching synthetic control is the effect in the exposed place
 
-Consider a time $\runvar \ge \cutoff$ after one place becomes [exposed](intro-causal.qmd#def-action).
+Suppose that an [exposure](intro-causal.qmd#def-action) starts in one place at time $\cutoff$,
+and consider any time from the start on, $\runvar \ge \cutoff$.
 If [consistency](intro-causal.qmd#def-consistency) holds
 and the [synthetic control](#def-synthetic-control) equals the outcome
-that the exposed place would have had without that [exposure](intro-causal.qmd#def-action), as @eq-synthetic-match says,
-then the outcome minus the synthetic control
+that the exposed place would have had without the exposure, as @eq-synthetic-match says,
+then the [gap from the synthetic control](#def-synthetic-gap)
 equals the [effect](intro-causal.qmd#def-effect) of the exposure in that place at that time:
 
-$$\Outvar_{\runvar} - \est{\potout{0, \runvar}}
+$$\Outvar_{\runvar} - \est{\Outvar}_{0, \runvar}
 = \potout{1, \runvar} - \potout{0, \runvar}$$ {#eq-synthetic-identification}
+<!-- check-example-placement: allow: the example follows the assumptions behind the condition -->
 
 :::
 
@@ -18,11 +20,18 @@ $$\Outvar_{\runvar} - \est{\potout{0, \runvar}}
 By @sol-synthetic-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
 :::
 
-::: {.notes}
+---
+
 Nobody can check @eq-synthetic-match after the start,
 because nobody sees $\potout{0, \runvar}$ then.
-Before the start nobody is [exposed](intro-causal.qmd#def-action),
-so the match is visible.
-@abadie2010synthetic give a model in which a close match over many years before the start
+A close match before the start supports it under two assumptions:
+
+- [No anticipation](d_in_d.qmd#def-no-anticipation) holds,
+  so the outcomes before the start show the place without any [effect](intro-causal.qmd#def-effect).
+- The [exposure](intro-causal.qmd#def-action) of the one place does not change the outcomes in the [donor pool](#def-donor-pool).
+
+::: {.notes}
+@abadie2010synthetic [pp. 494-495] state both assumptions,
+and give a model in which a close match over many years before the start
 keeps the bias small afterward.
 :::

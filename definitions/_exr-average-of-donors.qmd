@@ -16,10 +16,13 @@ and the average of the `r nrow(sales) - 1` states in the [donor pool](#def-donor
 #| fig-alt: >-
 #|   Two lines from 1970 to 2000.
 #|   Both start near 120 packs per person.
-#|   California falls to 90 in 1988 and 42 in 2000.
-#|   The average of the other states rises to about 138 by 1980
-#|   and then falls to 114 in 1988 and 92 in 2000.
-plot_by_place(sales["California", ], others, "Packs per person")
+#|   California rises to 128 in 1976, then falls to 90 in 1988 and 42 in 2000.
+#|   The average of the other states rises to 141 in 1976,
+#|   then falls to 114 in 1988 and 92 in 2000.
+plot_by_place(
+  sales["California", ], others, "Packs per person",
+  names = c("California", "Average of 38 states")
+)
 ```
 
 A student plans a [difference in differences](d_in_d.qmd#def-did) analysis

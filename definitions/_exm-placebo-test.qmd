@@ -3,6 +3,7 @@
 #### California among the other states
 
 @fig-placebo-test repeats the analysis for each of the `r nrow(sales)` states.
+California joins the [donor pool](#def-donor-pool) of the other states here, as it does in @abadie2010synthetic [p. 501].
 
 ```{r}
 #| label: fig-placebo-test
@@ -19,17 +20,16 @@
 #|   from about 35 below to 54 above.
 #|   The dark line for California stays near 0 until 1988 and falls to 27 below,
 #|   lower than every gray line in 2000.
+#|   The line of New Hampshire comes down from above 60
+#|   and is above the others until 1988.
 gaps <- t(vapply(
   rownames(sales), function(state) gap_by_year(sales, state, last = 1988),
   numeric(ncol(sales))
 ))
-matplot(
-  years, t(gaps),
-  type = "l", lty = 1, col = "gray75", ylim = c(-60, 60),
-  xlab = "Year", ylab = "Gap (packs per person)"
-)
-lines(years, gaps["California", ], lwd = 2)
-abline(v = 1989, lty = 3)
+plot_gaps(gaps, "California", ylim = c(-60, 60))
 ```
+
+California has the lowest line in 2000.
+Over all the years from 1989 the average of Rhode Island is lower still.
 
 :::
