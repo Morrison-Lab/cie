@@ -39,11 +39,17 @@ because the U.S. Preventive Services Task Force changed its advice on mammograms
 #|   The rate of new breast cancer diagnoses at ages 50 to 69
 #|   was lower after 2002.
 #|   The open circle is 2002, the year of the report.
-#| fig-alt: >-
-#|   Dots for each year from 1999 to 2008.
-#|   The rate falls slowly from about 331 per 100,000 in 1999 to 322 in 2002,
-#|   drops to about 298 in 2003, is lowest at about 289 in 2005,
-#|   and is about 298 in 2008.
+#| fig-alt: !expr alt_its
+rate_in <- setNames(older$rate, older$year)
+alt_its <- sprintf(
+  paste(
+    "Dots for each year from 1999 to 2008. The rate falls slowly from",
+    "about %.0f per 100,000 in 1999 to %.0f in 2002, drops to about %.0f",
+    "in 2003, is lowest at about %.0f in %s, and is about %.0f in 2008."
+  ),
+  rate_in[["1999"]], rate_in[["2002"]], rate_in[["2003"]],
+  min(rate_in), names(which.min(rate_in)), rate_in[["2008"]]
+)
 plot_by_year(older, "Cases per 100,000 women", c(0, 350))
 ```
 

@@ -15,11 +15,16 @@ such as a change in how registries count cases.
 #| fig-cap: >-
 #|   The rate fell after 2002 at ages 50 to 69 (blue),
 #|   and not at ages 40 to 49 (orange).
-#| fig-alt: >-
-#|   Two rows of dots from 1999 to 2008.
-#|   The upper row, ages 50 to 69,
-#|   drops by about 24 per 100,000 from 2002 to 2003.
-#|   The lower row, ages 40 to 49, stays between about 150 and 157.
+#| fig-alt: !expr alt_controlled
+alt_controlled <- sprintf(
+  paste(
+    "Two rows of dots from 1999 to 2008. The upper row, ages 50 to 69,",
+    "drops by about %.0f per 100,000 from 2002 to 2003. The lower row,",
+    "ages 40 to 49, stays between about %.0f and %.0f."
+  ),
+  rate_in[["2002"]] - rate_in[["2003"]],
+  min(younger$rate), max(younger$rate)
+)
 plot_by_year(older, "Cases per 100,000 women", c(0, 350), "#0072B2")
 plot_by_year(younger, col = "#D55E00", add = TRUE)
 ```
