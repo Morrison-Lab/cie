@@ -56,7 +56,7 @@ and carries an effect from one population to another.
 ::: {.notes}
 What If notes,
 [chapter 4](https://morrison-lab.github.io/win/chapters/04-effect-modification.html) on [effect modification](#def-additive-effect-modification)
-and [chapter 5](https://morrison-lab.github.io/win/chapters/05-interaction.html) on [interaction](#def-additive-interaction),
+and [chapter 5](https://morrison-lab.github.io/win/chapters/05-interaction.html) on [additive interaction](#def-additive-interaction),
 cover the theory in more depth.
 :::
 
