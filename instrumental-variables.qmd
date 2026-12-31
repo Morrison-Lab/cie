@@ -118,7 +118,8 @@ Studies without assignment have used other variables:
   in studies called [Mendelian randomization](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-mendelian-randomization).
 
 Each new instrument needs its own argument for the three conditions.
-If the instrument changes the [exposure](intro-causal.qmd#def-action) of few people, it is a [weak instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-substantively-weak-instrument),
+If the instrument changes the [exposure](intro-causal.qmd#def-action) of few people,
+it is a [weak instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-substantively-weak-instrument),
 and [even a small violation can cause a large bias](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#prp-iv-bias-amplification).
 
 # Further resources
