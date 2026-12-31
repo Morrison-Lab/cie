@@ -8,10 +8,6 @@
 # her clones come with her. A woman who is drawn twice counts twice, which
 # gives the same estimate as copying her rows. The model for screening is
 # fitted again in every sample. Returns a matrix with a row per sample.
-
-# The functions it calls are defined in the sibling files, which the
-# chapters source together.
-# nolint start: object_usage_linter.
 bootstrap_schedule_risks <- function(dat, windows, n_boot, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   woman <- match(dat$id, unique(dat$id))
@@ -36,4 +32,3 @@ bootstrap_schedule_risks <- function(dat, windows, n_boot, seed = NULL) {
   risks <- t(vapply(seq_len(n_boot), one_sample, numeric(length(windows))))
   return(risks)
 }
-# nolint end

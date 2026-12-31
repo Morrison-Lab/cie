@@ -23,11 +23,7 @@ because some of these women die of a [competing event](competing-events.qmd#def-
 #|   on the 10-year risk of breast-cancer death, by family history:
 #|   the risk difference (left) and the risk ratio (right).
 #|   Dashed lines mark no effect.
-#| fig-alt: >-
-#|   Two panels with two points each. Left, risk differences in percentage
-#|   points: minus 2.2 without a family history and minus 6.0 with one, both
-#|   left of a dashed line at 0. Right, risk ratios: 0.72 without and 0.74
-#|   with a family history, almost equal, and both left of a dashed line at 1.
+#| fig-alt: !expr alt_effect_by_history
 #| fig-height: 2.2
 measures <- c("Risk difference (points)", "Risk ratio")
 effects <- dplyr::bind_rows(
@@ -39,6 +35,16 @@ effects <- dplyr::bind_rows(
     history = true_by_history$history, measure = measures[2],
     effect = true_by_history$ratio, no_effect = 1
   )
+)
+alt_effect_by_history <- sprintf(
+  paste(
+    "Two panels with two points each. Left, risk differences in",
+    "percentage points: %.1f without a family history and %.1f with one,",
+    "both left of a dashed line at 0. Right, risk ratios: %.2f without",
+    "and %.2f with a family history, almost equal, and both left of a",
+    "dashed line at 1."
+  ),
+  none$difference, some$difference, none$ratio, some$ratio
 )
 # An invisible point at 0 starts both axes at a value that means something.
 ggplot2::ggplot(effects) +

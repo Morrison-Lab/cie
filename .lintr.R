@@ -82,6 +82,11 @@ exclusions <- list(
   ),
   ".lintr.R" = list(
     line_length_linter = Inf
+  ),
+  # A chapter shows this file to readers, so the exception is here and not in a
+  # comment there. The functions that it calls are in its sibling files.
+  "tools/screening-schedule/bootstrap_schedule_risks.R" = list(
+    object_usage_linter = Inf
   )
 
 )

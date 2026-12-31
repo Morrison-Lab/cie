@@ -96,6 +96,6 @@ Here its predictions are within `r sprintf("%.1f", largest_miss)` percentage poi
 In a real study nobody could check them,
 because this group has no women past age 60 under biennial screening.
 
-<!-- check-example-placement: allow: it applies the positivity condition of another chapter, which it links -->
+<!-- check-example-placement: allow: it applies the positivity condition of another chapter, which the text before the examples links -->
 
 :::
