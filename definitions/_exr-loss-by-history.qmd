@@ -5,6 +5,8 @@
 @tbl-loss-by-history gives the true ten-year risks in the simulated trial of @exm-loss-to-follow-up.
 Suppose that half of the women with a family history had left, under either [strategy](intro-causal.qmd#def-action),
 and that all the other women had stayed.
+Suppose also that, among the women with a family history,
+those who left had the same risks as those who stayed.
 
 ```{r}
 #| label: tbl-loss-by-history
