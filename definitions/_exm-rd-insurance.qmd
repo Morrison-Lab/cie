@@ -13,9 +13,14 @@ the jump in @exm-rd-identification could come from the insurance.
 #| fig-height: 2.8
 #| fig-cap: >-
 #|   The share of women with health insurance does not jump at age 40.
-#| fig-alt: >-
-#|   Dots from age 30 to 50, all between about 87 and 92 percent.
-#|   The lines on the two sides of age 40 nearly meet at the cutoff.
+#| fig-alt: !expr alt_insurance
+alt_insurance <- sprintf(
+  paste(
+    "Dots from age 30 to 50, all between about %.0f and %.0f percent.",
+    "The lines on the two sides of age 40 nearly meet at the cutoff."
+  ),
+  min(by_age$insured), max(by_age$insured)
+)
 plot_by_age(by_age, "insured", "Has health insurance (%)", c(0, 100))
 draw_side(by_age, "insured", above = FALSE, bandwidth = 5)
 draw_side(by_age, "insured", above = TRUE, bandwidth = 5)

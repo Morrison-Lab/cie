@@ -13,10 +13,7 @@ because their choices were usually the likeliest ones.
 #|   IP weights over time in the simulated cohort,
 #|   by the number of rounds of annual screening.
 #|   The axis is logarithmic.
-#| fig-alt: >-
-#|   Box plots of the weights on a logarithmic axis for women with 0, 1, 2 and
-#|   3 rounds of annual screening. The medians lie between about 2 and 8, and
-#|   the largest weights exceed 200.
+#| fig-alt: !expr alt_weights
 #| fig-height: 3.2
 rounds <- rounds |>
   mutate(p_chosen = if_else(annual == 1, p_annual, 1 - p_annual))
@@ -24,6 +21,20 @@ weights <- rounds |>
   summarize(weight = 1 / prod(p_chosen), .by = id)
 cohort <- cohort |>
   left_join(weights, by = "id", relationship = "one-to-one")
+median_weights <- tapply(
+  cohort$weight,
+  cohort$annual_0 + cohort$annual_1 + cohort$annual_2,
+  FUN = median
+)
+alt_weights <- sprintf(
+  paste(
+    "Box plots of the weights on a logarithmic axis, for women with 0,",
+    "1, 2 and 3 rounds of annual screening. The medians are %s, and the",
+    "largest weight is %.0f."
+  ),
+  knitr::combine_words(sprintf("%.1f", median_weights)),
+  max(cohort$weight)
+)
 ggplot(cohort) +
   aes(x = factor(annual_0 + annual_1 + annual_2), y = weight) +
   geom_boxplot(outlier.size = 0.4) +

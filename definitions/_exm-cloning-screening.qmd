@@ -2,11 +2,27 @@
 
 #### Cloning in the screening comparison
 
+Each schedule allows the next mammogram in a window of months after the last one:
+
+```{r}
+#| label: schedule-windows
+#| echo: true
+#| collapse: false
+windows <- list(annual = c(9, 15), biennial = c(21, 27))
+str(windows)
+```
+
 ```{r}
 #| label: one-womans-screens
+# Woman 188 shows both outcomes of cloning. Her three later mammograms all
+# fall inside the annual window, so her annual clone is followed to the end.
+# The first of them comes before the biennial window opens, so it censors her
+# biennial clone.
 one_woman <- simulate_screening_months(20000, seed = 1) |>
   filter(id == 188, screened == 1)
 screens <- c(0, one_woman$month)
+last_month <- default_schedule_params()$horizon
+screens
 ```
 
 A woman in another simulated cohort was screened again
@@ -20,25 +36,32 @@ She enters the analysis as two [clones](#def-cloning-censoring-weighting), one f
 #|   Circles mark mammograms,
 #|   shaded bars mark the [grace periods](#def-grace-period),
 #|   and the cross marks where the biennial clone is censored.
-#| fig-alt: >-
-#|   Two horizontal timelines over 48 months. The annual clone runs to the end,
-#|   with mammograms in months 0, 13, 28 and 39, each of the last three inside
-#|   a shaded window. The biennial clone stops with a cross at month 13, before
-#|   its only shaded window, which runs from month 21 to month 27.
+#| fig-alt: !expr alt_two_clones
 #| fig-height: 2.6
 timeline <- tibble(
   clone = c("Annual clone", "Biennial clone"),
-  end = c(48, screens[2])
+  end = c(last_month, screens[2])
 )
 grace <- tibble(
   clone = c(rep("Annual clone", 3), "Biennial clone"),
-  start = c(screens[1:3] + 9, 21),
-  end = c(screens[1:3] + 15, 27)
+  start = c(screens[1:3] + windows$annual[1], windows$biennial[1]),
+  end = c(screens[1:3] + windows$annual[2], windows$biennial[2])
 )
 marks <- tibble(
   clone = c(rep("Annual clone", 4), "Biennial clone", "Biennial clone"),
   month = c(screens, 0, screens[2]),
   kind = c(rep("Mammogram", 5), "Censored")
+)
+alt_two_clones <- sprintf(
+  paste(
+    "Two horizontal timelines over %d months. The annual clone runs to",
+    "the end, with mammograms in months %s, each after the first inside",
+    "a shaded window. The biennial clone stops with a cross at month %d,",
+    "before its only shaded window, which runs from month %d to month",
+    "%d."
+  ),
+  last_month, knitr::combine_words(screens),
+  screens[2], windows$biennial[1], windows$biennial[2]
 )
 ggplot(timeline) +
   geom_segment(
@@ -59,7 +82,7 @@ ggplot(timeline) +
   theme(legend.position = "bottom")
 ```
 
-Each mammogram comes 9 to 15 months after the one before,
+Each mammogram comes `r windows$annual[1]` to `r windows$annual[2]` months after the one before,
 so the annual clone is followed to the end.
 The biennial clone is [censored](#def-cloning-censoring-weighting) at month `r screens[2]`,
 because a mammogram then deviates from the biennial schedule.

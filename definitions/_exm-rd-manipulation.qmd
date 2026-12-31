@@ -14,10 +14,16 @@ and too few on the other.
 #| fig-cap: >-
 #|   More women report the round ages 40 and 50
 #|   than the ages next to them.
-#| fig-alt: >-
-#|   Bars for the number of women at each age from 30 to 50.
-#|   Most bars are near 3,000.
-#|   Age 40 has about 3,500 and age 50 about 3,600.
+#| fig-alt: !expr alt_manipulation
+alt_manipulation <- sprintf(
+  paste(
+    "Bars for the number of women at each age from 30 to 50. The median",
+    "bar is at %s. Age 40 has %s and age 50 has %s."
+  ),
+  format(median(by_age$women), big.mark = ","),
+  format(at_age(40, "women"), big.mark = ","),
+  format(at_age(50, "women"), big.mark = ",")
+)
 par(mar = c(4, 4, 0.5, 0.5)) # nolint: undesirable_function_linter.
 barplot(
   by_age$women,
