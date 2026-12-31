@@ -7,7 +7,7 @@ If smokers and nonsmokers differed in other [causes](intro-causal.qmd#def-cause)
 the comparison can show [effect modification](#def-additive-effect-modification) by smoking
 without showing what would happen to the [effect](intro-causal.qmd#def-effect) of asbestos
 if the smokers had never smoked.
-Reading it as [interaction](#def-additive-interaction)
+Reading it as [additive interaction](#def-additive-interaction)
 needs the [exchangeability](intro-causal.qmd#def-cond-exch) that @thm-interaction-modification gets from randomization,
 for smoking as well as for asbestos work.
 
