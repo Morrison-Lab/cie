@@ -27,8 +27,6 @@ barplot(
 )
 ```
 
----
-
 Age 40 has `r format(at_age(40, "women"), big.mark = ",")` women,
 against `r format(at_age(39, "women"), big.mark = ",")` at age 39
 and `r format(at_age(41, "women"), big.mark = ",")` at age 41.
