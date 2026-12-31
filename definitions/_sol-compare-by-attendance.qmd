@@ -10,12 +10,18 @@ The two groups of women may therefore differ in more than screening.
 #| fig-cap: >-
 #|   Women who declined screening died of other causes
 #|   at almost twice the rate of women who came.
-#| fig-alt: >-
-#|   Two dot plots of deaths per 1,000 women in five years.
-#|   Breast cancer: 1.1 in screened women, 1.5 in those who declined,
-#|   and 2.0 in usual care.
-#|   Other causes: 21 in screened women, 38 in those who declined,
-#|   and 28 in usual care.
+#| fig-alt: !expr alt_trial
+alt_trial <- do.call(sprintf, c(
+  paste(
+    "Two dot plots of deaths per 1,000 women in five years. Breast",
+    "cancer: %.1f in screened women, %.1f in those who declined, and",
+    "%.1f in usual care. Other causes: %.0f in screened women, %.0f in",
+    "those who declined, and %.0f in usual care."
+  ),
+  as.list(unlist(
+    per_1000[c("screened", "declined", "usual_care"), ], use.names = FALSE
+  ))
+))
 plot_death_rates(per_1000)
 ```
 

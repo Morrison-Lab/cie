@@ -16,10 +16,16 @@ Among the women who did come there were `r women["screened", "breast_cancer"]`.
 #| fig-cap: >-
 #|   Among women who would accept an invitation,
 #|   screening halved the estimated rate of death from breast cancer.
-#| fig-alt: >-
-#|   Dots for breast cancer deaths per 1,000 women in five years.
-#|   Women who would come: 1.1 if invited and 2.3 in usual care.
-#|   Women who would decline: 1.5 in both groups.
+#| fig-alt: !expr alt_would_come
+alt_would_come <- sprintf(
+  paste(
+    "Dots for breast cancer deaths per 1,000 women in five years. Women",
+    "who would come: %.1f if invited and %.1f in usual care. Women who",
+    "would decline: %.1f in both groups."
+  ),
+  per_1000["screened", "breast_cancer"], result$would_come_rate,
+  per_1000["declined", "breast_cancer"]
+)
 plot_would_come(women, result)
 ```
 
