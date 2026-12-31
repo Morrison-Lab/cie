@@ -4,7 +4,7 @@ Average the two [effects](intro-causal.qmd#def-effect) with the clinic's shares:
 
 $$`r 1 - clinic_share` \times (`r sprintf("%.1f", none$difference)`) + `r clinic_share` \times (`r sprintf("%.1f", some$difference)`) = `r sprintf("%.1f", by_hand)` \text{ percentage points}$$ {#eq-clinic-by-hand}
 
-The [average effect](intro-causal.qmd#def-ace) in the cohort is smaller,
+The [average effect](intro-causal.qmd#def-ace) in the cohort is closer to zero,
 `r sprintf("%.1f", weighted.mean(true_by_history$difference, table(cohort$fh)))` points,
 because fewer of its women have a family history.
 
