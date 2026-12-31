@@ -27,6 +27,7 @@ project:
     - competing-events.qmd
     - negative-controls.qmd
     - strategies-over-time.qmd
+    - screening-biases.qmd
     - further-resources.qmd
     - references.qmd
 
@@ -78,6 +79,8 @@ website:
             href: negative-controls.qmd
           - text: "Treatment strategies over time"
             href: strategies-over-time.qmd
+          - text: "Lead time, length bias, and overdiagnosis"
+            href: screening-biases.qmd
           - text: "Further resources"
             href: further-resources.qmd
       - text: "References"
@@ -101,6 +104,7 @@ website:
       - competing-events.qmd
       - negative-controls.qmd
       - strategies-over-time.qmd
+      - screening-biases.qmd
       - further-resources.qmd
       - references.qmd
 

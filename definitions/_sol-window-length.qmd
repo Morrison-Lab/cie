@@ -1,0 +1,3 @@
+::: {#sol-window-length .solution}
+Her cancer was detectable without symptoms for $63 - 56 = 7$ years.
+:::

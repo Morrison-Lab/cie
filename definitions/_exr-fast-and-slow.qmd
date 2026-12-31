@@ -1,0 +1,12 @@
+::: {#exr-fast-and-slow}
+
+#### Fast and slow cancers
+
+Suppose that ten fast cancers and ten slow cancers become detectable in a cohort every year.
+Fast cancers have a [sojourn time](#def-sojourn-time) of 1 year.
+Slow cancers have a sojourn time of 4 years.
+After many years, everyone is screened once, with a test that misses no cancer.
+
+How many slow cancers does the screen find for each fast cancer?
+
+:::

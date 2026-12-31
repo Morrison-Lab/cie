@@ -1,0 +1,24 @@
+::: {#def-healthy-screenee-bias}
+
+#### Healthy screenee bias
+
+**Healthy screenee bias** is the bias in a comparison of people who choose screening with people who do not
+that arises because people who choose it already have a different risk of the outcome
+[@croswell2010principles; @spix2016correction].
+<!-- def-prose-ok: a source of bias in many comparisons, with no formula of its own -->
+
+:::
+
+::: {.notes}
+Healthy screenee bias is also called *self-selection bias* or the *healthy volunteer effect*. <!-- check-term-links: allow: a name for this bias, not a causal effect -->
+Despite the word "selection",
+it is [confounding](confounding.qmd#def-confounder) in the terms of this book:
+a shared [cause](intro-causal.qmd#def-cause) of attendance and the outcome, such as general health, is a [confounder](confounding.qmd#def-confounder).
+[Selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias) in the narrower sense comes from conditioning on a [collider](causal-diagrams.qmd#def-collider),
+as the [collider bias chapter](collider-bias.qmd) explains.
+
+A second source has the same name in some papers.
+People already diagnosed with the cancer are no longer offered screening,
+so they fall into the unscreened group [@flanders1990estimating].
+Requiring everyone to be free of the cancer at [time zero](target-trial-emulation.qmd#def-time-zero) removes that source.
+:::
