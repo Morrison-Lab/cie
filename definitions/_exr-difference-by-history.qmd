@@ -1,0 +1,22 @@
+::: {#exr-difference-by-history}
+
+#### Comparing the reductions in risk
+
+@tbl-risk-by-history gives the 10-year risk of breast-cancer death in the simulated cohort
+if every woman followed each [strategy](strategies-over-time.qmd#def-treatment-strategy).
+Annual screening has a lower risk than biennial screening in both groups.
+
+```{r}
+#| label: tbl-risk-by-history
+#| tbl-cap: "True 10-year risk (%) under each strategy, by family history."
+#| echo: false
+knitr::kable(
+  true_by_history[c("history", "biennial", "annual")],
+  col.names = c("Group", "Biennial", "Annual"),
+  digits = 1, row.names = FALSE
+)
+```
+
+Is the reduction in risk, in percentage points, the same in both groups?
+
+:::

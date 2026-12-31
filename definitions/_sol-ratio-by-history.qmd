@@ -1,0 +1,10 @@
+::: {#sol-ratio-by-history}
+
+Yes, the two factors are almost equal.
+The [risk ratio](intro-causal.qmd#def-causal-rr) is `r sprintf("%.1f / %.1f = %.2f", none$annual, none$biennial, none$ratio)` without a family history
+and `r sprintf("%.1f / %.1f = %.2f", some$annual, some$biennial, some$ratio)` with one.
+In both groups annual screening removes about a quarter of the risk.
+
+<!-- no-figure: two divisions; the figure of the previous example shows them -->
+
+:::

@@ -1,0 +1,21 @@
+::: {#def-fuzzy-rd}
+
+#### fuzzy regression discontinuity design
+
+A **fuzzy regression discontinuity design** is a study
+in which the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+$\Prf{\Predvar = 1 \given \Runvar = \runvar}$
+of the [exposure](intro-causal.qmd#def-action) jumps at the [cutoff](#def-rd-cutoff) of the [running variable](#def-running-variable),
+but by less than 1 [@hahn2001identification]:
+
+$$\abs{\lim_{\runvar \downarrow \cutoff} \Prf{\Predvar = 1 \given \Runvar = \runvar}
+- \lim_{\runvar \uparrow \cutoff} \Prf{\Predvar = 1 \given \Runvar = \runvar}} \in (0, 1)$$ {#eq-fuzzy-rd-jump}
+
+:::
+
+::: {.notes}
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) also define a
+[fuzzy regression discontinuity design](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-fuzzy-regression-discontinuity).
+They say in words that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) jumps, but not from 0 to 1.
+The display here also covers a probability that falls at the [cutoff](#def-rd-cutoff).
+:::

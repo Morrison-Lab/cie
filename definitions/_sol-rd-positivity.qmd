@@ -1,0 +1,12 @@
+::: {#sol-rd-positivity .solution}
+<!-- no-figure: the gap at age 40 is in @fig-sharp-rd -->
+Adjustment for age needs [positivity](intro-causal.qmd#def-positivity):
+at every age, some women are exposed and some are not.
+In a [sharp design](#def-sharp-rd) there is no such age.
+Every woman younger than 40 is unexposed,
+and every woman of 41 or older is exposed.
+So no exposed and unexposed women have the same age,
+and there is nothing to compare.
+
+The design needs an assumption that connects one side of the [cutoff](#def-rd-cutoff) to the other.
+:::

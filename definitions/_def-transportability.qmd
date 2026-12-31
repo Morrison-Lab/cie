@@ -1,0 +1,18 @@
+:::{#def-transportability}
+
+#### transportability
+<!-- wiktionary-link: wrong-sense: transportability -->
+
+An [effect](intro-causal.qmd#def-effect) shows **transportability**
+from a study population to a target population, given covariates $\vZ$,
+if each group $\vZ = \vz$ that occurs in the target population also occurs in the study population,
+and the [average causal effect](intro-causal.qmd#def-ace) in each of these groups
+is the same in both populations
+[@westreich2017transportability]:
+
+$$
+\Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz, \text{target}}
+= \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz, \text{study}}
+$$ {#eq-transportability}
+
+:::

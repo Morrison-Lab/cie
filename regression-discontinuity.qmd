@@ -1,0 +1,257 @@
+---
+title: "Regression discontinuity"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: regression-discontinuity-slides.html
+  pdf:
+    output-file: regression-discontinuity-handout.pdf
+  docx:
+    output-file: regression-discontinuity-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-regression-discontinuity
+#| include: false
+folder <- "tools/regression-discontinuity"
+functions <- c("fit_side", "jump_at_cutoff", "plot_by_age", "draw_side")
+for (f in file.path(folder, paste0(functions, ".R"))) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Made from the 2022 survey by prepare_mammography_by_age.R in the same folder.
+by_age <- read.csv(file.path(folder, "mammography_by_age.csv"))
+at_age <- function(age, column) by_age[[column]][by_age$age == age]
+points <- function(x) sprintf("%.1f", x)
+```
+
+# Introduction
+
+Many health programs start at a [cutoff](#def-rd-cutoff).
+A guideline recommends a test from a certain age,
+or a clinic starts a drug
+when a laboratory value falls below a limit.
+People a little to one side of the cutoff get the program,
+and people a little to the other side do not,
+although the two sets of people are otherwise much alike.
+A regression discontinuity study compares them.
+
+This chapter follows one question about breast cancer screening:
+how much do the rules that start at age 40
+raise the share of women who have mammograms?
+It uses public survey data from the United States.
+
+@bor2014regression introduce the design for epidemiologists,
+and @venkataramani2016regression review how health research has used it.
+
+# The design
+
+## A cutoff that decides the exposure
+
+---
+
+{{< include definitions/_def-running-variable.qmd >}}
+
+---
+
+{{< include definitions/_def-rd-cutoff.qmd >}}
+
+---
+
+{{< include definitions/_exm-running-variable.qmd >}}
+
+---
+
+{{< include definitions/_def-sharp-rd.qmd >}}
+
+---
+
+{{< include definitions/_exm-sharp-rd.qmd >}}
+
+## Adjustment is not enough
+
+---
+
+{{< include definitions/_exr-rd-positivity.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-positivity.qmd >}}
+
+# The effect that the design identifies
+
+## Continuity at the cutoff
+
+---
+
+{{< include definitions/_def-continuity-at-cutoff.qmd >}}
+
+---
+
+{{< include definitions/_exm-continuity-at-cutoff.qmd >}}
+
+## The jump at the cutoff
+
+---
+
+{{< include definitions/_exr-rd-identification.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-identification.qmd >}}
+
+---
+
+{{< include _thm-rd-identification.qmd >}}
+
+---
+
+{{< include definitions/_exm-rd-identification.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-far-from-cutoff.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-far-from-cutoff.qmd >}}
+
+# Estimating the jump
+
+## Choosing the bandwidth
+
+---
+
+{{< include definitions/_def-rd-bandwidth.qmd >}}
+
+---
+
+{{< include definitions/_def-local-linear.qmd >}}
+
+---
+
+{{< include definitions/_exm-rd-bandwidth.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-bandwidth.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-bandwidth.qmd >}}
+
+---
+
+@cattaneo2022regression describe rules that choose the [bandwidth](#def-rd-bandwidth) from the data,
+and confidence intervals that allow for the bias of a straight line.
+Those methods are made for a [running variable](#def-running-variable) that takes many values near the [cutoff](#def-rd-cutoff),
+and our survey has only whole years of age.
+
+## Straight lines or curves
+
+---
+
+{{< include definitions/_exm-rd-polynomial.qmd >}}
+
+# Judging the assumptions
+
+## Other changes at the cutoff
+
+[Continuity at the cutoff](#def-continuity-at-cutoff) fails
+if something else that affects the outcome also changes there.
+The data cannot rule that out,
+and two steps help [@lee2010regression]:
+
+- list the other rules that use the same [cutoff](#def-rd-cutoff);
+- look for a jump in a variable that the program should not change.
+
+---
+
+{{< include definitions/_exm-rd-insurance.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-other-change.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-other-change.qmd >}}
+
+## Values moved across the cutoff
+
+---
+
+{{< include definitions/_def-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_exm-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-manipulation.qmd >}}
+
+# Fuzzy designs
+
+## A jump in the probability of exposure
+
+---
+
+{{< include definitions/_def-fuzzy-rd.qmd >}}
+
+---
+
+{{< include definitions/_exm-fuzzy-rd.qmd >}}
+
+## The effect of the exposure
+
+Suppose that in a [fuzzy design](#def-fuzzy-rd) nothing else changes at the [cutoff](#def-rd-cutoff):
+the mean outcome and the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [exposure](intro-causal.qmd#def-action) under the rule on either side
+would both be continuous there.
+Then the jump in the mean outcome is the [effect](intro-causal.qmd#def-effect) of crossing the cutoff.
+The effect of the exposure itself needs one more step.
+Divide the jump in the mean outcome by the jump
+in the probability of exposure
+[@hahn2001identification]:
+
+$$\frac{\text{jump in the mean of } \Outvar \text{ at } \cutoff}
+{\text{jump in the probability of } \Predvar = 1 \text{ at } \cutoff}$$ {#eq-fuzzy-rd}
+
+---
+
+@eq-fuzzy-rd gives the [average causal effect](intro-causal.qmd#def-ace)
+among the people at the cutoff whose exposure depends on which side they are on.
+The ratio has that meaning under these conditions:
+
+- nothing else changes at the cutoff;
+- crossing the cutoff affects the outcome only through the exposure;
+- crossing the cutoff moves no one's exposure in the opposite direction;
+- the probability of exposure jumps at the cutoff.
+
+A variable that meets such conditions is called an
+[instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-causal-instrument).
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) prove
+[the corresponding result for instruments](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#thm-late).
+
+---
+
+{{< include definitions/_exr-fuzzy-rd.qmd >}}
+
+---
+
+{{< include definitions/_sol-fuzzy-rd.qmd >}}
+
+# Further resources
+
+- @moscoe2015regression list five elements that a report of this design should have,
+  and found that 7 of 32 published studies reported all five.
+- @cattaneo2022regression review the statistical methods.
+- The R package [`rdrobust`](https://cran.r-project.org/package=rdrobust)
+  chooses a [bandwidth](#def-rd-bandwidth) and computes the jump from data on individuals.

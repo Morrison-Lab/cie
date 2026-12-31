@@ -1,0 +1,19 @@
+::: {#sol-synthetic-range .solution}
+<!-- no-figure: an inequality on the definition -->
+Let $\text{largest}_{\runvar}$ be the largest outcome in the [donor pool](#def-donor-pool) at time $\runvar$.
+Then:
+
+$$
+\begin{aligned}
+\est{\Outvar}_{0, \runvar}
+&= \sumin \synwt{\iobs} \Outvar_{\iobs \runvar}
+&& \text{(definition)}
+\\
+&\le \sumin \synwt{\iobs} \, \text{largest}_{\runvar}
+&& \text{(no weight is negative)}
+\\
+&= \text{largest}_{\runvar}
+&& \text{(the weights add up to 1)}
+\end{aligned}
+$$ {#eq-synthetic-range}
+:::

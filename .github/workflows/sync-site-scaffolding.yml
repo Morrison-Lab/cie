@@ -7,7 +7,8 @@
 #
 # `bundles` names a list kept in gha (vendor-shared-files/bundles/), so a file
 # added to the list arrives here with no edit to this workflow (gha#3009).
-# `dest-files` holds the theme files. This site does not use the rest of the
+# `dest-files` holds the theme files and the script that fetches the
+# custom-callout extension (gha#1797). This site does not use the rest of the
 # `notes-site` bundle, which holds anchor redirects and the slides' theme menu.
 name: Sync site scaffolding
 
@@ -29,6 +30,12 @@ jobs:
       dest-files: |
         offwhite.scss=offwhite.scss
         theme-picker.html=theme-picker.html
+        tools/install-extensions.py=tools/install-extensions.py
+        tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
+        tools/install_extensions/config.py=tools/install_extensions/config.py
+        tools/install_extensions/fix_font_path.py=tools/install_extensions/fix_font_path.py
+        tools/install_extensions/install.py=tools/install_extensions/install.py
+        tools/install_extensions/run.py=tools/install_extensions/run.py
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

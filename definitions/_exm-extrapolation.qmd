@@ -1,0 +1,101 @@
+:::{#exm-extrapolation}
+
+#### Predictions for the missing group
+
+For the [parametric g-formula](#def-parametric-g-formula),
+fit two outcome models to the remaining women of @exm-gap-weights:
+one in which the log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death rise with age at the same rate in every group,
+and one with a separate line in age for each combination of [strategy](strategies-over-time.qmd#def-treatment-strategy) and family history.
+@fig-extrapolation shows their predictions for the group with the gap.
+
+```{r}
+#| label: fig-extrapolation
+#| fig-cap: >-
+#|   Risk of breast-cancer death under biennial screening
+#|   for women with a family history:
+#|   predictions of two models with 95% confidence bands,
+#|   and the true risk in the simulation (dashed).
+#|   No woman with a family history in the shaded range
+#|   was observed under biennial screening.
+#| fig-alt: >-
+#|   Two panels of risk against age, one per model, with the same dashed
+#|   curve for the true risk, which rises from 12 percent at age 40 to 33
+#|   percent at 74 and flattens after about 65. Both predicted curves stay
+#|   within about 5 percentage points of it. With a shared slope the band is
+#|   never wider than about 8 points. With separate lines the band is
+#|   narrowest near age 50, and it widens over the shaded range from 60 to 74
+#|   until it runs from about 17 to 63 percent.
+#| fig-height: 3.6
+gap_models <- list(
+  "Shared slope" = died ~ annual + fh + age,
+  "Separate lines" = died ~ annual * fh * age
+)
+# Predict for the group with the gap, below and above age 60.
+group <- data.frame(annual = 0, fh = 1, age = 40:74)
+predictions <- lapply(gap_models, function(formula) {
+  fit <- stats::glm(formula, family = stats::binomial, data = gap_cohort)
+  link <- stats::predict(fit, group, se.fit = TRUE)
+  # Compute the band on the log-odds scale, so that it stays between 0 and 1.
+  margin <- stats::qnorm(0.975) * link$se.fit
+  data.frame(
+    age = group$age,
+    risk = 100 * stats::plogis(link$fit),
+    lower = 100 * stats::plogis(link$fit - margin),
+    upper = 100 * stats::plogis(link$fit + margin)
+  )
+})
+curves <- dplyr::bind_rows(predictions, .id = "model")
+curves$model <- factor(curves$model, levels = names(gap_models))
+# The simulation has a hidden trait that half the women have: average over it.
+group$truth <- vapply(group$age, function(age) {
+  women <- data.frame(fh = 1, age = age, u = 0:1)
+  100 * true_screening_risk(women, 0, params)
+}, numeric(1))
+ggplot2::ggplot(curves) +
+  ggplot2::aes(x = age, y = risk) +
+  ggplot2::facet_wrap(ggplot2::vars(model)) +
+  ggplot2::annotate(
+    "rect",
+    xmin = 60, xmax = 74, ymin = 0, ymax = 100, alpha = 0.12
+  ) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lower, ymax = upper),
+    fill = strategy_colors[["Biennial"]], alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    color = strategy_colors[["Biennial"]], linewidth = 1
+  ) +
+  ggplot2::geom_line(
+    data = group, ggplot2::aes(y = truth), linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = "Age at the index mammogram (years)", y = "10-year risk (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+```{r}
+#| label: gap-at-74
+#| include: false
+shared <- curves[curves$model == "Shared slope", ]
+largest_miss <- max(abs(shared$risk - group$truth))
+at_74 <- curves[curves$age == 74, ]
+rownames(at_74) <- as.character(at_74$model)
+band_74 <- function(model) {
+  sprintf("%.0f%% to %.0f%%", at_74[model, "lower"], at_74[model, "upper"])
+}
+```
+
+At age 74 the band runs from `r band_74("Separate lines")` with separate lines,
+because no woman near that age in the group followed biennial screening.
+With a shared slope it runs from `r band_74("Shared slope")`.
+That band is narrow because the model assumes
+that the log odds of death rise with age equally fast in every group,
+so it borrows from the older women in the other groups.
+Here its predictions are within `r sprintf("%.1f", largest_miss)` percentage points of the truth.
+In a real study nobody could check them,
+because this group has no women past age 60 under biennial screening.
+
+<!-- check-example-placement: allow: it applies the positivity condition of another chapter, which the text before the examples links -->
+
+:::

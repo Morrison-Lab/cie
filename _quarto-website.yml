@@ -20,8 +20,15 @@ project:
     - bias-analyses.qmd
     - measurement-bias.qmd
     - d_in_d.qmd
+    - regression-discontinuity.qmd
+    - interrupted-time-series.qmd
+    - synthetic-control.qmd
+    - instrumental-variables.qmd
     - target-trial-emulation.qmd
     - ip-weighting.qmd
+    - standardization.qmd
+    - effect-modification.qmd
+    - selection-bias.qmd
     - competing-events.qmd
     - negative-controls.qmd
     - strategies-over-time.qmd
@@ -42,6 +49,10 @@ website:
   repo-actions: [edit, issue, source]
   back-to-top-navigation: true
   page-navigation: true
+  # Quarto opens search on a bare "f" or "s" keyup, which also fires after
+  # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
+  search:
+    keyboard-shortcut: ["/"]
   navbar:
     left:
       - text: "Home"
@@ -64,10 +75,24 @@ website:
             href: measurement-bias.qmd
           - text: "Difference in differences analyses"
             href: d_in_d.qmd
+          - text: "Regression discontinuity"
+            href: regression-discontinuity.qmd
+          - text: "Interrupted time series"
+            href: interrupted-time-series.qmd
+          - text: "Synthetic control"
+            href: synthetic-control.qmd
+          - text: "Instrumental variables"
+            href: instrumental-variables.qmd
           - text: "Target trial emulation"
             href: target-trial-emulation.qmd
           - text: "Inverse probability weighting"
             href: ip-weighting.qmd
+          - text: "Standardization and the g-formula"
+            href: standardization.qmd
+          - text: "Effect modification and interaction"
+            href: effect-modification.qmd
+          - text: "Selection bias"
+            href: selection-bias.qmd
           - text: "Competing events"
             href: competing-events.qmd
           - text: "Negative controls"
@@ -94,8 +119,15 @@ website:
       - bias-analyses.qmd
       - measurement-bias.qmd
       - d_in_d.qmd
+      - regression-discontinuity.qmd
+      - interrupted-time-series.qmd
+      - synthetic-control.qmd
+      - instrumental-variables.qmd
       - target-trial-emulation.qmd
       - ip-weighting.qmd
+      - standardization.qmd
+      - effect-modification.qmd
+      - selection-bias.qmd
       - competing-events.qmd
       - negative-controls.qmd
       - strategies-over-time.qmd

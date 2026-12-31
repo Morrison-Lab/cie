@@ -1,0 +1,17 @@
+::: {#def-segmented-regression}
+
+#### segmented regression
+
+Consider an [interrupted time series design](#def-its).
+Let $\indicp{\runvar \ge \cutoff}$ be 1 from the start on and 0 before it.
+**Segmented regression** is a regression model of the outcome on time
+with one straight line before the start and another from the start on
+[@wagner2002segmented; @wikipedia_segmented_regression].
+At every time $\runvar$ of the study, the model says that:
+
+$$\Expf{\Outvar \given \Runvar = \runvar}
+= \intcoef + \coef{1} (\runvar - \cutoff)
++ \coef{2} \indicp{\runvar \ge \cutoff}
++ \coef{3} (\runvar - \cutoff) \indicp{\runvar \ge \cutoff}$$ {#eq-segmented-regression}
+
+:::

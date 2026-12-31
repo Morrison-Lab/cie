@@ -1,0 +1,385 @@
+---
+title: "Standardization and the parametric g-formula"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: standardization-slides.html
+  pdf:
+    output-file: standardization-handout.pdf
+  docx:
+    output-file: standardization-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-standardization
+#| include: false
+for (folder in c("tools/screening", "tools/standardization")) {
+  for (f in list.files(folder, full.names = TRUE)) {
+    sys.source(f, envir = knitr::knit_global())
+  }
+}
+params <- default_screening_params()
+cohort <- simulate_screening_cohort(20000, params, seed = 1)
+cohort$died <- as.integer(cohort$event == 1)
+true_risks <- c(
+  biennial = true_screening_risk(cohort, 0, params),
+  annual = true_screening_risk(cohort, 1, params)
+)
+# The two strategies keep one color each in every figure of the chapter.
+strategy_colors <- c(Biennial = "#D55E00", Annual = "#0072B2")
+```
+
+In the simulated screening cohort,
+women who followed annual screening died of breast cancer more often
+than women who followed biennial screening,
+although annual screening lowers every woman's risk
+(the [crude comparison](ip-weighting.qmd#exm-screening-crude) of the previous chapter).
+Women with a family history, and older women,
+chose annual screening more often,
+and they have higher risks under either [strategy](strategies-over-time.qmd#def-treatment-strategy).
+
+[IP weighting](ip-weighting.qmd#def-ip-weighting) removes this [confounding](confounding.qmd#def-confounder)
+with a model for the strategy.
+This chapter removes it with a model for the outcome:
+estimate each kind of woman's risk under each strategy,
+then average those risks over the whole cohort
+[@robins1986new; @hernan2020causal, chapter 13].
+The last part of the chapter combines the two models.
+
+::: {.notes}
+[What If notes, chapter 13](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html)
+covers this material with real data on smoking cessation and weight gain.
+[The rme chapter on causal inference](https://morrison-lab.github.io/rme/chapters/causal-inference.html)
+covers it as an application of regression models.
+:::
+
+# Averaging over strata
+
+---
+
+{{< include definitions/_exr-whole-cohort-risk.qmd >}}
+
+---
+
+{{< include definitions/_sol-whole-cohort-risk.qmd >}}
+
+---
+
+The calculation needs two ingredients:
+the risk in each stratum under each [strategy](strategies-over-time.qmd#def-treatment-strategy),
+and the share of the population in each stratum.
+
+---
+
+{{< include definitions/_def-outcome-regression.qmd >}}
+
+---
+
+{{< include definitions/_exm-outcome-regression.qmd >}}
+
+---
+
+{{< include definitions/_def-standardized-mean.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization),
+which is the same quantity,
+and [the standardized mean in win's chapter 13](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-standardization-ch13),
+which also requires that the person was not [lost to follow-up](selection-bias.qmd#def-loss-to-follow-up).
+:::
+
+---
+
+{{< include definitions/_exm-standardized-mean.qmd >}}
+
+---
+
+If $\vZ$ includes a continuous variable,
+the same expectation is an integral over the values of $\vZ$ instead of a sum.
+
+---
+
+The stratified estimates of @exm-standardized-mean can also be computed one woman at a time,
+which is how [standardization](#def-standardization), defined next, works without strata.
+
+---
+
+{{< include definitions/_def-standardization.qmd >}}
+
+::: {.notes}
+The definition of [standardization in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization) is different:
+it averages the true stratum means over the population,
+which is the [standardized mean](#def-standardized-mean) here,
+rather than predictions.
+:::
+
+---
+
+{{< include definitions/_exm-standardization.qmd >}}
+
+---
+
+## The standardized mean equals the mean potential outcome
+
+---
+
+{{< include definitions/_exr-standardization-identification.qmd >}}
+
+---
+
+{{< include definitions/_sol-standardization-identification.qmd >}}
+
+---
+
+{{< include _thm-standardization-identification.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[standardization theorem in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#thm-standardization-ch7)
+and [standardization theorem in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#thm-standardization),
+both for discrete covariates.
+:::
+
+---
+
+{{< include definitions/_exm-standardization-identification.qmd >}}
+
+---
+
+## The standardized mean equals the IP weighted mean
+
+---
+
+{{< include definitions/_exr-standardization-ipw.qmd >}}
+
+---
+
+{{< include definitions/_sol-standardization-ipw.qmd >}}
+
+---
+
+{{< include _thm-standardization-ipw.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[equality of the two means in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#prp-ipw-equals-standardization).
+:::
+
+---
+
+{{< include definitions/_exm-standardization-ipw.qmd >}}
+
+# Predicting instead of stratifying
+
+The eight strata of @exm-standardized-mean leave age differences inside each stratum.
+Narrower strata would leave less,
+but they soon run out of women.
+
+---
+
+{{< include definitions/_exr-empty-strata.qmd >}}
+
+---
+
+{{< include definitions/_sol-empty-strata.qmd >}}
+
+---
+
+A regression model avoids empty strata
+by assuming that the risk changes smoothly with age.
+Its predictions take the place of the stratum risks.
+
+---
+
+{{< include definitions/_def-parametric-g-formula.qmd >}}
+
+::: {.notes}
+Counterparts in the lab's other notes:
+[parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula)
+and [G-computation estimator in rme](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-g-computation-estimator),
+which is another name for the same method.
+@snowden2011implementation work through it step by step on another simulated data set.
+:::
+
+---
+
+{{< include definitions/_exm-parametric-g-formula.qmd >}}
+
+---
+
+{{< include definitions/_exm-g-formula-interval.qmd >}}
+
+---
+
+Here the outcome is one yes-or-no answer per woman:
+did she die of breast cancer within ten years?
+This choice of outcome works
+because the simulation follows every woman for ten years
+or until she dies.
+When some people are [lost to follow-up](selection-bias.qmd#def-loss-to-follow-up),
+or when the whole risk curve matters,
+model the monthly hazards instead.
+A later chapter, on [competing events](competing-events.qmd), does so.
+
+# Predicting where nobody was observed
+
+[Standardization](#def-standardization) needs [positivity](intro-causal.qmd#def-positivity)
+as much as [IP weighting](ip-weighting.qmd#def-ip-weighting) does.
+If nobody with covariates $\vz$ followed [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$,
+the data cannot show the [outcome regression function](#def-outcome-regression) there.
+Neither method is sure to give a warning.
+
+---
+
+{{< include definitions/_exm-gap-weights.qmd >}}
+
+---
+
+{{< include definitions/_exm-extrapolation.qmd >}}
+
+---
+
+Before you estimate an [effect](intro-causal.qmd#def-effect),
+count the women under each strategy in each group of the covariates.
+An empty group has no weight at all,
+so a list of the largest weights cannot show it.
+An outcome model that borrows from other groups gives predictions there,
+even with narrow intervals.
+
+# Combining an outcome model with a propensity model
+
+The [g-formula](#def-parametric-g-formula) relies on one model,
+and so does [IP weighting](ip-weighting.qmd#def-ip-weighting).
+@exr-g-formula-age-only shows what happens
+when that model leaves out a [confounder](confounding.qmd#def-confounder).
+
+---
+
+{{< include definitions/_exr-g-formula-age-only.qmd >}}
+
+---
+
+{{< include definitions/_sol-g-formula-age-only.qmd >}}
+
+---
+
+{{< include definitions/_def-doubly-robust.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[doubly robust estimator in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-doubly-robust),
+which targets the mean [potential outcome](intro-causal.qmd#def-potential-outcome)
+and so also assumes the conditions of @thm-standardization-identification.
+:::
+
+---
+
+{{< include definitions/_exm-doubly-robust.qmd >}}
+
+---
+
+{{< include definitions/_def-aipw.qmd >}}
+
+::: {.notes}
+Counterpart in the lab's other notes:
+[AIPW estimator in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-aipw),
+which gives the formula for the treated group only.
+:::
+
+---
+
+{{< include definitions/_exm-aipw.qmd >}}
+
+---
+
+{{< include definitions/_exr-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_sol-aipw-error.qmd >}}
+
+---
+
+{{< include _thm-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_exm-aipw-error.qmd >}}
+
+---
+
+{{< include definitions/_exr-double-robustness.qmd >}}
+
+---
+
+{{< include definitions/_sol-double-robustness.qmd >}}
+
+---
+
+{{< include _thm-double-robustness.qmd >}}
+
+---
+
+{{< include definitions/_exm-double-robustness.qmd >}}
+
+---
+
+In a real analysis the fitted functions change with the sample.
+As the sample grows,
+the fitted function of a right model approaches the true function,
+so the error of [AIPW](#def-aipw) approaches 0.
+AIPW is therefore [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent)
+if at least one of its models is right,
+which makes it a [doubly robust estimator](#def-doubly-robust) [@bang2005doubly].
+
+---
+
+Two models do not guarantee a good estimate.
+@kang2007demystifying simulated data for which both models were wrong,
+but not grossly.
+None of the [doubly robust estimators](#def-doubly-robust) that they tried
+did better than predictions from the wrong outcome model alone.
+@funk2011doubly explain the method for epidemiologists.
+
+# Choosing a method
+
+| Method | Models | [Consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) when |
+|:-------|:-------|:----------------|
+| [IP weighting](ip-weighting.qmd#def-ip-weighting) | [Strategy](strategies-over-time.qmd#def-treatment-strategy) | The strategy model is right |
+| [Parametric g-formula](#def-parametric-g-formula) | Outcome | The outcome model is right |
+| [AIPW](#def-aipw) | Both | At least one model is right |
+
+: Models and conditions of the three methods for estimating a [standardized mean](#def-standardized-mean).
+All three also need [positivity](intro-causal.qmd#def-positivity). {#tbl-choose-method}
+
+---
+
+When you can, fit more than one method.
+The [g-formula](#def-parametric-g-formula) and [IP weighting](ip-weighting.qmd#def-ip-weighting) target the same number (@eq-standardization-ipw),
+so estimates that differ by more than sampling error
+show that at least one model is wrong [@hernan2020causal, chapter 13].
+Estimates that agree do not show that both models are right,
+because both may leave out the same [confounder](confounding.qmd#def-confounder).
+
+# Exercises
+
+---
+
+{{< include definitions/_exr-standardize-annual-screeners.qmd >}}
+
+---
+
+{{< include definitions/_sol-standardize-annual-screeners.qmd >}}
+
+---
+
+{{< include definitions/_exr-unmeasured-density.qmd >}}
+
+---
+
+{{< include definitions/_sol-unmeasured-density.qmd >}}

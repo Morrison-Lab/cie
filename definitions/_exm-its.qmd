@@ -1,0 +1,56 @@
+::: {#exm-its}
+
+#### Breast cancer after a trial of hormone therapy
+
+In July 2002 the Women's Health Initiative published the results of a randomized trial.
+Women past menopause who were assigned to estrogen plus progestin
+had 1.26 times the hazard of breast cancer of women who were assigned to a placebo <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
+(95% confidence interval 1.00 to 1.59) [@rossouw2002risks]. <!-- check-hardcoded-values: allow: reported by Rossouw et al. 2002 -->
+Pharmacies in the United States had filled about 90 million prescriptions for hormone therapy a year.
+The number then fell month after month,
+toward a projected 57 million for 2003 [@hersh2004national].
+
+The [exposure](intro-causal.qmd#def-action) is that the report is public for the whole year,
+so it starts for the whole country in 2003.
+Therefore $\cutoff = 2003$.
+@eq-its would count 2002 as unexposed,
+although the report was public for half of that year,
+so we leave 2002 out.
+
+The outcome is a new diagnosis of invasive breast cancer during the year.
+Its mean, times 100,000, is the yearly rate per 100,000 women.
+
+@fig-its shows that rate for women aged 50 to 69,
+from the national cancer registries [@cdc2026uscs].
+We gave every year the same mix of five-year age groups,
+so a change in that mix cannot change the rate.
+The registries of South Dakota joined these data in 2001 and those of Mississippi in 2003.
+That matters little,
+because each state had fewer than 1% of the cases in these data.
+We stop at 2008,
+because the U.S. Preventive Services Task Force changed its advice on mammograms in November 2009
+[@uspstf2009breast].
+
+```{r}
+#| label: fig-its
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   The rate of new breast cancer diagnoses at ages 50 to 69
+#|   was lower after 2002.
+#|   The open circle is 2002, the year of the report.
+#| fig-alt: !expr alt_its
+rate_in <- setNames(older$rate, older$year)
+alt_its <- sprintf(
+  paste(
+    "Dots for each year from 1999 to 2008. The rate falls slowly from",
+    "about %.0f per 100,000 in 1999 to %.0f in 2002, drops to about %.0f",
+    "in 2003, is lowest at about %.0f in %s, and is about %.0f in 2008."
+  ),
+  rate_in[["1999"]], rate_in[["2002"]], rate_in[["2003"]],
+  min(rate_in), names(which.min(rate_in)), rate_in[["2008"]]
+)
+plot_by_year(older, "Cases per 100,000 women", c(0, 350))
+```
+
+:::

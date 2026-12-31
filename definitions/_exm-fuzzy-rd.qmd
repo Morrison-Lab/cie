@@ -1,0 +1,20 @@
+::: {#exm-fuzzy-rd}
+
+#### The mammogram as the exposure
+
+Take the [exposure](intro-causal.qmd#def-action) to be the mammogram itself,
+instead of a year under the rules of @exm-sharp-rd.
+At the [cutoff](#def-rd-cutoff) the estimated share of women with a mammogram in the past year jumps
+from about `r points(start)`% to about `r points(end)`%.
+Some women have one before 40,
+and many have none after 40,
+so the design is [fuzzy](#def-fuzzy-rd).
+
+@kadiyala2016screening studied this cutoff with surveys and cancer registries from the United States.
+At age 40 the rate of breast cancer tests rose by 109%,
+and the rate of detected breast cancers rose by 50%.
+They estimated that screening led to the earlier detection
+of 1.2 cases per 1,000 women screened.
+
+<!-- no-figure: the published study gives two increases and one rate in its abstract, without its data by age -->
+:::

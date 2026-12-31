@@ -46,8 +46,6 @@ for (schedule in names(windows)) {
 vapply(clones, \(clone) max(clone$weight), numeric(1))
 ```
 
----
-
 The woman of @tbl-one-woman was screened in months 13, 28, and 39,
 so her annual clone is never censored.
 @fig-one-weight shows that

@@ -1,0 +1,15 @@
+::: {#exm-synthetic-effect}
+
+#### The estimated effect of California's program
+
+By @thm-synthetic-identification each [gap from the synthetic control](#def-synthetic-gap) in @fig-synthetic-control
+estimates the [effect](intro-causal.qmd#def-effect) of the program,
+if the [synthetic control](#def-synthetic-control) is what California would have sold without it.
+In 2000 the gap was `r packs(gap[["2000"]])` packs per person.
+Over 1989 to 2000 it was `r packs(mean(gap[later]))` packs per person a year on average.
+
+@abadie2010synthetic [p. 493] matched the states in another way,
+and estimated about 26 fewer packs per person in 2000. <!-- check-hardcoded-values: allow: the published estimate -->
+<!-- no-figure: @fig-synthetic-control shows the gap -->
+
+:::

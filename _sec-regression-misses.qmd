@@ -2,7 +2,7 @@ Two logistic regressions show the size of the problem.
 Both predict death from the interval of each round,
 family history, age, and the first result.
 Only the second one also adjusts for the later results.
-[Standardization](competing-events.qmd#def-standardization) turns each fit into a [risk difference](intro-causal.qmd#def-causal-rd):
+[Standardization](standardization.qmd#def-standardization) turns each fit into a [risk difference](intro-causal.qmd#def-causal-rd):
 predict the risk of every woman with annual screening in all rounds,
 and with biennial screening in all rounds,
 and average the differences.

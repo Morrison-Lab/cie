@@ -13,6 +13,6 @@ $$\obsmean{\trtstrat} \eqdef \sumover{\covvalfullhist} \Expf{\Outvar \given \cov
 The sum runs over the covariate histories that can occur under $\trtstrat$,
 and $\trtstrathist{\tidx}$ holds the [treatments](intro-causal.qmd#def-action) that $\trtstrat$ assigns to a person with history $\covvalfullhist$.
 The factor for round 0 is $\Prf{\Adjcov_0 = \adjcov_0}$.
-With a single round, the g-formula is [standardization](competing-events.qmd#def-standardization) over $\Adjcov_0$.
+With a single round, the g-formula is [standardization](standardization.qmd#def-standardization) over $\Adjcov_0$.
 
 :::

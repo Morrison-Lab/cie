@@ -19,8 +19,6 @@ the number of times that the row's woman was drawn:
 #| file: tools/screening-schedule/bootstrap_schedule_risks.R
 ```
 
----
-
 ```{r}
 #| label: bootstrap-women
 #| echo: true

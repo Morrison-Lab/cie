@@ -1,0 +1,19 @@
+::: {#exr-modification-scale}
+
+#### Looking for an effect that is constant on both scales
+
+Suppose that an [exposure](intro-causal.qmd#def-action) does not affect the covariates $\vZ$.
+Suppose that the mean outcome under exposure level $\predvar'$ is positive in two groups, <!-- hybrid-ok: the hypotheses are in words; the symbols only name the groups -->
+$\vZ = \vz$ and $\vZ = \vz'$,
+and that it differs between them.
+Suppose finally that the [average causal effect](intro-causal.qmd#def-ace) is not zero in at least one of the two groups.
+
+Show that the [average effect](intro-causal.qmd#def-ace) cannot be the same in both groups on both scales.
+
+::: {.callout-tip collapse="true"}
+#### Hint
+Suppose that the ratio of the means has the same value $\RR$ in both groups,
+and write each difference in terms of $\RR$.
+:::
+
+:::

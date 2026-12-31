@@ -1,0 +1,31 @@
+::: {.solution}
+<!-- no-figure: the arithmetic restores the four original counts -->
+```{r}
+#| label: weight-who-stays
+#| include: false
+# Each cell of the table, weighted back to its original size.
+weighted_hand <- hand |>
+  dplyr::mutate(women = stayers / stay, deaths = women * risk)
+weighted_groups <- weighted_hand |>
+  dplyr::summarize(
+    women = sum(women), deaths = sum(deaths), .by = annual
+  ) |>
+  dplyr::mutate(risk = deaths / women)
+weighted_annual <- dplyr::filter(weighted_groups, annual == 1)
+weighted_biennial <- dplyr::filter(weighted_groups, annual == 0)
+```
+
+Counting each woman who stays as one over the proportion who stay turns each cell back into its original size.
+
+- Annual: $180 / 0.9 = `r weighted_hand$women[1]`$ women with a family history
+  and $400 / 0.5 = `r weighted_hand$women[2]`$ without.
+  They have $200 \cdot 0.10 + 800 \cdot 0.05 = `r weighted_annual$deaths`$ deaths
+  among `r weighted_annual$women` women.
+- Biennial: $80 / 0.4 = `r weighted_hand$women[3]`$ women with a family history
+  and $720 / 0.9 = `r weighted_hand$women[4]`$ without.
+  They also have `r weighted_biennial$deaths` deaths
+  among `r weighted_biennial$women` women.
+
+The weighted [risk ratio](bias-analyses.qmd#def-observed-rr) is `r weighted_annual$risk / weighted_biennial$risk`,
+which is the truth.
+:::

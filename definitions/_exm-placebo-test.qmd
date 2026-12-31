@@ -1,0 +1,40 @@
+::: {#exm-placebo-test}
+
+#### California among the other states
+
+@fig-placebo-test repeats the analysis for each of the `r nrow(sales)` states.
+California joins the [donor pool](#def-donor-pool) of the other states here, as it does in @abadie2010synthetic [p. 501].
+
+```{r}
+#| label: fig-placebo-test
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Sales minus the synthetic control in California (dark)
+#|   and in each other state (gray).
+#|   The dotted line is the start of the program.
+#|   Gaps of New Hampshire above 60 are off the plot.
+#| fig-alt: !expr alt_placebo
+gaps <- t(vapply(
+  rownames(sales), function(state) gap_by_year(sales, state, last = 1988),
+  FUN.VALUE = sales["California", ] # a number for each named year
+))
+donor_gaps <- gaps[rownames(gaps) != "California", later]
+alt_placebo <- sprintf(
+  paste(
+    "One line per state from 1970 to 2000. Most gray lines stay near 0",
+    "until 1988 and spread out afterward, from about %.0f below to %.0f",
+    "above. The dark line for California stays near 0 until 1988 and",
+    "falls to %.0f below, lower than every gray line in 2000. The line",
+    "of New Hampshire comes down from above 60 and is above the others",
+    "until 1988."
+  ),
+  -min(donor_gaps), max(donor_gaps), -gaps["California", "2000"]
+)
+plot_gaps(gaps, "California", ylim = c(-60, 60))
+```
+
+California has the lowest line in 2000.
+Over all the years from 1989 the average of Rhode Island is lower still.
+
+:::

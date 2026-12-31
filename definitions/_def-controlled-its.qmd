@@ -1,0 +1,16 @@
+::: {#def-controlled-its}
+
+#### controlled interrupted time series design
+
+A **controlled interrupted time series design**
+is an [interrupted time series design](#def-its) with a second series,
+from a population that did not get the [exposure](intro-causal.qmd#def-action)
+or an outcome that the exposure does not affect
+[@lopezbernal2018controls].
+<!-- def-prose-ok: the definition names what the study observes, so no expression defines it -->
+
+:::
+
+::: {.notes}
+Choose a second series that other events near the start are likely to change too.
+:::

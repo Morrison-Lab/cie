@@ -1,0 +1,62 @@
+:::{#exm-additive-effect-modification}
+
+#### Family history and the risk difference
+
+@fig-effect-by-history shows the [effect](intro-causal.qmd#def-effect) of annual screening in each group.
+On the left, the [risk difference](intro-causal.qmd#def-causal-rd) is
+`r sprintf("%.1f", none$difference)` percentage points without a family history
+and `r sprintf("%.1f", some$difference)` points with one.
+So family history shows [additive effect modification](#def-additive-effect-modification).
+
+If 1,000 women switch from biennial to annual screening,
+about `r sprintf("%.0f", -10 * some$difference)` breast-cancer deaths within 10 years are prevented
+when all of them have a family history,
+and about `r sprintf("%.0f", -10 * none$difference)`
+when none of them does.
+The total number of deaths falls by less,
+because some of these women die of a [competing event](competing-events.qmd#def-competing-event) within the 10 years. <!-- check-forward-crossrefs: allow: a pointer to a later chapter, not a prerequisite -->
+
+```{r}
+#| label: fig-effect-by-history
+#| fig-cap: >-
+#|   Effect of annual screening, compared with biennial screening,
+#|   on the 10-year risk of breast-cancer death, by family history:
+#|   the risk difference (left) and the risk ratio (right).
+#|   Dashed lines mark no effect.
+#| fig-alt: !expr alt_effect_by_history
+#| fig-height: 2.2
+measures <- c("Risk difference (points)", "Risk ratio")
+effects <- dplyr::bind_rows(
+  data.frame(
+    history = true_by_history$history, measure = measures[1],
+    effect = true_by_history$difference, no_effect = 0
+  ),
+  data.frame(
+    history = true_by_history$history, measure = measures[2],
+    effect = true_by_history$ratio, no_effect = 1
+  )
+)
+alt_effect_by_history <- sprintf(
+  paste(
+    "Two panels with two points each. Left, risk differences in",
+    "percentage points: %.1f without a family history and %.1f with one,",
+    "both left of a dashed line at 0. Right, risk ratios: %.2f without",
+    "and %.2f with a family history, almost equal, and both left of a",
+    "dashed line at 1."
+  ),
+  none$difference, some$difference, none$ratio, some$ratio
+)
+# An invisible point at 0 starts both axes at a value that means something.
+ggplot2::ggplot(effects) +
+  ggplot2::aes(x = effect, y = history) +
+  ggplot2::facet_wrap(ggplot2::vars(measure), scales = "free_x") +
+  ggplot2::geom_vline(
+    ggplot2::aes(xintercept = no_effect), linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 2.5, color = "#0072B2") +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::labs(x = NULL, y = NULL) +
+  ggplot2::theme_bw()
+```
+
+:::

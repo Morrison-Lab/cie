@@ -1,0 +1,28 @@
+::: {#thm-rd-identification}
+
+#### The jump at the cutoff is the average causal effect at the cutoff
+
+Consider a [sharp regression discontinuity design](#def-sharp-rd) in which
+people at or above the [cutoff](#def-rd-cutoff) are the exposed ones, as in @eq-sharp-rd,
+and in which $\Runvar$ takes values as close to the cutoff as we like on both sides.
+If [consistency](intro-causal.qmd#def-consistency)
+and [continuity at the cutoff](#def-continuity-at-cutoff) hold,
+the jump in the mean outcome equals the [average causal effect](intro-causal.qmd#def-ace)
+among people at the cutoff [@hahn2001identification]:
+
+$$\lim_{\runvar \downarrow \cutoff} \Expf{\Outvar \given \Runvar = \runvar}
+- \lim_{\runvar \uparrow \cutoff} \Expf{\Outvar \given \Runvar = \runvar}
+= \Expf{\potout{1} - \potout{0} \given \Runvar = \cutoff}$$ {#eq-rd-identification}
+
+*Proof.*
+By @sol-rd-identification. <!-- check-solution-citations: allow: the exercise asks for this proof -->
+
+:::
+
+::: {.notes}
+When the people below the [cutoff](#def-rd-cutoff) are the exposed ones, as in @exm-running-variable,
+the [effect](intro-causal.qmd#def-effect) is the limit from below minus the limit from above.
+
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) state the same result:
+[a jump at the threshold is an effect at the threshold](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#prp-regression-discontinuity).
+:::

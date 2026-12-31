@@ -1,0 +1,15 @@
+::: {#def-placebo-test}
+
+#### placebo test for a synthetic control
+
+A **placebo test** repeats the [synthetic control](#def-synthetic-control) analysis
+for each place in the [donor pool](#def-donor-pool), as if the [exposure](intro-causal.qmd#def-action) had started there.
+It then compares each [gap from the synthetic control](#def-synthetic-gap) of the exposed place with those of the others [@abadie2010synthetic].
+<!-- def-prose-ok: the definition names a procedure, so no expression defines it -->
+
+:::
+
+::: {.notes}
+A large difference that is ordinary among places without the [exposure](intro-causal.qmd#def-action)
+is weak evidence of an [effect](intro-causal.qmd#def-effect).
+:::

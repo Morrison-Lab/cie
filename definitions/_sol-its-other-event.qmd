@@ -1,0 +1,11 @@
+::: {#sol-its-other-event .solution}
+<!-- no-figure: the two published percentages have no yearly series beside them -->
+[Continued trend](#def-continued-trend) would be in doubt.
+Mammograms find cancers,
+so fewer mammograms mean fewer diagnoses.
+Without the report the rate would still have fallen below the old line,
+and the gap in @fig-continued-trend would mix the [effect](intro-causal.qmd#def-effect) of the report
+with the effect of fewer mammograms.
+
+Any other event that changes the outcome near the start raises the same doubt.
+:::

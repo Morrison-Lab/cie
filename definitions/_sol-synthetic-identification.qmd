@@ -1,0 +1,17 @@
+::: {#sol-synthetic-identification .solution}
+<!-- no-figure: a derivation, which @fig-synthetic-control draws for one data set -->
+The [exposure](intro-causal.qmd#def-action) is present at time $\runvar$,
+so [consistency](intro-causal.qmd#def-consistency) gives $\Outvar_{\runvar} = \potout{1, \runvar}$.
+Therefore:
+
+$$
+\begin{aligned}
+\Outvar_{\runvar} - \est{\Outvar}_{0, \runvar}
+&= \potout{1, \runvar} - \est{\Outvar}_{0, \runvar}
+&& \text{(consistency)}
+\\
+&= \potout{1, \runvar} - \potout{0, \runvar}
+&& \text{(the synthetic control matches)}
+\end{aligned}
+$$ {#eq-synthetic-derivation}
+:::

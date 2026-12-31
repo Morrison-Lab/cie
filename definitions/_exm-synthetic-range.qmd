@@ -1,0 +1,39 @@
+::: {#exm-synthetic-range}
+
+#### A state that no weights can match
+
+New Hampshire sold more cigarettes per person than any other state in the data
+in every year from 1970 to 1988.
+By @prp-synthetic-range every [synthetic control](#def-synthetic-control) for New Hampshire is too low in those years,
+as @fig-synthetic-range shows.
+The poor match is useful to see,
+because it shows that the [donor pool](#def-donor-pool) holds no fair comparison for New Hampshire.
+
+```{r}
+#| label: fig-synthetic-range
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-cap: >-
+#|   Cigarette sales in New Hampshire (solid)
+#|   and in the closest synthetic control (dashed).
+#|   The dotted line is 1989.
+#| fig-alt: !expr alt_range
+highest <- sales["New Hampshire", ]
+closest <- highest - gap_by_year(sales, "New Hampshire", last = 1988)
+alt_range <- sprintf(
+  paste(
+    "Two lines from 1970 to 2000. New Hampshire falls from %.0f packs",
+    "per person in 1970 to %.0f in 1988 and %.0f in 2000. The synthetic",
+    "control is lower, at %.0f in 1970 and %.0f in 1988, and crosses New",
+    "Hampshire's line several times after 1989."
+  ),
+  highest[["1970"]], highest[["1988"]], highest[["2000"]],
+  closest[["1970"]], closest[["1988"]]
+)
+plot_by_place(
+  highest, closest, "Packs per person",
+  labels = c("New Hampshire", "Synthetic control")
+)
+```
+
+:::

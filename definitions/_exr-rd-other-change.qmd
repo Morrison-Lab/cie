@@ -1,0 +1,11 @@
+::: {#exr-rd-other-change}
+
+#### Crediting the guideline with the jump
+
+A news story about @exm-rd-identification says:
+"The American Cancer Society's guideline raised the share of women with a yearly mammogram
+by `r round(jump[["estimate"]])` points."
+
+Is the jump at age 40 the [effect](intro-causal.qmd#def-effect) of that guideline alone?
+
+:::

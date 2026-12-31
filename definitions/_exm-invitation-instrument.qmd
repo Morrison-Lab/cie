@@ -1,0 +1,46 @@
+::: {#exm-invitation-instrument}
+
+#### Being invited is an instrument for being screened
+
+The [three conditions for an instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-instrumental-conditions) are plausible for the invitation in @exm-screening-trial:
+
+1. **The invitation is associated with screening.**
+   `r round(100 * result$share)`% of the invited women were screened.
+   Women in usual care did not seek out screening [@freedman2004efficacy].
+2. **The invitation affects deaths only through screening.**
+   The letter alone changes no one's risk,
+   so a woman who declined had the same risk as if nobody had invited her.
+3. **Invitation and death share no [causes](intro-causal.qmd#def-cause).**
+   A woman's place on the list decided her group.
+
+@fig-invitation-dag draws the three conditions.
+The data fit the third:
+other causes of death took `r one(1000 * result$other_invited)` per 1,000 invited women
+and `r one(1000 * result$other_usual)` per 1,000 women in usual care.
+
+```{r}
+#| label: fig-invitation-dag
+#| code-fold: true
+#| fig-height: 2.4
+#| fig-cap: >-
+#|   The invitation reaches death from breast cancer only through screening.
+#|   Health stands for everything that affects both screening and death.
+#| fig-alt: >-
+#|   A DAG with arrows from Invitation to Screening, from Screening to Death,
+#|   from Health to Screening, and from Health to Death.
+#|   Nothing points to Invitation, and Invitation points only to Screening.
+invitation_dag <- ggdag::dagify(
+  Screening ~ Invitation + Health,
+  Death ~ Screening + Health,
+  coords = list(
+    x = c(Invitation = 0, Screening = 1, Health = 1.5, Death = 2),
+    y = c(Invitation = 0, Screening = 0, Health = 1, Death = 0)
+  )
+)
+ggdag::ggdag(invitation_dag, text_size = 2.6, node_size = 18) +
+  ggdag::theme_dag() +
+  ggplot2::xlim(-0.2, 2.2) +
+  ggplot2::ylim(-0.3, 1.3)
+```
+
+:::

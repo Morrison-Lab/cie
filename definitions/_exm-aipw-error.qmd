@@ -1,0 +1,16 @@
+:::{#exm-aipw-error}
+
+#### Two small errors
+
+Suppose that, for every kind of woman, the propensity model's [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of annual screening is 0.9 times the true one,
+and the outcome model's risk under annual screening is 1 percentage point too low.
+Then the [AIPW](#def-aipw) error for annual screening is small in a large sample (@eq-aipw-error):
+
+$$\paren{\frac{1}{0.9} - 1} \times 1 \approx `r sprintf("%.2f", 1 / 0.9 - 1)` \text{ percentage points}$$ {#eq-two-small-errors}
+
+The [g-formula](#def-parametric-g-formula) with the same outcome model
+would be wrong by the full percentage point.
+
+<!-- no-figure: one product of two numbers -->
+
+:::

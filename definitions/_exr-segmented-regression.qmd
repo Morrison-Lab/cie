@@ -1,0 +1,11 @@
+::: {#exr-segmented-regression}
+
+#### The effect in terms of the coefficients
+
+Suppose that @eq-segmented-regression holds,
+and that its first two terms are the line of [continued trend](#def-continued-trend).
+Suppose also that [consistency](intro-causal.qmd#def-consistency) holds.
+
+What is the [average causal effect](intro-causal.qmd#def-ace) at time $\runvar \ge \cutoff$ in terms of the coefficients?
+
+:::

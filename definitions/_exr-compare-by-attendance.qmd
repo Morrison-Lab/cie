@@ -1,0 +1,12 @@
+::: {#exr-compare-by-attendance}
+
+#### Comparing the women who came with the women who declined
+
+A student uses the invited women in @tbl-screening-trial.
+Per 1,000 women, `r one(per_1000["screened", "breast_cancer"])` of the screened women
+and `r one(per_1000["declined", "breast_cancer"])` of those who declined died of breast cancer.
+The student calls the difference the [effect](intro-causal.qmd#def-effect) of screening.
+
+What do the deaths from other causes suggest about this comparison? <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+
+:::

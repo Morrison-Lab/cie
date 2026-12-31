@@ -1,0 +1,12 @@
+::: {#sol-fuzzy-rd .solution}
+<!-- no-figure: arithmetic on two made-up jumps -->
+In this supposed population, the detected cancers jump by $1.6 - 1.0 = 0.6$ per 1,000 women.
+The share screened jumps by $0.50 - 0.20 = 0.30$.
+By @eq-fuzzy-rd the [effect](intro-causal.qmd#def-effect) of screening is
+$0.6 / 0.30 = 2$ more detected cancers per 1,000 women screened
+because they reached the [cutoff](#def-rd-cutoff).
+
+The jump of 0.6 is spread over all the women at the cutoff,
+although only 30 of every 100 changed what they did.
+Dividing by 0.30 gives the effect among those women.
+:::

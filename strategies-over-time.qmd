@@ -44,7 +44,7 @@ and the results affect whether a woman returns.
 The question of the [target trial for screening frequency](target-trial-emulation.qmd#exm-target-trial-screening)
 compares plans that last for years.
 The methods for a [strategy](#def-treatment-strategy) chosen once,
-such as [IP weighting](ip-weighting.qmd#def-ip-weighting) and [standardization](competing-events.qmd#def-standardization),
+such as [IP weighting](ip-weighting.qmd#def-ip-weighting) and [standardization](standardization.qmd#def-standardization),
 need an extension before they can answer it.
 
 ::: {.notes}

@@ -1,0 +1,8 @@
+::: {#exr-synthetic-range}
+
+#### The largest value that a synthetic control can take
+
+Show that a [synthetic control](#def-synthetic-control) at time $\runvar$
+is never above the largest outcome in the [donor pool](#def-donor-pool) at that time.
+
+:::

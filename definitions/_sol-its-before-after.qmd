@@ -1,0 +1,11 @@
+::: {#sol-its-before-after .solution}
+
+The comparison in @exr-its-before-after ignores the trend before the report.
+From 1999 to 2001 the rate fell by about `r rate(-trend)` per 100,000 women each year.
+The middles of the two periods are `r apart` years apart,
+so that trend alone would account for about `r rate(-apart * trend)` of the `r rate(before - after)`.
+The student counts all of it as the [effect](intro-causal.qmd#def-effect) of the report.
+
+The design needs the rate that each later year would have had without the report.
+<!-- no-figure: @fig-continued-trend draws the trend -->
+:::
