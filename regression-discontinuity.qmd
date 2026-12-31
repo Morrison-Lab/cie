@@ -156,6 +156,98 @@ and our survey has only whole years of age.
 
 {{< include definitions/_exm-rd-polynomial.qmd >}}
 
+# Judging the assumptions
+
+## Other changes at the cutoff
+
+[Continuity at the cutoff](#def-continuity-at-cutoff) fails
+if something else that affects the outcome also changes there.
+The data cannot rule that out,
+and two steps help [@lee2010regression]:
+
+- list the other rules that use the same [cutoff](#def-rd-cutoff);
+- look for a jump in a variable that the program should not change.
+
+---
+
+{{< include definitions/_exm-rd-insurance.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-other-change.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-other-change.qmd >}}
+
+## Values moved across the cutoff
+
+---
+
+{{< include definitions/_def-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_exm-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_exr-rd-manipulation.qmd >}}
+
+---
+
+{{< include definitions/_sol-rd-manipulation.qmd >}}
+
+# Fuzzy designs
+
+## A jump in the probability of exposure
+
+---
+
+{{< include definitions/_def-fuzzy-rd.qmd >}}
+
+---
+
+{{< include definitions/_exm-fuzzy-rd.qmd >}}
+
+## The effect of the exposure
+
+Suppose that in a [fuzzy design](#def-fuzzy-rd) nothing else changes at the [cutoff](#def-rd-cutoff):
+the mean outcome and the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [exposure](intro-causal.qmd#def-action) under the rule on either side
+would both be continuous there.
+Then the jump in the mean outcome is the [effect](intro-causal.qmd#def-effect) of crossing the cutoff.
+The effect of the exposure itself needs one more step.
+Divide the jump in the mean outcome by the jump
+in the probability of exposure
+[@hahn2001identification]:
+
+$$\frac{\text{jump in the mean of } \Outvar \text{ at } \cutoff}
+{\text{jump in the probability of } \Predvar = 1 \text{ at } \cutoff}$$ {#eq-fuzzy-rd}
+
+---
+
+@eq-fuzzy-rd gives the [average causal effect](intro-causal.qmd#def-ace)
+among the people at the cutoff whose exposure depends on which side they are on.
+The ratio has that meaning under these conditions:
+
+- nothing else changes at the cutoff;
+- crossing the cutoff affects the outcome only through the exposure;
+- crossing the cutoff moves no one's exposure in the opposite direction;
+- the probability of exposure jumps at the cutoff.
+
+A variable that meets such conditions is called an
+[instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-causal-instrument).
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) prove
+[the corresponding result for instruments](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#thm-late).
+
+---
+
+{{< include definitions/_exr-fuzzy-rd.qmd >}}
+
+---
+
+{{< include definitions/_sol-fuzzy-rd.qmd >}}
+
 # Further resources
 
 - @moscoe2015regression list five elements that a report of this design should have,

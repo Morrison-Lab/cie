@@ -1,0 +1,10 @@
+::: {#def-rd-manipulation}
+
+#### manipulation of the running variable
+
+**Manipulation** of the [running variable](#def-running-variable) occurs
+when people change its recorded value
+in order to fall on a particular side of the [cutoff](#def-rd-cutoff) [@mccrary2008manipulation].
+<!-- def-prose-ok: the term names what people do, not a quantity -->
+
+:::

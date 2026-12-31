@@ -1,0 +1,40 @@
+::: {#exm-rd-insurance}
+
+#### Health insurance at age 40
+
+Health insurance affects
+whether a woman has a mammogram.
+If the share of insured women also jumped at age 40,
+the jump in @exm-rd-identification could come from the insurance.
+
+```{r}
+#| label: fig-rd-insurance
+#| code-fold: true
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   The share of women with health insurance
+#|   shows no sign of a jump at age 40.
+#| fig-alt: !expr alt_insurance
+alt_insurance <- sprintf(
+  paste(
+    "Dots from age 30 to 50, all between about %.0f and %.0f percent.",
+    "The lines on the two sides of age 40 nearly meet at the cutoff."
+  ),
+  min(by_age$insured), max(by_age$insured)
+)
+plot_by_age(by_age, "insured", "Has health insurance (%)", c(0, 100))
+draw_side(by_age, "insured", above = FALSE, bandwidth = 5)
+draw_side(by_age, "insured", above = TRUE, bandwidth = 5)
+insurance_jump <- jump_at_cutoff(by_age, "insured", bandwidth = 5)
+```
+
+The estimated jump in @fig-rd-insurance is
+`r points(insurance_jump[["estimate"]])` percentage points
+(95% confidence interval `r points(insurance_jump[["lower"]])`
+to `r points(insurance_jump[["upper"]])`),
+against `r points(jump[["estimate"]])` points for mammograms.
+So there is no sign that having insurance jumps at age 40.
+This result makes one threat to [continuity at the cutoff](#def-continuity-at-cutoff) less likely,
+and other variables could still jump.
+
+:::
