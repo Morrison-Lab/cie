@@ -1,0 +1,11 @@
+:::{#def-outcome-regression}
+
+#### outcome regression function
+
+The **outcome regression function** for [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$
+is the mean outcome among people who followed strategy $\predvar$,
+as a function of their covariates $\vz$:
+
+$$\meanfnoff{\predvar}{\vz} \eqdef \Expf{\Outvar \given \Predvar = \predvar, \vZ = \vz}$$ {#eq-outcome-regression}
+
+:::

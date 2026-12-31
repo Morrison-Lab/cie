@@ -1,0 +1,16 @@
+::: {#sol-transport-formula}
+
+Average the group [effects](intro-causal.qmd#def-effect) over the target population,
+and then replace each one by the study's:
+
+$$
+\begin{aligned}
+&\Expf{\potout{\predvar} - \potout{\predvar'} \given \text{target}}
+\\ &= \sumover{\vz} \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz, \text{target}} \Prf{\vZ = \vz \given \text{target}}
+&& \text{(total expectation)}
+\\ &= \sumover{\vz} \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz, \text{study}} \Prf{\vZ = \vz \given \text{target}}
+&& \text{(transportability)}
+\end{aligned}
+$$ {#eq-transport-steps}
+
+:::

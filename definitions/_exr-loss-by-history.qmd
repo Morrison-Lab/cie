@@ -1,0 +1,36 @@
+::: {#exr-loss-by-history}
+
+#### Losses that do not depend on the strategy
+
+@tbl-loss-by-history gives the true ten-year risks in the simulated trial of @exm-loss-to-follow-up.
+Suppose that half of the women with a family history had left, under either [strategy](intro-causal.qmd#def-action),
+and that all the other women had stayed.
+Suppose also that, among the women with a family history,
+those who left had the same risks as those who stayed.
+
+```{r}
+#| label: tbl-loss-by-history
+#| tbl-cap: >-
+#|   Women in the simulated trial, and their true ten-year risk (%)
+#|   of breast-cancer death under each strategy, by family history.
+#| echo: false
+by_history <- risk_by_history(trial, params = params) |>
+  dplyr::mutate(
+    history = ifelse(fh == 1, "Family history", "No family history")
+  )
+by_history |>
+  dplyr::mutate(
+    women = format(women, big.mark = ","),
+    dplyr::across(c(biennial, annual), \(risk) sprintf("%.1f", 100 * risk))
+  ) |>
+  dplyr::select(history, women, biennial, annual) |>
+  knitr::kable(
+    col.names = c("Group", "Women", "Biennial risk", "Annual risk"),
+    align = "lrrr"
+  )
+```
+
+Compute the [risk difference](intro-causal.qmd#def-causal-rd) among the women who stay, <!-- single-ask-ok: the comparison is the point of the computation -->
+and compare it with the true difference in the whole trial.
+
+:::

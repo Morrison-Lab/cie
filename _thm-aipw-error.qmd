@@ -1,0 +1,29 @@
+:::{#thm-aipw-error}
+
+#### the error of AIPW is an average product of two errors
+
+Suppose [positivity](intro-causal.qmd#def-positivity),
+and treat the fitted functions of the [AIPW estimator](#def-aipw) $\eExpf{\meanfnoff{\predvar}{\vZ}}$ as fixed,
+with a positive estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\ePr{\Predvar = \predvar \given \vZ}$ at every $\vZ$.
+Then the value that the AIPW estimator approaches in a large sample, minus the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$,
+is the average, over $\vZ$, of a product:
+how far off the fitted propensity is, as a proportion,
+times how far off the predicted outcome is
+[@bang2005doubly; @funk2011doubly].
+
+$$
+\begin{aligned}
+&\Expf{\emean_{\predvar}\paren{\vZ} + \frac{\indicp{\Predvar = \predvar}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Outvar - \emean_{\predvar}\paren{\vZ}}} - \Expf{\meanfnoff{\predvar}{\vZ}}
+\\ &= \Expf{\paren{\frac{\Prf{\Predvar = \predvar \given \vZ}}{\ePr{\Predvar = \predvar \given \vZ}} - 1} \sb{\meanfnoff{\predvar}{\vZ} - \emean_{\predvar}\paren{\vZ}}}
+\end{aligned}
+$$ {#eq-aipw-error}
+
+:::
+
+---
+
+::: {.proof}
+
+By @sol-aipw-error.
+
+:::

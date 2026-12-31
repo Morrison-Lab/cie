@@ -1,0 +1,49 @@
+:::{#exm-additive-interaction}
+
+#### Asbestos work and smoking on the additive scale
+
+Suppose that the rates in @tbl-asbestos are the rates that all the men would have had
+under each pair of [exposures](intro-causal.qmd#def-action).
+Read each rate as a risk of death within one year,
+which it nearly equals
+because these deaths are rare.
+Asbestos work then adds `r sprintf("%.1f", both - smoking_only)` deaths per 100,000 man-years among smokers
+(`r both` - `r smoking_only`),
+and `r sprintf("%.1f", asbestos_only - neither)` among men who do not smoke.
+The two exposures show strong [additive interaction](#def-additive-interaction):
+of the rate of `r both`,
+`r sprintf("%.1f", both - expected_sum)` would not be expected
+from adding up the [effects](intro-causal.qmd#def-effect) of the two exposures (@fig-asbestos).
+
+```{r}
+#| label: fig-asbestos
+#| fig-cap: >-
+#|   Lung-cancer death rates by asbestos work and smoking.
+#|   The dashed line marks the rate with both exposures
+#|   if their separate excesses added up.
+#| fig-alt: >-
+#|   Four bars of deaths per 100,000 man-years. Neither exposure, 11.3;
+#|   asbestos only, 58.4; smoking only, 122.6; both, 601.6. A dashed line
+#|   across the last bar at 169.7, the sum of the baseline and the separate
+#|   excesses, is far below the top of that bar.
+#| fig-height: 2.8
+rates <- data.frame(
+  exposures = c("Neither", "Asbestos only", "Smoking only", "Both"),
+  rate = c(neither, asbestos_only, smoking_only, both)
+)
+rates$exposures <- factor(rates$exposures, levels = rates$exposures)
+ggplot2::ggplot(rates) +
+  ggplot2::aes(x = exposures, y = rate) +
+  ggplot2::geom_col(fill = "#0072B2", width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = rate), vjust = -0.4) +
+  ggplot2::annotate(
+    "segment",
+    x = 3.55, xend = 4.45, y = expected_sum, yend = expected_sum,
+    linetype = "dashed", linewidth = 1
+  ) +
+  ggplot2::expand_limits(y = 660) +
+  ggplot2::labs(x = NULL, y = "Deaths per 100,000\nman-years") +
+  ggplot2::theme_bw()
+```
+
+:::

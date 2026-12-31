@@ -1,0 +1,19 @@
+::: {#exr-standardization-identification}
+
+#### Identifying the mean potential outcome
+
+Suppose [consistency](intro-causal.qmd#def-consistency),
+[conditional exchangeability](intro-causal.qmd#def-cond-exch) given $\vZ$,
+and [positivity](intro-causal.qmd#def-positivity).
+
+::: {.callout-tip collapse="true"}
+#### Hint
+Start from the [law of total expectation](https://en.wikipedia.org/wiki/Law_of_total_expectation):
+$\Expf{\potout{\predvar}}$ is the average over $\vZ$
+of $\Expf{\potout{\predvar} \given \vZ}$.
+:::
+
+Show that the mean [potential outcome](intro-causal.qmd#def-potential-outcome) $\Expf{\potout{\predvar}}$
+equals the [standardized mean](#def-standardized-mean) for [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$.
+
+:::

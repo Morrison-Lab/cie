@@ -1,0 +1,53 @@
+:::{#exm-estimate-modification}
+
+#### Estimating the effect in each group
+
+In a real study the true risks are unknown.
+The [parametric g-formula](standardization.qmd#def-parametric-g-formula) can estimate the [effect](intro-causal.qmd#def-effect) in each group:
+fit the outcome model to the women of that group,
+and average the predictions over them.
+The [percentile bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile) gives intervals.
+
+```{r}
+#| label: effect-by-group
+#| collapse: false
+group_model <- died ~ annual + age
+groups <- split(cohort, cohort$history)
+estimates <- vapply(groups, function(women) {
+  risks <- gformula_risks(women, group_model)
+  100 * (risks[["annual"]] - risks[["biennial"]])
+}, numeric(1))
+set.seed(3)
+# 400 resamples keep the page quick to render.
+# Use 1000 or more in practice.
+resampled <- replicate(400, {
+  vapply(groups, function(women) {
+    resample <- women[sample.int(nrow(women), replace = TRUE), ]
+    risks <- gformula_risks(resample, group_model)
+    100 * (risks[["annual"]] - risks[["biennial"]])
+  }, numeric(1))
+})
+with_gap <- function(x) c(x, Gap = x[[1]] - x[[2]])
+by_group <- cbind(
+  estimate = with_gap(estimates),
+  t(apply(apply(resampled, 2, with_gap), 1, quantile, c(0.025, 0.975)))
+)
+round(by_group, 1)
+```
+
+Both estimates are close to the true differences,
+`r sprintf("%.1f", some$difference)` and `r sprintf("%.1f", none$difference)`.
+The interval is much wider for the women with a family history.
+There are only `r format(sum(cohort$fh == 1), big.mark = ",")` of them,
+their risk is higher,
+and only `r sprintf("%.0f", 100 * mean(cohort$annual[cohort$fh == 1] == 0))`% of them have biennial screening.
+
+The interval for the gap between the two estimates ends near 0,
+and its end moves a little with another set of resamples.
+So even 20,000 women barely settle
+whether there is [additive effect modification](#def-additive-effect-modification),
+and they leave its size uncertain.
+
+<!-- no-figure: two estimates and their gap with intervals, in the output above -->
+
+:::

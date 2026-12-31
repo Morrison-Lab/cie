@@ -1,0 +1,22 @@
+:::{#exm-volunteers-randomized}
+
+#### Comparing randomized groups of volunteers
+<!-- no-figure: the diagram would be that of a randomized trial, with volunteering joined to health only -->
+
+The United States trial of @exm-healthy-volunteer-effect enrolled volunteers
+and then randomized them.
+Its analysis conditions on volunteering,
+and health affects volunteering.
+But nothing except chance affects who is assigned to screening,
+so volunteering is not a common [effect](intro-causal.qmd#def-effect)
+of anything that affects the assignment.
+Comparing the two randomized groups gives no [selection bias](#def-selection-bias)
+from who volunteered.
+
+The volunteers still differ from the population.
+Their risks are lower,
+so the trial's [risk difference](intro-causal.qmd#def-causal-rd) may not hold in a population with more disease.
+A trial can be unbiased for its own participants
+and still give the wrong number for other people.
+
+:::

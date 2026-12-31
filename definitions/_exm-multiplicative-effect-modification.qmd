@@ -1,0 +1,19 @@
+:::{#exm-multiplicative-effect-modification}
+
+#### Family history and the risk ratio
+
+The [causal risk ratio](intro-causal.qmd#def-causal-rr) of annual screening is
+`r sprintf("%.3f", none$ratio)` without a family history
+and `r sprintf("%.3f", some$ratio)` with one.
+The two ratios differ a little,
+so by the definition family history shows [multiplicative effect modification](#def-multiplicative-effect-modification).
+The difference is so small that the rest of the chapter treats the two ratios as equal.
+
+The simulation explains the near equality.
+It multiplies each woman's monthly [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of breast-cancer death
+by the same factor under annual screening,
+whatever her family history.
+
+<!-- no-figure: two numbers, drawn in the right panel of the previous figure -->
+
+:::

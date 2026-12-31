@@ -1,0 +1,22 @@
+:::{#thm-standardization-identification}
+
+#### the standardized mean equals the mean potential outcome
+
+Suppose [consistency](intro-causal.qmd#def-consistency),
+[conditional exchangeability](intro-causal.qmd#def-cond-exch) given $\vZ$,
+and [positivity](intro-causal.qmd#def-positivity).
+Then the mean [potential outcome](intro-causal.qmd#def-potential-outcome) $\Expf{\potout{\predvar}}$ under [strategy](strategies-over-time.qmd#def-treatment-strategy) $\predvar$
+equals the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$ for that strategy
+[@robins1986new; @hernan2020causal, chapter 2]:
+
+$$\Expf{\potout{\predvar}} = \Expf{\meanfnoff{\predvar}{\vZ}}$$ {#eq-standardization-identification}
+
+:::
+
+---
+
+::: {.proof}
+
+By @sol-standardization-identification.
+
+:::
