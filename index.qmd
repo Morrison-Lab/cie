@@ -60,7 +60,7 @@ with links on its page.
 
 ## One question about screening, in simulated cohorts
 
-These five chapters ask whether annual mammography
+These six chapters ask whether annual mammography
 prevents more breast cancer deaths than screening every other year.
 They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
@@ -77,10 +77,12 @@ and each estimate can be compared with them.
 13. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
+14. The [Cloning, censoring, and weighting](clone-censor-weight.qmd) chapter
+    compares schedules that let a woman have her next mammogram a few months early or late.
 
 ## Survival after screening finds a cancer
 
-14. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+15. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
     shows why people whose cancer was found by screening
     can live longer after diagnosis,
     even if screening prevents no deaths.
