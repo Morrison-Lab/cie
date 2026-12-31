@@ -1,0 +1,12 @@
+::: {#exr-effect-in-screened}
+
+#### Finding the women in usual care who would have come
+
+The usual-care group of @exm-screening-trial also holds women who would have declined an invitation,
+but nobody knows which ones they are.
+Suppose that the three conditions of @exm-invitation-instrument hold.
+
+Per 1,000 women who came,
+how many deaths from breast cancer did screening prevent in five years?
+
+:::

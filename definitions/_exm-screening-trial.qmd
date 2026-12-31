@@ -1,0 +1,36 @@
+::: {#exm-screening-trial}
+
+#### The New York trial of breast cancer screening
+
+From 1963 to 1966,
+the Health Insurance Plan of Greater New York (HIP) put about 62,000 women aged 40 to 64 into two groups,
+alternating down a list of its members [@freedman2004efficacy].
+It invited one group to four yearly rounds of screening,
+each with a mammogram and an examination by a clinician. <!-- check-serial-comma: allow: a pair, not a list -->
+The other group had its usual care.
+About a third of the invited women never came.
+
+@tbl-screening-trial gives the deaths in the first five years.
+It counts a woman as screened if she came at least once.
+
+```{r}
+#| label: tbl-screening-trial
+#| code-fold: true
+#| tbl-cap: >-
+#|   Women and deaths in five years in the New York trial.
+#|   The source rounded the numbers of women.
+#|   From Table 1 of Freedman, Petitti, and Robins (2004).
+knitr::kable(
+  data.frame(
+    c("Invited, screened", "Invited, declined", "Usual care"),
+    count(women$women), women$breast_cancer, women$other
+  ),
+  col.names = c("Group", "Women", "Breast cancer deaths", "Other deaths"),
+  align = "lrrr"
+)
+```
+
+<!-- no-figure: the solution of the next exercise plots these rates -->
+<!-- check-example-placement: allow: the data that the whole chapter uses -->
+
+:::

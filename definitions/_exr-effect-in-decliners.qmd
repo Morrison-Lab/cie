@@ -1,0 +1,10 @@
+::: {#exr-effect-in-decliners}
+
+#### Applying the estimate to everyone
+
+A health plan wants to require the screening of @exm-screening-trial for all of its members.
+It expects to prevent `r two(-result$effect)` deaths from breast cancer per 1,000 women in five years.
+
+Does the trial support that number for the women who would have declined?
+
+:::

@@ -1,0 +1,42 @@
+::: {#sol-effect-in-screened .solution}
+
+A woman's place on a list decided whether she was invited in @exm-screening-trial,
+so each group should hold about the same number who would decline: `r count(women["declined", "women"])`.
+An invitation does nothing for these women,
+so about `r women["declined", "breast_cancer"]` of them should die of breast cancer in the usual-care group too.
+
+That leaves $`r women["usual_care", "breast_cancer"]` - `r women["declined", "breast_cancer"]` = `r result$would_come_deaths`$ deaths
+among the `r count(women["screened", "women"])` women in usual care who would have come.
+Among the women who did come there were `r women["screened", "breast_cancer"]`.
+
+```{r}
+#| label: fig-would-come
+#| code-fold: true
+#| fig-height: 2.4
+#| fig-cap: >-
+#|   Among women who would accept an invitation,
+#|   screening halved the estimated rate of death from breast cancer.
+#| fig-alt: !expr alt_would_come
+alt_would_come <- sprintf(
+  paste(
+    "Dots for breast cancer deaths per 1,000 women in five years. Women",
+    "who would come: %.1f if invited and %.1f in usual care. Women who",
+    "would decline: %.1f in both groups."
+  ),
+  per_1000["screened", "breast_cancer"], result$would_come_rate,
+  per_1000["declined", "breast_cancer"]
+)
+plot_would_come(women, result)
+```
+
+Per 1,000 women who came,
+screening prevented $`r two(result$would_come_rate)` - `r two(result$screened_rate)` = `r two(-result$effect)`$ deaths from breast cancer.
+Their rate was `r two(result$ratio)` times what it would have been without screening,
+as @freedman2004efficacy also found.
+
+The student in @exr-compare-by-attendance found a difference of only
+$`r two(per_1000["declined", "breast_cancer"])` - `r two(result$screened_rate)` = `r two(per_1000["declined", "breast_cancer"] - result$screened_rate)`$.
+The women who came died less often of other causes, <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+but without screening their estimated risk of dying of breast cancer was higher than that of the women who declined.
+
+:::
