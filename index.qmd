@@ -58,7 +58,7 @@ with links on its page.
 8. The [Difference in differences analyses](d_in_d.qmd) chapter
    compares how an outcome changed in places that did and did not adopt a [policy](intro-causal.qmd#def-action).
 
-## Rules and events that start at a known point
+## Rules, events, and invitations that change who is exposed
 
 9. The [Regression discontinuity](regression-discontinuity.qmd) chapter
    compares people slightly younger and slightly older than the age at which a rule begins to cover them.
@@ -66,6 +66,8 @@ with links on its page.
     compares an outcome after an event with the line that it followed before.
 11. The [Synthetic control](synthetic-control.qmd) chapter
     compares one place with a weighted average of other places.
+12. The [Instrumental variables](instrumental-variables.qmd) chapter
+    uses a trial's invitations to estimate what screening did for the women who accepted.
 
 ## One question about screening, in simulated cohorts
 
@@ -75,30 +77,30 @@ They analyze simulated cohorts of women,
 so the true [effects](intro-causal.qmd#def-effect) are known
 and each estimate can be compared with them.
 
-12. The [Target trial emulation](target-trial-emulation.qmd) chapter
+13. The [Target trial emulation](target-trial-emulation.qmd) chapter
     states the question as a randomized trial that the study tries to copy.
-13. The [Inverse probability weighting](ip-weighting.qmd) chapter
+14. The [Inverse probability weighting](ip-weighting.qmd) chapter
     removes the [confounding](confounding.qmd#def-confounder) by measured variables.
-14. The [Standardization and the parametric g-formula](standardization.qmd) chapter
+15. The [Standardization and the parametric g-formula](standardization.qmd) chapter
     removes the same confounding by averaging predicted risks over the whole cohort.
-15. The [Effect modification and interaction](effect-modification.qmd) chapter
+16. The [Effect modification and interaction](effect-modification.qmd) chapter
     compares the effect of screening between groups of women.
-16. The [Selection bias](selection-bias.qmd) chapter
+17. The [Selection bias](selection-bias.qmd) chapter
     shows how the people who enter a study, or stay in it, can change the answer,
     and how weighting can correct for the people who leave.
-17. The [Competing events](competing-events.qmd) chapter
+18. The [Competing events](competing-events.qmd) chapter
     handles deaths from other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
-18. The [Negative controls](negative-controls.qmd) chapter
+19. The [Negative controls](negative-controls.qmd) chapter
     looks for confounding by variables that nobody measured.
-19. The [Treatment strategies over time](strategies-over-time.qmd) chapter
+20. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
-20. The [Cloning, censoring, and weighting](clone-censor-weight.qmd) chapter
+21. The [Cloning, censoring, and weighting](clone-censor-weight.qmd) chapter
     compares schedules that let a woman have her next mammogram a few months early or late.
 
 ## Survival after screening finds a cancer
 
-21. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+22. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
     shows why people whose cancer was found by screening
     can live longer after diagnosis,
     even if screening prevents no deaths.

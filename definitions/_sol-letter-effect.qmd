@@ -1,0 +1,17 @@
+::: {#sol-letter-effect .solution}
+
+The estimate in @sol-effect-in-screened would overstate the benefit of screening,
+because the letter's own benefit would be counted too.
+
+Without the letter,
+$`r women["declined", "breast_cancer"]` + 2 = `r women["declined", "breast_cancer"] + 2`$ of the women who declined would have died of breast cancer.
+The usual-care group would hold about that many such deaths,
+which leaves $`r women["usual_care", "breast_cancer"]` - `r women["declined", "breast_cancer"] + 2` = `r result$would_come_deaths - 2`$ among the women who would have come.
+Screening would then have prevented $`r result$would_come_deaths - 2` - `r women["screened", "breast_cancer"]` = `r result$would_come_deaths - 2 - women["screened", "breast_cancer"]`$ deaths,
+not `r result$would_come_deaths - women["screened", "breast_cancer"]`.
+
+The data cannot show whether the letter had such an [effect](intro-causal.qmd#def-effect),
+so this condition needs an argument from outside the data.
+<!-- no-figure: arithmetic on two supposed deaths -->
+
+:::

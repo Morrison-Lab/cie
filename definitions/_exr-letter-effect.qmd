@@ -1,0 +1,11 @@
+::: {#exr-letter-effect}
+
+#### A letter that does more than invite
+
+Suppose that the invitation letter led some women who declined screening
+to see a doctor sooner about a lump,
+and that doing so prevented two deaths from breast cancer among them.
+
+Would @sol-effect-in-screened then overstate the benefit of screening?
+
+:::

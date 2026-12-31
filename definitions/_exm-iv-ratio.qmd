@@ -1,0 +1,31 @@
+::: {#exm-iv-ratio}
+
+#### The same estimate as a ratio
+
+The subtraction in @sol-effect-in-screened gives the same answer as the [standard estimator for an instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-standard-iv-estimator):
+
+$$\frac{\text{risk of breast cancer death if invited} - \text{the same risk in usual care}}
+{\text{share screened if invited} - \text{the same share in usual care}}$$ {#eq-iv-ratio}
+
+The numerator estimates the [effect of the invitation](target-trial-emulation.qmd#def-itt),
+which is $`r two(result$itt)`$ breast cancer deaths per 1,000 women.
+The later [Target trial emulation](target-trial-emulation.qmd) chapter defines that [effect](intro-causal.qmd#def-effect).
+The denominator is `r two(result$share)`,
+because `r round(100 * result$share)`% of the invited women and none of the others were screened.
+The ratio is $`r two(result$effect)`$ breast cancer deaths per 1,000 women,
+with a 95% confidence interval from $`r two(result$lower)`$ to $`r two(result$upper)`$.
+The interval is wide because few women died of breast cancer.
+<!-- no-figure: the example is one ratio of two differences, with no data left to plot -->
+
+The effect of the invitation is closer to zero than the effect of screening,
+because it also averages over the women who declined.
+
+:::
+
+::: {.notes}
+A large-sample formula, the delta method, gives the interval in @exm-iv-ratio.
+The ratio estimates the [average effect in the treated](intro-causal.qmd#def-att)
+[when nobody in the comparison group can get the treatment](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#prp-no-access-in-control-arm),
+as the win notes prove.
+Here, the treated are the women who came.
+:::

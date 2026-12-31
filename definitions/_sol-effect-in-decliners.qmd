@@ -1,0 +1,19 @@
+::: {#sol-effect-in-decliners .solution}
+
+The trial in @exm-screening-trial does not support that number,
+because no woman who declined was screened in either group.
+Nothing in the data shows what screening would have done for them.
+
+@fig-screening-trial suggests that they were a different group of women,
+because many more of them died of other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+Their risk of dying of breast cancer without screening may differ too.
+The estimates in @fig-would-come are `r one(per_1000["declined", "breast_cancer"])` per 1,000 for them
+and `r one(result$would_come_rate)` per 1,000 for the women who would come,
+although both rest on few deaths.
+Even if screening halved the rate in both groups,
+it would prevent fewer deaths per 1,000 women in the group with the lower rate.
+
+The health plan would need to assume that screening prevents as many deaths per 1,000 women in one group as in the other.
+<!-- no-figure: fig-screening-trial and fig-would-come show the rates -->
+
+:::

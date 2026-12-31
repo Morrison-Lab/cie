@@ -1,0 +1,130 @@
+---
+title: "Instrumental variables"
+metadata-files:
+  - _chapter-formats.yml
+format:
+  html: default
+  revealjs:
+    output-file: instrumental-variables-slides.html
+  pdf:
+    output-file: instrumental-variables-handout.pdf
+  docx:
+    output-file: instrumental-variables-handout.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| label: setup-instrumental-variables
+#| include: false
+folder <- "tools/instrumental-variables"
+functions <- c("effect_in_screened", "plot_death_rates", "plot_would_come")
+for (f in file.path(folder, paste0(functions, ".R"))) {
+  sys.source(f, envir = knitr::knit_global())
+}
+# Freedman, Petitti, and Robins (2004), Table 1: group sizes, which they
+# rounded, and deaths in the first five years.
+women <- read.csv(file.path(folder, "screening_trial.csv"), row.names = "group")
+per_1000 <- 1000 * women[c("breast_cancer", "other")] / women$women
+result <- effect_in_screened(women)
+count <- function(x) format(x, big.mark = ",")
+one <- function(x) sprintf("%.1f", x)
+two <- function(x) sprintf("%.2f", x)
+```
+
+# Introduction
+
+Most methods in these notes need data on every [confounder](confounding.qmd#def-confounder).
+People who accept a screening test differ from people who decline it in many ways,
+and no study records all of them.
+An [instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-causal-instrument) offers another way.
+It is a variable that changes who is exposed,
+but has no other connection with the outcome.
+
+This chapter follows one question about breast cancer:
+among women who accepted screening in a trial in New York,
+how many deaths from breast cancer did it prevent in five years?
+
+The [*What If* lecture notes](https://morrison-lab.github.io/win/) (win) give the theory,
+in [their chapter on instruments](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html).
+This chapter applies that theory to the trial.
+@greenland2000introduction introduces the method for epidemiologists,
+also with a trial in which some people declined.
+
+# The trial
+
+---
+
+{{< include definitions/_exm-screening-trial.qmd >}}
+
+---
+
+{{< include definitions/_exr-compare-by-attendance.qmd >}}
+
+---
+
+{{< include definitions/_sol-compare-by-attendance.qmd >}}
+
+# The invitation as an instrument
+
+---
+
+{{< include definitions/_exm-invitation-instrument.qmd >}}
+
+---
+
+{{< include definitions/_exr-effect-in-screened.qmd >}}
+
+---
+
+{{< include definitions/_sol-effect-in-screened.qmd >}}
+
+---
+
+{{< include definitions/_exm-iv-ratio.qmd >}}
+
+# Checking the assumptions
+
+## The invitation works only through screening
+
+---
+
+{{< include definitions/_exr-letter-effect.qmd >}}
+
+---
+
+{{< include definitions/_sol-letter-effect.qmd >}}
+
+## The estimate describes the women who accepted
+
+---
+
+{{< include definitions/_exr-effect-in-decliners.qmd >}}
+
+---
+
+{{< include definitions/_sol-effect-in-decliners.qmd >}}
+
+# Instruments outside trials
+
+A trial's assignment is the easiest [instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-causal-instrument) to defend,
+because the investigators control it.
+Studies without assignment have used other variables:
+
+- A rule that starts at a [cutoff](regression-discontinuity.qmd#def-rd-cutoff) is one,
+  when crossing the cutoff changes who is exposed but does not decide it.
+  The [Regression discontinuity](regression-discontinuity.qmd) chapter calls this design a [fuzzy regression discontinuity design](regression-discontinuity.qmd#def-fuzzy-rd).
+- Inherited gene variants are another,
+  in studies called [Mendelian randomization](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-mendelian-randomization).
+
+Each new instrument needs its own argument for the three conditions.
+If the instrument changes the [exposure](intro-causal.qmd#def-action) of few people, it is a [weak instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-substantively-weak-instrument),
+and [even a small violation can cause a large bias](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#prp-iv-bias-amplification).
+
+# Further resources
+
+- @greenland2000introduction explains the method with a trial in which some people declined.
+- @freedman2004efficacy review this trial and the criticisms of it.
+- The win chapter covers the [instrumental conditions](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#def-instrumental-conditions),
+  the [effect in the people whose exposure follows the instrument](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#thm-late),
+  and [estimation by two regressions](https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html#alg-two-stage-least-squares).

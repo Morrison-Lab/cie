@@ -1,0 +1,36 @@
+::: {#sol-compare-by-attendance .solution}
+
+As @fig-screening-trial shows, women who declined screening also died more often of other causes. <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+The two groups of women may therefore differ in more than screening.
+
+```{r}
+#| label: fig-screening-trial
+#| code-fold: true
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   Women who declined screening died of other causes
+#|   at almost twice the rate of women who came.
+#| fig-alt: >-
+#|   Two dot plots of deaths per 1,000 women in five years.
+#|   Breast cancer: 1.1 in screened women, 1.5 in those who declined,
+#|   and 2.0 in usual care.
+#|   Other causes: 21 in screened women, 38 in those who declined,
+#|   and 28 in usual care.
+plot_death_rates(per_1000)
+```
+
+Per 1,000 women,
+`r one(per_1000["declined", "other"])` of those who declined died of other causes, <!-- check-term-links: allow: causes of death, not the causal sense of cause -->
+against `r one(per_1000["screened", "other"])` of those who came.
+Breast screening cannot prevent so many of these other deaths.
+The women who came may have been healthier to begin with.
+A woman who died before her first visit also counts as declined,
+which raises the death rate in that group.
+Either reason could also distort the comparison of deaths from breast cancer.
+The student's comparison may therefore have [confounding](confounding.qmd#def-confounder),
+and the data do not record what would be needed to adjust for it.
+
+The other deaths serve here as a [negative control outcome](negative-controls.qmd#def-negative-control-outcome),
+which a later chapter explains.
+
+:::
