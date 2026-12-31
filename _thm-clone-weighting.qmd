@@ -16,7 +16,7 @@ and three conditions hold in every month $\tidxalt$ for the schedule $\trtstrat$
   for every history $\pasthist$ that can occur under the schedule.
 
 Let $\outevent{\tidx}$ be 1 for a woman who has died by the end of month $\tidx$ and 0 otherwise,
-let $\outeventunder{\tidx}{\trtstrat}$ be the same indicator
+let $\outeventunder{\tidx}{\trtstrat}$ be the same [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)
 had her choices been drawn from the schedule's [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
 and let $\Stayind_\tidx$ be 1 if she is alive at the start of month $\tidx$
 and her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is still uncensored after that month's decision.
