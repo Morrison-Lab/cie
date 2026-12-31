@@ -1,0 +1,24 @@
+:::{#exm-doubly-robust}
+
+#### Two estimators that are not doubly robust
+
+```{r}
+#| label: ipw-age-only-std
+#| include: false
+propensity_age_only <- annual ~ age
+ipw_age_only <- ipw_risks(cohort, propensity_age_only)
+```
+
+The [parametric g-formula](#def-parametric-g-formula) uses only an outcome model.
+When that model leaves out family history,
+the estimate is `r sprintf("%.2f", percentage_points(gformula_age_only))` percentage points (@sol-g-formula-age-only),
+and the truth is `r sprintf("%.2f", percentage_points(true_risks))`.
+[IP weighting](ip-weighting.qmd#def-ip-weighting) uses only a propensity model.
+When that model leaves out family history,
+the estimate is `r sprintf("%.2f", percentage_points(ipw_age_only))`.
+Each method depends on one model,
+so neither is [doubly robust](#def-doubly-robust).
+
+<!-- no-figure: two estimates and the truth, all stated in the text -->
+
+:::

@@ -1,0 +1,14 @@
+::: {#sol-double-robustness}
+
+If the predicted outcome is the true mean, $\emean_{\predvar}\paren{\vZ} = \meanfnoff{\predvar}{\vZ}$.
+The second factor in @eq-aipw-error is then 0 at every $\vZ$,
+whatever the propensity model says.
+
+If the fitted propensity is the true one, $\ePr{\Predvar = \predvar \given \vZ} = \Prf{\Predvar = \predvar \given \vZ}$.
+The first factor is then 0 at every $\vZ$,
+whatever the outcome model says.
+
+In both cases the product is 0 at every $\vZ$,
+and so is its average.
+
+:::

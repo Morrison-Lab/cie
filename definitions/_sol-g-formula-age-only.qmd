@@ -1,0 +1,16 @@
+::: {#sol-g-formula-age-only}
+<!-- no-figure: one estimate, which the code prints -->
+
+```{r}
+#| label: gformula-age-only
+#| collapse: false
+outcome_age_only <- died ~ annual + age
+gformula_age_only <- gformula_risks(cohort, outcome_age_only)
+round(percentage_points(gformula_age_only), 2)
+```
+
+The estimate has the wrong sign.
+Family history raises both the chance of annual screening and the risk.
+A model without it credits the extra risk of women with a family history to annual screening.
+
+:::
