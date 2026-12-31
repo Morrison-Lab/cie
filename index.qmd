@@ -61,7 +61,7 @@ with links on its page.
 ## Rules that start at a cutoff
 
 9. The [Regression discontinuity](regression-discontinuity.qmd) chapter
-   compares people just below and just above the age at which a rule begins to cover them.
+   compares people slightly younger and slightly older than the age at which a rule begins to cover them.
 
 ## One question about screening, in simulated cohorts
 
