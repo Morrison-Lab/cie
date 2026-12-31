@@ -20,6 +20,7 @@ project:
     - bias-analyses.qmd
     - measurement-bias.qmd
     - d_in_d.qmd
+    - regression-discontinuity.qmd
     - target-trial-emulation.qmd
     - ip-weighting.qmd
     - standardization.qmd
@@ -71,6 +72,8 @@ website:
             href: measurement-bias.qmd
           - text: "Difference in differences analyses"
             href: d_in_d.qmd
+          - text: "Regression discontinuity"
+            href: regression-discontinuity.qmd
           - text: "Target trial emulation"
             href: target-trial-emulation.qmd
           - text: "Inverse probability weighting"
@@ -107,6 +110,7 @@ website:
       - bias-analyses.qmd
       - measurement-bias.qmd
       - d_in_d.qmd
+      - regression-discontinuity.qmd
       - target-trial-emulation.qmd
       - ip-weighting.qmd
       - standardization.qmd

@@ -1,0 +1,14 @@
+::: {#exr-rd-identification}
+
+#### Causal meaning of the jump
+
+Consider a [sharp design](#def-sharp-rd) in which
+the people at or above the [cutoff](#def-rd-cutoff) are the exposed ones, as in @eq-sharp-rd,
+and some people have values of $\Runvar$ as close to the cutoff as we like on both sides.
+Suppose that [consistency](intro-causal.qmd#def-consistency)
+and [continuity at the cutoff](#def-continuity-at-cutoff) hold.
+
+Show that the jump in the mean outcome at the cutoff equals
+$\Expf{\potout{1} - \potout{0} \given \Runvar = \cutoff}$.
+
+:::

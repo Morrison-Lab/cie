@@ -1,0 +1,9 @@
+::: {#exr-rd-bandwidth}
+
+#### The narrower interval
+
+In @fig-rd-bandwidth the widest [bandwidth](#def-rd-bandwidth) gives the narrowest confidence interval for the jump.
+
+Is that a sufficient reason to report the analysis with ten years on each side?
+
+:::

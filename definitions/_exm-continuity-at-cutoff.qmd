@@ -1,0 +1,45 @@
+::: {#exm-continuity-at-cutoff}
+
+#### Rules with a later starting age
+
+Imagine that no rule in @exm-sharp-rd applied before age 45.
+Women of 41 would then be unexposed.
+[Continuity at the cutoff](#def-continuity-at-cutoff) says that
+the share with a mammogram would then pass through age 40 without a jump,
+because a woman's health, worries, and doctors do not change suddenly on her 40th birthday.
+
+In @fig-continuity-at-cutoff,
+the line through ages 35 to 39 is carried on to age 40,
+where it stands for that missing share.
+The line through ages 41 to 45 is carried back to age 40 in the same way.
+Each line is a weighted least-squares fit to the five shares,
+with weights of one over the squared standard error.
+Each share is placed at the middle of its year of age.
+
+```{r}
+#| label: fig-continuity-at-cutoff
+#| code-fold: true
+#| fig-height: 3
+#| fig-cap: >-
+#|   Under continuity, each side's line can be carried to the cutoff (dashes).
+#|   The arrow is the jump between the two lines at age 40,
+#|   for women exposed during the whole past year.
+#| fig-alt: !expr alt_continuity
+plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
+draw_side(by_age, "mammogram", above = FALSE, bandwidth = 5)
+draw_side(by_age, "mammogram", above = TRUE, bandwidth = 5)
+start <- fit_side(by_age, "mammogram", FALSE, 5)$coefficients[1]
+end <- fit_side(by_age, "mammogram", TRUE, 5)$coefficients[1]
+alt_continuity <- sprintf(
+  paste(
+    "The dots of the previous figure with two straight lines. One goes",
+    "through ages 35 to 39 and reaches about %.0f percent at age 40. The",
+    "other goes through ages 41 to 45 and starts from about %.0f percent",
+    "at age 40. An arrow points up from the first line to the second."
+  ),
+  start, end
+)
+arrows(40, start, 40, end, length = 0.1, lwd = 2, col = "darkorange")
+```
+
+:::

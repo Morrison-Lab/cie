@@ -1,0 +1,15 @@
+::: {#def-continuity-at-cutoff}
+
+#### continuity at the cutoff
+
+Let $\potout{\predvar}$ be a person's [potential outcome](intro-causal.qmd#def-potential-outcome)
+under [exposure](intro-causal.qmd#def-action) level $\predvar$.
+**Continuity at the cutoff** holds when,
+for each of the two levels $\predvar$,
+the mean potential outcome does not jump at the [cutoff](#def-rd-cutoff) of the [running variable](#def-running-variable)
+[@hahn2001identification]:
+
+$$\lim_{\runvar \to \cutoff} \Expf{\potout{\predvar} \given \Runvar = \runvar}
+= \Expf{\potout{\predvar} \given \Runvar = \cutoff}$$ {#eq-continuity-at-cutoff}
+
+:::
