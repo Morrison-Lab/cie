@@ -1,0 +1,13 @@
+::: {#exr-who-attends}
+
+#### Volunteers for a screening trial
+
+Volunteers aged 55 to 74 years enrolled in the Prostate, Lung, Colorectal, and Ovarian Cancer Screening Trial.
+In its early years,
+the volunteers' death rate from all causes other than the four cancers <!-- check-term-links: allow: cause of death, not the causal sense of cause -->
+was 43% of the rate expected from the United States population [@pinsky2007evidence].
+The comparison included both arms of the trial.
+
+Explain why screening cannot account for this difference.
+
+:::

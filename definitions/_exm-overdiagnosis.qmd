@@ -1,0 +1,56 @@
+::: {#exm-overdiagnosis}
+
+#### Overdiagnosis by age at the screen
+
+```{r}
+#| label: overdiagnosis-shares
+#| include: false
+overdiagnosed_share <- 100 * mean(overdiagnosed[screen_detected])
+by_age <- data.frame(age = screen_ages)
+by_age$share <- 100 * vapply(
+  screen_ages,
+  function(age) mean(overdiagnosed[with_screening$screen_age == age]),
+  numeric(1)
+)
+stopifnot(
+  overdiagnosed_share > ryser$lower, overdiagnosed_share < ryser$upper
+)
+```
+
+In the simulated cohort, `r round(overdiagnosed_share, 1)`% of the cancers that the program finds
+are [overdiagnosed](#def-overdiagnosis).
+The study that supplied the simulation's rates estimated `r ryser$overall`%
+(95% prediction interval `r ryser$lower`% to `r ryser$upper`%) [@ryser2022overdiagnosis].
+
+@fig-overdiagnosis shows that the share rises with age in both.
+An older woman is more likely to die of something else
+before her cancer gives symptoms.
+
+```{r}
+#| label: fig-overdiagnosis
+#| fig-height: 3.2
+#| fig-cap: >-
+#|   Overdiagnosed share of screen-detected cancers by age at the screen,
+#|   for a mammogram every two years from age 50 to 74.
+#|   Bars are the simulated cohort.
+#|   Points are published estimates for the first and last screens.
+#| fig-alt: >-
+#|   Bars for screens at ages 50 to 74 that rise from about 11 percent to
+#|   about 27 percent. Two points near the tops of the first and last bars
+#|   mark published estimates of 11.5 percent and 23.6 percent.
+published_shares <- data.frame(
+  age = c(50, 74),
+  share = c(ryser$age_50, ryser$age_74)
+)
+ggplot2::ggplot(by_age) +
+  ggplot2::aes(x = age, y = share) +
+  ggplot2::geom_col(fill = "#56B4E9", width = 1.5) +
+  ggplot2::geom_point(data = published_shares, size = 3) +
+  ggplot2::labs(
+    x = "Age at the screen (years)",
+    y = "Overdiagnosed (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+:::
