@@ -12,7 +12,8 @@ the jump in @exm-rd-identification could come from the insurance.
 #| code-fold: true
 #| fig-height: 2.8
 #| fig-cap: >-
-#|   The share of women with health insurance does not jump at age 40.
+#|   The share of women with health insurance
+#|   shows no sign of a jump at age 40.
 #| fig-alt: !expr alt_insurance
 alt_insurance <- sprintf(
   paste(

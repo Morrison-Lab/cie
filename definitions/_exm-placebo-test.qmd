@@ -17,7 +17,7 @@ California joins the [donor pool](#def-donor-pool) of the other states here, as 
 #| fig-alt: !expr alt_placebo
 gaps <- t(vapply(
   rownames(sales), function(state) gap_by_year(sales, state, last = 1988),
-  numeric(ncol(sales))
+  FUN.VALUE = sales["California", ] # a number for each named year
 ))
 donor_gaps <- gaps[rownames(gaps) != "California", later]
 alt_placebo <- sprintf(

@@ -1,41 +1,28 @@
+#!/usr/bin/env python3
 """Install the third-party Quarto extensions that this repository does not vendor.
 
-`coatless-quarto/custom-callout` publishes no license, so a copy of it is not
-committed here; this script fetches it at a pinned commit instead.
+`coatless-quarto/custom-callout` is under the GNU Affero General Public License
+3.0 (its LICENSE file), and a repository that committed a copy would have to
+ship that license's text with it; this script fetches it at a pinned commit
+instead (Morrison-Lab/csci201#32).
 Run as a Quarto `pre-render` script, before any other, so the extension is in
 `_extensions/` by the time a page's filters are resolved.
 An extension that is already installed is left alone.
-To change a pin, edit EXTENSIONS and nothing else.
+To change a pin, edit `tools/install_extensions/config.py` and nothing else.
+
+This file and `tools/install_extensions/` come from Morrison-Lab/qwt.
+Sites made from qwt receive them through `sync-site-scaffolding.yml`,
+so change them in qwt, not in a site.
 """
 
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
-# Each entry: (installed path under `_extensions/`, upstream repository,
-# commit, path of the extension inside that repository).
-EXTENSIONS = [
-    (
-        "coatless-quarto/custom-callout",
-        "https://github.com/coatless-quarto/custom-callout",
-        "dca63b4f7178f7b544c10196202665029adca1a7",
-        "_extensions/custom-callout",
-    ),
-]
-
-
-def run(*args, cwd=None):
-    subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True)
-
-
-def install(target, repository, commit, source):
-    with tempfile.TemporaryDirectory() as scratch:
-        run("git", "init", "--quiet", scratch)
-        run("git", "fetch", "--quiet", "--depth", "1", repository, commit, cwd=scratch)
-        run("git", "checkout", "--quiet", "FETCH_HEAD", cwd=scratch)
-        shutil.copytree(Path(scratch) / source, target)
+from install_extensions.config import EXTENSIONS
+from install_extensions.fix_font_path import fix_font_path
+from install_extensions.install import install
 
 
 def main():
@@ -47,13 +34,20 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         try:
             install(target, repository, commit, source)
+            fix_font_path(target)
         except subprocess.CalledProcessError as err:
+            shutil.rmtree(target, ignore_errors=True)
             print(
                 f"install-extensions: could not fetch {repository} at {commit}: "
                 f"{err.stderr.strip()}",
                 file=sys.stderr,
             )
             sys.exit(1)
+        except BaseException:
+            # A half-finished install must not satisfy the `exists()` check
+            # on the next run, so a failed patch removes the copy.
+            shutil.rmtree(target, ignore_errors=True)
+            raise
         print(f"install-extensions: installed {path} from {repository}@{commit[:8]}")
 
 

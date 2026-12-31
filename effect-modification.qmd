@@ -267,6 +267,14 @@ multiply it by the [weight for the choice of strategy](ip-weighting.qmd#def-ip-w
 
 ---
 
+{{< include definitions/_exr-referral-card.qmd >}}
+
+---
+
+{{< include definitions/_sol-referral-card.qmd >}}
+
+---
+
 {{< include definitions/_exr-transport-hidden-trait.qmd >}}
 
 ---
