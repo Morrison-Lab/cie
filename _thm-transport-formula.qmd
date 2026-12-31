@@ -1,0 +1,26 @@
+:::{#thm-transport-formula}
+
+#### the target effect equals the study's group effects averaged over the target population
+
+Suppose [transportability](#def-transportability) given discrete covariates $\vZ$.
+Then the [average causal effect](intro-causal.qmd#def-ace) in the target population
+equals the average of the study's group [effects](intro-causal.qmd#def-effect),
+weighted by the shares of the groups in the target population
+[@westreich2017transportability]:
+
+$$
+\begin{aligned}
+&\Expf{\potout{\predvar} - \potout{\predvar'} \given \text{target}}
+\\ &= \sumover{\vz} \Expf{\potout{\predvar} - \potout{\predvar'} \given \vZ = \vz, \text{study}} \Prf{\vZ = \vz \given \text{target}}
+\end{aligned}
+$$ {#eq-transport-formula}
+
+:::
+
+---
+
+::: {.proof}
+
+By @sol-transport-formula.
+
+:::

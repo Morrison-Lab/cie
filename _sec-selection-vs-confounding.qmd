@@ -1,0 +1,34 @@
+# Comparing selection bias with collider bias and confounding {#sec-selection-vs-confounding}
+
+A common [effect](intro-causal.qmd#def-effect) of two variables is a [collider](causal-diagrams.qmd#def-collider)
+on the [path](causal-diagrams.qmd#def-path) that joins them through it.
+So [selection bias](#def-selection-bias), as defined here, is a form of [collider bias](collider-bias.qmd#def-collider-bias):
+the form that distorts the association between an [exposure](intro-causal.qmd#def-action) and an outcome.
+Sackett's [hospital sample](collider-bias.qmd#fig-sackett) is an example.
+
+---
+
+[Confounding](confounding.qmd#def-confounder) and [selection bias](#def-selection-bias) both make the exposed and unexposed people in an analysis differ in risk,
+even when the exposure has no effect on the outcome.
+They come from opposite structures, as @tbl-selection-vs-confounding shows.
+
+::: {#tbl-selection-vs-confounding}
+
+| | [Confounding](confounding.qmd#def-confounder) | [Selection bias](#def-selection-bias) |
+|:---|:---|:---|
+| Source | a common [cause](intro-causal.qmd#def-cause) of [exposure](intro-causal.qmd#def-action) and outcome | a common [effect](intro-causal.qmd#def-effect) of the exposure (or a cause of it) and the outcome (or a cause of it) |
+| Mistake in the analysis | does not adjust for the common cause | conditions on the common effect |
+| Randomizing the exposure | prevents it | does not prevent it, if the selection happens afterward |
+
+Two structures that bias a comparison [@hernan2020causal, sec. 8.3].
+
+:::
+
+---
+
+The names do not always follow the structures.
+Statisticians and econometricians often call both kinds of bias selection bias,
+because people are also "selected" into an [exposure](intro-causal.qmd#def-action)
+[@hernan2020causal, p. 113].
+A [causal diagram](causal-diagrams.qmd#def-dag) shows which one a study has,
+whatever its authors call it.

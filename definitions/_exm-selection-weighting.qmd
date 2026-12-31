@@ -1,0 +1,67 @@
+:::{#exm-selection-weighting}
+
+#### Removing the bias from the simulated trial
+
+The trial of @exm-loss-to-follow-up assigned [strategies](intro-causal.qmd#def-action) by coin toss,
+so its [IP weight](ip-weighting.qmd#def-ip-weights) for the strategy is 2 for every woman
+and does not change a weighted mean.
+The [selection weights](#def-selection-weight) of @exm-selection-weight are enough.
+A bootstrap that fits the model for staying again in each resample gives the intervals.
+
+```{r}
+#| label: weighted-estimate
+set.seed(3)
+resampled <- replicate(200, {
+  rows <- sample.int(nrow(trial), replace = TRUE)
+  estimates_from_stayers(trial[rows, ])
+})
+intervals <- apply(resampled, MARGIN = 1, FUN = stats::quantile,
+                   probs = c(0.025, 0.975))
+results <- data.frame(
+  analysis = colnames(intervals),
+  estimate = estimates_from_stayers(trial),
+  lower = intervals[1, ],
+  upper = intervals[2, ]
+)
+```
+
+@fig-weighted-estimate compares the two analyses with the true [risk difference](intro-causal.qmd#def-causal-rd).
+The complete cases give `r sprintf("%.2f", 100 * results["Complete cases", "estimate"])` percentage points,
+and the truth, `r sprintf("%.2f", 100 * true_rd)`, is far outside their interval.
+The weighted estimate is `r sprintf("%.2f", 100 * results["Weighted", "estimate"])`,
+and its interval includes the truth.
+Both analyses use the outcomes of the same women.
+
+```{r}
+#| label: fig-weighted-estimate
+#| fig-cap: >-
+#|   Ten-year risk difference in the simulated trial,
+#|   estimated from the women who stay,
+#|   with 95% bootstrap intervals.
+#|   The dashed line marks the true value.
+#| fig-alt: >-
+#|   Dot plot with intervals. The complete-case estimate is about 0.1
+#|   percentage points. Its interval includes the gray line at zero and lies
+#|   far to the right of the dashed line at -2.8. The weighted estimate is
+#|   about -2.2, and its interval includes the dashed line.
+#| fig-height: 2.4
+ggplot2::ggplot(results) +
+  ggplot2::aes(x = 100 * estimate, y = analysis) +
+  ggplot2::geom_vline(xintercept = 0, color = "gray70") +
+  ggplot2::geom_vline(xintercept = 100 * true_rd, linetype = "dashed") +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(xmin = 100 * lower, xmax = 100 * upper),
+    color = "#0072B2"
+  ) +
+  ggplot2::labs(
+    x = "Risk difference, annual minus biennial (percentage points)",
+    y = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+More women would not have helped the [complete-case analysis](#def-complete-case-analysis).
+With these losses, it approaches `r sprintf("%.2f", 100 * expected_complete_case_rd(risk_by_history(trial, params = params)))` percentage points
+as the trial grows.
+
+:::

@@ -1,0 +1,9 @@
+::: {#exr-asbestos-ratio}
+
+#### Comparing the ratios of the rates
+
+Use the rates in @tbl-asbestos again.
+
+Does asbestos work multiply the rate by about the same factor in smokers and in men who did not smoke?
+
+:::

@@ -1,0 +1,19 @@
+::: {.solution}
+<!-- no-figure: a derivation -->
+Apply the assumptions one at a time:
+
+$$
+\begin{aligned}
+&\Expf{\Outvar \given \Predvar = \predvar, \Selvar = 1, \vZ = \vz}
+\\ &= \Expf{\potout{\predvar, \selvar = 1} \given \Predvar = \predvar, \Selvar = 1, \vZ = \vz}
+&& \text{(observed outcome)}
+\\ &= \Expf{\potout{\predvar, \selvar = 1} \given \Predvar = \predvar, \vZ = \vz}
+&& \text{(staying)}
+\\ &= \Expf{\potout{\predvar, \selvar = 1} \given \vZ = \vz}
+&& \text{(strategy)}
+\end{aligned}
+$$ {#eq-selection-stratum-mean}
+
+So within each value of the covariates,
+the people who stay show what would have happened to everybody.
+:::

@@ -1,0 +1,11 @@
+::: {#sol-asbestos-sum}
+
+Asbestos alone adds `r sprintf("%.1f - %.1f = %.1f", asbestos_only, neither, asbestos_only - neither)` deaths per 100,000 man-years,
+and smoking alone adds `r sprintf("%.1f - %.1f = %.1f", smoking_only, neither, smoking_only - neither)`.
+Added to the rate with neither [exposure](intro-causal.qmd#def-action), the total is
+`r sprintf("%.1f + %.1f + %.1f = %.1f", neither, asbestos_only - neither, smoking_only - neither, expected_sum)`.
+The observed rate, `r both`, is more than three times as high.
+
+<!-- no-figure: a sum; the next example draws it -->
+
+:::

@@ -1,0 +1,9 @@
+::: {#sol-asbestos-ratio}
+
+Yes, the two factors are almost equal.
+The factor is `r sprintf("%.1f / %.1f = %.1f", both, smoking_only, both / smoking_only)` in smokers
+and `r sprintf("%.1f / %.1f = %.1f", asbestos_only, neither, asbestos_only / neither)` in men who did not smoke.
+
+<!-- no-figure: two divisions of the rates in the previous figure -->
+
+:::

@@ -1,0 +1,18 @@
+::: {#sol-interaction-modification}
+
+Two steps give the result:
+
+$$
+\begin{aligned}
+\Expf{\potout{\predvar} \given \Trtvar = \trtvar}
+&= \Expf{\potout{\predvar, \trtvar} \given \Trtvar = \trtvar}
+&& \text{(consistency)}
+\\ &= \Expf{\potout{\predvar, \trtvar}}
+&& \text{(randomization)}
+\end{aligned}
+$$ {#eq-randomized-second-exposure}
+
+[Consistency](intro-causal.qmd#def-consistency) applies to the second [exposure](intro-causal.qmd#def-action):
+for a person whose second exposure is already $\trtvar$, setting it to $\trtvar$ changes nothing.
+
+:::

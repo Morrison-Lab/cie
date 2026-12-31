@@ -10,12 +10,13 @@ that arises because people who choose it already have a different risk of the ou
 :::
 
 ::: {.notes}
-Healthy screenee bias is also called *self-selection bias* or the *healthy volunteer effect*. <!-- check-term-links: allow: a name for this bias, not a causal effect -->
+Healthy screenee bias is also called *self-selection bias*.
+It is what the [healthy volunteer effect](selection-bias.qmd#def-healthy-volunteer-effect) does to such a comparison.
 Despite the word "selection",
 it is [confounding](confounding.qmd#def-confounder) in the terms of this book:
 a shared [cause](intro-causal.qmd#def-cause) of attendance and the outcome, such as general health, is a [confounder](confounding.qmd#def-confounder).
-[Selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias) in the narrower sense comes from conditioning on a [collider](causal-diagrams.qmd#def-collider),
-as the [collider bias chapter](collider-bias.qmd) explains.
+[Selection bias](selection-bias.qmd#def-selection-bias) in the narrower sense comes from conditioning on a [collider](causal-diagrams.qmd#def-collider),
+as the [selection bias chapter](selection-bias.qmd#sec-selection-vs-confounding) explains.
 
 A second source has the same name in some papers.
 People already diagnosed with the cancer are no longer offered screening,
