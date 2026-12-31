@@ -1,0 +1,11 @@
+::: {#exr-ten-year-survivor}
+
+#### Becoming a ten-year survivor
+
+The woman of @exm-survival-gain dies at age 70 in both of her possible histories.
+A cancer registry counts her as a ten-year survivor
+if she is alive ten years after her diagnosis.
+
+In which of the two histories does the registry count her as a ten-year survivor?
+
+:::

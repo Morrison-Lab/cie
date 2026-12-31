@@ -1,0 +1,13 @@
+::: {#exr-survival-gain}
+
+#### Survival without a longer life
+
+A screen finds a woman's cancer,
+which symptoms would otherwise have revealed later.
+Let $\text{death}$ denote her age at death,
+which is the same with or without the screen.
+
+Derive a formula for the number of years that the screen adds to her survival from diagnosis,
+in terms of her [lead time](#def-lead-time).
+
+:::

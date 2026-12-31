@@ -1,0 +1,111 @@
+::: {#exm-two-worlds}
+
+#### A cohort with no benefit and a cohort with one<!-- check-example-placement: allow: it compares all three problems with mortality, after the section that defines them -->
+
+```{r}
+#| label: two-worlds
+#| include: false
+benefit_params <- default_natural_history_params(survival_gain = 1.5)
+benefit_screening <- apply_screening(
+  women, screen_ages, benefit_params,
+  seed = 2026
+)
+stopifnot(identical(benefit_screening$route, with_screening$route))
+cohorts <- list(
+  "Screening helps nobody" = with_screening,
+  "Screening delays deaths" = benefit_screening
+)
+follow_up <- 0:25
+control_death <- ifelse(
+  no_screening$cause == "breast cancer", no_screening$death, Inf
+)
+control_mortality <- compute_cumulative_risk(control_death, 50 + follow_up)
+two_worlds <- NULL
+for (name in names(cohorts)) {
+  arm <- cohorts[[name]]
+  arm_death <- ifelse(arm$cause == "breast cancer", arm$death, Inf)
+  two_worlds <- rbind(two_worlds, data.frame(
+    cohort = name,
+    years = rep(follow_up, 2),
+    arm = rep(c("Screening", "No screening"), each = length(follow_up)),
+    mortality = c(
+      compute_cumulative_risk(arm_death, 50 + follow_up),
+      control_mortality
+    )
+  ))
+}
+two_worlds$cohort <- factor(two_worlds$cohort, levels = names(cohorts))
+at_end <- two_worlds[two_worlds$years == 25, ]
+end_screening <- at_end$mortality[at_end$arm == "Screening"]
+end_control <- control_mortality[follow_up == 25]
+survival_benefit <- 100 * compute_case_survival(
+  benefit_screening[screen_detected, ],
+  benefit_screening$diagnosis[screen_detected], 10
+)
+stopifnot(end_screening[1] == end_control, end_screening[2] < end_control)
+```
+
+In a second simulated cohort, finding a cancer by screening multiplies the time
+from the start of symptoms to death from the cancer by `r benefit_params$survival_gain`.
+@tbl-two-worlds shows what a trial that randomized the women at age 50 would find,
+apart from chance,
+since the same simulated women appear in both arms.
+
+```{r}
+#| label: tbl-two-worlds
+#| tbl-cap: >-
+#|   Two simulated trials of screening.
+#|   Survival is breast cancer survival ten years from diagnosis,
+#|   for screen-detected cancers
+#|   and for all cancers in the arm without screening.
+#|   Deaths are from breast cancer per 1000 randomized women in 25 years.
+summary_table <- data.frame(
+  cohort = names(cohorts),
+  survival_screened = c(at_ten[["screen"]], survival_benefit),
+  survival_control = at_ten[["clinical"]],
+  deaths_screened = end_screening,
+  deaths_control = end_control
+)
+knitr::kable(
+  summary_table,
+  digits = 1,
+  col.names = c(
+    "Cohort", "Survival, screened (%)", "Survival, control (%)",
+    "Deaths, screened", "Deaths, control"
+  )
+)
+```
+
+Survival favors screening in both trials.
+Mortality differs only in the trial where screening works,
+as @fig-two-worlds shows.
+
+```{r}
+#| label: fig-two-worlds
+#| fig-height: 2.3
+#| fig-cap: >-
+#|   Breast cancer deaths per 1000 women,
+#|   from randomization at age 50, in two simulated trials.
+#| fig-alt: >-
+#|   Two panels of rising curves over 25 years. When screening helps nobody,
+#|   the two arms have the same curve. When screening delays deaths, the
+#|   curve of the screening arm falls below the other after several years.
+ggplot2::ggplot(two_worlds) +
+  ggplot2::aes(x = years, y = mortality, color = arm, linetype = arm) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::facet_wrap(ggplot2::vars(cohort)) +
+  ggplot2::scale_color_manual(values = screening_colors) +
+  ggplot2::scale_linetype_manual(
+    values = c("Screening" = "dashed", "No screening" = "solid")
+  ) +
+  ggplot2::labs(
+    x = "Years since randomization",
+    y = "Deaths per 1000",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

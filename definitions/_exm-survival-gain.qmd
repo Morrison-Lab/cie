@@ -1,0 +1,49 @@
+::: {#exm-survival-gain}
+
+#### One woman's survival from diagnosis
+
+Suppose the woman of @exr-earlier-diagnosis dies at age 70 with or without the mammogram.
+@fig-survival-gain shows her two possible histories.
+Her survival from diagnosis is $70 - 58 = 12$ years with the mammogram
+and $70 - 63 = 7$ years without it.
+The difference is her [lead time](#def-lead-time) of 5 years,
+as @prp-survival-gain says.
+She did not live a day longer.
+
+```{r}
+#| label: fig-survival-gain
+#| fig-height: 2.4
+#| fig-cap: >-
+#|   One woman's survival from diagnosis with and without screening,
+#|   when screening does not change her age at death.
+#| fig-alt: >-
+#|   Two horizontal bars that both end at death at age 70. The bar with
+#|   screening starts at diagnosis at 58 and is 12 years long. The bar
+#|   without screening starts at 63 and is 7 years long.
+histories <- data.frame(
+  world = c("Screening", "No screening"),
+  diagnosis = c(58, 63),
+  death = c(70, 70)
+)
+ggplot2::ggplot(histories) +
+  ggplot2::aes(y = world, color = world) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = diagnosis, xend = death, yend = world),
+    linewidth = 5
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      x = (diagnosis + death) / 2,
+      label = paste(death - diagnosis, "years")
+    ),
+    vjust = -1.1,
+    color = "black"
+  ) +
+  ggplot2::geom_vline(xintercept = 70, linetype = "dashed") +
+  ggplot2::scale_color_manual(values = screening_colors, guide = "none") +
+  ggplot2::xlim(56, 71) +
+  ggplot2::labs(x = "Age (years)", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+:::

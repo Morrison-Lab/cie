@@ -1,0 +1,15 @@
+::: {#def-lead-time-bias}
+
+#### Lead-time bias
+
+**Lead-time bias** is the bias in a comparison of survival from diagnosis
+that arises because screening starts the count of years earlier,
+by each woman's [lead time](#def-lead-time)
+[@morrison1982effects; @wikipedia_lead_time_bias].
+<!-- def-prose-ok: a source of bias in many comparisons; @prp-survival-gain gives its size for one woman -->
+
+:::
+
+::: {.notes}
+@feinleib1969pitfalls is an early paper on the pitfalls of evaluating a screening program.
+:::

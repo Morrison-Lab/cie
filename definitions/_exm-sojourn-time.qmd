@@ -1,0 +1,36 @@
+::: {#exm-sojourn-time}
+
+#### Sojourn times of breast cancers
+
+@ryser2022overdiagnosis fitted a natural history model
+to the screening records of women in the United States.
+They estimated that `r 100 * default_natural_history_params()$nonprogressive`% of detectable cancers would never give symptoms.
+In the others, the average [sojourn time](#def-sojourn-time) was `r default_natural_history_params()$mean_sojourn` years.
+@fig-sojourn-time shows the exponential distribution with that average.
+Many cancers give symptoms within two years,
+but some stay silent for more than fifteen.
+
+```{r}
+#| label: fig-sojourn-time
+#| fig-height: 3
+#| fig-cap: >-
+#|   Share of breast cancers still without symptoms
+#|   by years since they became detectable,
+#|   among cancers that eventually give symptoms.
+#| fig-alt: >-
+#|   A curve that falls from 100 percent at zero years to about 74 percent
+#|   at two years, 37 percent at 6.6 years, and 10 percent at fifteen years.
+silent <- data.frame(years = seq(0, 25, by = 0.25))
+silent$share <- 100 *
+  exp(-silent$years / default_natural_history_params()$mean_sojourn)
+ggplot2::ggplot(silent) +
+  ggplot2::aes(x = years, y = share) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Years since the cancer became detectable",
+    y = "Still without symptoms (%)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+:::
