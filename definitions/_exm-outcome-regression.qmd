@@ -23,7 +23,8 @@ but they would hold fewer women.
 #|   history, risks go from about 3 to 4 percent at ages 40 to 49 to about 9
 #|   percent (annual) and 13 percent (biennial) at 70 to 74. With one, they
 #|   go from about 11 and 13 percent to 23 percent (annual) and 61 percent
-#|   (biennial), after a sharp jump from 27 percent at 60 to 69.
+#|   (biennial) at 70 to 74. The biennial risk is about 27 percent at 60 to
+#|   69, so it more than doubles in the last age group.
 #| fig-height: 3.2
 cohort <- cohort |>
   dplyr::mutate(
