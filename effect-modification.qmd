@@ -193,7 +193,7 @@ for binary [treatments](intro-causal.qmd#def-action) and a binary outcome.
 ## Telling interaction from effect modification
 
 [Effect modification](#def-additive-effect-modification) compares the [effect](intro-causal.qmd#def-effect) of one [exposure](intro-causal.qmd#def-action) between groups of people.
-[Interaction](#def-additive-interaction) compares the effect of one exposure
+[Additive interaction](#def-additive-interaction) compares the effect of one exposure
 between two settings of another exposure that we could also change
 [@vanderweele2009distinction].
 

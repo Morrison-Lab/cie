@@ -14,7 +14,7 @@ when all of them have a family history,
 and about `r sprintf("%.0f", -10 * none$difference)`
 when none of them does.
 The total number of deaths falls by less,
-because some of these women die of [something else](competing-events.qmd#def-competing-event) within the 10 years. <!-- check-forward-crossrefs: allow: a pointer to a later chapter, not a prerequisite -->
+because some of these women die of a [competing event](competing-events.qmd#def-competing-event) within the 10 years. <!-- check-forward-crossrefs: allow: a pointer to a later chapter, not a prerequisite -->
 
 ```{r}
 #| label: fig-effect-by-history
