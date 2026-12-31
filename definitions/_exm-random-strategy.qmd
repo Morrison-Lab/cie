@@ -5,17 +5,17 @@
 <!-- no-figure: a formula with three cases -->
 
 Let $\Trtvar_\tidxalt$ be 1 for a woman who is screened in month $\tidxalt$, and 0 otherwise.
-Let $S_\tidxalt$ denote the months since her last mammogram,
-which are part of her history $H_\tidxalt$.
-A schedule whose window runs from month $m_1$ to month $m_2$ after a mammogram
+Let $\Timesince_\tidxalt$ denote the months since her last mammogram,
+which are part of her history $\Pasthist_\tidxalt$.
+A schedule whose window runs from month $\windowstart$ to month $\windowend$ after a mammogram
 is a [random treatment strategy](#def-random-strategy):
 
 $$
-g_\tidxalt\paren{1 \given h} =
+\trtstratatf{\tidxalt}{1 \given \pasthist} =
 \begin{cases}
-0 & \text{if } S_\tidxalt < m_1 \\
-\condPr{\Trtvar_\tidxalt = 1}{H_\tidxalt = h} & \text{if } S_\tidxalt \in [m_1, m_2) \\
-1 & \text{if } S_\tidxalt = m_2
+0 & \text{if } \Timesince_\tidxalt < \windowstart \\
+\condPr{\Trtvar_\tidxalt = 1}{\Pasthist_\tidxalt = \pasthist} & \text{if } \Timesince_\tidxalt \in [\windowstart, \windowend) \\
+1 & \text{if } \Timesince_\tidxalt = \windowend
 \end{cases}
 $$ {#eq-schedule-probabilities}
 

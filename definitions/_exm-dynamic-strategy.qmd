@@ -5,7 +5,7 @@
 <!-- no-figure: the next example plots the histories of women who followed this strategy -->
 
 "Annual after an abnormal result, and biennial otherwise" is a [dynamic strategy](#def-dynamic-strategy),
-with $g_\tidx\paren{\covhist{\tidx}} = 1$
+with $\trtstratatf{\tidx}{\covhist{\tidx}} = 1$
 if the result in round $\tidx$ is abnormal,
 and 0 if it is normal.
 It can give two women different [treatment histories](#def-treatment-history):

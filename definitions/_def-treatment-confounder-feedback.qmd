@@ -3,7 +3,7 @@
 #### Treatment-confounder feedback
 
 **Treatment-confounder feedback** occurs
-when a [confounder](confounding.qmd#def-confounder) $L_\tidx$ of a later [treatment](intro-causal.qmd#def-action) $\Trtvar_\tidx$
+when a [confounder](confounding.qmd#def-confounder) $\Adjcov_\tidx$ of a later [treatment](intro-causal.qmd#def-action) $\Trtvar_\tidx$
 is itself affected by an earlier treatment $\Trtvar_\tidxalt$, with $\tidxalt < \tidx$
 [@hernan2020causal, sec. 20.1].
 <!-- def-prose-ok: a statement about arrows in a causal diagram, not a quantity -->

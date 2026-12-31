@@ -3,10 +3,10 @@
 #### Undoing every choice
 
 Make the assumptions of @exr-one-round-of-weighting,
-and suppose [consistency](intro-causal.qmd#def-consistency) holds for $g$:
-a [follower](#def-following-strategy) of $g$ has $\Outvar = \potout{g}$.
+and suppose [consistency](intro-causal.qmd#def-consistency) holds for $\trtstrat$:
+a [follower](#def-following-strategy) of $\trtstrat$ has $\Outvar = \potout{\trtstrat}$.
 Let $\ipw$ denote the [IP weight over time](#def-ip-weights-over-time).
 
-Derive the value of $\Expf{\indicp{\trtfullhist = \fullhist{g}} \ipw \Outvar}$.
+Derive the value of $\Expf{\indicp{\trtfullhist = \trtstratfullhist} \ipw \Outvar}$.
 
 :::

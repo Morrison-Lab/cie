@@ -4,8 +4,8 @@
 
 @fig-feedback-dag draws the first two rounds of the simulated cohort,
 without family history and age.
-The result $L_1$ is a [confounder](confounding.qmd#def-confounder) for the choice $\Trtvar_1$,
-because the [path](causal-diagrams.qmd#def-path) $\Trtvar_1 \leftarrow L_1 \leftarrow \Unmconf \to \Outvar$ is a [backdoor path](confounding.qmd#def-backdoor-path).
+The result $\Adjcov_1$ is a [confounder](confounding.qmd#def-confounder) for the choice $\Trtvar_1$,
+because the [path](causal-diagrams.qmd#def-path) $\Trtvar_1 \leftarrow \Adjcov_1 \leftarrow \Unmconf \to \Outvar$ is a [backdoor path](confounding.qmd#def-backdoor-path).
 The same result is affected by the earlier choice $\Trtvar_0$.
 So there is [treatment-confounder feedback](#def-treatment-confounder-feedback).
 
@@ -36,10 +36,10 @@ feedback_dag <- dagify(
 ggdag(feedback_dag, text_size = 4) + theme_dag()
 ```
 
-On the path $\Trtvar_0 \to L_1 \leftarrow \Unmconf \to \Outvar$,
-the result $L_1$ is a [collider](causal-diagrams.qmd#def-collider).
-Holding $L_1$ fixed opens that path,
+On the path $\Trtvar_0 \to \Adjcov_1 \leftarrow \Unmconf \to \Outvar$,
+the result $\Adjcov_1$ is a [collider](causal-diagrams.qmd#def-collider).
+Holding $\Adjcov_1$ fixed opens that path,
 which is [collider bias](collider-bias.qmd#def-collider-bias).
-Leaving $L_1$ out leaves the [backdoor path](confounding.qmd#def-backdoor-path) from $\Trtvar_1$ open.
+Leaving $\Adjcov_1$ out leaves the [backdoor path](confounding.qmd#def-backdoor-path) from $\Trtvar_1$ open.
 
 :::

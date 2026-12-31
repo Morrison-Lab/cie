@@ -4,9 +4,9 @@
 
 A **dynamic strategy** is a [treatment strategy](#def-treatment-strategy)
 that assigns different [treatments](intro-causal.qmd#def-action) to people with different [covariate histories](#def-covariate-history).
-In at least one round $\tidx$, two histories $\covvalhist{\tidx}$ and $\hist{l}{\tidx}^{*}$ have
+In at least one round $\tidx$, two histories $\covvalhist{\tidx}$ and $\covvalhistalt{\tidx}$ have
 
-$$g_\tidx\paren{\covvalhist{\tidx}} \neq g_\tidx\paren{\hist{l}{\tidx}^{*}}$$ {#eq-dynamic-strategy}
+$$\trtstratatf{\tidx}{\covvalhist{\tidx}} \neq \trtstratatf{\tidx}{\covvalhistalt{\tidx}}$$ {#eq-dynamic-strategy}
 
 [@hernan2020causal, sec. 19.2].
 

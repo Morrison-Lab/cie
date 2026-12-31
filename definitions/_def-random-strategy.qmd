@@ -3,14 +3,14 @@
 #### Random treatment strategy
 
 Let $\Trtvar_\tidxalt$ denote the [treatment](intro-causal.qmd#def-action) in month $\tidxalt$,
-and let $H_\tidxalt$ denote a person's whole history before it is chosen.
-A **random treatment strategy** $g$ is a rule that draws the treatment of every month
-with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that may depend on the history $h$:
+and let $\Pasthist_\tidxalt$ denote a person's whole history before it is chosen.
+A **random treatment strategy** $\trtstrat$ is a rule that draws the treatment of every month
+with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that may depend on the history $\pasthist$:
 
-$$g_\tidxalt\paren{a \given h} \eqdef \condPr{\Trtvar_\tidxalt^g = a}{H_\tidxalt^g = h}$$ {#eq-random-strategy}
+$$\trtstratatf{\tidxalt}{\trtvar \given \pasthist} \eqdef \condPr{\trtunder{\tidxalt}{\trtstrat} = \trtvar}{\pasthistunder{\tidxalt}{\trtstrat} = \pasthist}$$ {#eq-random-strategy}
 
-where the superscript $g$ marks the treatment and the history
-of a person whose treatments $g$ draws
+where the superscript $\trtstrat$ marks the treatment and the history
+of a person whose treatments $\trtstrat$ draws
 [@hernan2020causal, {Fine Point 19.1}].
 A [treatment strategy](strategies-over-time.qmd#def-treatment-strategy) that assigns one treatment to each history
 is the case in which every such probability is 0 or 1.

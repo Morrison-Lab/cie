@@ -2,13 +2,13 @@
 
 #### Following a strategy
 
-A person is **following a strategy** $g$ through round $\tidx$
-if every [treatment](intro-causal.qmd#def-action) that she has received so far is the one that $g$ assigns to her:
+A person is **following a strategy** $\trtstrat$ through round $\tidx$
+if every [treatment](intro-causal.qmd#def-action) that she has received so far is the one that $\trtstrat$ assigns to her:
 
-$$\trthist{\tidx} = \hist{g}{\tidx}$$ {#eq-following-strategy}
+$$\trthist{\tidx} = \trtstrathist{\tidx}$$ {#eq-following-strategy}
 
 When no round is named,
 the round is the last one:
-a person who follows $g$, or a follower of $g$, has $\trtfullhist = \fullhist{g}$.
+a person who follows $\trtstrat$, or a follower of $\trtstrat$, has $\trtfullhist = \trtstratfullhist$.
 
 :::

@@ -3,22 +3,22 @@
 #### IP weighting over time recovers the mean potential outcome
 
 Suppose [consistency](intro-causal.qmd#def-consistency), [sequential exchangeability](#def-sequential-exchangeability),
-and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $g$.
+and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $\trtstrat$.
 Let $\ipw$ denote the [IP weight over time](#def-ip-weights-over-time).
-Then the weighted mean outcome of the people who follow $g$
-is the mean [potential outcome](intro-causal.qmd#def-potential-outcome) under $g$:
+Then the weighted mean outcome of the people who follow $\trtstrat$
+is the mean [potential outcome](intro-causal.qmd#def-potential-outcome) under $\trtstrat$:
 
-$$\Expf{\potout{g}} = \frac{\Expf{\indicp{\trtfullhist = \fullhist{g}} \ipw \Outvar}}{\Expf{\indicp{\trtfullhist = \fullhist{g}} \ipw}}$$ {#eq-ipw-over-time}
+$$\Expf{\potout{\trtstrat}} = \frac{\Expf{\indicp{\trtfullhist = \trtstratfullhist} \ipw \Outvar}}{\Expf{\indicp{\trtfullhist = \trtstratfullhist} \ipw}}$$ {#eq-ipw-over-time}
 
 :::
 
 ::: {.proof}
 For each round $\tidx$, let $\ipw_\tidx$ denote the product of the factors of $\ipw$ for rounds $0, \ldots, \tidx$,
 and let
-$$M_\tidx \eqdef \indicp{\trthist{\tidx} = \hist{g}{\tidx}} \ipw_\tidx \potout{g},$$ {#eq-ipw-partial-product}
-with $M_{-1} \eqdef \potout{g}$.
-Among people who have followed $g$ through round $\tidx - 1$,
-$$M_\tidx = M_{\tidx - 1} \cdot \frac{\indicp{\Trtvar_\tidx = g_\tidx}}{\condPr{\Trtvar_\tidx = g_\tidx}{\covhist{\tidx}, \trthist{\tidx - 1}}},$$ {#eq-ipw-last-factor}
+$$M_\tidx \eqdef \indicp{\trthist{\tidx} = \trtstrathist{\tidx}} \ipw_\tidx \potout{\trtstrat},$$ {#eq-ipw-partial-product}
+with $M_{-1} \eqdef \potout{\trtstrat}$.
+Among people who have followed $\trtstrat$ through round $\tidx - 1$,
+$$M_\tidx = M_{\tidx - 1} \cdot \frac{\indicp{\Trtvar_\tidx = \trtstratat{\tidx}}}{\condPr{\Trtvar_\tidx = \trtstratat{\tidx}}{\covhist{\tidx}, \trthist{\tidx - 1}}},$$ {#eq-ipw-last-factor}
 and $M_\tidx$ and $M_{\tidx - 1}$ are both 0 for everyone else.
 Given $\covhist{\tidx}$ and $\trthist{\tidx - 1}$,
 the indicator and the weight in $M_{\tidx - 1}$ are constants.
@@ -26,15 +26,15 @@ So @lem-one-round-of-weighting gives
 $$\Expf{M_\tidx \given \covhist{\tidx}, \trthist{\tidx - 1}} = \Expf{M_{\tidx - 1} \given \covhist{\tidx}, \trthist{\tidx - 1}},$$ {#eq-ipw-one-step}
 and averaging over the histories gives
 $$\Expf{M_\tidx} = \Expf{M_{\tidx - 1}}.$$ {#eq-ipw-one-step-mean}
-Applying this step for $\tidx = K, K - 1, \ldots, 0$, after [consistency](intro-causal.qmd#def-consistency), gives the numerator:
+Applying this step for $\tidx = \lasttidx, \lasttidx - 1, \ldots, 0$, after [consistency](intro-causal.qmd#def-consistency), gives the numerator:
 $$
 \begin{aligned}
-\Expf{\indicp{\trtfullhist = \fullhist{g}} \ipw \Outvar}
-&= \Expf{\indicp{\trtfullhist = \fullhist{g}} \ipw \potout{g}} && \text{(consistency)} \\
-&= \Expf{M_K} && \text{(definition of } M_K \text{)} \\
+\Expf{\indicp{\trtfullhist = \trtstratfullhist} \ipw \Outvar}
+&= \Expf{\indicp{\trtfullhist = \trtstratfullhist} \ipw \potout{\trtstrat}} && \text{(consistency)} \\
+&= \Expf{M_\lasttidx} && \text{(definition of } M_\lasttidx \text{)} \\
 &= \Expf{M_{-1}} && \text{(one step per round)} \\
-&= \Expf{\potout{g}} && \text{(definition of } M_{-1} \text{)}
+&= \Expf{\potout{\trtstrat}} && \text{(definition of } M_{-1} \text{)}
 \end{aligned}
 $$ {#eq-ipw-numerator-over-time}
-The same steps with the constant 1 in place of $\Outvar$ and $\potout{g}$ show that the denominator is 1.
+The same steps with the constant 1 in place of $\Outvar$ and $\potout{\trtstrat}$ show that the denominator is 1.
 :::

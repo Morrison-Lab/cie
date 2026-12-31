@@ -3,14 +3,14 @@
 #### Reweighting one month's choice
 
 Suppose the histories are discrete.
-Take a woman with history $h$ whose choice in month $\tidxalt$ is $a$,
-and the schedule $g$ of @eq-schedule-probabilities.
+Take a woman with history $\pasthist$ whose choice in month $\tidxalt$ is $\trtvar$,
+and the schedule $\trtstrat$ of @eq-schedule-probabilities.
 The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of her choice under the schedule, relative to the cohort, is
 
-$$\frac{g_\tidxalt\paren{a \given h}}{\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}}$$ {#eq-choice-ratio}
+$$\frac{\trtstratatf{\tidxalt}{\trtvar \given \pasthist}}{\condPr{\Trtvar_\tidxalt = \trtvar}{\Pasthist_\tidxalt = \pasthist}}$$ {#eq-choice-ratio}
 
-Show that this ratio is $1 / q_\tidxalt$
-if the choice $a$ keeps her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) uncensored,
+Show that this ratio is $1 / \stayprob_\tidxalt$
+if the choice $\trtvar$ keeps her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) uncensored,
 and 0 if it does not.
 
 :::

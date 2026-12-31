@@ -2,17 +2,17 @@
 
 #### Sequential exchangeability
 
-**Sequential exchangeability** for the [strategy](#def-treatment-strategy) $g$ holds
-if in every round $\tidx = 0, \ldots, K$,
-among people who have followed $g$ so far,
+**Sequential exchangeability** for the [strategy](#def-treatment-strategy) $\trtstrat$ holds
+if in every round $\tidx = 0, \ldots, \lasttidx$,
+among people who have followed $\trtstrat$ so far,
 the [treatment](intro-causal.qmd#def-action) $\Trtvar_\tidx$ is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
-of the [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{g}$ given the [covariate history](#def-covariate-history):
+of the [potential outcome](intro-causal.qmd#def-potential-outcome) $\potout{\trtstrat}$ given the [covariate history](#def-covariate-history):
 
-$$\potout{g} \ind \Trtvar_\tidx \given \covhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}$$ {#eq-sequential-exchangeability}
+$$\potout{\trtstrat} \ind \Trtvar_\tidx \given \covhist{\tidx}, \trthist{\tidx - 1} = \trtstrathist{\tidx - 1}$$ {#eq-sequential-exchangeability}
 
 [@hernan2020causal, sec. 19.4].
 In round 0 there is no earlier treatment,
-and the condition is on $L_0$ alone.
+and the condition is on $\Adjcov_0$ alone.
 Another name for it is sequential [conditional exchangeability](intro-causal.qmd#def-cond-exch).
 
 :::
