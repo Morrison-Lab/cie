@@ -11,10 +11,10 @@ The mean squared gap was `r packs(misfit[["Rhode Island"]])` there and `r packs(
 A place whose gaps were already large can have a large gap afterward without any [effect](intro-causal.qmd#def-effect).
 Dividing by the gaps before the start takes that into account.
 
-California's ratio is number `r rank` among the `r length(ratio)` states.
+California's ratio is number `r place_rank` among the `r length(ratio)` states.
 If the program had been given to a state at random and had no effect,
 a ratio that ranks this high would have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
-`r rank`/`r length(ratio)`, or `r sprintf("%.2f", rank / length(ratio))`.
+`r place_rank`/`r length(ratio)`, or `r sprintf("%.2f", place_rank / length(ratio))`.
 California was not chosen at random,
 so this number only describes how unusual its ratio is.
 

@@ -27,7 +27,7 @@ highest <- sales["New Hampshire", ]
 closest <- highest - gap_by_year(sales, "New Hampshire", last = 1988)
 plot_by_place(
   highest, closest, "Packs per person",
-  names = c("New Hampshire", "Synthetic control")
+  labels = c("New Hampshire", "Synthetic control")
 )
 ```
 
