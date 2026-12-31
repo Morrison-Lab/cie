@@ -1,0 +1,68 @@
+<!-- check-exercise-before-result: allow (the exercise before the lemma asks for the main step) -->
+
+:::{#thm-clone-weighting}
+
+#### Weighted clones recover the risk under a schedule
+
+Suppose the histories are discrete,
+and three conditions hold in every month $\tidxalt$ for the schedule $g$ of @eq-schedule-probabilities:
+
+- [Consistency](intro-causal.qmd#def-consistency): a woman's results and survival are those that would follow from the choices she made.
+- [Sequential exchangeability](strategies-over-time.qmd#def-sequential-exchangeability): given her history $H_\tidxalt$,
+  her choice $\Trtvar_\tidxalt$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
+  of all the later results and deaths that would follow each sequence of choices.
+- [Positivity over time](strategies-over-time.qmd#def-positivity-over-time): a choice $a$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $g_\tidxalt\paren{a \given h}$ under the schedule
+  has a positive probability $\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ in the cohort,
+  for every history $h$ that can occur under the schedule.
+
+Let $D_\tidx$ be 1 for a woman who dies in month $\tidx$ and 0 otherwise,
+let $D_\tidx^g$ be the same indicator
+had her choices been drawn from the schedule's [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and let $R_\tidx$ be 1 if she is alive at the start of month $\tidx$
+and her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is still uncensored after that month's decision.
+Then the weighted proportion of the remaining clones who die in month $\tidx$
+is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of dying that month under the schedule,
+among women who would be alive:
+
+$$\frac{\Expf{R_\tidx \ipw_\tidx D_\tidx}}{\Expf{R_\tidx \ipw_\tidx}} = \condPr{D_\tidx^g = 1}{D_1^g = \cdots = D_{\tidx - 1}^g = 0}$$ {#eq-clone-weighting}
+
+:::
+
+---
+
+::: {.proof}
+Let $\bar{h}$ denote a full history through the decision of month $\tidx$,
+for a woman who is alive then.
+Her chance of that history is a product, over the months, of a factor for each choice of a mammogram
+and a factor for everything else: her covariates, her results, and her survival.
+By [consistency](intro-causal.qmd#def-consistency) and [sequential exchangeability](strategies-over-time.qmd#def-sequential-exchangeability),
+drawing the choices from the schedule changes only the factors for the choices,
+from $\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ to $g_\tidxalt\paren{a \given h}$.
+Let $p\paren{\bar{h}}$ and $p_g\paren{\bar{h}}$ denote the two products.
+Their ratio is a product of one factor per month,
+and @lem-choice-ratio gives each factor:
+$1 / q_\tidxalt$ if that month's choice keeps the [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) uncensored, and 0 otherwise.
+So
+
+$$\frac{p_g\paren{\bar{h}}}{p\paren{\bar{h}}} = R_\tidx \ipw_\tidx$$ {#eq-history-ratio}
+
+By [positivity](strategies-over-time.qmd#def-positivity-over-time), every history that can occur under the schedule also occurs in the cohort,
+so a sum over the histories of the cohort leaves none out.
+
+The chance of dying in month $\tidx$ given $\bar{h}$ is the same in the cohort and under the schedule, so
+
+$$
+\begin{aligned}
+\Expf{R_\tidx \ipw_\tidx D_\tidx}
+&= \sumover{\bar{h}} p\paren{\bar{h}} \, \frac{p_g\paren{\bar{h}}}{p\paren{\bar{h}}} \, \condPr{D_\tidx = 1}{\bar{h}} && \text{(iterated expectations)} \\
+&= \sumover{\bar{h}} p_g\paren{\bar{h}} \, \condPr{D_\tidx = 1}{\bar{h}} && \text{(cancel } p\paren{\bar{h}} \text{)} \\
+&= \Prf{D_1^g = \cdots = D_{\tidx - 1}^g = 0, D_\tidx^g = 1} && \text{(add up the histories)}
+\end{aligned}
+$$ {#eq-clone-numerator}
+
+The same steps with 1 in place of $D_\tidx$ give
+
+$$\Expf{R_\tidx \ipw_\tidx} = \Prf{D_1^g = \cdots = D_{\tidx - 1}^g = 0}$$ {#eq-clone-denominator}
+
+Dividing @eq-clone-numerator by @eq-clone-denominator gives @eq-clone-weighting.
+:::
