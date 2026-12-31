@@ -12,14 +12,21 @@ which is faster than one row per woman and month:
 #| file: tools/screening-schedule/fit_screen_probability.R
 ```
 
+Each [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) has one row per month of follow-up,
+and a clone that is [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting) keeps the row of that month.
+The output is the number of rows for each schedule:
+
 ```{r}
 #| label: fit-screening
 #| echo: true
+#| collapse: false
 cohort$p_screen <- fit_screen_probability(cohort)
 clones <- lapply(windows, clone_for_schedule, dat = cohort)
+vapply(clones, nrow, integer(1))
 ```
 
-The weights follow from @eq-censoring-weight-schedule:
+The weights follow from @eq-censoring-weight-schedule.
+The output is the largest weight for each schedule:
 
 ```{r}
 #| label: weight-function
@@ -29,18 +36,20 @@ The weights follow from @eq-censoring-weight-schedule:
 ```{r}
 #| label: weight-clones
 #| echo: true
+#| collapse: false
 for (schedule in names(windows)) {
   clones[[schedule]]$weight <- censoring_weights(
     clones[[schedule]],
     window = windows[[schedule]]
   )
 }
+vapply(clones, \(clone) max(clone$weight), numeric(1))
 ```
 
 ---
 
 The woman of @tbl-one-woman was screened in months 13, 28, and 39,
-so her annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is never [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+so her annual clone is never censored.
 @fig-one-weight shows that
 her [weight](#def-censoring-weight-schedule) changes little until month 28,
 the last month of her second window.

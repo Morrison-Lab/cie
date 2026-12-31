@@ -7,7 +7,9 @@ Each schedule allows the next mammogram in a window of months after the last one
 ```{r}
 #| label: schedule-windows
 #| echo: true
+#| collapse: false
 windows <- list(annual = c(9, 15), biennial = c(21, 27))
+str(windows)
 ```
 
 ```{r}
@@ -20,6 +22,7 @@ one_woman <- simulate_screening_months(20000, seed = 1) |>
   filter(id == 188, screened == 1)
 screens <- c(0, one_woman$month)
 last_month <- default_schedule_params()$horizon
+screens
 ```
 
 A woman in another simulated cohort was screened again
