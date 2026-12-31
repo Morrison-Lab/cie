@@ -4,9 +4,8 @@ on:
   push:
     branches:
       - main
+  # Every pull request, so that a stacked one has this check before it targets main.
   pull_request:
-    branches:
-      - main
 
 jobs:
   check:
