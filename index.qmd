@@ -80,6 +80,8 @@ and each estimate can be compared with them.
 14. The [Treatment strategies over time](strategies-over-time.qmd) chapter
     compares plans that last for years,
     when each mammogram's result can change the next choice.
+14. The [Cloning, censoring, and weighting](clone-censor-weight.qmd) chapter
+    compares schedules that let a woman have her next mammogram a few months early or late.
 
 ## Survival after screening finds a cancer
 
