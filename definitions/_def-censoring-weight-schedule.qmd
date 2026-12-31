@@ -1,0 +1,14 @@
+:::{#def-censoring-weight-schedule}
+
+#### Censoring weight for a schedule
+
+The **censoring weight** of a [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) who is still followed in month $\tidx$
+is the inverse of the [probability of staying uncensored](#def-stay-probability),
+multiplied over the months so far [@cain2010]:
+
+$$\ipw_\tidx \eqdef \prodto{\tidxalt}{\tidx} \frac{1}{q_\tidxalt}$$ {#eq-censoring-weight-schedule}
+
+It is the [IP weight over time](strategies-over-time.qmd#def-ip-weights-over-time) through month $\tidx$,
+except that a month in which neither choice [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) the clone contributes a factor of 1.
+
+:::
