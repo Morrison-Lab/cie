@@ -1,0 +1,10 @@
+::: {#exr-transport-formula}
+
+#### The effect in the target population
+
+Suppose [transportability](#def-transportability) given discrete covariates $\vZ$.
+
+Derive the [average effect](intro-causal.qmd#def-ace) in the target population
+from the [effects](intro-causal.qmd#def-effect) in the groups of the study population.
+
+:::

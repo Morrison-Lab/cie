@@ -1,0 +1,33 @@
+:::{#exm-transportability}
+
+#### Family history alone, or with age
+
+```{r}
+#| label: effect-by-age
+#| include: false
+with_history <- cohort[cohort$fh == 1, ]
+effect_by_age <- vapply(
+  list(
+    young = with_history[with_history$age < 50, ],
+    old = with_history[with_history$age >= 60, ]
+  ),
+  function(women) {
+    annual <- true_screening_risk(women, 1, params)
+    100 * (annual - true_screening_risk(women, 0, params))
+  }, numeric(1)
+)
+```
+
+@exr-transport-by-hand supposes [transportability](#def-transportability) given family history alone.
+That fails
+if the clinic's women are older than the cohort's.
+Among women with a family history in the simulated cohort,
+annual screening changes the risk by
+`r sprintf("%.1f", effect_by_age[["young"]])` percentage points under age 50
+and by `r sprintf("%.1f", effect_by_age[["old"]])` points from age 60.
+So an older group with the same share of family history has an [average effect](intro-causal.qmd#def-ace) farther from zero.
+Transportability given family history and age is easier to defend.
+
+<!-- no-figure: two numbers -->
+
+:::

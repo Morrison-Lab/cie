@@ -1,0 +1,57 @@
+:::{#exm-transport-formula}
+
+#### Predicting the effect in the clinic
+
+Suppose that the clinic has a list of its women's ages and family histories,
+but no outcomes.
+In the simulation, age and family history are the only [confounders](confounding.qmd#def-confounder).
+Fit the outcome model to the cohort,
+and average its predictions over the clinic's women instead of the cohort's
+([standardization](standardization.qmd#def-standardization) to another population):
+
+```{r}
+#| label: transport-to-clinic
+#| collapse: false
+set.seed(4)
+clinic <- data.frame(
+  fh = stats::rbinom(5000, 1, clinic_share),
+  age = stats::runif(5000, 55, 74)
+)
+outcome_fit <- stats::glm(
+  died ~ annual + fh + age, family = stats::binomial, data = cohort
+)
+risk_in <- vapply(
+  list(cohort = cohort, clinic = clinic), function(women) {
+    vapply(c(biennial = 0, annual = 1), function(strategy) {
+      women$annual <- strategy
+      100 * mean(stats::predict(outcome_fit, women, type = "response"))
+    }, numeric(1))
+  }, c(biennial = 0, annual = 0)
+)
+estimates <- risk_in["annual", ] - risk_in["biennial", ]
+round(estimates, 1)
+```
+
+```{r}
+#| label: clinic-truth
+#| include: false
+clinic$u <- stats::rbinom(5000, 1, 0.5)
+clinics <- list(half = clinic, none = transform(clinic, u = 0))
+true_effects <- vapply(clinics, function(women) {
+  annual <- true_screening_risk(women, 1, params)
+  100 * (annual - true_screening_risk(women, 0, params))
+}, numeric(1))
+clinic_truth <- true_effects[["half"]]
+no_trait_truth <- true_effects[["none"]]
+```
+
+The simulation gives a true [effect](intro-causal.qmd#def-effect) in the clinic of `r sprintf("%.1f", clinic_truth)` percentage points.
+The estimate for the clinic is much closer to it
+than the estimate for the cohort is.
+@eq-clinic-by-hand gives `r sprintf("%.1f", by_hand)`,
+which is also too close to zero,
+because it ignores that the clinic's women are older.
+
+<!-- no-figure: two estimates and the truth -->
+
+:::

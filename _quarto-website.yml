@@ -23,6 +23,7 @@ project:
     - target-trial-emulation.qmd
     - ip-weighting.qmd
     - standardization.qmd
+    - effect-modification.qmd
     - selection-bias.qmd
     - competing-events.qmd
     - negative-controls.qmd
@@ -76,6 +77,8 @@ website:
             href: ip-weighting.qmd
           - text: "Standardization and the g-formula"
             href: standardization.qmd
+          - text: "Effect modification and interaction"
+            href: effect-modification.qmd
           - text: "Selection bias"
             href: selection-bias.qmd
           - text: "Competing events"
@@ -107,6 +110,7 @@ website:
       - target-trial-emulation.qmd
       - ip-weighting.qmd
       - standardization.qmd
+      - effect-modification.qmd
       - selection-bias.qmd
       - competing-events.qmd
       - negative-controls.qmd

@@ -1,0 +1,9 @@
+::: {#sol-difference-by-history}
+
+No: annual screening lowers the risk by `r sprintf("%.1f - %.1f = %.1f", none$biennial, none$annual, -none$difference)` points without a family history,
+and `r sprintf("%.1f - %.1f = %.1f", some$biennial, some$annual, -some$difference)` points with one.
+The second reduction is almost three times as large as the first.
+
+<!-- no-figure: two subtractions; the next example draws them -->
+
+:::
