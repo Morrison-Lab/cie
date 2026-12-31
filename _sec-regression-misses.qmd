@@ -40,9 +40,9 @@ rd_with <- standardized_rd(
 )
 alt_regressions <- sprintf(
   paste(
-    "Two points on a risk difference axis, with a dashed line at the true",
-    "value of %.1f percentage points. The regression without the later",
-    "results is at %.1f, and the regression with them is at %.1f."
+    "Two points on a risk difference axis, with a dashed line at the",
+    "true value of %.1f percentage points. The regression without the",
+    "later results is at %.1f, and the regression with them is at %.1f."
   ),
   100 * true_rd, 100 * rd_without, 100 * rd_with
 )

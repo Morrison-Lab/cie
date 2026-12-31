@@ -50,7 +50,8 @@ rd_observed_results <- mean(
     models$p_death(assign_interval(cohort, 0))
 )
 alt_g_formula <- paste(
-  "Dot plot of the g-formula estimate and the true risk for three strategies.",
+  "Dot plot of the g-formula estimate and the true risk for three",
+  "strategies.",
   paste0(
     names(strategies), ": ",
     sprintf("%.1f%% and %.1f%%.", 100 * g_risk, 100 * true_risk),

@@ -23,8 +23,8 @@ estimates <- tribble(
     group = if_else(works, "Method for strategies over time", "Other")
   )
 alt_estimates <- paste0(
-  "Six points on a risk difference axis, with a dashed line at the true value",
-  sprintf(" of %.1f percentage points. ", 100 * true_rd),
+  "Six points on a risk difference axis, with a dashed line at the true ",
+  sprintf("value of %.1f percentage points. ", 100 * true_rd),
   paste0(
     estimates$method, ": ", sprintf("%.1f", 100 * estimates$rd),
     collapse = "; "

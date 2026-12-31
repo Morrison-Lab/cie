@@ -57,8 +57,8 @@ alt_one_weight <- with(
   one_clone,
   sprintf(
     paste(
-      "A step curve of the weight. It is %.2f in month 27, %.2f in month 28,",
-      "and %.2f in month %d, the last one."
+      "A step curve of the weight. It is %.2f in month 27, %.2f in month",
+      "28, and %.2f in month %d, the last one."
     ),
     weight[month == 27], weight[month == 28],
     weight[month == max(month)], max(month)

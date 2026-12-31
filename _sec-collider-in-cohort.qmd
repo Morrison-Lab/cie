@@ -32,8 +32,8 @@ shares <- tendency |>
   pivot_wider(names_from = interval, values_from = percent) |>
   arrange(result)
 alt_collider <- paste(
-  "Bar chart with three groups of two bars: the percentage of women with the",
-  "tendency after annual and after biennial screening.",
+  "Bar chart with three groups of two bars: the percentage of women with",
+  "the tendency after annual and after biennial screening.",
   paste0(
     shares$result, ": ", shares$Annual, "% and ", shares$Biennial, "%.",
     collapse = " "

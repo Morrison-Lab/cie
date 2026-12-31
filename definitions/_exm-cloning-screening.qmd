@@ -51,10 +51,11 @@ marks <- tibble(
 )
 alt_two_clones <- sprintf(
   paste(
-    "Two horizontal timelines over %d months. The annual clone runs to the",
-    "end, with mammograms in months %s, each after the first inside a shaded",
-    "window. The biennial clone stops with a cross at month %d, before its",
-    "only shaded window, which runs from month %d to month %d."
+    "Two horizontal timelines over %d months. The annual clone runs to",
+    "the end, with mammograms in months %s, each after the first inside",
+    "a shaded window. The biennial clone stops with a cross at month %d,",
+    "before its only shaded window, which runs from month %d to month",
+    "%d."
   ),
   last_month, knitr::combine_words(screens),
   screens[2], windows$biennial[1], windows$biennial[2]

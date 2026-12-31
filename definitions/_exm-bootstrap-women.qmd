@@ -10,8 +10,9 @@ and the women are.
 Each bootstrap sample therefore draws women with replacement,
 takes all the clones of each woman drawn,
 and fits the model for screening again.
-The function `fit_screen_probability()` of @exm-censoring-weight-schedule does that,
-with the number of times that each woman was drawn as its second argument:
+The function `fit_screen_probability()` of @exm-censoring-weight-schedule fits the model.
+Its second argument gives, for each row,
+the number of times that the row's woman was drawn:
 
 ```{r}
 #| label: bootstrap-function
@@ -47,9 +48,9 @@ and single estimates do not stand out.
 #| fig-height: 3
 alt_bootstrap <- sprintf(
   paste(
-    "A histogram of the estimates, whose median is %.1f percentage points.",
-    "Dotted lines mark the ends of the interval, %.1f and %.1f, and a dashed",
-    "line marks the true value, %.1f."
+    "A histogram of the estimates, whose median is %.1f percentage",
+    "points. Dotted lines mark the ends of the interval, %.1f and %.1f,",
+    "and a dashed line marks the true value, %.1f."
   ),
   100 * median(boot_rd), 100 * ci_rd[[1]], 100 * ci_rd[[2]], 100 * true_rd
 )

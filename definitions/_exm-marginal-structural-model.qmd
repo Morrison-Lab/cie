@@ -59,10 +59,10 @@ alt_msm <- with(
   msm_risks,
   sprintf(
     paste(
-      "Risk against the number of annual rounds, from 0 to 3. The line of",
-      "the marginal structural model goes from %.1f%% to %.1f%%, and the",
-      "true risks go from %.1f%% to %.1f%%. The unweighted line goes from",
-      "%.1f%% to %.1f%%."
+      "Risk against the number of annual rounds, from 0 to 3. The line",
+      "of the marginal structural model goes from %.1f%% to %.1f%%, and",
+      "the true risks go from %.1f%% to %.1f%%. The unweighted line goes",
+      "from %.1f%% to %.1f%%."
     ),
     100 * `Weighted (MSM)`[1], 100 * `Weighted (MSM)`[4],
     100 * true[1], 100 * true[4],
