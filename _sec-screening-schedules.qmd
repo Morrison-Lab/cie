@@ -1,0 +1,34 @@
+Each schedule says in which months after a mammogram the next one is due:
+
+```{r}
+#| label: schedule-windows
+#| echo: true
+windows <- list(annual = c(9, 15), biennial = c(21, 27))
+```
+
+Under the annual schedule, a woman is screened again in one of months 9 to 15 after each mammogram,
+and under the biennial one in one of months 21 to 27.
+Within the window, she is screened with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+as the women in the cohort who share her history.
+In the last month of the window, she is screened
+if she has not been yet.
+
+```{r}
+#| label: true-schedule-risks
+true_curves <- windows |>
+  lapply(FUN = true_schedule_risk) |>
+  lapply(FUN = \(risk) data.frame(month = seq_along(risk), risk = risk)) |>
+  bind_rows(.id = "schedule")
+last_month <- max(true_curves$month)
+true_risk <- with(
+  filter(true_curves, month == last_month),
+  setNames(risk, schedule)
+)
+true_rd <- true_risk[["annual"]] - true_risk[["biennial"]]
+```
+
+The coefficients give the exact four-year risk
+had every woman followed each schedule:
+`r sprintf("%.1f", 100 * true_risk[["annual"]])`% for the annual one
+and `r sprintf("%.1f", 100 * true_risk[["biennial"]])`% for the biennial one.
+The true [risk difference](intro-causal.qmd#def-causal-rd) is `r sprintf("%.1f", 100 * true_rd)` percentage points.

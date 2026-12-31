@@ -1,0 +1,16 @@
+:::{#exm-stay-probability}
+
+#### Months that can censor an annual clone
+
+<!-- no-figure: three cases, compared in the text -->
+
+Take an annual schedule whose window runs from month 9 to month 15.
+Suppose that a woman's last mammogram was the index one:
+
+- In month 3, a mammogram would [censor](target-trial-emulation.qmd#def-cloning-censoring-weighting) her annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting),
+  so $q_3 = \condPr{\Trtvar_3 = 0}{H_3}$.
+- In month 10, neither choice would, so $q_{10} = 1$.
+- In month 15, going without a mammogram would,
+  so $q_{15} = \condPr{\Trtvar_{15} = 1}{H_{15}}$.
+
+:::

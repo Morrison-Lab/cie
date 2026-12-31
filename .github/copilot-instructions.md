@@ -12,6 +12,9 @@ This file adds the citation rules.
 - Cite web resources using `@misc` entries with title, author, year, URL, and note fields
 - Include citations inline at the point where information is used, not just at the end of sections
 - When summarizing content from websites, cite the specific page, not just the general domain
+- In a definition, theorem, or named method, cite the Wikipedia article too, beside the primary source,
+  as psw requires in [Cite Wikipedia, beside the primary source](https://morrison-lab.github.io/psw/chapters/citations-evidence.html#cite-wikipedia-beside-the-primary-source).
+  Do not ask for such a citation to be removed.
 
 ### Examples
 

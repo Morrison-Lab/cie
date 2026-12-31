@@ -1,0 +1,13 @@
+::: {#exr-slow-cancers-survive}
+
+#### Survival of the cancers that a screen finds
+
+A screen finds four slow cancers for each fast one, as in @exr-fast-and-slow.
+Cancers that give symptoms before the screen are half fast and half slow.
+Suppose that ten-year survival after symptoms start is 40% for fast cancers and 80% for slow ones,
+and that screening changes neither.
+
+By how many percentage points does ten-year survival after symptoms start differ
+between the cancers that the screen finds and the others?
+
+:::

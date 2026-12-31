@@ -1,0 +1,19 @@
+:::{#sol-why-weight-works}
+
+<!-- no-figure: a derivation by cases -->
+
+Take the three cases of @eq-stay-probability in turn.
+
+- *Before the window*, $g_\tidxalt\paren{0 \given h} = 1$ and $g_\tidxalt\paren{1 \given h} = 0$.
+  Here $q_\tidxalt = \condPr{\Trtvar_\tidxalt = 0}{H_\tidxalt = h}$,
+  so the ratio is $1 / q_\tidxalt$ without a mammogram,
+  and 0 with one, which [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) the [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+- *Inside the window*, $g_\tidxalt\paren{a \given h} = \condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ for both choices.
+  Neither choice censors the clone.
+  The ratio is $1 = 1 / q_\tidxalt$.
+- *In the last month*, $g_\tidxalt\paren{1 \given h} = 1$ and $g_\tidxalt\paren{0 \given h} = 0$.
+  Here $q_\tidxalt = \condPr{\Trtvar_\tidxalt = 1}{H_\tidxalt = h}$,
+  so the ratio is $1 / q_\tidxalt$ with a mammogram,
+  and 0 without one, which censors the clone.
+
+:::

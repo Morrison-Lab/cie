@@ -1,0 +1,11 @@
+::: {#exr-earlier-diagnosis}
+
+#### An earlier diagnosis
+
+Suppose that the woman of @exr-detectable-window has a mammogram at age 58,
+and that it finds her cancer.
+Without the mammogram, symptoms would have led to a diagnosis at age 63.
+
+By how many years does the mammogram make her diagnosis earlier?
+
+:::

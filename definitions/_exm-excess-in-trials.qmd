@@ -1,0 +1,19 @@
+::: {#exm-excess-in-trials}
+
+#### The excess in randomized trials
+
+In the Canadian trial of @exr-longer-survival,
+the mammography arm had `r cnbss_excess` more invasive breast cancers than the control arm
+at the end of the screening years.
+Fifteen years after enrollment the excess was `r cnbss$lasting_excess` cancers [@miller2014cnbss].
+The authors attribute that lasting excess to [overdiagnosis](#def-overdiagnosis).
+It is `r round(100 * cnbss$lasting_excess / cnbss$screen_detected)`%
+of the `r cnbss$screen_detected` cancers that the mammograms found.
+
+The percentage depends on what the excess is divided by.
+In three trials that did not screen the control arm when the trial ended,
+the pooled excess was 11% of all cancers diagnosed in the invited arm over the long term.
+It was 19% of the cancers diagnosed during the screening years [@ukpanel2012benefits].
+<!-- no-figure: two counts and two percentages, which the sentences compare directly -->
+
+:::

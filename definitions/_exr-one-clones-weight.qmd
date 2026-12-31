@@ -1,0 +1,13 @@
+:::{#exr-one-clones-weight}
+
+#### One clone's weight by hand
+
+A woman's next mammogram comes 15 months after her index mammogram.
+Suppose that women with her history are screened with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.01 in each of months 1 to 8,
+0.05 in each of months 9 to 14,
+and 0.25 in month 15.
+
+Compute the [censoring weight](#def-censoring-weight-schedule) of her annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) in month 15,
+for a window of months 9 to 15.
+
+:::

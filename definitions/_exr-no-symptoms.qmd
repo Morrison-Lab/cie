@@ -1,0 +1,12 @@
+::: {#exr-no-symptoms}
+
+#### A cancer that never gives symptoms
+
+A mammogram finds a cancer in a woman aged 74.
+Without the mammogram,
+the cancer would have given its first symptoms at age 81.
+She dies of heart disease at age 78 with or without the mammogram.
+
+At what age would her cancer have been diagnosed without the mammogram?
+
+:::
