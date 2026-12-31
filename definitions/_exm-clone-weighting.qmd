@@ -66,8 +66,6 @@ rd <- curves |>
 rd <- setNames(rd$rd, rd$kind)
 ```
 
----
-
 At four years, the weighted [risk difference](intro-causal.qmd#def-causal-rd) is `r sprintf("%.1f", 100 * rd[["weighted"]])` percentage points,
 against a true `r sprintf("%.1f", 100 * rd[["true"]])`.
 Without the weights it is `r sprintf("%.1f", 100 * rd[["unweighted"]])`,

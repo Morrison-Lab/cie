@@ -39,11 +39,18 @@ Both analyses use the outcomes of the same women.
 #|   estimated from the women who stay,
 #|   with 95% bootstrap intervals.
 #|   The dashed line marks the true value.
-#| fig-alt: >-
-#|   Dot plot with intervals. The complete-case estimate is about 0.1
-#|   percentage points. Its interval includes the gray line at zero and lies
-#|   far to the right of the dashed line at -2.8. The weighted estimate is
-#|   about -2.2, and its interval includes the dashed line.
+#| fig-alt: !expr |-
+#|   sprintf(
+#|     paste(
+#|       "Dot plot with intervals. The complete-case estimate is about %.1f",
+#|       "percentage points. Its interval includes the gray line at zero and",
+#|       "lies far to the right of the dashed line at %.1f. The weighted",
+#|       "estimate is about %.1f, and its interval includes the dashed line."
+#|     ),
+#|     100 * results["Complete cases", "estimate"],
+#|     100 * true_rd,
+#|     100 * results["Weighted", "estimate"]
+#|   )
 #| fig-height: 2.4
 ggplot2::ggplot(results) +
   ggplot2::aes(x = 100 * estimate, y = analysis) +

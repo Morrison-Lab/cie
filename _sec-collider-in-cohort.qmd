@@ -10,12 +10,7 @@ The interval they chose next says nothing about their tendency.
 #|   Women with the tendency to develop tumors,
 #|   among women whose first result was normal,
 #|   by the interval of round 0 and the result that followed it.
-#| fig-alt: >-
-#|   Bar chart with three groups of two bars. Among all the women, the
-#|   tendency is equally common after annual and biennial screening, at about
-#|   22 percent. Among women with an abnormal next result it is about 42
-#|   percent after annual and 54 percent after biennial screening. Among women
-#|   with a normal next result it is about 11 and 16 percent.
+#| fig-alt: !expr alt_collider
 #| fig-height: 3.5
 normal_first <- cohort |>
   filter(abnormal_0 == 0) |>
@@ -30,6 +25,19 @@ tendency <- bind_rows(
     mutate(result = "All"),
   normal_first |>
     summarize(share = mean(u), .by = c(interval, result))
+)
+shares <- tendency |>
+  mutate(percent = round(100 * share)) |>
+  select(!share) |>
+  pivot_wider(names_from = interval, values_from = percent) |>
+  arrange(result)
+alt_collider <- paste(
+  "Bar chart with three groups of two bars: the percentage of women with",
+  "the tendency after annual and after biennial screening.",
+  paste0(
+    shares$result, ": ", shares$Annual, "% and ", shares$Biennial, "%.",
+    collapse = " "
+  )
 )
 ggplot(tendency) +
   aes(x = result, y = 100 * share, fill = interval) +
