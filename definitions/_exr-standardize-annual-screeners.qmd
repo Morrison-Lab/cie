@@ -1,0 +1,12 @@
+::: {#exr-standardize-annual-screeners}
+
+#### The effect among women who screened annually
+
+@exm-parametric-g-formula averages each woman's predicted risks over the whole cohort.
+The [average effect on the treated](intro-causal.qmd#def-att),
+with annual screening as the [treatment](intro-causal.qmd#def-action),
+averages them over the women who followed annual screening.
+
+Compute the average effect on the treated with the outcome model of @exm-parametric-g-formula.
+
+:::

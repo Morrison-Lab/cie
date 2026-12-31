@@ -1,0 +1,11 @@
+::: {#sol-unmeasured-density}
+
+An [AIPW estimator](#def-aipw) would not remove the [confounding](confounding.qmd#def-confounder) by density.
+A [doubly robust estimator](#def-doubly-robust) protects against a wrong model for the measured covariates $\vZ$ (@eq-double-robustness):
+it still targets the [standardized mean](#def-standardized-mean) over $\vZ$.
+Without density in $\vZ$, [conditional exchangeability](intro-causal.qmd#def-cond-exch) fails,
+so the standardized mean need not equal the mean [potential outcome](intro-causal.qmd#def-potential-outcome).
+
+<!-- no-figure: a conceptual answer -->
+
+:::

@@ -1,0 +1,82 @@
+:::{#exm-g-formula-interval}
+
+#### Comparing the estimates, with bootstrap intervals
+
+The [percentile bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile)
+repeats the whole analysis in each resample of the women, including the model fit.
+For comparison, the code also bootstraps the
+[IP weighted](ip-weighting.qmd#def-ip-weighting) estimate,
+with a logistic model of the [strategy](strategies-over-time.qmd#def-treatment-strategy) on family history and age.
+
+```{r}
+#| label: ipw-function
+#| file: tools/standardization/ipw_risks.R
+```
+
+```{r}
+#| label: bootstrap-both
+#| collapse: false
+propensity_model <- annual ~ fh + age
+ipw <- ipw_risks(cohort, propensity_model)
+set.seed(2)
+# Few resamples, to keep the page quick to render: use 1000 or more in practice.
+resampled <- replicate(200, {
+  resample <- cohort[sample.int(nrow(cohort), replace = TRUE), ]
+  c(
+    gformula = percentage_points(gformula_risks(resample, outcome_model)),
+    ipw = percentage_points(ipw_risks(resample, propensity_model))
+  )
+})
+intervals <- apply(resampled, 1, stats::quantile, probs = c(0.025, 0.975))
+round(intervals, 2)
+```
+
+```{r}
+#| label: fig-standardization-estimates
+#| fig-cap: >-
+#|   Estimated risk differences, annual minus biennial, by method,
+#|   with 95% bootstrap intervals for the two that use a model.
+#|   The dashed line marks the true effect in the cohort.
+#| fig-alt: >-
+#|   Five estimates in percentage points beside a dashed line at the truth,
+#|   minus 2.80. The crude estimate is plus 1.42. Standardizing over family
+#|   history alone gives minus 1.27. Standardizing over family history and
+#|   age group, the g-formula, and IP weighting give estimates between minus
+#|   2.6 and minus 2.9. Both intervals, about 1.8 points wide, contain the
+#|   truth.
+#| fig-height: 2.8
+estimates <- tibble::tribble(
+  ~method, ~difference, ~lower, ~upper,
+  "Crude", percentage_points(crude_risks), NA, NA,
+  "Strata of family history", percentage_points(history_risks), NA, NA,
+  "Strata of family history\nand age group",
+  percentage_points(stratified_risks), NA, NA,
+  "Parametric g-formula", percentage_points(gformula),
+  intervals[1, "gformula"], intervals[2, "gformula"],
+  "IP weighting", percentage_points(ipw),
+  intervals[1, "ipw"], intervals[2, "ipw"]
+)
+# Keep the order of the table, from top to bottom.
+estimates$method <- factor(estimates$method, levels = rev(estimates$method))
+ggplot2::ggplot(estimates) +
+  ggplot2::aes(x = difference, y = method) +
+  ggplot2::geom_vline(
+    xintercept = percentage_points(true_risks), linetype = "dashed"
+  ) +
+  ggplot2::geom_vline(xintercept = 0, color = "gray70") +
+  ggplot2::geom_linerange(
+    ggplot2::aes(xmin = lower, xmax = upper), na.rm = TRUE
+  ) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::labs(x = "Risk difference (percentage points)", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+Every adjusted estimate is closer to the truth than the crude one (@fig-standardization-estimates).
+The [g-formula](#def-parametric-g-formula) models the outcome,
+while IP weighting models the strategy.
+Their estimates are
+`r sprintf("%.2f", percentage_points(gformula))` and `r sprintf("%.2f", percentage_points(ipw))`.
+The difference between them is much smaller than the width of either interval.
+
+:::

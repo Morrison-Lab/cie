@@ -1,0 +1,21 @@
+:::{#def-selection-weight}
+
+#### selection weight
+
+Let $\Selvar$ be 1 for a person whom the analysis includes and 0 for anyone else.
+The **selection weight** of a person with [exposure](intro-causal.qmd#def-action) $\predvar$ and covariates $\vz$
+is the inverse of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being included,
+given that exposure and those covariates
+[@hernan2004structural; @robins2000correcting]:
+
+$$
+\selipw \eqdef
+\frac{\indicp{\Selvar = 1}}{\condPr{\Selvar = 1}{\Predvar = \predvar, \vZ = \vz}}
+$$ {#eq-selection-weight}
+
+A person who is not included has weight 0.
+
+When the people who are not included were [lost to follow-up](#def-loss-to-follow-up),
+it is also called an inverse probability of censoring weight. <!-- check-term-links: allow: censoring in the survival-analysis sense, not cloning -->
+
+:::

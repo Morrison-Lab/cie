@@ -1,0 +1,23 @@
+::: {#exr-aipw-error}
+
+#### The error of an AIPW estimator
+
+Suppose [positivity](intro-causal.qmd#def-positivity).
+Treat the fitted functions of an [AIPW estimator](#def-aipw) as fixed:
+the predicted outcome $\emean_{\predvar}\paren{\vZ}$ and the estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\ePr{\Predvar = \predvar \given \vZ}$,
+which is greater than 0 at every $\vZ$.
+In a large sample, the average in @eq-aipw is then close to:
+
+$$
+\Expf{\emean_{\predvar}\paren{\vZ} + \frac{\indicp{\Predvar = \predvar}}{\ePr{\Predvar = \predvar \given \vZ}} \sb{\Outvar - \emean_{\predvar}\paren{\vZ}}}
+$$ {#eq-aipw-limit}
+
+Derive the large-sample error,
+which is @eq-aipw-limit minus the [standardized mean](#def-standardized-mean) $\Expf{\meanfnoff{\predvar}{\vZ}}$.
+
+::: {.callout-tip collapse="true"}
+#### Hint
+Take the mean given $\vZ$ first, as in @sol-standardization-ipw.
+:::
+
+:::

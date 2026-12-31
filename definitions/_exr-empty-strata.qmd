@@ -1,0 +1,11 @@
+::: {#exr-empty-strata}
+
+#### Strata one month wide
+
+Divide the `r format(nrow(cohort), big.mark = ",")` women into strata
+by family history and by age in completed months.
+
+Count the strata
+in which nobody followed one of the two [strategies](strategies-over-time.qmd#def-treatment-strategy).
+
+:::

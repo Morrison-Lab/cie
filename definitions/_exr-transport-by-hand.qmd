@@ -1,0 +1,22 @@
+::: {#exr-transport-by-hand}
+
+#### A clinic with more family history
+
+```{r}
+#| label: clinic-share
+#| include: false
+clinic_share <- 0.4
+by_hand <- (1 - clinic_share) * round(none$difference, 1) +
+  clinic_share * round(some$difference, 1)
+```
+
+In the simulated cohort, `r sprintf("%.0f", 100 * mean(cohort$fh))`% of the women have a family history.
+In a clinic for women at high risk, `r sprintf("%.0f", 100 * clinic_share)`% do.
+Suppose that annual screening changes the risk
+by `r sprintf("%.1f", none$difference)` percentage points in women without a family history
+and by `r sprintf("%.1f", some$difference)` points in women with one,
+in the clinic as in the cohort.
+
+Compute the [average effect](intro-causal.qmd#def-ace) of annual screening in the clinic.
+
+:::

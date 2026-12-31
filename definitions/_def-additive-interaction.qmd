@@ -1,0 +1,17 @@
+:::{#def-additive-interaction}
+
+#### additive interaction
+
+Let $\potout{\predvar, \trtvar}$ denote the [potential outcome](intro-causal.qmd#def-potential-outcome)
+if one [exposure](intro-causal.qmd#def-action) $\Predvar$ is set to $\predvar$
+and a second exposure $\Trtvar$ is set to $\trtvar$.
+The two exposures show **additive interaction**
+if the [average causal effect](intro-causal.qmd#def-ace) of changing $\Predvar$ from $\predvar'$ to $\predvar$
+depends on whether the second exposure is set to $\trtvar$ or to $\trtvar'$:
+
+$$
+\Expf{\potout{\predvar, \trtvar} - \potout{\predvar', \trtvar}}
+\ne \Expf{\potout{\predvar, \trtvar'} - \potout{\predvar', \trtvar'}}
+$$ {#eq-additive-interaction}
+
+:::

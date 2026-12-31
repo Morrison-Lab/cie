@@ -1,0 +1,48 @@
+:::{#exm-gap-weights}
+
+#### Biennial screening after 60 with a family history
+
+```{r}
+#| label: make-gap
+#| include: false
+in_gap <- cohort$fh == 1 & cohort$annual == 0 & cohort$age >= 60
+gap_cohort <- cohort[!in_gap, ]
+gap_truth <- c(
+  biennial = true_screening_risk(gap_cohort, 0, params),
+  annual = true_screening_risk(gap_cohort, 1, params)
+)
+women <- list(all = cohort, remaining = gap_cohort)
+largest_weights <- vapply(women, function(dat) {
+  fit <- stats::glm(propensity_model, family = stats::binomial, data = dat)
+  p_annual <- stats::fitted(fit)
+  max(ifelse(dat$annual == 1, 1 / p_annual, 1 / (1 - p_annual)))
+}, numeric(1))
+```
+
+Suppose that no woman with a family history followed biennial screening after age 60,
+so that [positivity](intro-causal.qmd#def-positivity) fails for those women.
+To imitate that, remove the `r sum(in_gap)` such women from the cohort.
+A count of the remaining women in each group shows the gap:
+
+```{r}
+#| label: count-gap
+#| collapse: false
+table(
+  history = gap_cohort$history,
+  age = ifelse(gap_cohort$age >= 60, "60 or older", "under 60"),
+  strategy = ifelse(gap_cohort$annual == 1, "Annual", "Biennial")
+)
+```
+
+The largest [IP weight](ip-weighting.qmd#def-ip-weights) does not show it.
+Removing the women lowers that weight,
+from `r sprintf("%.1f", largest_weights[["all"]])` to `r sprintf("%.1f", largest_weights[["remaining"]])`,
+because the group that is missing has nobody left to carry a large weight.
+The [IP weighted](ip-weighting.qmd#def-ip-weighting) [risk difference](intro-causal.qmd#def-causal-rd) becomes
+`r sprintf("%.2f", percentage_points(ipw_risks(gap_cohort, propensity_model)))` percentage points,
+although the true difference among the remaining women is `r sprintf("%.2f", percentage_points(gap_truth))`.
+
+<!-- no-figure: a table of counts and three numbers; the next example draws the gap -->
+<!-- check-example-placement: allow: it applies the positivity condition of another chapter, which it links -->
+
+:::

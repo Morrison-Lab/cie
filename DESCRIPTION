@@ -19,5 +19,6 @@ Imports:
     ggraph,
     plotly,
     qte (>= 2.1.0),
+    tibble,
     tidyr,
     withr
