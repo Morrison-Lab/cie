@@ -38,8 +38,8 @@ its participants died far less often than the general population.
 Their standardized mortality ratio was `r plco$smr`,
 where 100 would mean the same mortality as in the population
 [@pinsky2007evidence].
-The count left out deaths from the four cancers that the trial screened for,
-so fewer deaths from those cancers cannot explain it.
+The ratio leaves out deaths from the four cancers that the trial screened for,
+so fewer deaths from those cancers cannot explain why it is low.
 People who volunteer for a trial are healthier than people who do not.
 
 Who enters an analysis, and who stays in it,
@@ -78,7 +78,7 @@ for any bias that comes from selecting the sample.
 Their type 1 is close to the definition here.
 Their type 2 needs no [collider](causal-diagrams.qmd#def-collider).
 It arises when selection is related to a variable that changes the size of the effect,
-as in @exr-loss-by-history.
+as in @exr-loss-by-history, at the end of this page.
 :::
 
 ---
@@ -100,6 +100,7 @@ as in @exr-loss-by-history.
 ---
 
 The [healthy volunteer effect](#def-healthy-volunteer-effect) is a fact about who takes part.
+Later examples show what it does to a comparison.
 It confounds the comparison in @exm-attenders-nonattenders,
 is one source of the [selection bias](#def-selection-bias) in @exm-screening-cohort,
 and does not bias the randomized comparison in @exm-volunteers-randomized.

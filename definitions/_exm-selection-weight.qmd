@@ -27,10 +27,16 @@ because the trial lost the largest share of them.
 #|   by strategy and family history.
 #|   The dashed line marks a weight of 1,
 #|   which counts a woman as herself only.
-#| fig-alt: >-
-#|   Two panels of bars with a dashed line at 1. Without a family history, the
-#|   weights are about 1.1 for biennial and 2.0 for annual screeners. With one,
-#|   they are about 2.4 for biennial and 1.1 for annual screeners.
+#| fig-alt: !expr |-
+#|   do.call(sprintf, c(
+#|     list(paste(
+#|       "Two panels of bars with a dashed line at 1. Without a family",
+#|       "history, the weights are about %.1f for biennial and %.1f for",
+#|       "annual screeners. With one, they are about %.1f for biennial and",
+#|       "%.1f for annual screeners."
+#|     )),
+#|     with(stayers, tapply(weight, list(strategy, history), mean))
+#|   ))
 #| fig-height: 3
 stayers |>
   dplyr::distinct(strategy, history, weight) |>
