@@ -1,0 +1,73 @@
+:::{#exm-censoring-weight-schedule}
+
+#### The weights of one woman's annual clone
+
+A logistic regression estimates the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a mammogram in each month
+from the months since the last one, its result, and family history:
+
+```{r}
+#| label: fit-screening
+#| echo: true
+screening_model <- glm(
+  screened ~ factor(pmin(since, 28)) + abnormal + fh,
+  family = binomial,
+  data = cohort
+)
+cohort$p_screen <- fitted(screening_model)
+clones <- lapply(windows, clone_for_schedule, dat = cohort)
+```
+
+The weights follow from @eq-censoring-weight-schedule:
+
+```{r}
+#| label: weight-function
+#| file: tools/screening-schedule/censoring_weights.R
+```
+
+```{r}
+#| label: weight-clones
+#| echo: true
+for (schedule in names(windows)) {
+  clones[[schedule]]$weight <- censoring_weights(
+    clones[[schedule]],
+    window = windows[[schedule]]
+  )
+}
+```
+
+---
+
+The woman of @tbl-one-woman was screened in months 13, 28, and 39,
+so her annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) is never [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+@fig-one-weight shows that
+her [weight](#def-censoring-weight-schedule) changes little until month 28,
+the last month of her second window.
+
+```{r}
+#| label: fig-one-weight
+#| fig-cap: >-
+#|   The censoring weight of one woman's annual clone.
+#|   The dotted lines mark her mammograms.
+#| fig-alt: >-
+#|   A step curve that stays near 1 until month 27, jumps to a value between
+#|   4 and 5 in month 28, and then rises slowly.
+#| fig-height: 3
+one_clone <- filter(clones$annual, id == 188)
+ggplot(one_clone) +
+  aes(x = month, y = weight) +
+  geom_vline(
+    xintercept = one_clone$month[one_clone$screened == 1],
+    linetype = "dotted"
+  ) +
+  geom_step() +
+  expand_limits(y = 0) +
+  labs(x = "Months since the index mammogram", y = "Weight") +
+  theme_bw()
+p_last <- one_clone$p_screen[one_clone$month == 28]
+```
+
+That month, women with her history were screened with probability `r sprintf("%.2f", p_last)`,
+so her clone also stands in for the similar women who were not screened,
+and her weight is multiplied by `r sprintf("%.1f", 1 / p_last)`.
+
+:::

@@ -1,0 +1,26 @@
+:::{#lem-choice-ratio}
+
+#### The probability ratio of an uncensored choice equals its factor in the censoring weight
+
+<!-- check-example-placement: allow: the theorem that follows applies it -->
+
+Suppose the histories are discrete,
+and that a woman with history $h$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ of the choice $a$ in month $\tidxalt$.
+Under the schedule $g$ of @eq-schedule-probabilities,
+the probability of that choice relative to the cohort
+is $1 / q_\tidxalt$ if the choice keeps her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) uncensored,
+and 0 if it does not:
+
+$$
+\frac{g_\tidxalt\paren{a \given h}}{\condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}} =
+\begin{cases}
+1 / q_\tidxalt & \text{if } a \text{ keeps the clone uncensored} \\
+0 & \text{if } a \text{ censors it}
+\end{cases}
+$$ {#eq-choice-ratio-value}
+
+:::
+
+::: {.proof}
+By @sol-why-weight-works.
+:::

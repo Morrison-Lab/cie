@@ -1,0 +1,18 @@
+:::{#sol-one-clones-weight}
+
+<!-- no-figure: one product -->
+
+The woman's annual [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) could have been [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting) by a mammogram in months 1 to 8,
+and by the lack of one in month 15.
+The months in between contribute a factor of 1,
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.05 plays no part:
+
+$$
+\begin{aligned}
+\ipw_{15}
+&= \frac{1}{(1 - 0.01)^8 \times 0.25} \\
+&= `r sprintf("%.2f", 1 / (0.99^8 * 0.25))`
+\end{aligned}
+$$ {#eq-one-clones-weight}
+
+:::
