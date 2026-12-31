@@ -82,7 +82,7 @@ and each estimate can be compared with them.
 
 ## Survival after screening finds a cancer
 
-14. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
+15. The [Lead time, length bias, and overdiagnosis](screening-biases.qmd) chapter
     shows why people whose cancer was found by screening
     can live longer after diagnosis,
     even if screening prevents no deaths.
