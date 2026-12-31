@@ -16,8 +16,6 @@ a full year under the rules, compared with a year without them,
 raises the share of women with a mammogram in that year
 by about `r round(jump[["estimate"]])` points.
 
----
-
 @thm-rd-identification needs values of the [running variable](#def-running-variable)
 as close to the [cutoff](#def-rd-cutoff) as we like on both sides.
 Here the nearest ages with complete [exposure](intro-causal.qmd#def-action) or none are 41 and 39,

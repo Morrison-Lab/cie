@@ -13,8 +13,6 @@ In the United States two rules about mammograms start at age 40:
 
 In 2016 the task force recommended routine mammograms only from age 50 [@siu2016breast].
 
----
-
 The outcome is a mammogram in the past year.
 So take the [exposure](intro-causal.qmd#def-action) to be
 having lived under the rules that start at age 40 for the whole past year.
@@ -24,8 +22,6 @@ A woman of 40 was covered by the rules for part of the year,
 so we leave out that age.
 Among the other women, age decides the exposure completely.
 The design is [sharp](#def-sharp-rd), with a [cutoff](#def-rd-cutoff) of 40.
-
----
 
 @fig-sharp-rd shows the share of women with the outcome by age
 in the 2022 Behavioral Risk Factor Surveillance System,
@@ -47,8 +43,6 @@ a telephone survey of adults in the United States [@cdc2022brfss].
 #|   and climbs slowly to about 54 percent at age 50.
 plot_by_age(by_age, "mammogram", "Mammogram in past year (%)", c(0, 60))
 ```
-
----
 
 The share is `r points(at_age(39, "mammogram"))`% at age 39
 and `r points(at_age(41, "mammogram"))`% at age 41.
