@@ -1,0 +1,12 @@
+::: {#exr-survival-trend}
+
+#### Rising five-year survival
+
+From 1950 to 1995, five-year survival in the United States rose for each of the 20 most common solid tumors.
+Across the 20 tumors, the rise in survival had a correlation of 0.00 with the change in mortality.
+It had a correlation of 0.49 with the change in incidence [@welch2000survival].
+
+Explain how more diagnoses can raise five-year survival
+when mortality does not fall.
+
+:::

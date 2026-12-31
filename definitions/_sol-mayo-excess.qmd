@@ -1,0 +1,12 @@
+::: {#sol-mayo-excess .solution}
+Sixteen years after the project ended, the screened arm still had more diagnosed lung cancers.
+If [lead time](#def-lead-time) were the only explanation,
+the usual-care arm would have caught up as its cancers gave symptoms.
+An excess that lasts for life [measures overdiagnosis](#prp-excess-diagnoses).
+
+The size of the excess needs caution.
+It grew from 46 to $585 - 500 = 85$ cancers,
+and neither lead time nor overdiagnosis predicts growth after the last screen.
+Chance may explain part of the growth.
+The investigators also had no information on some of the participants [@marcus2006extended].
+:::

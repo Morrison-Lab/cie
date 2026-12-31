@@ -1,0 +1,34 @@
+::: {#exm-healthy-screenee-dag}
+
+#### A shared cause of attendance and death
+
+In @fig-healthy-screenee-dag, women who look after their health in other ways
+are more likely to attend screening
+and less likely to die within ten years.
+Health behavior is a [confounder](confounding.qmd#def-confounder).
+There is no arrow from screening to death,
+so any association between the two in this diagram is [healthy screenee bias](#def-healthy-screenee-bias).
+
+```{r}
+#| label: fig-healthy-screenee-dag
+#| fig-height: 3
+#| fig-cap: >-
+#|   Health behavior as a shared cause
+#|   of attending screening and of death within ten years.
+#| fig-alt: >-
+#|   A DAG with arrows from Behavior to Screening and from Behavior to Death,
+#|   and no arrow between Screening and Death.
+dag_screenee <- ggdag::dagify(
+  Death ~ Behavior,
+  Screening ~ Behavior,
+  coords = list(
+    x = c(Screening = 0, Behavior = 1, Death = 2),
+    y = c(Screening = 0, Behavior = 1, Death = 0)
+  )
+)
+ggdag::ggdag(dag_screenee, node_size = 22, text_size = 2.8) +
+  ggplot2::expand_limits(x = c(-0.2, 2.2), y = c(-0.3, 1.3)) +
+  ggdag::theme_dag()
+```
+
+:::
