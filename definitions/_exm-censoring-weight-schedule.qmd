@@ -12,8 +12,8 @@ which is faster than one row per woman and month:
 #| file: tools/screening-schedule/fit_screen_probability.R
 ```
 
-Each [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) has one row per month,
-through the month in which it is [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting).
+Each [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting) has one row per month of follow-up,
+and a clone that is [censored](target-trial-emulation.qmd#def-cloning-censoring-weighting) keeps the row of that month.
 The output is the number of rows for each schedule:
 
 ```{r}
