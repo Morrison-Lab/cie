@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Install the third-party Quarto extensions that this repository does not vendor.
 
-`coatless-quarto/custom-callout` is under the GNU Affero General Public License
-3.0 (its LICENSE file), and a repository that committed a copy would have to
-ship that license's text with it; this script fetches it at a pinned commit
-instead (Morrison-Lab/csci201#32).
+`coatless-quarto/custom-callout` had no license file at the commit pinned here,
+so a copy of that commit carries no license to share it. Its author added the
+GNU Affero General Public License 3.0 on 2026-11-05, and a repository that
+committed a later copy would have to ship that license's text with it. So this
+script fetches the pinned commit instead (Morrison-Lab/csci201#32).
 Run as a Quarto `pre-render` script, before any other, so the extension is in
 `_extensions/` by the time a page's filters are resolved.
 An extension that is already installed is left alone.
