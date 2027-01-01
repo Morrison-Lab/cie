@@ -3,13 +3,13 @@
 #### Treatment history
 
 Let $\Trtvar_\tidx$ denote the [treatment](intro-causal.qmd#def-action) that a person receives in round $\tidx$ of follow-up,
-for $\tidx = 0, \ldots, K$.
+for $\tidx = 0, \ldots, \lasttidx$.
 The **treatment history** through round $\tidx$ is the sequence of treatments received so far,
 
 $$\trthist{\tidx} \eqdef \paren{\Trtvar_0, \ldots, \Trtvar_\tidx}$$ {#eq-treatment-history}
 
 [@hernan2020causal, sec. 19.1].
-Let $\trtfullhist = \trthist{K}$ denote the history through the last round.
+Let $\trtfullhist = \trthist{\lasttidx}$ denote the history through the last round.
 Lowercase letters stand for particular values, as in $\trtfullhist = \trtvalfullhist$.
 
 :::

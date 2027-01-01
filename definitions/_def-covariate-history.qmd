@@ -2,14 +2,14 @@
 
 #### Covariate history
 
-Let $L_\tidx$ denote the covariates of a person that are measured in round $\tidx$ of follow-up,
+Let $\Adjcov_\tidx$ denote the covariates of a person that are measured in round $\tidx$ of follow-up,
 just before the [treatment](intro-causal.qmd#def-action) $\Trtvar_\tidx$.
 The **covariate history** through round $\tidx$ is the sequence of covariates measured so far,
 
-$$\covhist{\tidx} \eqdef \paren{L_0, \ldots, L_\tidx}$$ {#eq-covariate-history}
+$$\covhist{\tidx} \eqdef \paren{\Adjcov_0, \ldots, \Adjcov_\tidx}$$ {#eq-covariate-history}
 
 [@hernan2020causal, sec. 19.4].
-Let $\covfullhist = \covhist{K}$ denote the history through the last round.
+Let $\covfullhist = \covhist{\lasttidx}$ denote the history through the last round.
 Lowercase letters stand for particular values, as in $\covfullhist = \covvalfullhist$.
 
 :::

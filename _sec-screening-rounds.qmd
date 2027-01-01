@@ -16,13 +16,13 @@ In every round she then chooses annual or biennial screening for the next two ye
 | Symbol | Meaning | Columns |
 |:--|:----------|:---|
 | $\Trtvar_\tidx$ | The interval chosen in round $\tidx$: 1 for annual, 0 for biennial | `annual_0`, `annual_1`, `annual_2` |
-| $L_\tidx$ | The latest result at the start of round $\tidx$: 1 for abnormal, 0 for normal | `abnormal_0`, `abnormal_1`, `abnormal_2` |
-| $L_0$ | Also includes family history and age at the index mammogram | `fh`, `age` |
+| $\Adjcov_\tidx$ | The latest result at the start of round $\tidx$: 1 for abnormal, 0 for normal | `abnormal_0`, `abnormal_1`, `abnormal_2` |
+| $\Adjcov_0$ | Also includes family history and age at the index mammogram | `fh`, `age` |
 | $\Outvar$ | Death from breast cancer by year 10 | `death` |
 
 : The variables of the cohort {#tbl-rounds-variables}
 
-The letters $\Trtvar$ and $L$ are the usual ones for [treatments](intro-causal.qmd#def-action) and covariates that change over time.
+The letters $\Trtvar$ and $\Adjcov$ are the usual ones for [treatments](intro-causal.qmd#def-action) and covariates that change over time.
 They play the parts of $X$ and $\vZ$ in the [IP weighting](ip-weighting.qmd) chapter.
 
 ---

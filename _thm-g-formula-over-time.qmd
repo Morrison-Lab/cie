@@ -4,28 +4,28 @@
 
 Suppose the covariates are discrete,
 and [consistency](intro-causal.qmd#def-consistency), [sequential exchangeability](#def-sequential-exchangeability),
-and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $g$.
-Then the [g-formula over time](#def-g-formula-over-time) $\obsmean{g}$ for $g$
-is the mean [potential outcome](intro-causal.qmd#def-potential-outcome) under $g$:
+and [positivity over time](#def-positivity-over-time) hold for the [strategy](#def-treatment-strategy) $\trtstrat$.
+Then the [g-formula over time](#def-g-formula-over-time) $\obsmean{\trtstrat}$ for $\trtstrat$
+is the mean [potential outcome](intro-causal.qmd#def-potential-outcome) under $\trtstrat$:
 
-$$\Expf{\potout{g}} = \obsmean{g}$$ {#eq-g-formula-identification}
+$$\Expf{\potout{\trtstrat}} = \obsmean{\trtstrat}$$ {#eq-g-formula-identification}
 
 :::
 
 ::: {.proof}
-For each round $\tidx$ and [covariate history](#def-covariate-history) $\covvalhist{\tidx}$ that can occur under $g$, let
-$$\obsmean{\covvalhist{\tidx}} \eqdef \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \hist{g}{\tidx - 1}}.$$ {#eq-round-mean-proof}
-[Positivity over time](#def-positivity-over-time) says that some people with this history also follow $g$ in round $\tidx$.
+For each round $\tidx$ and [covariate history](#def-covariate-history) $\covvalhist{\tidx}$ that can occur under $\trtstrat$, let
+$$\obsmean{\covvalhist{\tidx}} \eqdef \Expf{\potout{\trtstrat} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx - 1} = \trtstrathist{\tidx - 1}}.$$ {#eq-round-mean-proof}
+[Positivity over time](#def-positivity-over-time) says that some people with this history also follow $\trtstrat$ in round $\tidx$.
 [Sequential exchangeability](#def-sequential-exchangeability) says that their mean [potential outcome](intro-causal.qmd#def-potential-outcome) is the same:
-$$\obsmean{\covvalhist{\tidx}} = \Expf{\potout{g} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}}.$$ {#eq-add-next-choice}
+$$\obsmean{\covvalhist{\tidx}} = \Expf{\potout{\trtstrat} \given \covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \trtstrathist{\tidx}}.$$ {#eq-add-next-choice}
 In the last round, [consistency](intro-causal.qmd#def-consistency) turns @eq-add-next-choice into a mean of [observed outcomes](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-observed-outcome):
-$$\obsmean{\covvalfullhist} = \Expf{\Outvar \given \covfullhist = \covvalfullhist, \trtfullhist = \fullhist{g}}.$$ {#eq-last-round-mean}
+$$\obsmean{\covvalfullhist} = \Expf{\Outvar \given \covfullhist = \covvalfullhist, \trtfullhist = \trtstratfullhist}.$$ {#eq-last-round-mean}
 In an earlier round,
-iterated expectations over $L_{\tidx + 1}$ turn it into
-$$\obsmean{\covvalhist{\tidx}} = \sumover{l_{\tidx + 1}} \obsmean{\covvalhist{\tidx + 1}} \, \condPr{L_{\tidx + 1} = l_{\tidx + 1}}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \hist{g}{\tidx}}.$$ {#eq-earlier-round-mean}
-Iterated expectations over $L_0$ give
-$$\Expf{\potout{g}} = \sumover{l_0} \obsmean{l_0} \Prf{L_0 = l_0}.$$ {#eq-first-round-mean}
-Substituting @eq-earlier-round-mean into @eq-first-round-mean for $\tidx = 0, \ldots, K - 1$,
+iterated expectations over $\Adjcov_{\tidx + 1}$ turn it into
+$$\obsmean{\covvalhist{\tidx}} = \sumover{\adjcov_{\tidx + 1}} \obsmean{\covvalhist{\tidx + 1}} \, \condPr{\Adjcov_{\tidx + 1} = \adjcov_{\tidx + 1}}{\covhist{\tidx} = \covvalhist{\tidx}, \trthist{\tidx} = \trtstrathist{\tidx}}.$$ {#eq-earlier-round-mean}
+Iterated expectations over $\Adjcov_0$ give
+$$\Expf{\potout{\trtstrat}} = \sumover{\adjcov_0} \obsmean{\adjcov_0} \Prf{\Adjcov_0 = \adjcov_0}.$$ {#eq-first-round-mean}
+Substituting @eq-earlier-round-mean into @eq-first-round-mean for $\tidx = 0, \ldots, \lasttidx - 1$,
 and then @eq-last-round-mean,
 gives the sum over $\covvalfullhist$ in @eq-g-formula-over-time.
 :::

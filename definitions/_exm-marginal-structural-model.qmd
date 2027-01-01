@@ -7,7 +7,7 @@ A [marginal structural model](#def-marginal-structural-model) lets all eight his
 Suppose the log [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of death change by the same amount
 with each round of annual screening:
 
-$$\logitf{\Expf{\potout{\trtvalfullhist}}} = \coef{0} + \coef{1} \sum_{\tidx = 0}^{2} \trtvar_\tidx$$ {#eq-msm-screening}
+$$\logitf{\Expf{\potout{\trtvalfullhist}}} = \coef{0} + \coef{1} \sumfrom{\tidx}{0}{2} \trtvar_\tidx$$ {#eq-msm-screening}
 
 If the conditions of @thm-ipw-over-time hold for all eight [static strategies](#def-static-strategy),
 a logistic regression of death on the number of annual rounds,

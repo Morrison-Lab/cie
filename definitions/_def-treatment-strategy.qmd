@@ -2,15 +2,15 @@
 
 #### Treatment strategy
 
-A **treatment strategy** $g$ is a rule that assigns a [treatment](intro-causal.qmd#def-action) in every round $\tidx$,
+A **treatment strategy** $\trtstrat$ is a rule that assigns a [treatment](intro-causal.qmd#def-action) in every round $\tidx$,
 given the [covariate history](#def-covariate-history) so far:
 
-$$g_\tidx = g_\tidx\paren{\covhist{\tidx}}$$ {#eq-treatment-strategy}
+$$\trtstratat{\tidx} = \trtstratatf{\tidx}{\covhist{\tidx}}$$ {#eq-treatment-strategy}
 
 [@hernan2020causal, sec. 19.2].
 It is also called a plan, a protocol, or a regime.
-Let $\hist{g}{\tidx} \eqdef \paren{g_0, \ldots, g_\tidx}$ denote the treatments that $g$ assigns to a person through round $\tidx$,
-and let $\fullhist{g} \eqdef \hist{g}{K}$.
-Let $\potout{g}$ denote her [potential outcome](intro-causal.qmd#def-potential-outcome) under the strategy.
+Let $\trtstrathist{\tidx} \eqdef \paren{\trtstratat{0}, \ldots, \trtstratat{\tidx}}$ denote the treatments that $\trtstrat$ assigns to a person through round $\tidx$,
+and let $\trtstratfullhist \eqdef \trtstrathist{\lasttidx}$.
+Let $\potout{\trtstrat}$ denote her [potential outcome](intro-causal.qmd#def-potential-outcome) under the strategy.
 
 :::

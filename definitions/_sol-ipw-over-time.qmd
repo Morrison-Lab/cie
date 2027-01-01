@@ -1,11 +1,11 @@
 :::{#sol-ipw-over-time}
 <!-- no-figure: a derivation in words -->
-Among people who follow $g$, [consistency](intro-causal.qmd#def-consistency) replaces $\Outvar$ by $\potout{g}$.
+Among people who follow $\trtstrat$, [consistency](intro-causal.qmd#def-consistency) replaces $\Outvar$ by $\potout{\trtstrat}$.
 The weight is a product with one factor for each round.
 Start with the last round.
 Its factor is the only part of the weight that depends on the last choice,
-so @lem-one-round-of-weighting removes that factor, together with the requirement to follow $g$ in the last round.
+so @lem-one-round-of-weighting removes that factor, together with the requirement to follow $\trtstrat$ in the last round.
 What remains is the same expression with one round fewer.
 Repeating the step for every earlier round removes all the factors and requirements,
-and leaves $\Expf{\potout{g}}$.
+and leaves $\Expf{\potout{\trtstrat}}$.
 :::

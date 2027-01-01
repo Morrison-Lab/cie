@@ -3,8 +3,8 @@ so "the effect of screening frequency" is not one number
 until the two strategies are named
 [@hernan2020causal, sec. 19.2].
 The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that generated the cohort are known.
-They give the exact risk of death from breast cancer, $\Expf{\potout{g}}$,
-if every woman followed strategy $g$ (@tbl-true-strategy-risks):
+They give the exact risk of death from breast cancer, $\Expf{\potout{\trtstrat}}$,
+if every woman followed strategy $\trtstrat$ (@tbl-true-strategy-risks):
 
 ```{r}
 #| label: tbl-true-strategy-risks

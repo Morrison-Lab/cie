@@ -3,16 +3,16 @@
 #### Probability of staying uncensored
 
 Take the schedule of @eq-schedule-probabilities.
-The **probability of staying uncensored** in month $\tidxalt$, $q_\tidxalt$,
+The **probability of staying uncensored** in month $\tidxalt$, $\stayprob_\tidxalt$,
 is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), given a woman's history,
 of a choice that does not [censor](target-trial-emulation.qmd#def-cloning-censoring-weighting) her [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting):
 
 $$
-q_\tidxalt \eqdef
+\stayprob_\tidxalt \eqdef
 \begin{cases}
-\condPr{\Trtvar_\tidxalt = 0}{H_\tidxalt} & \text{if } S_\tidxalt < m_1 \\
-1 & \text{if } S_\tidxalt \in [m_1, m_2) \\
-\condPr{\Trtvar_\tidxalt = 1}{H_\tidxalt} & \text{if } S_\tidxalt = m_2
+\condPr{\Trtvar_\tidxalt = 0}{\Pasthist_\tidxalt} & \text{if } \Timesince_\tidxalt < \windowstart \\
+1 & \text{if } \Timesince_\tidxalt \in [\windowstart, \windowend) \\
+\condPr{\Trtvar_\tidxalt = 1}{\Pasthist_\tidxalt} & \text{if } \Timesince_\tidxalt = \windowend
 \end{cases}
 $$ {#eq-stay-probability}
 

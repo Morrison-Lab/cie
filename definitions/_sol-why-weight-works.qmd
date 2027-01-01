@@ -4,16 +4,16 @@
 
 Take the three cases of @eq-stay-probability in turn.
 
-- *Before the window*, $g_\tidxalt\paren{0 \given h} = 1$ and $g_\tidxalt\paren{1 \given h} = 0$.
-  Here $q_\tidxalt = \condPr{\Trtvar_\tidxalt = 0}{H_\tidxalt = h}$,
-  so the ratio is $1 / q_\tidxalt$ without a mammogram,
+- *Before the window*, $\trtstratatf{\tidxalt}{0 \given \pasthist} = 1$ and $\trtstratatf{\tidxalt}{1 \given \pasthist} = 0$.
+  Here $\stayprob_\tidxalt = \condPr{\Trtvar_\tidxalt = 0}{\Pasthist_\tidxalt = \pasthist}$,
+  so the ratio is $1 / \stayprob_\tidxalt$ without a mammogram,
   and 0 with one, which [censors](target-trial-emulation.qmd#def-cloning-censoring-weighting) the [clone](target-trial-emulation.qmd#def-cloning-censoring-weighting).
-- *Inside the window*, $g_\tidxalt\paren{a \given h} = \condPr{\Trtvar_\tidxalt = a}{H_\tidxalt = h}$ for both choices.
+- *Inside the window*, $\trtstratatf{\tidxalt}{\trtvar \given \pasthist} = \condPr{\Trtvar_\tidxalt = \trtvar}{\Pasthist_\tidxalt = \pasthist}$ for both choices.
   Neither choice censors the clone.
-  The ratio is $1 = 1 / q_\tidxalt$.
-- *In the last month*, $g_\tidxalt\paren{1 \given h} = 1$ and $g_\tidxalt\paren{0 \given h} = 0$.
-  Here $q_\tidxalt = \condPr{\Trtvar_\tidxalt = 1}{H_\tidxalt = h}$,
-  so the ratio is $1 / q_\tidxalt$ with a mammogram,
+  The ratio is $1 = 1 / \stayprob_\tidxalt$.
+- *In the last month*, $\trtstratatf{\tidxalt}{1 \given \pasthist} = 1$ and $\trtstratatf{\tidxalt}{0 \given \pasthist} = 0$.
+  Here $\stayprob_\tidxalt = \condPr{\Trtvar_\tidxalt = 1}{\Pasthist_\tidxalt = \pasthist}$,
+  so the ratio is $1 / \stayprob_\tidxalt$ with a mammogram,
   and 0 without one, which censors the clone.
 
 :::

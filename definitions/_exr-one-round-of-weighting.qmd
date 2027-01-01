@@ -2,13 +2,13 @@
 
 #### Undoing one choice
 
-Fix a [strategy](#def-treatment-strategy) $g$ and a round $\tidx$.
-Suppose [sequential exchangeability](#def-sequential-exchangeability) and [positivity over time](#def-positivity-over-time) hold for $g$.
-Consider the people with [covariate history](#def-covariate-history) $\covhist{\tidx} = \covvalhist{\tidx}$ who have followed $g$ through round $\tidx - 1$.
-Some of them follow $g$ in round $\tidx$ too.
+Fix a [strategy](#def-treatment-strategy) $\trtstrat$ and a round $\tidx$.
+Suppose [sequential exchangeability](#def-sequential-exchangeability) and [positivity over time](#def-positivity-over-time) hold for $\trtstrat$.
+Consider the people with [covariate history](#def-covariate-history) $\covhist{\tidx} = \covvalhist{\tidx}$ who have followed $\trtstrat$ through round $\tidx - 1$.
+Some of them follow $\trtstrat$ in round $\tidx$ too.
 Weight each of those by the inverse of her [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of doing so,
 and give the others weight 0.
 
-Derive the weighted mean of $\potout{g}$ in this group.
+Derive the weighted mean of $\potout{\trtstrat}$ in this group.
 
 :::
