@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Douglas Ezra Morrison">
+<title>Confounding – Causal Inference in Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bias-analyses.html" rel="next">
+<link href="./collider-bias.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-86466efb02cc612adf1daaed708543d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-544c88bab37d09dcdae7c140f7a0237d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-86466efb02cc612adf1daaed708543d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
+<link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script type="application/json" class="js-hypothesis-config">
+{
+  "theme": "clean",
+  "openSidebar": false,
+  "enableExperimentalNewNoteButton": true
+}
+</script><script async="" src="https://hypothes.is/embed.js"></script><script>
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    document.body.classList.add('hypothesis-enabled');
+  });
+</script><script>
+// Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
+// handles light/dark and remembers it; the two tinted palettes are a
+// data-palette attribute on <html>. The choice is kept under "lds-theme"
+// (falling back to "mln-theme"). Off-white is the default for a first visit.
+(function () {
+  var KEY = "lds-theme";
+  var LEGACY_KEY = "mln-theme";
+  var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+  function stored() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+  }
+  function isDark() { return document.body.classList.contains("quarto-dark"); }
+  function apply(choice, remember) {
+    if (choice === "offwhite" || choice === "parchment") {
+      document.documentElement.setAttribute("data-palette", choice);
+    } else {
+      document.documentElement.removeAttribute("data-palette");
+    }
+    if ((choice === "dark") !== isDark() && window.quartoToggleColorScheme) {
+      window.quartoToggleColorScheme();
+    }
+    if (remember) { try { localStorage.setItem(KEY, choice); } catch (e) {} }
+    mark(choice);
+  }
+  function mark(choice) {
+    document.querySelectorAll(".theme-picker [data-theme-choice]").forEach(function (b) {
+      var on = b.getAttribute("data-theme-choice") === choice;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  // Set the palette before first paint to avoid a flash.
+  var early = stored();
+  if (early !== "light" && early !== "dark" && early !== "parchment") early = "offwhite";
+  if (early === "offwhite" || early === "parchment") {
+    document.documentElement.setAttribute("data-palette", early);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var toggles = document.querySelectorAll(".quarto-color-scheme-toggle");
+    if (!toggles.length) return;
+    var tools = toggles[0];
+    var wrap = document.createElement("div");
+    wrap.className = "theme-picker dropdown";
+    wrap.innerHTML =
+      '<button type="button" class="nav-link dropdown-toggle px-1 border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Colour theme"><i class="bi bi-palette"></i></button>' +
+      '<ul class="dropdown-menu dropdown-menu-end" role="menu">' +
+      OPTIONS.map(function (o) {
+        return '<li role="none"><button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-choice="' + o[0] + '">' + o[1] + "</button></li>";
+      }).join("") + "</ul>";
+    tools.parentNode.insertBefore(wrap, tools);
+    toggles.forEach(function (t) { t.style.display = "none"; });
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-theme-choice]");
+      if (b) apply(b.getAttribute("data-theme-choice"), true);
+    });
+    var choice = stored();
+    if (OPTIONS.every(function (o) { return o[0] !== choice; })) {
+      choice = isDark() ? "dark" : "offwhite";
+    }
+    apply(choice, false);
+  });
+})();
+</script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Causal Inference in Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-chapters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Chapters</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-chapters">
+<li>
+    <a class="dropdown-item" href="./intro-causal.html">
+ <span class="dropdown-text">Introduction to causal inference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./philosophy-of-causality.html">
+ <span class="dropdown-text">Philosophy of causality</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal-diagrams.html">
+ <span class="dropdown-text">Causal diagrams</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./collider-bias.html">
+ <span class="dropdown-text">Collider bias</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./confounding.html">
+ <span class="dropdown-text">Confounding</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bias-analyses.html">
+ <span class="dropdown-text">Bias analyses</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./measurement-bias.html">
+ <span class="dropdown-text">Measurement bias</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./d_in_d.html">
+ <span class="dropdown-text">Difference in differences analyses</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regression-discontinuity.html">
+ <span class="dropdown-text">Regression discontinuity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./interrupted-time-series.html">
+ <span class="dropdown-text">Interrupted time series</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./synthetic-control.html">
+ <span class="dropdown-text">Synthetic control</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./instrumental-variables.html">
+ <span class="dropdown-text">Instrumental variables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./target-trial-emulation.html">
+ <span class="dropdown-text">Target trial emulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ip-weighting.html">
+ <span class="dropdown-text">Inverse probability weighting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./standardization.html">
+ <span class="dropdown-text">Standardization and the g-formula</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./effect-modification.html">
+ <span class="dropdown-text">Effect modification and interaction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./selection-bias.html">
+ <span class="dropdown-text">Selection bias</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./competing-events.html">
+ <span class="dropdown-text">Competing events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./negative-controls.html">
+ <span class="dropdown-text">Negative controls</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./strategies-over-time.html">
+ <span class="dropdown-text">Treatment strategies over time</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./clone-censor-weight.html">
+ <span class="dropdown-text">Cloning, censoring, and weighting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./screening-biases.html">
+ <span class="dropdown-text">Lead time, length bias, and overdiagnosis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./further-resources.html">
+ <span class="dropdown-text">Further resources</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./confounding.html">Confounding</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal Inference in Epidemiology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to causal inference</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./philosophy-of-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Philosophy of causality</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./causal-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./collider-bias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Collider bias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./confounding.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Confounding</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bias-analyses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bias analyses</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./measurement-bias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Measurement bias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d_in_d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Difference in differences analyses</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regression-discontinuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regression discontinuity</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interrupted-time-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interrupted time series</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./synthetic-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumental-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instrumental variables</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./target-trial-emulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Target trial emulation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ip-weighting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inverse probability weighting</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Standardization and the parametric g-formula</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./effect-modification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Effect modification and interaction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection-bias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Selection bias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./competing-events.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Competing events</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./negative-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Negative controls</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strategies-over-time.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Treatment strategies over time</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./clone-censor-weight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cloning, censoring, and weighting</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./screening-biases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lead time, length bias, and overdiagnosis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./further-resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Further resources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="confounding-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="confounding-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="confounding-handout.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Confounding</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author"><a href="https://d-morrison.github.io/">Douglas Ezra Morrison</a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Department of Public Health Sciences, School of Medicine, University of California, Davis
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Last modified: 2027-01-02: 9:33:37 (AM)</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Introduction</h1>
+<p>The <a href="./causal-diagrams.html">causal diagrams</a> chapter showed how a <a href="./causal-diagrams.html#def-dag">causal DAG</a> draws our assumptions about which variables <a href="./intro-causal.html#def-cause">cause</a> which others. A causal DAG can help identify the variables that must be measured and controlled to obtain unconfounded <a href="./intro-causal.html#def-effect">effect</a> estimates <span class="citation" data-cites="greenland1999causal">(<a href="#ref-greenland1999causal" role="doc-biblioref">Greenland et al. 1999</a>)</span>. This chapter names those variables and says when controlling for them works.</p>
+</section><section id="confounders" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Confounders</h1>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-confounder" class="quarto-xref">Definition&nbsp;1</a> (confounder)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-confounder" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (confounder)</strong></span> A <strong>confounder</strong> of the <a href="./intro-causal.html#def-effect">effect</a> of the <a href="./intro-causal.html#def-action">exposure</a> <span class="math inline">\(X\)</span> on the outcome <span class="math inline">\(Y\)</span> is a variable that is a common <a href="./intro-causal.html#def-cause">cause</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> in a <a href="./causal-diagrams.html#def-dag">causal DAG</a> <span class="citation" data-cites="greenland1999causal wiktionary_confounder wikipedia_confounding">(<a href="#ref-greenland1999causal" role="doc-biblioref">Greenland et al. 1999</a>; <a href="#ref-wiktionary_confounder" role="doc-biblioref">Wiktionary contributors 2026b</a>; <a href="#ref-wikipedia_confounding" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-confounder" class="quarto-xref">Example&nbsp;1</a> (Age confounds the effect of statins on heart attack)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-confounder" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Age confounds the effect of statins on heart attack)</strong></span> Suppose older people are more likely to take a statin and more likely to have a heart attack. In <a href="#fig-confounder" class="quarto-xref">Figure&nbsp;1</a>, age is a common <a href="./intro-causal.html#def-cause">cause</a> of statin use and heart attack, so age is a <a href="#def-confounder">confounder</a> of the <a href="./intro-causal.html#def-effect">effect</a> of statin use on heart attack.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_confounder</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">MI</span> <span class="op">~</span> <span class="va">Statin</span> <span class="op">+</span> <span class="va">Age</span>,</span>
+<span>  <span class="va">Statin</span> <span class="op">~</span> <span class="va">Age</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/status.html">ggdag_status</a></span><span class="op">(</span><span class="va">dag_confounder</span>, text_size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-confounder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A DAG with arrows from Age to Statin and to MI, and from Statin to MI.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Age is a confounder of the effect of statin use on heart attack, because it causes both.
+</figcaption><div aria-describedby="fig-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-confounder-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Age is a confounder of the effect of statin use on heart attack, because it causes both."><img src="confounding_files/figure-html/fig-confounder-1.png" class="img-fluid figure-img" alt="A DAG with arrows from Age to Statin and to MI, and from Statin to MI." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="notes">
+<p>Counterparts in the lab’s other notes: <a href="https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-confounder">confounder in rme</a>, which has the same meaning, and <a href="https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7">confounder in win</a>, which does not. In win, a variable is a <a href="#def-confounder">confounder</a> if the <a href="./intro-causal.html#def-action">exposure</a> groups are <a href="./intro-causal.html#def-exch">exchangeable</a> given that variable but not without it. A variable that is not a common <a href="./intro-causal.html#def-cause">cause</a> can meet that definition, for example one that lies between the common cause and the exposure. A common cause can also fail it, for example when another common cause is left out.</p>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-kidney-stones" class="quarto-xref">Exercise&nbsp;1</a> (Two treatments for kidney stones)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-kidney-stones" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Two treatments for kidney stones)</strong></span> <span class="citation" data-cites="charig1986">Charig et al. (<a href="#ref-charig1986" role="doc-biblioref">1986</a>)</span> compared <a href="./intro-causal.html#def-action">treatments</a> for kidney stones without assigning them at random. <a href="#tbl-kidney-stones" class="quarto-xref">Table&nbsp;1</a> counts the successes with open surgery and with percutaneous nephrolithotomy, which removes the stone through a small puncture, split by stone size as in <span class="citation" data-cites="julious1994">Julious and Mullee (<a href="#ref-julious1994" role="doc-biblioref">1994</a>)</span>.</p>
+<div id="tbl-kidney-stones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kidney-stones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Successes out of all patients in each group, by stone size.
+</figcaption><div aria-describedby="tbl-kidney-stones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;">Stone size</th>
+<th style="text-align: right;">Open surgery</th>
+<th style="text-align: right;">Percutaneous nephrolithotomy</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Small</td>
+<td style="text-align: right;">81 of 87</td>
+<td style="text-align: right;">234 of 270</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Large</td>
+<td style="text-align: right;">192 of 263</td>
+<td style="text-align: right;">55 of 80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both</td>
+<td style="text-align: right;">273 of 350</td>
+<td style="text-align: right;">289 of 350</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Explain why percutaneous nephrolithotomy has the higher success proportion overall, although open surgery has the higher one at each stone size.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<!-- no-figure: @fig-confounder draws the same DAG, and a table compares the proportions -->
+<p>Stone size is a <a href="#def-confounder">confounder</a>, like age in <a href="#fig-confounder" class="quarto-xref">Figure&nbsp;1</a>: the <a href="./intro-causal.html#def-action">treatment</a> that patients received varied with it <span class="citation" data-cites="julious1994">(<a href="#ref-julious1994" role="doc-biblioref">Julious and Mullee 1994</a>)</span>, and it affects whether a treatment works.</p>
+<ul>
+<li>Large stones usually got open surgery: 263 of the 350 patients who had open surgery had a large stone, against 80 of the 350 who had the other treatment.</li>
+<li>Large stones are harder to treat: both treatments succeed less often on them.</li>
+</ul>
+<p>So the overall proportion for open surgery comes mostly from large stones, and the one for percutaneous nephrolithotomy mostly from small ones.</p>
+<div id="tbl-kidney-proportions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kidney-proportions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Success proportions by stone size, overall, and with both treatments given the stone sizes of all 700 patients.
+</figcaption><div aria-describedby="tbl-kidney-proportions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;">Stone size</th>
+<th style="text-align: right;">Open surgery</th>
+<th style="text-align: right;">Percutaneous nephrolithotomy</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Small</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">87%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Large</td>
+<td style="text-align: right;">73%</td>
+<td style="text-align: right;">69%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both, as treated</td>
+<td style="text-align: right;">78%</td>
+<td style="text-align: right;">83%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Both, same mix of sizes</td>
+<td style="text-align: right;">83%</td>
+<td style="text-align: right;">78%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The last row of <a href="#tbl-kidney-proportions" class="quarto-xref">Table&nbsp;2</a> averages each treatment’s two proportions with the same weights, the share of each stone size among all 700 patients. With the same mix of stone sizes, open surgery again does better.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="backdoor-paths" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Backdoor paths</h1>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-backdoor-path" class="quarto-xref">Definition&nbsp;2</a> (backdoor path)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-backdoor-path" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (backdoor path)</strong></span> A <strong>backdoor path</strong> from the <a href="./intro-causal.html#def-action">exposure</a> <span class="math inline">\(X\)</span> to the outcome <span class="math inline">\(Y\)</span> is a <a href="./causal-diagrams.html#def-path">path</a> between them that starts with an arrow pointing into <span class="math inline">\(X\)</span> <span class="citation" data-cites="wikipedia_backdoor_path">(<a href="#ref-wikipedia_backdoor_path" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-backdoor-path" class="quarto-xref">Example&nbsp;2</a> (The path from statin use through age to heart attack)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-backdoor-path" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The path from statin use through age to heart attack)</strong></span> In <a href="#fig-backdoor-paths" class="quarto-xref">Figure&nbsp;2</a>, statin use and heart attack are joined by two <a href="./causal-diagrams.html#def-path">paths</a>. The arrow from statin use to heart attack is not a <a href="#def-backdoor-path">backdoor path</a>, because the arrow points away from statin use. The path from statin use through age to heart attack starts with an arrow pointing into statin use, so it is a <a href="#def-backdoor-path">backdoor path</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">MI</span> <span class="op">~</span> <span class="va">Statin</span> <span class="op">+</span> <span class="va">Age</span>,</span>
+<span>  <span class="va">Statin</span> <span class="op">~</span> <span class="va">Age</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/paths.html">ggdag_paths</a></span><span class="op">(</span></span>
+<span>  <span class="va">dag_paths</span>,</span>
+<span>  from <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  to <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  text_size <span class="op">=</span> <span class="fl">2.3</span>,</span>
+<span>  shadow <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-backdoor-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two copies of the Statin, Age and MI diagram, one highlighting the direct arrow from Statin to MI and the other highlighting the path from Statin through Age to MI.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-backdoor-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The two paths between statin use and heart attack: the direct arrow, and the backdoor path through age.
+</figcaption><div aria-describedby="fig-backdoor-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-backdoor-paths-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The two paths between statin use and heart attack: the direct arrow, and the backdoor path through age."><img src="confounding_files/figure-html/fig-backdoor-paths-1.png" class="img-fluid figure-img" alt="Two copies of the Statin, Age and MI diagram, one highlighting the direct arrow from Statin to MI and the other highlighting the path from Statin through Age to MI." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="notes">
+<p>Counterparts in the lab’s other notes: <a href="https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-path-ch7">backdoor path in win</a>.</p>
+</div>
+</section><section id="adjustment-sets" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Adjustment sets</h1>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-backdoor-criterion" class="quarto-xref">Definition&nbsp;3</a> (backdoor criterion)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-backdoor-criterion" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (backdoor criterion)</strong></span> A set of variables <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\)</span> satisfies the <strong>backdoor criterion</strong> for the <a href="./intro-causal.html#def-effect">effect</a> of the <a href="./intro-causal.html#def-action">exposure</a> <span class="math inline">\(X\)</span> on the outcome <span class="math inline">\(Y\)</span> if no variable in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\)</span> is a descendant of <span class="math inline">\(X\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\)</span> <a href="./causal-diagrams.html#def-blocked-path">blocks</a> every <a href="#def-backdoor-path">backdoor path</a> from <span class="math inline">\(X\)</span> to <span class="math inline">\(Y\)</span> <span class="citation" data-cites="wikipedia_backdoor_criterion">(<a href="#ref-wikipedia_backdoor_criterion" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-backdoor-criterion" class="quarto-xref">Example&nbsp;3</a> (Adjusting for age but not for LDL)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-backdoor-criterion" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Adjusting for age but not for LDL)</strong></span> Suppose statins lower LDL cholesterol, and lower LDL cholesterol lowers the risk of a heart attack. <a href="#fig-backdoor-criterion" class="quarto-xref">Figure&nbsp;3</a> adds LDL to the diagram with age. The only <a href="#def-backdoor-path">backdoor path</a> from statin use to heart attack runs through age, so the set containing only age satisfies the <a href="#def-backdoor-criterion">backdoor criterion</a>. The set containing only LDL does not, because LDL is a descendant of statin use and because that set does not block the <a href="./causal-diagrams.html#def-path">path</a> through age.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_ldl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">MI</span> <span class="op">~</span> <span class="va">LDL</span> <span class="op">+</span> <span class="va">Age</span>,</span>
+<span>  <span class="va">LDL</span> <span class="op">~</span> <span class="va">Statin</span>,</span>
+<span>  <span class="va">Statin</span> <span class="op">~</span> <span class="va">Age</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, LDL <span class="op">=</span> <span class="fl">1</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, LDL <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/adjustment_sets.html">ggdag_adjustment_set</a></span><span class="op">(</span><span class="va">dag_ldl</span>, text_size <span class="op">=</span> <span class="fl">2.5</span>, shadow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-backdoor-criterion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A DAG with arrows from Age to Statin and to MI, from Statin to LDL, and from LDL to MI, with Age marked as the variable to adjust for.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-backdoor-criterion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The set containing only age satisfies the backdoor criterion for the effect of statin use on heart attack.
+</figcaption><div aria-describedby="fig-backdoor-criterion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-backdoor-criterion-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The set containing only age satisfies the backdoor criterion for the effect of statin use on heart attack."><img src="confounding_files/figure-html/fig-backdoor-criterion-1.png" class="img-fluid figure-img" alt="A DAG with arrows from Age to Statin and to MI, from Statin to LDL, and from LDL to MI, with Age marked as the variable to adjust for." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="notes">
+<p>Counterparts in the lab’s other notes: <a href="https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-criterion-ch7">backdoor criterion in win</a> and <a href="https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-backdoor-criterion">backdoor criterion in rme</a>.</p>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-adjustment-set" class="quarto-xref">Definition&nbsp;4</a> (adjustment set)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-adjustment-set" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (adjustment set)</strong></span> An <strong>adjustment set</strong> for the <a href="./intro-causal.html#def-effect">effect</a> of the <a href="./intro-causal.html#def-action">exposure</a> on the outcome is a set of variables that satisfies the <a href="#def-backdoor-criterion">backdoor criterion</a> <span class="citation" data-cites="wiktionary_adjustment wiktionary_set">(<a href="#ref-wiktionary_adjustment" role="doc-biblioref">Wiktionary contributors 2026a</a>, <a href="#ref-wiktionary_set" role="doc-biblioref">2026c</a>)</span>. <!-- check-prose-symbols: allow: the sentence states the idea in words and the bias is not a defined quantity here --> Adjusting for the variables in an adjustment set removes the bias from confounding <span class="citation" data-cites="wikipedia_backdoor_criterion">(<a href="#ref-wikipedia_backdoor_criterion" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-adjustment-set" class="quarto-xref">Example&nbsp;4</a> (Two adjustment sets for age and frailty)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-adjustment-set" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Two adjustment sets for age and frailty)</strong></span> Suppose age affects statin use and frailty, and frailty affects the risk of a heart attack. In <a href="#fig-adjustment-sets" class="quarto-xref">Figure&nbsp;4</a>, the only <a href="#def-backdoor-path">backdoor path</a> from statin use to heart attack runs from statin use through age and frailty to heart attack. Both the set containing only age and the set containing only frailty block that <a href="./causal-diagrams.html#def-path">path</a>. Neither set contains a descendant of statin use, so each is an <a href="#def-adjustment-set">adjustment set</a> for the <a href="./intro-causal.html#def-effect">effect</a> of statin use on heart attack.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_frailty</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">MI</span> <span class="op">~</span> <span class="va">Statin</span> <span class="op">+</span> <span class="va">Frailty</span>,</span>
+<span>  <span class="va">Frailty</span> <span class="op">~</span> <span class="va">Age</span>,</span>
+<span>  <span class="va">Statin</span> <span class="op">~</span> <span class="va">Age</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, Frailty <span class="op">=</span> <span class="fl">2</span>, MI <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Statin <span class="op">=</span> <span class="fl">0</span>, Age <span class="op">=</span> <span class="fl">1</span>, Frailty <span class="op">=</span> <span class="fl">1</span>, MI <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/adjustment_sets.html">ggdag_adjustment_set</a></span><span class="op">(</span><span class="va">dag_frailty</span>, text_size <span class="op">=</span> <span class="fl">2.3</span>, shadow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-adjustment-sets" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A DAG with arrows from Age to Statin and to Frailty, from Frailty to MI, and from Statin to MI, shown once with Age as the adjustment set and once with Frailty.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-adjustment-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Two adjustment sets for the effect of statin use on heart attack: age alone, or frailty alone.
+</figcaption><div aria-describedby="fig-adjustment-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-adjustment-sets-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Two adjustment sets for the effect of statin use on heart attack: age alone, or frailty alone."><img src="confounding_files/figure-html/fig-adjustment-sets-1.png" class="img-fluid figure-img" alt="A DAG with arrows from Age to Statin and to Frailty, from Frailty to MI, and from Statin to MI, shown once with Age as the adjustment set and once with Frailty." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="notes">
+<p>Counterparts in the lab’s other notes: <a href="https://morrison-lab.github.io/win/chapters/07-confounding.html#def-sufficient-set">sufficient set for confounding adjustment in win</a>, which must consist of measured variables.</p>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-adjust-checkup" class="quarto-xref">Exercise&nbsp;2</a> (Adjusting for a routine checkup)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-adjust-checkup" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Adjusting for a routine checkup)</strong></span> In <a href="#fig-checkup" class="quarto-xref">Figure&nbsp;5</a>, health concern makes people more likely to take a statin and to have a routine checkup, and a family history of heart disease makes people more likely to have a checkup and to have a heart attack (MI). The checkup itself affects neither statin use nor heart attack.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">checkup_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  Statin <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  Concern <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  Checkup <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  History <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  MI <span class="op">=</span> <span class="fl">2</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">checkup_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  Statin <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  Concern <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  Checkup <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  History <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  MI <span class="op">=</span> <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">checkup_positions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">checkup_x</span>, y <span class="op">=</span> <span class="va">checkup_y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_checkup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">Statin</span> <span class="op">~</span> <span class="va">Concern</span>,</span>
+<span>  <span class="va">Checkup</span> <span class="op">~</span> <span class="va">Concern</span> <span class="op">+</span> <span class="va">History</span>,</span>
+<span>  <span class="va">MI</span> <span class="op">~</span> <span class="va">Statin</span> <span class="op">+</span> <span class="va">History</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Statin"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"MI"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="va">checkup_positions</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/ggdag.html">ggdag</a></span><span class="op">(</span><span class="va">dag_checkup</span>, text_size <span class="op">=</span> <span class="fl">2.3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html">ylim</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.3</span>, <span class="fl">1.3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-checkup" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A DAG with arrows from Concern to Statin and to Checkup, from History to Checkup and to MI, and from Statin to MI.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-checkup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Health concern and family history both cause a checkup, and each also causes one of statin use and heart attack.
+</figcaption><div aria-describedby="fig-checkup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-checkup-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Health concern and family history both cause a checkup, and each also causes one of statin use and heart attack."><img src="confounding_files/figure-html/fig-checkup-1.png" class="img-fluid figure-img" alt="A DAG with arrows from Concern to Statin and to Checkup, from History to Checkup and to MI, and from Statin to MI." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Decide which of these three sets are <a href="#def-adjustment-set">adjustment sets</a> for the <a href="./intro-causal.html#def-effect">effect</a> of statin use on heart attack:</p>
+<ul>
+<li>the empty set</li>
+<li><span class="math inline">\(\{\text{Checkup}\}\)</span></li>
+<li><span class="math inline">\(\{\text{Checkup}, \text{History}\}\)</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<!-- no-figure: the solution reads @fig-checkup -->
+<p>The empty set and <span class="math inline">\(\{\text{Checkup}, \text{History}\}\)</span> are <a href="#def-adjustment-set">adjustment sets</a>, and <span class="math inline">\(\{\text{Checkup}\}\)</span> is not.</p>
+<p>Statin use <a href="./intro-causal.html#def-cause">causes</a> only heart attack in <a href="#fig-checkup" class="quarto-xref">Figure&nbsp;5</a>, so none of the three sets contains a descendant of statin use. The only <a href="#def-backdoor-path">backdoor path</a> is</p>
+<p><span id="eq-checkup-path"><span class="math display">\[\text{Statin} \leftarrow \text{Concern} \to \text{Checkup}
+\leftarrow \text{History} \to \text{MI} \tag{1}\]</span></span></p>
+<p>It contains one <a href="./causal-diagrams.html#def-collider">collider</a>, the checkup.</p>
+<ul>
+<li>The empty set <a href="./causal-diagrams.html#def-blocked-path">blocks</a> the <a href="./causal-diagrams.html#def-path">path</a>, because it leaves the collider alone.</li>
+<li>
+<span class="math inline">\(\{\text{Checkup}\}\)</span> opens the path, because it contains the collider and no other variable on the path.</li>
+<li>
+<span class="math inline">\(\{\text{Checkup}, \text{History}\}\)</span> blocks the path again, because history is the middle variable of the <a href="./causal-diagrams.html#def-fork">fork</a> <span class="math inline">\(\text{Checkup} \leftarrow \text{History} \to \text{MI}\)</span>.</li>
+</ul>
+<p>The checkup is associated with both statin use and heart attack, and neither of them affects it. A variable can have both of these properties and still be a collider, so adjusting for it can open a backdoor path.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="liberating-sets" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Liberating sets</h1>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-liberating-set" class="quarto-xref">Definition&nbsp;5</a> (liberating set, sufficient adjustment set)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-liberating-set" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (liberating set, sufficient adjustment set)</strong></span> A set of covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\)</span> is a <strong>liberating set</strong> (also called a <strong>sufficient adjustment set</strong>) for the <a href="./intro-causal.html#def-effect">effect</a> of the <a href="./intro-causal.html#def-action">exposure</a> <span class="math inline">\(X\)</span> on the outcome <span class="math inline">\(Y\)</span> if every <a href="./intro-causal.html#def-potential-outcome">potential outcome</a> <span class="math inline">\(Y_{x}\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-cind">independent</a> of the observed exposure, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\)</span>:</p>
+<p><span id="eq-liberating-set"><span class="math display">\[Y_{x} \perp\!\!\!\perp X\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\quad \text{for every } x \tag{2}\]</span></span></p>
+<!-- def-lhs-ok: a liberating set is defined by a condition on it, not by a formula for it -->
+<!-- wiktionary-link: no-entry: liberating set -->
+<!-- wiktionary-link: no-entry: sufficient adjustment set -->
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-liberating-set" class="quarto-xref">Example&nbsp;5</a> (Stone size liberates the potential outcomes of kidney stone treatment)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-liberating-set" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Stone size liberates the potential outcomes of kidney stone treatment)</strong></span> Suppose stone size is the only common <a href="./intro-causal.html#def-cause">cause</a> of the <a href="./intro-causal.html#def-action">treatment</a> and its success in the study by <span class="citation" data-cites="charig1986">Charig et al. (<a href="#ref-charig1986" role="doc-biblioref">1986</a>)</span>. <a href="#fig-liberating-set" class="quarto-xref">Figure&nbsp;6</a> draws this assumption.</p>
+<ul>
+<li>
+<strong>No covariates:</strong> large stones usually got open surgery. Large stones are also harder to treat. If all patients had received the same treatment, the patients who had open surgery would still have had fewer successes than the others. The <a href="./intro-causal.html#def-potential-outcome">potential outcomes</a> depend on the observed treatment. The empty set is therefore not a <a href="#def-liberating-set">liberating set</a>.</li>
+<li>
+<strong>Stone size:</strong> among patients whose stones have the same size, no common cause of treatment and success is left. Within each stone size, the potential outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-cind">independent</a> of the observed treatment. The set containing only stone size is therefore a liberating set.</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_stones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<span>  <span class="va">Success</span> <span class="op">~</span> <span class="va">Surgery</span> <span class="op">+</span> <span class="va">Size</span>,</span>
+<span>  <span class="va">Surgery</span> <span class="op">~</span> <span class="va">Size</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"Surgery"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"Success"</span>,</span>
+<span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Surgery <span class="op">=</span> <span class="fl">0</span>, Size <span class="op">=</span> <span class="fl">1</span>, Success <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Surgery <span class="op">=</span> <span class="fl">0</span>, Size <span class="op">=</span> <span class="fl">1</span>, Success <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/adjustment_sets.html">ggdag_adjustment_set</a></span><span class="op">(</span><span class="va">dag_stones</span>, text_size <span class="op">=</span> <span class="fl">2.3</span>, shadow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-liberating-set" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A DAG with arrows from Size to Surgery and to Success, and from Surgery to Success, with Size marked as the variable to adjust for.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-liberating-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Stone size affects both the treatment and its success, so the set containing only stone size is a liberating set.
+</figcaption><div aria-describedby="fig-liberating-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-liberating-set-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Stone size affects both the treatment and its success, so the set containing only stone size is a liberating set."><img src="confounding_files/figure-html/fig-liberating-set-1.png" class="img-fluid figure-img" alt="A DAG with arrows from Size to Surgery and to Success, and from Surgery to Success, with Size marked as the variable to adjust for." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p>The <a href="./intro-causal.html#def-potential-outcome">potential outcomes</a> can depend on the observed <a href="./intro-causal.html#def-action">exposure</a>, because the two can share <a href="./intro-causal.html#def-cause">causes</a>. Conditioning on a <a href="#def-liberating-set">liberating set</a> frees, or liberates, the potential outcomes from that dependence.</p>
+<p>The arrows of a diagram define an <a href="#def-adjustment-set">adjustment set</a>. The potential outcomes define a liberating set. If the diagram is right, every adjustment set is a liberating set <span class="citation" data-cites="hernan2020causal">(<a href="#ref-hernan2020causal" role="doc-biblioref">Hernán and Robins 2020</a>, technical point 7.1)</span>.</p>
+</section><section id="sec-judging-causation" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Judging the evidence for causation</h1>
+<p>An <a href="#def-adjustment-set">adjustment set</a> says which variables to control for, if the diagram is right. Epidemiologists also use two well-known lists to judge whether a body of evidence shows that an <a href="./intro-causal.html#def-action">exposure</a> <a href="./intro-causal.html#def-cause">causes</a> a disease. <a href="#def-confounder">Confounding</a> limits both.</p>
+<hr>
+<section id="sec-kochs-postulates" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="sec-kochs-postulates">
+<span class="header-section-number">6.1</span> Koch’s postulates</h2>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-kochs-postulates" class="quarto-xref">Definition&nbsp;6</a> (Koch’s postulates)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-kochs-postulates" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Koch’s postulates)</strong></span> <strong>Koch’s postulates</strong> are four conditions for concluding that a microbe <a href="./intro-causal.html#def-cause">causes</a> a disease <span class="citation" data-cites="wikipedia_kochs_postulates wiktionary_koch_s_postulates">(<a href="#ref-wikipedia_kochs_postulates" role="doc-biblioref">Wikipedia contributors, n.d.</a>; <a href="#ref-wiktionary_koch_s_postulates" role="doc-biblioref">Wiktionary contributors, n.d.-b</a>)</span>:</p>
+<ol type="1">
+<li>The microbe is abundant in every organism that has the disease, and it is absent from healthy ones.</li>
+<li>The microbe can be isolated from a diseased organism and grown on its own.</li>
+<li>A healthy organism develops the disease when the grown microbe is introduced into it.</li>
+<li>The microbe can be isolated again from that organism, and it matches the original one.</li>
+</ol>
+<!-- def-prose-ok: a list of conditions on evidence, which has no mathematical form -->
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-kochs-postulates" class="quarto-xref">Example&nbsp;6</a> (Cholera and its healthy carriers)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-kochs-postulates" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Cholera and its healthy carriers)</strong></span> &nbsp;</p>
+<!-- no-figure: a historical example with no data to plot -->
+<p>Koch concluded that a bacterium <a href="./intro-causal.html#def-cause">causes</a> cholera, and he also found that bacterium in healthy people <span class="citation" data-cites="wikipedia_kochs_postulates">(<a href="#ref-wikipedia_kochs_postulates" role="doc-biblioref">Wikipedia contributors, n.d.</a>)</span>. These carriers break the first of <a href="#def-kochs-postulates">Koch’s postulates</a>, although the bacterium does cause cholera. Viruses break the second one, because they grow only inside the cells of a host.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p>The first and third of <a href="#def-kochs-postulates">Koch’s postulates</a> resemble the <a href="./philosophy-of-causality.html#def-regularity-view">regularity view</a>: the disease never occurs without the microbe, and the microbe always brings the disease. A microbe that meets all four conditions is a well-supported <a href="./intro-causal.html#def-cause">cause</a>, but a microbe that fails one can still be a cause. <span class="citation" data-cites="fredricks1996sequence">Fredricks and Relman (<a href="#ref-fredricks1996sequence" role="doc-biblioref">1996</a>)</span> propose guidelines for microbes that are detected by their genetic sequence and cannot be grown.</p>
+<hr></section><section id="sec-bradford-hill" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="sec-bradford-hill">
+<span class="header-section-number">6.2</span> The Bradford Hill viewpoints</h2>
+<p>Most <a href="./intro-causal.html#def-action">exposures</a> that epidemiologists study are not microbes, and few of them are followed by disease every time. Hill’s list was written for such exposures.</p>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-bradford-hill-viewpoints" class="quarto-xref">Definition&nbsp;7</a> (Bradford Hill viewpoints, Bradford Hill criteria)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-bradford-hill-viewpoints" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Bradford Hill viewpoints, Bradford Hill criteria)</strong></span> The <strong>Bradford Hill viewpoints</strong>, also called the <strong>Bradford Hill criteria</strong>, are nine features of an association to weigh when judging whether it is <a href="./intro-causal.html#def-cause">causal</a>: strength, consistency, specificity, temporality, biological gradient, plausibility, coherence, experiment, and analogy <!-- check-term-links: allow: consistency and specificity are Hill's names for features of an association, not the defined terms --> <span class="citation" data-cites="hill1965environment wiktionary_bradford_hill_criteria">(<a href="#ref-hill1965environment" role="doc-biblioref">Hill 1965</a>; <a href="#ref-wiktionary_bradford_hill_criteria" role="doc-biblioref">Wiktionary contributors, n.d.-a</a>)</span>.</p>
+<!-- def-prose-ok: a list of features to weigh, which has no mathematical form -->
+<!-- wiktionary-link: no-entry: Bradford Hill viewpoints -->
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-bradford-hill-viewpoints" class="quarto-xref">Example&nbsp;7</a> (Smoking and lung cancer)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-bradford-hill-viewpoints" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Smoking and lung cancer)</strong></span> Hill illustrated the strength of an association with the yearly death rates from lung cancer among British doctors <span class="citation" data-cites="hill1965environment">(<a href="#ref-hill1965environment" role="doc-biblioref">Hill 1965</a>)</span>. <a href="#fig-hill-smoking" class="quarto-xref">Figure&nbsp;7</a> shows the rates.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># death rates per 1,000 per year, from hill1965environment</span></span>
+<span><span class="va">doctors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  cigarettes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"None"</span>, <span class="st">"1 to 14"</span>, <span class="st">"15 to 24"</span>, <span class="st">"25 or more"</span><span class="op">)</span>,</span>
+<span>    levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"None"</span>, <span class="st">"1 to 14"</span>, <span class="st">"15 to 24"</span>, <span class="st">"25 or more"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.07</span>, <span class="fl">0.57</span>, <span class="fl">1.39</span>, <span class="fl">2.27</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">doctors</span><span class="op">$</span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="va">doctors</span><span class="op">$</span><span class="va">rate</span> <span class="op">/</span> <span class="va">doctors</span><span class="op">$</span><span class="va">rate</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">doctors</span><span class="op">$</span><span class="va">ratio_label</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span></span>
+<span>  <span class="va">doctors</span><span class="op">$</span><span class="va">cigarettes</span> <span class="op">==</span> <span class="st">"None"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.0f times"</span>, <span class="va">doctors</span><span class="op">$</span><span class="va">ratio</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">doctors</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cigarettes</span>, y <span class="op">=</span> <span class="va">rate</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#0072B2"</span>, width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">ratio_label</span><span class="op">)</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2.6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"Cigarettes smoked a day"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Lung cancer deaths\nper 1,000 per year"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-hill-smoking" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four bars that rise from left to right. The bar for nonsmokers is barely visible, and the bar for 25 or more cigarettes a day is the tallest.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hill-smoking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Deaths from lung cancer per 1,000 doctors per year, by the number of cigarettes smoked a day. The label of each group of smokers is the ratio of its rate to the rate of nonsmokers.
+</figcaption><div aria-describedby="fig-hill-smoking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="confounding_files/figure-html/fig-hill-smoking-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Deaths from lung cancer per 1,000 doctors per year, by the number of cigarettes smoked a day. The label of each group of smokers is the ratio of its rate to the rate of nonsmokers."><img src="confounding_files/figure-html/fig-hill-smoking-1.png" class="img-fluid figure-img" alt="Four bars that rise from left to right. The bar for nonsmokers is barely visible, and the bar for 25 or more cigarettes a day is the tallest." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The association is strong: doctors who smoked 25 or more cigarettes a day died of lung cancer at 32 times the rate of nonsmokers. It also has a gradient, because the rate rises with every step in the number of cigarettes. It is not specific, because smoking raises the risk of many other diseases <span class="citation" data-cites="lash2021modern">(<a href="#ref-lash2021modern" role="doc-biblioref">Lash et al. 2021, chap. 2</a>)</span>. Smoking still <a href="./intro-causal.html#def-cause">causes</a> lung cancer.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><a href="#tbl-bradford-hill" class="quarto-xref">Table&nbsp;3</a> gives the question behind each viewpoint, and a reason why its answer does not settle the matter.</p>
+<div id="tbl-bradford-hill" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bradford-hill-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: The nine <a href="#def-bradford-hill-viewpoints">Bradford Hill viewpoints</a>, with a limit of each one <span class="citation" data-cites="lash2021modern">(<a href="#ref-lash2021modern" role="doc-biblioref">Lash et al. 2021, chap. 2</a>)</span>.
+</figcaption><div aria-describedby="tbl-bradford-hill-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Viewpoint</th>
+<th>Question</th>
+<th>Limit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Strength</td>
+<td>Is the association large?</td>
+<td>Some <a href="./intro-causal.html#def-effect">effects</a> are small, and <a href="#def-confounder">confounding</a> can be strong</td>
+</tr>
+<tr class="even">
+<td>Consistency <!-- check-term-links: allow: Hill's name for agreement between studies, not the consistency assumption -->
+</td>
+<td>Do studies of different people and designs agree?</td>
+<td>The studies can share a bias</td>
+</tr>
+<tr class="odd">
+<td>Specificity <!-- check-term-links: allow: Hill's name for one exposure going with one disease, not the specificity of a test -->
+</td>
+<td>Is the exposure linked to one disease only?</td>
+<td>One exposure can <a href="./intro-causal.html#def-cause">cause</a> many diseases</td>
+</tr>
+<tr class="even">
+<td>Temporality</td>
+<td>Did the exposure come first?</td>
+<td>Much that comes first is not a cause</td>
+</tr>
+<tr class="odd">
+<td>Biological gradient</td>
+<td>Does the risk rise with the dose?</td>
+<td>A <a href="#def-confounder">confounder</a> can rise with the dose</td>
+</tr>
+<tr class="even">
+<td>Plausibility</td>
+<td>Can current biology explain the effect?</td>
+<td>Current biology can be wrong</td>
+</tr>
+<tr class="odd">
+<td>Coherence</td>
+<td>Does the effect fit what is known of the disease?</td>
+<td>A false claim can fit too</td>
+</tr>
+<tr class="even">
+<td>Experiment</td>
+<td>Does the disease decline after the exposure is removed?</td>
+<td>Other causes can change at the same time</td>
+</tr>
+<tr class="odd">
+<td>Analogy</td>
+<td>Does a similar exposure have a similar effect?</td>
+<td>A missing analogy shows little</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<hr>
+<p>Hill called his points viewpoints, and he wrote that none of them can be required <span class="citation" data-cites="hill1965environment">(<a href="#ref-hill1965environment" role="doc-biblioref">Hill 1965</a>)</span>. Later authors often turned them into a checklist, a use that <span class="citation" data-cites="phillips2004missed">Phillips and Goodman (<a href="#ref-phillips2004missed" role="doc-biblioref">2004</a>)</span> criticize.</p>
+<p>Temporality is the exception. A <a href="./intro-causal.html#def-cause">cause</a> comes before its <a href="./intro-causal.html#def-effect">effect</a>, so this viewpoint is necessary. The other eight describe what a <a href="./intro-causal.html#def-cause">causal</a> association tends to look like. The exercises on coffee and lung cancer show an association that has a gradient and is probably not causal.</p>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-coffee-gradient" class="quarto-xref">Exercise&nbsp;3</a> (Coffee and lung cancer)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-coffee-gradient" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Coffee and lung cancer)</strong></span> A meta-analysis combined 21 studies of coffee and lung cancer <span class="citation" data-cites="galarraga2016coffee">(<a href="#ref-galarraga2016coffee" role="doc-biblioref">Galarraga and Boffetta 2016</a>)</span>. Without adjustment for smoking, each extra cup a day went with a relative risk of 1.04 (95% confidence interval 1.03 to 1.05). <!-- check-hardcoded-values: allow: results given to the reader, from the abstract of the cited paper --> Among nonsmokers, the relative risk per cup was 0.95 (0.83 to 1.09). <!-- check-hardcoded-values: allow: results given to the reader, from the abstract of the cited paper --></p>
+<p>Which of the <a href="#def-bradford-hill-viewpoints">Bradford Hill viewpoints</a> does the relative risk without adjustment support?</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<!-- no-figure: an explanation in words, with nothing to plot -->
+<p>In <a href="#exr-coffee-gradient" class="quarto-xref">Exercise&nbsp;3</a>, the relative risk without adjustment for smoking supports a biological gradient, because the risk rises with each cup. It does not support strength, because the relative risk per cup is close to 1.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-coffee-confounding" class="quarto-xref">Exercise&nbsp;4</a> (A gradient that is not causal)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-coffee-confounding" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (A gradient that is not causal)</strong></span> Explain why the gradient in <a href="#exr-coffee-gradient" class="quarto-xref">Exercise&nbsp;3</a> is weak evidence that coffee <a href="./intro-causal.html#def-cause">causes</a> lung cancer.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<!-- no-figure: an explanation in words, with nothing to plot -->
+<p>Smoking is a likely <a href="#def-confounder">confounder</a> in <a href="#exr-coffee-confounding" class="quarto-xref">Exercise&nbsp;4</a>. It <a href="./intro-causal.html#def-cause">causes</a> lung cancer. If people who drink more coffee also smoke more, the risk rises with the number of cups even when coffee has no <a href="./intro-causal.html#def-effect">effect</a>. The estimate among nonsmokers agrees with this explanation: the gradient disappears when nobody in the comparison smokes.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+
+</section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-charig1986" class="csl-entry" role="listitem">
+Charig, C. R., D. R. Webb, S. R. Payne, and J. E. Wickham. 1986. <span>“Comparison of Treatment of Renal Calculi by Open Surgery, Percutaneous Nephrolithotomy, and Extracorporeal Shockwave Lithotripsy.”</span> <em>BMJ</em> 292 (6524): 879–82. <a href="https://doi.org/10.1136/bmj.292.6524.879">https://doi.org/10.1136/bmj.292.6524.879</a>.
+</div>
+<div id="ref-fredricks1996sequence" class="csl-entry" role="listitem">
+Fredricks, David N., and David A. Relman. 1996. <span>“Sequence-Based Identification of Microbial Pathogens: A Reconsideration of <span class="nocase">Koch’s</span> Postulates.”</span> <em>Clinical Microbiology Reviews</em> 9 (1): 18–33. <a href="https://doi.org/10.1128/CMR.9.1.18">https://doi.org/10.1128/CMR.9.1.18</a>.
+</div>
+<div id="ref-galarraga2016coffee" class="csl-entry" role="listitem">
+Galarraga, Vania, and Paolo Boffetta. 2016. <span>“Coffee Drinking and Risk of Lung Cancer—a Meta-Analysis.”</span> <em>Cancer Epidemiology, Biomarkers &amp; Prevention</em> 25 (6): 951–57. <a href="https://doi.org/10.1158/1055-9965.EPI-15-0727">https://doi.org/10.1158/1055-9965.EPI-15-0727</a>.
+</div>
+<div id="ref-greenland1999causal" class="csl-entry" role="listitem">
+Greenland, Sander, Judea Pearl, and James M. Robins. 1999. <span>“Causal Diagrams for Epidemiologic Research.”</span> <em>Epidemiology</em> 10 (1): 37–48. <a href="https://doi.org/10.1097/00001648-199901000-00008">https://doi.org/10.1097/00001648-199901000-00008</a>.
+</div>
+<div id="ref-hernan2020causal" class="csl-entry" role="listitem">
+Hernán, Miguel A., and James M. Robins. 2020. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC. <a href="https://miguelhernan.org/whatifbook">https://miguelhernan.org/whatifbook</a>.
+</div>
+<div id="ref-hill1965environment" class="csl-entry" role="listitem">
+Hill, Austin Bradford. 1965. <span>“The Environment and Disease: Association or Causation?”</span> <em>Proceedings of the Royal Society of Medicine</em> 58 (5): 295–300. <a href="https://doi.org/10.1177/003591576505800503">https://doi.org/10.1177/003591576505800503</a>.
+</div>
+<div id="ref-julious1994" class="csl-entry" role="listitem">
+Julious, Steven A., and Mark A. Mullee. 1994. <span>“Confounding and <span class="nocase">Simpson’s</span> Paradox.”</span> <em>BMJ</em> 309 (6967): 1480–81. <a href="https://doi.org/10.1136/bmj.309.6967.1480">https://doi.org/10.1136/bmj.309.6967.1480</a>.
+</div>
+<div id="ref-lash2021modern" class="csl-entry" role="listitem">
+Lash, Timothy L., Tyler J. VanderWeele, Sebastien Haneuse, and Kenneth J. Rothman. 2021. <em>Modern Epidemiology</em>. 4th ed. Wolters Kluwer.
+</div>
+<div id="ref-phillips2004missed" class="csl-entry" role="listitem">
+Phillips, Carl V., and Karen J. Goodman. 2004. <span>“The Missed Lessons of <span>Sir Austin Bradford Hill</span>.”</span> <em>Epidemiologic Perspectives &amp; Innovations</em> 1: 3. <a href="https://doi.org/10.1186/1742-5573-1-3">https://doi.org/10.1186/1742-5573-1-3</a>.
+</div>
+<div id="ref-wikipedia_backdoor_path" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026a. <em>Causal Model — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Backdoor_path">https://en.wikipedia.org/wiki/Backdoor_path</a>.
+</div>
+<div id="ref-wikipedia_backdoor_criterion" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em>Causal Model — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Backdoor_criterion">https://en.wikipedia.org/wiki/Backdoor_criterion</a>.
+</div>
+<div id="ref-wikipedia_confounding" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026c. <em>Confounding — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Confounding">https://en.wikipedia.org/wiki/Confounding</a>.
+</div>
+<div id="ref-wikipedia_kochs_postulates" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d. <em>Koch’s Postulates — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Koch%27s_postulates">https://en.wikipedia.org/wiki/Koch%27s_postulates</a>.
+</div>
+<div id="ref-wiktionary_adjustment" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026a. <em>Adjustment — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/adjustment">https://en.wiktionary.org/wiki/adjustment</a>.
+</div>
+<div id="ref-wiktionary_confounder" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026b. <em>Confounder — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/confounder">https://en.wiktionary.org/wiki/confounder</a>.
+</div>
+<div id="ref-wiktionary_set" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026c. <em>Set — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/set">https://en.wiktionary.org/wiki/set</a>.
+</div>
+<div id="ref-wiktionary_bradford_hill_criteria" class="csl-entry" role="listitem">
+Wiktionary contributors. n.d.-a. <em>Bradford Hill Criteria — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Bradford_Hill_criteria">https://en.wiktionary.org/wiki/Bradford_Hill_criteria</a>.
+</div>
+<div id="ref-wiktionary_koch_s_postulates" class="csl-entry" role="listitem">
+Wiktionary contributors. n.d.-b. <em>Koch’s Postulates — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Koch%27s_postulates">https://en.wiktionary.org/wiki/Koch%27s_postulates</a>.
+</div>
+</div></section></div></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/cie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./collider-bias.html" class="pagination-link" aria-label="Collider bias">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Collider bias</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bias-analyses.html" class="pagination-link" aria-label="Bias analyses">
+        <span class="nav-page-text">Bias analyses</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Confounding"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="an">metadata-files:</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">  - _chapter-formats.yml</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: confounding-slides.html</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: confounding-handout.pdf</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: confounding-handout.docx</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">causal diagrams</span><span class="co">](causal-diagrams.qmd)</span> chapter</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>showed how a <span class="co">[</span><span class="ot">causal DAG</span><span class="co">](causal-diagrams.qmd#def-dag)</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>draws our assumptions about which variables</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">cause</span><span class="co">](intro-causal.qmd#def-cause)</span> which others.</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>A causal DAG can help identify the variables</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>that must be measured and controlled</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>to obtain unconfounded <span class="co">[</span><span class="ot">effect</span><span class="co">](intro-causal.qmd#def-effect)</span> estimates</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@greenland1999causal</span><span class="co">]</span>.</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>This chapter names those variables and says when controlling for them works.</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="fu"># Confounders</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-confounder.qmd &gt;}}</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-confounder.qmd &gt;}}</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">confounder in rme</span><span class="co">](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-confounder)</span>,</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>which has the same meaning,</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">confounder in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7)</span>,</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>which does not.</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>In win, a variable is a <span class="co">[</span><span class="ot">confounder</span><span class="co">](#def-confounder)</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>if the <span class="co">[</span><span class="ot">exposure</span><span class="co">](intro-causal.qmd#def-action)</span> groups are <span class="co">[</span><span class="ot">exchangeable</span><span class="co">](intro-causal.qmd#def-exch)</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>given that variable but not without it.</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>A variable that is not a common <span class="co">[</span><span class="ot">cause</span><span class="co">](intro-causal.qmd#def-cause)</span> can meet that definition,</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>for example one that lies between the common cause and the exposure.</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>A common cause can also fail it,</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>for example when another common cause is left out.</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exr-kidney-stones.qmd &gt;}}</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_sol-kidney-stones.qmd &gt;}}</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="fu"># Backdoor paths</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-backdoor-path.qmd &gt;}}</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-backdoor-path.qmd &gt;}}</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">backdoor path in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-path-ch7)</span>.</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a><span class="fu"># Adjustment sets</span></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-backdoor-criterion.qmd &gt;}}</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-backdoor-criterion.qmd &gt;}}</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">backdoor criterion in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-criterion-ch7)</span></span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">backdoor criterion in rme</span><span class="co">](https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-backdoor-criterion)</span>.</span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-adjustment-set.qmd &gt;}}</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-adjustment-set.qmd &gt;}}</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">sufficient set for confounding adjustment in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-sufficient-set)</span>,</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>which must consist of measured variables.</span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exr-adjust-checkup.qmd &gt;}}</span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_sol-adjust-checkup.qmd &gt;}}</span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a><span class="fu"># Liberating sets</span></span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-liberating-set.qmd &gt;}}</span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-liberating-set.qmd &gt;}}</span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">potential outcomes</span><span class="co">](intro-causal.qmd#def-potential-outcome)</span></span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a>can depend on the observed <span class="co">[</span><span class="ot">exposure</span><span class="co">](intro-causal.qmd#def-action)</span>,</span>
+<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a>because the two can share <span class="co">[</span><span class="ot">causes</span><span class="co">](intro-causal.qmd#def-cause)</span>.</span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a>Conditioning on a <span class="co">[</span><span class="ot">liberating set</span><span class="co">](#def-liberating-set)</span></span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>frees, or liberates, the potential outcomes from that dependence.</span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>The arrows of a diagram define an <span class="co">[</span><span class="ot">adjustment set</span><span class="co">](#def-adjustment-set)</span>.</span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>The potential outcomes define a liberating set.</span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>If the diagram is right,</span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>every adjustment set is a liberating set</span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@hernan2020causal, technical point 7.1</span><span class="co">]</span>.</span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a><span class="fu"># Judging the evidence for causation {#sec-judging-causation}</span></span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>An <span class="co">[</span><span class="ot">adjustment set</span><span class="co">](#def-adjustment-set)</span> says which variables to control for,</span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a>if the diagram is right.</span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>Epidemiologists also use two well-known lists</span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>to judge whether a body of evidence shows that an <span class="co">[</span><span class="ot">exposure</span><span class="co">](intro-causal.qmd#def-action)</span> <span class="co">[</span><span class="ot">causes</span><span class="co">](intro-causal.qmd#def-cause)</span> a disease.</span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Confounding</span><span class="co">](#def-confounder)</span> limits both.</span>
+<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## Koch's postulates {#sec-kochs-postulates}</span></span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-kochs-postulates.qmd &gt;}}</span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-kochs-postulates.qmd &gt;}}</span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a>The first and third of <span class="co">[</span><span class="ot">Koch's postulates</span><span class="co">](#def-kochs-postulates)</span> resemble the <span class="co">[</span><span class="ot">regularity view</span><span class="co">](philosophy-of-causality.qmd#def-regularity-view)</span>:</span>
+<span id="cb8-160"><a href="#cb8-160" aria-hidden="true" tabindex="-1"></a>the disease never occurs without the microbe,</span>
+<span id="cb8-161"><a href="#cb8-161" aria-hidden="true" tabindex="-1"></a>and the microbe always brings the disease.</span>
+<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a>A microbe that meets all four conditions is a well-supported <span class="co">[</span><span class="ot">cause</span><span class="co">](intro-causal.qmd#def-cause)</span>,</span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a>but a microbe that fails one can still be a cause.</span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a>@fredricks1996sequence propose guidelines for microbes</span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a>that are detected by their genetic sequence and cannot be grown.</span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Bradford Hill viewpoints {#sec-bradford-hill}</span></span>
+<span id="cb8-170"><a href="#cb8-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-171"><a href="#cb8-171" aria-hidden="true" tabindex="-1"></a>Most <span class="co">[</span><span class="ot">exposures</span><span class="co">](intro-causal.qmd#def-action)</span> that epidemiologists study are not microbes,</span>
+<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a>and few of them are followed by disease every time.</span>
+<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a>Hill's list was written for such exposures.</span>
+<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_def-bradford-hill-viewpoints.qmd &gt;}}</span>
+<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exm-bradford-hill-viewpoints.qmd &gt;}}</span>
+<span id="cb8-182"><a href="#cb8-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a>@tbl-bradford-hill gives the question behind each viewpoint,</span>
+<span id="cb8-186"><a href="#cb8-186" aria-hidden="true" tabindex="-1"></a>and a reason why its answer does not settle the matter.</span>
+<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-188"><a href="#cb8-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Viewpoint <span class="pp">|</span> Question <span class="pp">|</span> Limit <span class="pp">|</span></span>
+<span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Strength <span class="pp">|</span> Is the association large? <span class="pp">|</span> Some <span class="co">[</span><span class="ot">effects</span><span class="co">](intro-causal.qmd#def-effect)</span> are small, and <span class="co">[</span><span class="ot">confounding</span><span class="co">](#def-confounder)</span> can be strong <span class="pp">|</span></span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Consistency <span class="co">&lt;!-- check-term-links: allow: Hill's name for agreement between studies, not the consistency assumption --&gt;</span> <span class="pp">|</span> Do studies of different people and designs agree? <span class="pp">|</span> The studies can share a bias <span class="pp">|</span></span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Specificity <span class="co">&lt;!-- check-term-links: allow: Hill's name for one exposure going with one disease, not the specificity of a test --&gt;</span> <span class="pp">|</span> Is the exposure linked to one disease only? <span class="pp">|</span> One exposure can <span class="co">[</span><span class="ot">cause</span><span class="co">](intro-causal.qmd#def-cause)</span> many diseases <span class="pp">|</span></span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Temporality <span class="pp">|</span> Did the exposure come first? <span class="pp">|</span> Much that comes first is not a cause <span class="pp">|</span></span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Biological gradient <span class="pp">|</span> Does the risk rise with the dose? <span class="pp">|</span> A <span class="co">[</span><span class="ot">confounder</span><span class="co">](#def-confounder)</span> can rise with the dose <span class="pp">|</span></span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Plausibility <span class="pp">|</span> Can current biology explain the effect? <span class="pp">|</span> Current biology can be wrong <span class="pp">|</span></span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Coherence <span class="pp">|</span> Does the effect fit what is known of the disease? <span class="pp">|</span> A false claim can fit too <span class="pp">|</span></span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Experiment <span class="pp">|</span> Does the disease decline after the exposure is removed? <span class="pp">|</span> Other causes can change at the same time <span class="pp">|</span></span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Analogy <span class="pp">|</span> Does a similar exposure have a similar effect? <span class="pp">|</span> A missing analogy shows little <span class="pp">|</span></span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a>: The nine <span class="co">[</span><span class="ot">Bradford Hill viewpoints</span><span class="co">](#def-bradford-hill-viewpoints)</span>, with a limit of each one <span class="co">[</span><span class="ot">@lash2021modern, {Chapter 2}</span><span class="co">]</span>. {#tbl-bradford-hill}</span>
+<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a>Hill called his points viewpoints,</span>
+<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>and he wrote that none of them can be required</span>
+<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@hill1965environment</span><span class="co">]</span>.</span>
+<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>Later authors often turned them into a checklist,</span>
+<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a>a use that @phillips2004missed criticize.</span>
+<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a>Temporality is the exception.</span>
+<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">cause</span><span class="co">](intro-causal.qmd#def-cause)</span> comes before its <span class="co">[</span><span class="ot">effect</span><span class="co">](intro-causal.qmd#def-effect)</span>,</span>
+<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>so this viewpoint is necessary.</span>
+<span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a>The other eight describe what a <span class="co">[</span><span class="ot">causal</span><span class="co">](intro-causal.qmd#def-cause)</span> association tends to look like.</span>
+<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a>The exercises on coffee and lung cancer show an association</span>
+<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a>that has a gradient and is probably not causal.</span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exr-coffee-gradient.qmd &gt;}}</span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_sol-coffee-gradient.qmd &gt;}}</span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_exr-coffee-confounding.qmd &gt;}}</span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>{{&lt; include definitions/_sol-coffee-confounding.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+<li class="nav-item">
+ Copyright 2024-2026, Douglas Ezra Morrison
+  </li>  
+</ul>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/cie/edit/main/confounding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/cie/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/cie/blob/main/confounding.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

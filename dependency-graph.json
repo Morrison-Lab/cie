@@ -1,0 +1,3524 @@
+{
+ "site": "cie",
+ "pages": "",
+ "base": "https://morrison-lab.github.io/cie/",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Causal Inference in Epidemiology",
+   "pages": [
+    {
+     "page": "index",
+     "title": "Causal Inference in Epidemiology"
+    }
+   ]
+  },
+  {
+   "title": "Introduction to causal inference",
+   "pages": [
+    {
+     "page": "intro-causal",
+     "title": "Introduction to causal inference"
+    }
+   ]
+  },
+  {
+   "title": "Philosophy of causality",
+   "pages": [
+    {
+     "page": "philosophy-of-causality",
+     "title": "Philosophy of causality"
+    }
+   ]
+  },
+  {
+   "title": "Causal diagrams",
+   "pages": [
+    {
+     "page": "causal-diagrams",
+     "title": "Causal diagrams"
+    }
+   ]
+  },
+  {
+   "title": "Collider bias",
+   "pages": [
+    {
+     "page": "collider-bias",
+     "title": "Collider bias"
+    }
+   ]
+  },
+  {
+   "title": "Confounding",
+   "pages": [
+    {
+     "page": "confounding",
+     "title": "Confounding"
+    }
+   ]
+  },
+  {
+   "title": "Bias analyses",
+   "pages": [
+    {
+     "page": "bias-analyses",
+     "title": "Bias analyses"
+    }
+   ]
+  },
+  {
+   "title": "Measurement bias",
+   "pages": [
+    {
+     "page": "measurement-bias",
+     "title": "Measurement bias"
+    }
+   ]
+  },
+  {
+   "title": "Difference in differences analyses",
+   "pages": [
+    {
+     "page": "d_in_d",
+     "title": "Difference in differences analyses"
+    }
+   ]
+  },
+  {
+   "title": "Regression discontinuity",
+   "pages": [
+    {
+     "page": "regression-discontinuity",
+     "title": "Regression discontinuity"
+    }
+   ]
+  },
+  {
+   "title": "Interrupted time series",
+   "pages": [
+    {
+     "page": "interrupted-time-series",
+     "title": "Interrupted time series"
+    }
+   ]
+  },
+  {
+   "title": "Synthetic control",
+   "pages": [
+    {
+     "page": "synthetic-control",
+     "title": "Synthetic control"
+    }
+   ]
+  },
+  {
+   "title": "Instrumental variables",
+   "pages": [
+    {
+     "page": "instrumental-variables",
+     "title": "Instrumental variables"
+    }
+   ]
+  },
+  {
+   "title": "Target trial emulation",
+   "pages": [
+    {
+     "page": "target-trial-emulation",
+     "title": "Target trial emulation"
+    }
+   ]
+  },
+  {
+   "title": "Inverse probability weighting",
+   "pages": [
+    {
+     "page": "ip-weighting",
+     "title": "Inverse probability weighting"
+    }
+   ]
+  },
+  {
+   "title": "Standardization and the parametric g-formula",
+   "pages": [
+    {
+     "page": "standardization",
+     "title": "Standardization and the parametric g-formula"
+    }
+   ]
+  },
+  {
+   "title": "Effect modification and interaction",
+   "pages": [
+    {
+     "page": "effect-modification",
+     "title": "Effect modification and interaction"
+    }
+   ]
+  },
+  {
+   "title": "Selection bias",
+   "pages": [
+    {
+     "page": "selection-bias",
+     "title": "Selection bias"
+    }
+   ]
+  },
+  {
+   "title": "Competing events",
+   "pages": [
+    {
+     "page": "competing-events",
+     "title": "Competing events"
+    }
+   ]
+  },
+  {
+   "title": "Negative controls",
+   "pages": [
+    {
+     "page": "negative-controls",
+     "title": "Negative controls"
+    }
+   ]
+  },
+  {
+   "title": "Treatment strategies over time",
+   "pages": [
+    {
+     "page": "strategies-over-time",
+     "title": "Treatment strategies over time"
+    }
+   ]
+  },
+  {
+   "title": "Cloning, censoring, and weighting",
+   "pages": [
+    {
+     "page": "clone-censor-weight",
+     "title": "Cloning, censoring, and weighting"
+    }
+   ]
+  },
+  {
+   "title": "Lead time, length bias, and overdiagnosis",
+   "pages": [
+    {
+     "page": "screening-biases",
+     "title": "Lead time, length bias, and overdiagnosis"
+    }
+   ]
+  },
+  {
+   "title": "Further resources",
+   "pages": [
+    {
+     "page": "further-resources",
+     "title": "Further resources"
+    }
+   ]
+  },
+  {
+   "title": "References",
+   "pages": [
+    {
+     "page": "references",
+     "title": "References"
+    }
+   ]
+  }
+ ],
+ "groupNoun": "module",
+ "nodes": [
+  {
+   "id": "cie/bias-analyses#def-bias-factor",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-bias-factor",
+   "kind": "def",
+   "title": "bias factor",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/bias-analyses#def-bias-parameter",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-bias-parameter",
+   "kind": "def",
+   "title": "bias parameter, sensitivity parameter",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/bias-analyses#def-e-value",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-e-value",
+   "kind": "def",
+   "title": "E-value",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/bias-analyses#def-observed-rr",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-observed-rr",
+   "kind": "def",
+   "title": "observed risk ratio",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/bias-analyses#def-sensitivity-analysis",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-sensitivity-analysis",
+   "kind": "def",
+   "title": "sensitivity analysis, bias analysis, quantitative bias analysis",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/bias-analyses#def-unmeasured-confounder",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "def-unmeasured-confounder",
+   "kind": "def",
+   "title": "unmeasured confounder",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/bias-analyses#thm-bias-factor",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "thm-bias-factor",
+   "kind": "thm",
+   "title": "three bias parameters determine the bias factor of a binary confounder",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/bias-analyses#thm-confounder-strength",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "thm-confounder-strength",
+   "kind": "thm",
+   "title": "a confounder is stronger than the bias that it produces",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/bias-analyses#thm-e-value",
+   "site": "cie",
+   "page": "bias-analyses",
+   "div": "thm-e-value",
+   "kind": "thm",
+   "title": "the observed risk ratio determines the E-value",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/causal-diagrams#def-blocked-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-blocked-path",
+   "kind": "def",
+   "title": "blocked path",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/causal-diagrams#def-causal-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-causal-path",
+   "kind": "def",
+   "title": "causal path",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/causal-diagrams#def-chain",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-chain",
+   "kind": "def",
+   "title": "chain",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/causal-diagrams#def-collider",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-collider",
+   "kind": "def",
+   "title": "collider",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/causal-diagrams#def-d-separation",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-d-separation",
+   "kind": "def",
+   "title": "d-separation",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/causal-diagrams#def-dag",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-dag",
+   "kind": "def",
+   "title": "causal directed acyclic graph",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/causal-diagrams#def-fork",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-fork",
+   "kind": "def",
+   "title": "fork",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/causal-diagrams#def-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-path",
+   "kind": "def",
+   "title": "path",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/clone-censor-weight#def-censoring-weight-schedule",
+   "site": "cie",
+   "page": "clone-censor-weight",
+   "div": "def-censoring-weight-schedule",
+   "kind": "def",
+   "title": "Censoring weight for a schedule",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/clone-censor-weight#def-random-strategy",
+   "site": "cie",
+   "page": "clone-censor-weight",
+   "div": "def-random-strategy",
+   "kind": "def",
+   "title": "Random treatment strategy",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/clone-censor-weight#def-stay-probability",
+   "site": "cie",
+   "page": "clone-censor-weight",
+   "div": "def-stay-probability",
+   "kind": "def",
+   "title": "Probability of staying uncensored",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/clone-censor-weight#lem-choice-ratio",
+   "site": "cie",
+   "page": "clone-censor-weight",
+   "div": "lem-choice-ratio",
+   "kind": "lem",
+   "title": "Each factor of the censoring weight is a probability ratio",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/clone-censor-weight#thm-clone-weighting",
+   "site": "cie",
+   "page": "clone-censor-weight",
+   "div": "thm-clone-weighting",
+   "kind": "thm",
+   "title": "Weighted clones recover the risk under a schedule",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/collider-bias#def-collider-bias",
+   "site": "cie",
+   "page": "collider-bias",
+   "div": "def-collider-bias",
+   "kind": "def",
+   "title": "collider bias",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/collider-bias#def-m-structure",
+   "site": "cie",
+   "page": "collider-bias",
+   "div": "def-m-structure",
+   "kind": "def",
+   "title": "M-structure",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/competing-events#def-cause-specific-hazard",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-cause-specific-hazard",
+   "kind": "def",
+   "title": "Cause-specific hazard",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/competing-events#def-competing-event",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-competing-event",
+   "kind": "def",
+   "title": "Competing event",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/competing-events#def-controlled-direct-effect-competing",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-controlled-direct-effect-competing",
+   "kind": "def",
+   "title": "Controlled direct effect",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/competing-events#def-cumulative-incidence",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-cumulative-incidence",
+   "kind": "def",
+   "title": "Cumulative incidence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/competing-events#def-net-risk",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-net-risk",
+   "kind": "def",
+   "title": "Net risk",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/competing-events#def-total-effect-competing",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "def-total-effect-competing",
+   "kind": "def",
+   "title": "Total effect",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/competing-events#prp-cumulative-incidence",
+   "site": "cie",
+   "page": "competing-events",
+   "div": "prp-cumulative-incidence",
+   "kind": "prp",
+   "title": "Cumulative incidence follows from the cause-specific hazards",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/confounding#def-adjustment-set",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-adjustment-set",
+   "kind": "def",
+   "title": "adjustment set",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/confounding#def-backdoor-criterion",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-backdoor-criterion",
+   "kind": "def",
+   "title": "backdoor criterion",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/confounding#def-backdoor-path",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-backdoor-path",
+   "kind": "def",
+   "title": "backdoor path",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/confounding#def-bradford-hill-viewpoints",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-bradford-hill-viewpoints",
+   "kind": "def",
+   "title": "Bradford Hill viewpoints, Bradford Hill criteria",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/confounding#def-confounder",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-confounder",
+   "kind": "def",
+   "title": "confounder",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/confounding#def-kochs-postulates",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-kochs-postulates",
+   "kind": "def",
+   "title": "Koch's postulates",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/confounding#def-liberating-set",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-liberating-set",
+   "kind": "def",
+   "title": "liberating set, sufficient adjustment set",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/d_in_d#def-did",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-did",
+   "kind": "def",
+   "title": "difference in differences",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/d_in_d#def-group-time-att",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-group-time-att",
+   "kind": "def",
+   "title": "group-time average treatment effect",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/d_in_d#def-no-anticipation",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-no-anticipation",
+   "kind": "def",
+   "title": "no anticipation",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/d_in_d#def-parallel-trends",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-parallel-trends",
+   "kind": "def",
+   "title": "parallel trends",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/d_in_d#def-qtt",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-qtt",
+   "kind": "def",
+   "title": "quantile treatment effect on the treated, QTT",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/d_in_d#def-staggered-adoption",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "def-staggered-adoption",
+   "kind": "def",
+   "title": "staggered adoption",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/d_in_d#thm-did-identification",
+   "site": "cie",
+   "page": "d_in_d",
+   "div": "thm-did-identification",
+   "kind": "thm",
+   "title": "The difference in differences equals the ATT under parallel trends",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/effect-modification#def-additive-effect-modification",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "def-additive-effect-modification",
+   "kind": "def",
+   "title": "additive effect modification",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/effect-modification#def-additive-interaction",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "def-additive-interaction",
+   "kind": "def",
+   "title": "additive interaction",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/effect-modification#def-multiplicative-effect-modification",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "def-multiplicative-effect-modification",
+   "kind": "def",
+   "title": "multiplicative effect modification",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/effect-modification#def-multiplicative-interaction",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "def-multiplicative-interaction",
+   "kind": "def",
+   "title": "multiplicative interaction",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/effect-modification#def-transportability",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "def-transportability",
+   "kind": "def",
+   "title": "transportability",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/effect-modification#thm-interaction-modification",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "thm-interaction-modification",
+   "kind": "thm",
+   "title": "additive interaction equals additive effect modification by a randomized second exposure",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/effect-modification#thm-modification-scale",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "thm-modification-scale",
+   "kind": "thm",
+   "title": "if the groups differ in risk, a nonzero average effect varies between them on at least one scale",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/effect-modification#thm-transport-formula",
+   "site": "cie",
+   "page": "effect-modification",
+   "div": "thm-transport-formula",
+   "kind": "thm",
+   "title": "the target effect equals the study's group effects averaged over the target population",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/interrupted-time-series#def-continued-trend",
+   "site": "cie",
+   "page": "interrupted-time-series",
+   "div": "def-continued-trend",
+   "kind": "def",
+   "title": "continued trend",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/interrupted-time-series#def-controlled-its",
+   "site": "cie",
+   "page": "interrupted-time-series",
+   "div": "def-controlled-its",
+   "kind": "def",
+   "title": "controlled interrupted time series design",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/interrupted-time-series#def-its",
+   "site": "cie",
+   "page": "interrupted-time-series",
+   "div": "def-its",
+   "kind": "def",
+   "title": "interrupted time series design",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/interrupted-time-series#def-segmented-regression",
+   "site": "cie",
+   "page": "interrupted-time-series",
+   "div": "def-segmented-regression",
+   "kind": "def",
+   "title": "segmented regression",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/interrupted-time-series#thm-its-identification",
+   "site": "cie",
+   "page": "interrupted-time-series",
+   "div": "thm-its-identification",
+   "kind": "thm",
+   "title": "The mean outcome minus the continued line is the average causal effect at that time",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/intro-causal#def-ace",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-ace",
+   "kind": "def",
+   "title": "average causal effect",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "cie/intro-causal#def-action",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-action",
+   "kind": "def",
+   "title": "Action, intervention, exposure, policy, treatment",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/intro-causal#def-att",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-att",
+   "kind": "def",
+   "title": "average treatment effect on the treated, ATT",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "cie/intro-causal#def-atu",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-atu",
+   "kind": "def",
+   "title": "average treatment effect on the untreated, ATU",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "cie/intro-causal#def-causal-or",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-or",
+   "kind": "def",
+   "title": "causal odds ratio",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "cie/intro-causal#def-causal-rd",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-rd",
+   "kind": "def",
+   "title": "causal risk difference",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "cie/intro-causal#def-causal-rr",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-causal-rr",
+   "kind": "def",
+   "title": "causal risk ratio",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "cie/intro-causal#def-cause",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-cause",
+   "kind": "def",
+   "title": "Cause",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/intro-causal#def-cond-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-cond-exch",
+   "kind": "def",
+   "title": "Conditional exchangeability",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "cie/intro-causal#def-consistency",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-consistency",
+   "kind": "def",
+   "title": "Consistency",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/intro-causal#def-counterfactual",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-counterfactual",
+   "kind": "def",
+   "title": "Counterfactual outcome",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/intro-causal#def-effect",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-effect",
+   "kind": "def",
+   "title": "effect",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/intro-causal#def-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-exch",
+   "kind": "def",
+   "title": "Exchangeability (marginal exchangeability)",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/intro-causal#def-factual-outcome",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-factual-outcome",
+   "kind": "def",
+   "title": "Factual outcome, observed outcome",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/intro-causal#def-fund-causal-problem",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-fund-causal-problem",
+   "kind": "def",
+   "title": "Fundamental problem of causal inference",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "cie/intro-causal#def-positivity",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-positivity",
+   "kind": "def",
+   "title": "Positivity",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "cie/intro-causal#def-potential-outcome",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-potential-outcome",
+   "kind": "def",
+   "title": "potential outcome, consequence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/intro-causal#def-rv",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "def-rv",
+   "kind": "def",
+   "title": "Random variable",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/intro-causal#thm-ace-identification",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-ace-identification",
+   "kind": "thm",
+   "title": "identification of the average causal effect",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "cie/intro-causal#thm-cond-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-cond-exch",
+   "kind": "thm",
+   "title": "thm-cond-exch",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "cie/intro-causal#thm-exch",
+   "site": "cie",
+   "page": "intro-causal",
+   "div": "thm-exch",
+   "kind": "thm",
+   "title": "thm-exch",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "cie/ip-weighting#def-hajek",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-hajek",
+   "kind": "def",
+   "title": "H\u00e1jek estimator",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/ip-weighting#def-ip-weighting",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-ip-weighting",
+   "kind": "def",
+   "title": "Inverse probability weighting",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/ip-weighting#def-ip-weights",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-ip-weights",
+   "kind": "def",
+   "title": "Inverse probability weight",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/ip-weighting#def-propensity-score",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-propensity-score",
+   "kind": "def",
+   "title": "Propensity score",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/ip-weighting#def-pseudo-population",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-pseudo-population",
+   "kind": "def",
+   "title": "Pseudo-population",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/ip-weighting#def-stabilized-weights",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "def-stabilized-weights",
+   "kind": "def",
+   "title": "Stabilized weights",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/ip-weighting#thm-ipw-identification",
+   "site": "cie",
+   "page": "ip-weighting",
+   "div": "thm-ipw-identification",
+   "kind": "thm",
+   "title": "IP weighting recovers the mean potential outcome",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/measurement-bias#def-differential-misclassification",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "def-differential-misclassification",
+   "kind": "def",
+   "title": "differential misclassification",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/measurement-bias#def-measurement-bias",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "def-measurement-bias",
+   "kind": "def",
+   "title": "measurement bias",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/measurement-bias#def-misclassification",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "def-misclassification",
+   "kind": "def",
+   "title": "misclassification",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/measurement-bias#def-nondifferential-misclassification",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "def-nondifferential-misclassification",
+   "kind": "def",
+   "title": "nondifferential misclassification",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/measurement-bias#def-recall-bias",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "def-recall-bias",
+   "kind": "def",
+   "title": "recall bias",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/measurement-bias#thm-corrected-risk",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "thm-corrected-risk",
+   "kind": "thm",
+   "title": "sensitivity and specificity determine the true risk from the measured risk",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/measurement-bias#thm-measured-difference",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "thm-measured-difference",
+   "kind": "thm",
+   "title": "nondifferential misclassification shrinks a risk difference",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/measurement-bias#thm-measured-risk",
+   "site": "cie",
+   "page": "measurement-bias",
+   "div": "thm-measured-risk",
+   "kind": "thm",
+   "title": "the measured risk is a linear function of the true risk",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control",
+   "kind": "def",
+   "title": "Negative control",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control-exposure",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control-exposure",
+   "kind": "def",
+   "title": "Negative control exposure",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/negative-controls#def-negative-control-outcome",
+   "site": "cie",
+   "page": "negative-controls",
+   "div": "def-negative-control-outcome",
+   "kind": "def",
+   "title": "Negative control outcome",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-counterfactual-account",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-counterfactual-account",
+   "kind": "def",
+   "title": "Counterfactual account of causation",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-manipulability",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-manipulability",
+   "kind": "def",
+   "title": "Manipulability account of causation",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-mechanistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-mechanistic-view",
+   "kind": "def",
+   "title": "Mechanistic view of causation",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-neyman-rubin-model",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-neyman-rubin-model",
+   "kind": "def",
+   "title": "Neyman--Rubin causal model, Rubin causal model",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-probabilistic-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-probabilistic-view",
+   "kind": "def",
+   "title": "Probabilistic view of causation",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/philosophy-of-causality#def-regularity-view",
+   "site": "cie",
+   "page": "philosophy-of-causality",
+   "div": "def-regularity-view",
+   "kind": "def",
+   "title": "Regularity view of causation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/regression-discontinuity#def-continuity-at-cutoff",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-continuity-at-cutoff",
+   "kind": "def",
+   "title": "continuity at the cutoff",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/regression-discontinuity#def-fuzzy-rd",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-fuzzy-rd",
+   "kind": "def",
+   "title": "fuzzy regression discontinuity design",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/regression-discontinuity#def-local-linear",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-local-linear",
+   "kind": "def",
+   "title": "local linear estimate",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/regression-discontinuity#def-rd-bandwidth",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-rd-bandwidth",
+   "kind": "def",
+   "title": "bandwidth",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/regression-discontinuity#def-rd-cutoff",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-rd-cutoff",
+   "kind": "def",
+   "title": "cutoff",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/regression-discontinuity#def-rd-manipulation",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-rd-manipulation",
+   "kind": "def",
+   "title": "manipulation of the running variable",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/regression-discontinuity#def-running-variable",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-running-variable",
+   "kind": "def",
+   "title": "running variable",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/regression-discontinuity#def-sharp-rd",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "def-sharp-rd",
+   "kind": "def",
+   "title": "sharp regression discontinuity design",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/regression-discontinuity#thm-rd-identification",
+   "site": "cie",
+   "page": "regression-discontinuity",
+   "div": "thm-rd-identification",
+   "kind": "thm",
+   "title": "The jump at the cutoff is the average causal effect at the cutoff",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/screening-biases#def-healthy-screenee-bias",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-healthy-screenee-bias",
+   "kind": "def",
+   "title": "Healthy screenee bias",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "cie/screening-biases#def-lead-time",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-lead-time",
+   "kind": "def",
+   "title": "Lead time",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/screening-biases#def-lead-time-bias",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-lead-time-bias",
+   "kind": "def",
+   "title": "Lead-time bias",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/screening-biases#def-length-bias",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-length-bias",
+   "kind": "def",
+   "title": "Length bias",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/screening-biases#def-overdiagnosis",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-overdiagnosis",
+   "kind": "def",
+   "title": "Overdiagnosis",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/screening-biases#def-preclinical-phase",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-preclinical-phase",
+   "kind": "def",
+   "title": "Preclinical phase",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/screening-biases#def-sojourn-time",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "def-sojourn-time",
+   "kind": "def",
+   "title": "Sojourn time",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/screening-biases#prp-excess-diagnoses",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "prp-excess-diagnoses",
+   "kind": "prp",
+   "title": "The lifetime excess of diagnoses equals the probability of overdiagnosis",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/screening-biases#prp-length-ratio",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "prp-length-ratio",
+   "kind": "prp",
+   "title": "The expected yield of one screen equals the rate times the sojourn time",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/screening-biases#prp-survival-gain",
+   "site": "cie",
+   "page": "screening-biases",
+   "div": "prp-survival-gain",
+   "kind": "prp",
+   "title": "Lead time adds to survival even if nobody lives longer",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/selection-bias#def-complete-case-analysis",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "def-complete-case-analysis",
+   "kind": "def",
+   "title": "complete-case analysis",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/selection-bias#def-healthy-volunteer-effect",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "def-healthy-volunteer-effect",
+   "kind": "def",
+   "title": "healthy volunteer effect",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/selection-bias#def-loss-to-follow-up",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "def-loss-to-follow-up",
+   "kind": "def",
+   "title": "loss to follow-up",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/selection-bias#def-selection-bias",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "def-selection-bias",
+   "kind": "def",
+   "title": "selection bias",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/selection-bias#def-selection-weight",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "def-selection-weight",
+   "kind": "def",
+   "title": "selection weight",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/selection-bias#thm-selection-weighting",
+   "site": "cie",
+   "page": "selection-bias",
+   "div": "thm-selection-weighting",
+   "kind": "thm",
+   "title": "weighting for the exposure and for selection gives the mean potential outcome",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/standardization#def-aipw",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-aipw",
+   "kind": "def",
+   "title": "augmented IP weighted estimator",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/standardization#def-doubly-robust",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-doubly-robust",
+   "kind": "def",
+   "title": "doubly robust estimator",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/standardization#def-outcome-regression",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-outcome-regression",
+   "kind": "def",
+   "title": "outcome regression function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/standardization#def-parametric-g-formula",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-parametric-g-formula",
+   "kind": "def",
+   "title": "parametric g-formula",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/standardization#def-standardization",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-standardization",
+   "kind": "def",
+   "title": "standardization",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/standardization#def-standardized-mean",
+   "site": "cie",
+   "page": "standardization",
+   "div": "def-standardized-mean",
+   "kind": "def",
+   "title": "standardized mean",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/standardization#thm-aipw-error",
+   "site": "cie",
+   "page": "standardization",
+   "div": "thm-aipw-error",
+   "kind": "thm",
+   "title": "the error of AIPW is an average product of two errors",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/standardization#thm-double-robustness",
+   "site": "cie",
+   "page": "standardization",
+   "div": "thm-double-robustness",
+   "kind": "thm",
+   "title": "the large-sample value of AIPW equals the standardized mean if either fitted function is the true one",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "cie/standardization#thm-standardization-identification",
+   "site": "cie",
+   "page": "standardization",
+   "div": "thm-standardization-identification",
+   "kind": "thm",
+   "title": "the standardized mean equals the mean potential outcome",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/standardization#thm-standardization-ipw",
+   "site": "cie",
+   "page": "standardization",
+   "div": "thm-standardization-ipw",
+   "kind": "thm",
+   "title": "the standardized mean equals the IP weighted mean",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/strategies-over-time#def-covariate-history",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-covariate-history",
+   "kind": "def",
+   "title": "Covariate history",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/strategies-over-time#def-dynamic-strategy",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-dynamic-strategy",
+   "kind": "def",
+   "title": "Dynamic strategy",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/strategies-over-time#def-following-strategy",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-following-strategy",
+   "kind": "def",
+   "title": "Following a strategy",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/strategies-over-time#def-g-formula-over-time",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-g-formula-over-time",
+   "kind": "def",
+   "title": "The g-formula over time",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "cie/strategies-over-time#def-ip-weights-over-time",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-ip-weights-over-time",
+   "kind": "def",
+   "title": "IP weight over time",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "cie/strategies-over-time#def-marginal-structural-model",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-marginal-structural-model",
+   "kind": "def",
+   "title": "Marginal structural model",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "cie/strategies-over-time#def-positivity-over-time",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-positivity-over-time",
+   "kind": "def",
+   "title": "Positivity over time",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/strategies-over-time#def-sequential-exchangeability",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-sequential-exchangeability",
+   "kind": "def",
+   "title": "Sequential exchangeability",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/strategies-over-time#def-static-strategy",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-static-strategy",
+   "kind": "def",
+   "title": "Static strategy",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/strategies-over-time#def-treatment-confounder-feedback",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-treatment-confounder-feedback",
+   "kind": "def",
+   "title": "Treatment-confounder feedback",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/strategies-over-time#def-treatment-history",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-treatment-history",
+   "kind": "def",
+   "title": "Treatment history",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/strategies-over-time#def-treatment-strategy",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "def-treatment-strategy",
+   "kind": "def",
+   "title": "Treatment strategy",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/strategies-over-time#lem-one-round-of-weighting",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "lem-one-round-of-weighting",
+   "kind": "lem",
+   "title": "The weighted mean potential outcome equals the mean for the whole group",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "cie/strategies-over-time#thm-g-formula-over-time",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "thm-g-formula-over-time",
+   "kind": "thm",
+   "title": "The g-formula over time equals the mean potential outcome",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "cie/strategies-over-time#thm-ipw-over-time",
+   "site": "cie",
+   "page": "strategies-over-time",
+   "div": "thm-ipw-over-time",
+   "kind": "thm",
+   "title": "IP weighting over time recovers the mean potential outcome",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "cie/synthetic-control#def-donor-pool",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "def-donor-pool",
+   "kind": "def",
+   "title": "donor pool",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/synthetic-control#def-placebo-test",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "def-placebo-test",
+   "kind": "def",
+   "title": "placebo test for a synthetic control",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/synthetic-control#def-synthetic-control",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "def-synthetic-control",
+   "kind": "def",
+   "title": "synthetic control",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/synthetic-control#def-synthetic-gap",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "def-synthetic-gap",
+   "kind": "def",
+   "title": "gap from a synthetic control",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/synthetic-control#prp-synthetic-range",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "prp-synthetic-range",
+   "kind": "prp",
+   "title": "A synthetic control is never above the largest outcome in the donor pool",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/synthetic-control#thm-synthetic-identification",
+   "site": "cie",
+   "page": "synthetic-control",
+   "div": "thm-synthetic-identification",
+   "kind": "thm",
+   "title": "The gap from a matching synthetic control is the effect in the exposed place",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "cie/target-trial-emulation#def-cloning-censoring-weighting",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-cloning-censoring-weighting",
+   "kind": "def",
+   "title": "Cloning, censoring, and weighting",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "cie/target-trial-emulation#def-grace-period",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-grace-period",
+   "kind": "def",
+   "title": "Grace period",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "cie/target-trial-emulation#def-immortal-time",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-immortal-time",
+   "kind": "def",
+   "title": "Immortal time",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "cie/target-trial-emulation#def-immortal-time-bias",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-immortal-time-bias",
+   "kind": "def",
+   "title": "Immortal time bias",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "cie/target-trial-emulation#def-itt",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-itt",
+   "kind": "def",
+   "title": "Intention-to-treat effect",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "cie/target-trial-emulation#def-pp",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-pp",
+   "kind": "def",
+   "title": "Per-protocol effect",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "cie/target-trial-emulation#def-target-trial",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-target-trial",
+   "kind": "def",
+   "title": "Target trial",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "cie/target-trial-emulation#def-target-trial-protocol",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-target-trial-protocol",
+   "kind": "def",
+   "title": "Target trial protocol",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "cie/target-trial-emulation#def-time-zero",
+   "site": "cie",
+   "page": "target-trial-emulation",
+   "div": "def-time-zero",
+   "kind": "def",
+   "title": "Time zero",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/independence#def-cind",
+   "site": "pds",
+   "page": "independence",
+   "div": "def-cind",
+   "kind": "def",
+   "title": "Conditional independence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#def-cind"
+  },
+  {
+   "id": "pds/independence#def-indpt",
+   "site": "pds",
+   "page": "independence",
+   "div": "def-indpt",
+   "kind": "def",
+   "title": "Statistical independence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
+  },
+  {
+   "id": "pds/probability-basics#def-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-odds",
+   "kind": "def",
+   "title": "Odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-odds"
+  },
+  {
+   "id": "pds/probability-basics#def-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-probability",
+   "kind": "def",
+   "title": "Probability measure (probability function)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
+  },
+  {
+   "id": "rme/causal-inference#def-observed-outcome",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "def-observed-outcome",
+   "kind": "def",
+   "title": "Observed outcome",
+   "external": true,
+   "url": "https://morrison-lab.github.io/rme/chapters/causal-inference.html#def-observed-outcome"
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#def-right-censor",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "def-right-censor",
+   "kind": "def",
+   "title": "Right censoring",
+   "external": true,
+   "url": "https://morrison-lab.github.io/rme/chapters/intro-to-survival-analysis.html#def-right-censor"
+  },
+  {
+   "id": "sds/categorical-tests#def-risk-difference",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-risk-difference",
+   "kind": "def",
+   "title": "Risk difference (also called the absolute risk reduction)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference"
+  },
+  {
+   "id": "sds/classification#def-sensitivity",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-sensitivity",
+   "kind": "def",
+   "title": "Sensitivity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/classification.html#def-sensitivity"
+  },
+  {
+   "id": "sds/classification#def-specificity",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-specificity",
+   "kind": "def",
+   "title": "Specificity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/classification.html#def-specificity"
+  },
+  {
+   "id": "sds/data#def-indicator-variable",
+   "site": "sds",
+   "page": "data",
+   "div": "def-indicator-variable",
+   "kind": "def",
+   "title": "Indicator variable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/data.html#def-indicator-variable"
+  },
+  {
+   "id": "sds/estimation#def-estimator",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-estimator",
+   "kind": "def",
+   "title": "Estimator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimator"
+  },
+  {
+   "id": "sds/estimator-properties#def-consistent",
+   "site": "sds",
+   "page": "estimator-properties",
+   "div": "def-consistent",
+   "kind": "def",
+   "title": "Consistent estimator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent"
+  }
+ ],
+ "edges": [
+  [
+   "cie/bias-analyses#def-bias-factor",
+   "cie/bias-analyses#def-observed-rr"
+  ],
+  [
+   "cie/bias-analyses#def-bias-factor",
+   "cie/intro-causal#def-causal-rr"
+  ],
+  [
+   "cie/bias-analyses#def-bias-parameter",
+   "cie/bias-analyses#def-sensitivity-analysis"
+  ],
+  [
+   "cie/bias-analyses#def-e-value",
+   "cie/bias-analyses#def-observed-rr"
+  ],
+  [
+   "cie/bias-analyses#def-e-value",
+   "cie/bias-analyses#def-unmeasured-confounder"
+  ],
+  [
+   "cie/bias-analyses#def-e-value",
+   "cie/confounding#def-confounder"
+  ],
+  [
+   "cie/bias-analyses#def-e-value",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/bias-analyses#def-e-value",
+   "cie/intro-causal#def-causal-rr"
+  ],
+  [
+   "cie/bias-analyses#def-observed-rr",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/bias-analyses#def-observed-rr",
+   "cie/intro-causal#def-causal-rr"
+  ],
+  [
+   "cie/bias-analyses#def-sensitivity-analysis",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/bias-analyses#def-unmeasured-confounder",
+   "cie/confounding#def-confounder"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/bias-analyses#def-bias-factor"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/bias-analyses#def-bias-parameter"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/bias-analyses#def-unmeasured-confounder"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/confounding#def-confounder"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/bias-analyses#thm-bias-factor",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/bias-analyses#thm-confounder-strength",
+   "cie/bias-analyses#def-bias-factor"
+  ],
+  [
+   "cie/bias-analyses#thm-confounder-strength",
+   "cie/bias-analyses#thm-bias-factor"
+  ],
+  [
+   "cie/bias-analyses#thm-confounder-strength",
+   "cie/confounding#def-confounder"
+  ],
+  [
+   "cie/bias-analyses#thm-confounder-strength",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/bias-analyses#thm-e-value",
+   "cie/bias-analyses#def-e-value"
+  ],
+  [
+   "cie/bias-analyses#thm-e-value",
+   "cie/bias-analyses#def-observed-rr"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/causal-diagrams#def-chain"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/causal-diagrams#def-collider"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/causal-diagrams#def-fork"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-blocked-path",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/causal-diagrams#def-causal-path",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-chain",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-chain",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/causal-diagrams#def-collider",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-d-separation",
+   "cie/causal-diagrams#def-blocked-path"
+  ],
+  [
+   "cie/causal-diagrams#def-d-separation",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "cie/causal-diagrams#def-d-separation",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-fork",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/causal-diagrams#def-fork",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/causal-diagrams#def-path",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "cie/clone-censor-weight#def-censoring-weight-schedule",
+   "cie/clone-censor-weight#def-stay-probability"
+  ],
+  [
+   "cie/clone-censor-weight#def-censoring-weight-schedule",
+   "cie/strategies-over-time#def-ip-weights-over-time"
+  ],
+  [
+   "cie/clone-censor-weight#def-censoring-weight-schedule",
+   "cie/target-trial-emulation#def-cloning-censoring-weighting"
+  ],
+  [
+   "cie/clone-censor-weight#def-random-strategy",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/clone-censor-weight#def-random-strategy",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/clone-censor-weight#def-random-strategy",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/clone-censor-weight#def-stay-probability",
+   "cie/target-trial-emulation#def-cloning-censoring-weighting"
+  ],
+  [
+   "cie/clone-censor-weight#def-stay-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/clone-censor-weight#lem-choice-ratio",
+   "cie/target-trial-emulation#def-cloning-censoring-weighting"
+  ],
+  [
+   "cie/clone-censor-weight#lem-choice-ratio",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "cie/strategies-over-time#def-positivity-over-time"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "cie/strategies-over-time#def-sequential-exchangeability"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "cie/target-trial-emulation#def-cloning-censoring-weighting"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "pds/independence#def-cind"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/clone-censor-weight#thm-clone-weighting",
+   "sds/data#def-indicator-variable"
+  ],
+  [
+   "cie/collider-bias#def-collider-bias",
+   "cie/causal-diagrams#def-collider"
+  ],
+  [
+   "cie/collider-bias#def-m-structure",
+   "cie/causal-diagrams#def-collider"
+  ],
+  [
+   "cie/collider-bias#def-m-structure",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/collider-bias#def-m-structure",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/competing-events#def-cause-specific-hazard",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-competing-event",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/competing-events#def-controlled-direct-effect-competing",
+   "cie/competing-events#def-net-risk"
+  ],
+  [
+   "cie/competing-events#def-cumulative-incidence",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-net-risk",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-total-effect-competing",
+   "cie/competing-events#def-competing-event"
+  ],
+  [
+   "cie/competing-events#def-total-effect-competing",
+   "cie/competing-events#def-cumulative-incidence"
+  ],
+  [
+   "cie/competing-events#prp-cumulative-incidence",
+   "cie/competing-events#def-cumulative-incidence"
+  ],
+  [
+   "cie/confounding#def-adjustment-set",
+   "cie/confounding#def-backdoor-criterion"
+  ],
+  [
+   "cie/confounding#def-adjustment-set",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/confounding#def-adjustment-set",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/confounding#def-backdoor-criterion",
+   "cie/causal-diagrams#def-blocked-path"
+  ],
+  [
+   "cie/confounding#def-backdoor-criterion",
+   "cie/confounding#def-backdoor-path"
+  ],
+  [
+   "cie/confounding#def-backdoor-criterion",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/confounding#def-backdoor-criterion",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/confounding#def-backdoor-path",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "cie/confounding#def-backdoor-path",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/confounding#def-bradford-hill-viewpoints",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/confounding#def-confounder",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "cie/confounding#def-confounder",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/confounding#def-confounder",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/confounding#def-confounder",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/confounding#def-kochs-postulates",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/confounding#def-liberating-set",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/confounding#def-liberating-set",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/confounding#def-liberating-set",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/confounding#def-liberating-set",
+   "pds/independence#def-cind"
+  ],
+  [
+   "cie/d_in_d#def-did",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#def-group-time-att",
+   "cie/d_in_d#def-staggered-adoption"
+  ],
+  [
+   "cie/d_in_d#def-group-time-att",
+   "cie/intro-causal#def-att"
+  ],
+  [
+   "cie/d_in_d#def-group-time-att",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/d_in_d#def-no-anticipation",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#def-no-anticipation",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/d_in_d#def-parallel-trends",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#def-parallel-trends",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/d_in_d#def-qtt",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#def-qtt",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/d_in_d#def-qtt",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/d_in_d#def-staggered-adoption",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/d_in_d#def-did"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/d_in_d#def-no-anticipation"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/d_in_d#def-parallel-trends"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/intro-causal#def-att"
+  ],
+  [
+   "cie/d_in_d#thm-did-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/effect-modification#def-additive-effect-modification",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/effect-modification#def-additive-effect-modification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#def-additive-effect-modification",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/effect-modification#def-additive-interaction",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/effect-modification#def-additive-interaction",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#def-additive-interaction",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/effect-modification#def-multiplicative-effect-modification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#def-multiplicative-effect-modification",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/effect-modification#def-multiplicative-effect-modification",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/effect-modification#def-multiplicative-interaction",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#def-multiplicative-interaction",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/effect-modification#def-transportability",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/effect-modification#def-transportability",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/effect-modification#def-additive-effect-modification"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/effect-modification#def-additive-interaction"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "cie/effect-modification#thm-interaction-modification",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/effect-modification#thm-modification-scale",
+   "cie/effect-modification#def-additive-effect-modification"
+  ],
+  [
+   "cie/effect-modification#thm-modification-scale",
+   "cie/effect-modification#def-multiplicative-effect-modification"
+  ],
+  [
+   "cie/effect-modification#thm-modification-scale",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/effect-modification#thm-modification-scale",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/effect-modification#thm-transport-formula",
+   "cie/effect-modification#def-transportability"
+  ],
+  [
+   "cie/effect-modification#thm-transport-formula",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/effect-modification#thm-transport-formula",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/interrupted-time-series#def-continued-trend",
+   "cie/interrupted-time-series#def-its"
+  ],
+  [
+   "cie/interrupted-time-series#def-continued-trend",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/interrupted-time-series#def-continued-trend",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/interrupted-time-series#def-controlled-its",
+   "cie/interrupted-time-series#def-its"
+  ],
+  [
+   "cie/interrupted-time-series#def-controlled-its",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/interrupted-time-series#def-its",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/interrupted-time-series#def-its",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/interrupted-time-series#def-segmented-regression",
+   "cie/interrupted-time-series#def-its"
+  ],
+  [
+   "cie/interrupted-time-series#thm-its-identification",
+   "cie/interrupted-time-series#def-continued-trend"
+  ],
+  [
+   "cie/interrupted-time-series#thm-its-identification",
+   "cie/interrupted-time-series#def-its"
+  ],
+  [
+   "cie/interrupted-time-series#thm-its-identification",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/interrupted-time-series#thm-its-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/intro-causal#def-att",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/intro-causal#def-att",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/intro-causal#def-att",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/intro-causal#def-atu",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/intro-causal#def-atu",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/intro-causal#def-atu",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/intro-causal#def-causal-or",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "cie/intro-causal#def-causal-rd",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/intro-causal#def-positivity",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#def-exch"
+  ],
+  [
+   "cie/intro-causal#thm-ace-identification",
+   "cie/intro-causal#thm-exch"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weighting",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weighting",
+   "cie/ip-weighting#def-pseudo-population"
+  ],
+  [
+   "cie/ip-weighting#def-ip-weights",
+   "cie/ip-weighting#def-propensity-score"
+  ],
+  [
+   "cie/ip-weighting#def-pseudo-population",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/ip-weighting#thm-ipw-identification",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/measurement-bias#def-differential-misclassification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#def-differential-misclassification",
+   "cie/measurement-bias#def-misclassification"
+  ],
+  [
+   "cie/measurement-bias#def-differential-misclassification",
+   "cie/measurement-bias#def-nondifferential-misclassification"
+  ],
+  [
+   "cie/measurement-bias#def-measurement-bias",
+   "cie/bias-analyses#def-observed-rr"
+  ],
+  [
+   "cie/measurement-bias#def-measurement-bias",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#def-misclassification",
+   "cie/intro-causal#def-rv"
+  ],
+  [
+   "cie/measurement-bias#def-nondifferential-misclassification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#def-nondifferential-misclassification",
+   "cie/measurement-bias#def-misclassification"
+  ],
+  [
+   "cie/measurement-bias#def-recall-bias",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#def-recall-bias",
+   "cie/measurement-bias#def-measurement-bias"
+  ],
+  [
+   "cie/measurement-bias#thm-corrected-risk",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#thm-corrected-risk",
+   "cie/measurement-bias#def-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-corrected-risk",
+   "cie/measurement-bias#def-nondifferential-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-corrected-risk",
+   "sds/classification#def-sensitivity"
+  ],
+  [
+   "cie/measurement-bias#thm-corrected-risk",
+   "sds/classification#def-specificity"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-difference",
+   "cie/measurement-bias#def-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-difference",
+   "cie/measurement-bias#def-nondifferential-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-difference",
+   "sds/categorical-tests#def-risk-difference"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-difference",
+   "sds/classification#def-sensitivity"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-difference",
+   "sds/classification#def-specificity"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-risk",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-risk",
+   "cie/measurement-bias#def-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-risk",
+   "cie/measurement-bias#def-nondifferential-misclassification"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-risk",
+   "sds/classification#def-sensitivity"
+  ],
+  [
+   "cie/measurement-bias#thm-measured-risk",
+   "sds/classification#def-specificity"
+  ],
+  [
+   "cie/negative-controls#def-negative-control",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/negative-controls#def-negative-control",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-exposure",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-exposure",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/negative-controls#def-negative-control-outcome",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/philosophy-of-causality#def-neyman-rubin-model",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/philosophy-of-causality#def-neyman-rubin-model",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/philosophy-of-causality#def-neyman-rubin-model",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/regression-discontinuity#def-continuity-at-cutoff",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/regression-discontinuity#def-continuity-at-cutoff",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/regression-discontinuity#def-continuity-at-cutoff",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-continuity-at-cutoff",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#def-fuzzy-rd",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/regression-discontinuity#def-fuzzy-rd",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-fuzzy-rd",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#def-fuzzy-rd",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/regression-discontinuity#def-local-linear",
+   "cie/regression-discontinuity#def-rd-bandwidth"
+  ],
+  [
+   "cie/regression-discontinuity#def-local-linear",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-bandwidth",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-bandwidth",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-cutoff",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-cutoff",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-manipulation",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-rd-manipulation",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#def-running-variable",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/regression-discontinuity#def-sharp-rd",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/regression-discontinuity#def-sharp-rd",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#def-sharp-rd",
+   "cie/regression-discontinuity#def-running-variable"
+  ],
+  [
+   "cie/regression-discontinuity#thm-rd-identification",
+   "cie/intro-causal#def-ace"
+  ],
+  [
+   "cie/regression-discontinuity#thm-rd-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/regression-discontinuity#thm-rd-identification",
+   "cie/regression-discontinuity#def-continuity-at-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#thm-rd-identification",
+   "cie/regression-discontinuity#def-rd-cutoff"
+  ],
+  [
+   "cie/regression-discontinuity#thm-rd-identification",
+   "cie/regression-discontinuity#def-sharp-rd"
+  ],
+  [
+   "cie/screening-biases#def-lead-time",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/screening-biases#def-lead-time-bias",
+   "cie/screening-biases#def-lead-time"
+  ],
+  [
+   "cie/screening-biases#def-lead-time-bias",
+   "cie/screening-biases#prp-survival-gain"
+  ],
+  [
+   "cie/screening-biases#def-length-bias",
+   "cie/screening-biases#def-sojourn-time"
+  ],
+  [
+   "cie/screening-biases#def-length-bias",
+   "cie/screening-biases#prp-length-ratio"
+  ],
+  [
+   "cie/screening-biases#def-overdiagnosis",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/screening-biases#def-sojourn-time",
+   "cie/screening-biases#def-preclinical-phase"
+  ],
+  [
+   "cie/screening-biases#prp-excess-diagnoses",
+   "cie/screening-biases#def-overdiagnosis"
+  ],
+  [
+   "cie/screening-biases#prp-excess-diagnoses",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/screening-biases#prp-length-ratio",
+   "cie/screening-biases#def-sojourn-time"
+  ],
+  [
+   "cie/screening-biases#prp-survival-gain",
+   "cie/screening-biases#def-lead-time"
+  ],
+  [
+   "cie/selection-bias#def-complete-case-analysis",
+   "cie/selection-bias#def-loss-to-follow-up"
+  ],
+  [
+   "cie/selection-bias#def-loss-to-follow-up",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "cie/selection-bias#def-loss-to-follow-up",
+   "sds/data#def-indicator-variable"
+  ],
+  [
+   "cie/selection-bias#def-selection-bias",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/selection-bias#def-selection-bias",
+   "cie/intro-causal#def-cause"
+  ],
+  [
+   "cie/selection-bias#def-selection-bias",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/selection-bias#def-selection-weight",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/selection-bias#def-selection-weight",
+   "cie/selection-bias#def-loss-to-follow-up"
+  ],
+  [
+   "cie/selection-bias#def-selection-weight",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/selection-bias#def-loss-to-follow-up"
+  ],
+  [
+   "cie/selection-bias#thm-selection-weighting",
+   "cie/selection-bias#def-selection-weight"
+  ],
+  [
+   "cie/standardization#def-aipw",
+   "cie/ip-weighting#def-ip-weighting"
+  ],
+  [
+   "cie/standardization#def-aipw",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/standardization#def-aipw",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#def-aipw",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/standardization#def-aipw",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "cie/standardization#def-doubly-robust",
+   "cie/ip-weighting#def-propensity-score"
+  ],
+  [
+   "cie/standardization#def-doubly-robust",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#def-doubly-robust",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "cie/standardization#def-doubly-robust",
+   "sds/estimator-properties#def-consistent"
+  ],
+  [
+   "cie/standardization#def-outcome-regression",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/standardization#def-parametric-g-formula",
+   "cie/standardization#def-outcome-regression"
+  ],
+  [
+   "cie/standardization#def-parametric-g-formula",
+   "cie/standardization#def-standardization"
+  ],
+  [
+   "cie/standardization#def-parametric-g-formula",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#def-parametric-g-formula",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/standardization#def-standardization",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/standardization#def-standardized-mean",
+   "cie/standardization#def-outcome-regression"
+  ],
+  [
+   "cie/standardization#def-standardized-mean",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/standardization#thm-aipw-error",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/standardization#thm-aipw-error",
+   "cie/standardization#def-aipw"
+  ],
+  [
+   "cie/standardization#thm-aipw-error",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#thm-aipw-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/standardization#thm-double-robustness",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/standardization#thm-double-robustness",
+   "cie/standardization#def-aipw"
+  ],
+  [
+   "cie/standardization#thm-double-robustness",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#thm-double-robustness",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#thm-standardization-identification",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/standardization#thm-standardization-ipw",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/standardization#thm-standardization-ipw",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/standardization#thm-standardization-ipw",
+   "cie/standardization#def-standardized-mean"
+  ],
+  [
+   "cie/standardization#thm-standardization-ipw",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-covariate-history",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-dynamic-strategy",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-dynamic-strategy",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#def-dynamic-strategy",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-following-strategy",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "cie/standardization#def-standardization"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "cie/strategies-over-time#def-following-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-g-formula-over-time",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/strategies-over-time#def-ip-weights-over-time",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-ip-weights-over-time",
+   "cie/ip-weighting#def-ip-weights"
+  ],
+  [
+   "cie/strategies-over-time#def-ip-weights-over-time",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#def-ip-weights-over-time",
+   "cie/strategies-over-time#def-treatment-history"
+  ],
+  [
+   "cie/strategies-over-time#def-ip-weights-over-time",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/strategies-over-time#def-marginal-structural-model",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#def-marginal-structural-model",
+   "cie/strategies-over-time#def-static-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "cie/intro-causal#def-positivity"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "cie/strategies-over-time#def-following-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-positivity-over-time",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "cie/intro-causal#def-cond-exch"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-sequential-exchangeability",
+   "pds/independence#def-cind"
+  ],
+  [
+   "cie/strategies-over-time#def-static-strategy",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-static-strategy",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#def-static-strategy",
+   "cie/strategies-over-time#def-treatment-history"
+  ],
+  [
+   "cie/strategies-over-time#def-static-strategy",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-confounder-feedback",
+   "cie/confounding#def-confounder"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-confounder-feedback",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-history",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-strategy",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-strategy",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#def-treatment-strategy",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "cie/strategies-over-time#def-positivity-over-time"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "cie/strategies-over-time#def-sequential-exchangeability"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#lem-one-round-of-weighting",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/strategies-over-time#def-covariate-history"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/strategies-over-time#def-g-formula-over-time"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/strategies-over-time#def-positivity-over-time"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/strategies-over-time#def-sequential-exchangeability"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#thm-g-formula-over-time",
+   "rme/causal-inference#def-observed-outcome"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/intro-causal#def-potential-outcome"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/strategies-over-time#def-ip-weights-over-time"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/strategies-over-time#def-positivity-over-time"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/strategies-over-time#def-sequential-exchangeability"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/strategies-over-time#def-treatment-strategy"
+  ],
+  [
+   "cie/strategies-over-time#thm-ipw-over-time",
+   "cie/strategies-over-time#lem-one-round-of-weighting"
+  ],
+  [
+   "cie/synthetic-control#def-donor-pool",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/synthetic-control#def-placebo-test",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/synthetic-control#def-placebo-test",
+   "cie/synthetic-control#def-donor-pool"
+  ],
+  [
+   "cie/synthetic-control#def-placebo-test",
+   "cie/synthetic-control#def-synthetic-control"
+  ],
+  [
+   "cie/synthetic-control#def-placebo-test",
+   "cie/synthetic-control#def-synthetic-gap"
+  ],
+  [
+   "cie/synthetic-control#def-synthetic-control",
+   "cie/synthetic-control#def-donor-pool"
+  ],
+  [
+   "cie/synthetic-control#def-synthetic-gap",
+   "cie/synthetic-control#def-synthetic-control"
+  ],
+  [
+   "cie/synthetic-control#prp-synthetic-range",
+   "cie/synthetic-control#def-donor-pool"
+  ],
+  [
+   "cie/synthetic-control#prp-synthetic-range",
+   "cie/synthetic-control#def-synthetic-control"
+  ],
+  [
+   "cie/synthetic-control#thm-synthetic-identification",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/synthetic-control#thm-synthetic-identification",
+   "cie/intro-causal#def-consistency"
+  ],
+  [
+   "cie/synthetic-control#thm-synthetic-identification",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/synthetic-control#thm-synthetic-identification",
+   "cie/synthetic-control#def-synthetic-control"
+  ],
+  [
+   "cie/synthetic-control#thm-synthetic-identification",
+   "cie/synthetic-control#def-synthetic-gap"
+  ],
+  [
+   "cie/target-trial-emulation#def-grace-period",
+   "cie/intro-causal#def-action"
+  ],
+  [
+   "cie/target-trial-emulation#def-immortal-time-bias",
+   "cie/target-trial-emulation#def-immortal-time"
+  ],
+  [
+   "cie/target-trial-emulation#def-itt",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/target-trial-emulation#def-pp",
+   "cie/intro-causal#def-effect"
+  ],
+  [
+   "cie/target-trial-emulation#def-target-trial-protocol",
+   "cie/intro-causal#def-action"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
