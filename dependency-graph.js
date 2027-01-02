@@ -10,7 +10,9 @@
      pages that its page builds on, through any chain (pagePrereqs());
    - an element with id "dependency-graph-site" gets one tree of every div on the site, and an
      element with id "dependency-graph-all" and a data-json attribute (comma-separated URLs of
-     several sites' dependency-graph.json) gets one tree of all those sites together.
+     several sites' dependency-graph.json) gets one tree of all those sites together.  With a
+     data-focus attribute naming one of those sites, that tree has a Show menu, and by default it
+     holds only that site's divs and what they use, directly or through a chain.
      These have hundreds of nodes, so their boxes carry no text: the kind and title show as hovertext.
      The two large trees have a Layout menu (radial, the default, or layered) and a Group-by menu:
      module and page (when the site's graph lists its modules, its sidebar sections), page or none
@@ -33,6 +35,8 @@
   /* The div colors of the notes (custom-callout in _quarto-website.yml); a theorem shares a lemma's blue. */
   var COLOR = { def: "#1B5E20", thm: "#1565C0", lem: "#1565C0", cor: "#00838F", prp: "#827717" };
   var NAME = { def: "Definition", thm: "Theorem", lem: "Lemma", cor: "Corollary", prp: "Proposition" };
+  var UNAVAILABLE = "The dependency graph could not be shown. Reload the page to try again.";
+  var EMPTY = "This dependency graph has no definitions or results yet.";
   var script = document.currentScript;
   var base = script ? script.src.replace(/[^/]*$/, "") : "";
   var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
@@ -836,6 +840,21 @@
       keys.length + ")", layers(keys, nodes, uses), edges, g, true);
   }
 
+  /* The divs of `site` in `keys`, and everything they use, directly or through a chain.
+     Null when `keys` has none of the site's own divs (its graph did not load): then there is
+     nothing to start from, and the tree shows all notes with no Show menu. */
+  function focusKeys(site, keys, nodes, uses) {
+    var used = {};
+    var stack = keys.filter(function (k) { return nodes[k].site === site && !nodes[k].external; });  // another graph's links to it don't count
+    stack.forEach(function (k) { used[k] = 1; });
+    while (stack.length) {
+      (uses[stack.pop()] || []).forEach(function (w) { if (nodes[w] && !used[w]) { used[w] = 1; stack.push(w); } });
+    }
+    var focus = keys.filter(function (k) { return used[k]; });
+    return focus.length ? focus : null;
+  }
+
+  var SHOW_NAME = { focus: "These notes and what they use", all: "All notes" };
   var GROUP_NAME = { module: "Module and page", page: "Page", repo: "Site", none: "None" };
   var LAYOUT_NAME = { radial: "Radial", rings: "Rings", layered: "Layered" };
   var HOW = {
@@ -900,21 +919,29 @@
   }
 
   /* Draw the whole of `g` (a merged graph) into `host`, unlabeled and unfolded, under a Layout menu
-     (radial, the default, or layered) and a Group-by menu offering `groups`, the first the default. */
-  function tree(host, g, nodes, uses, keys, groups) {
-    var ids = {};
-    keys.forEach(function (k) { ids[k] = 1; });
-    var edges = g.edges.filter(function (e) { return ids[e[0]] && ids[e[1]]; }).map(function (e) { return [e[1], e[0]]; });
-    var kinds = {}, levels = layers(keys, nodes, uses), state = { layout: "radial", group: groups[0], bend: BEND_DEFAULT };
+     (radial, the default, or layered) and a Group-by menu offering `groups`, the first the default.
+     With `focus`, a subset of `keys`, a Show menu chooses between that subset, the default, and
+     all of `keys`. */
+  function tree(host, g, nodes, uses, keys, groups, focus) {
+    var kinds = {}, state = { layout: "radial", group: groups[0], bend: BEND_DEFAULT };
     keys.forEach(function (k) { kinds[nodes[k].kind] = 1; });
-    /* A tree joining several sites (g.site is "") says how many boxes each site defines. */
-    var perSite = {}, parts = [];
-    keys.forEach(function (k) { perSite[nodes[k].site] = (perSite[nodes[k].site] || 0) + 1; });
-    if (!g.site) Object.keys(perSite).sort().forEach(function (s) { parts.push(perSite[s] + " from " + s); });
     var p = document.createElement("p");
-    p.textContent = keys.length + " definitions and results" + (parts.length ? " (" + parts.join(", ") + ")" : "") +
-      ", " + edges.length + " dependencies, " + levels.length + " levels.";
     host.appendChild(p);
+    var shown, edges, levels;  // the keys drawn, the arrows among them, and their rows
+    function select(set) {
+      shown = set;
+      var ids = {};
+      shown.forEach(function (k) { ids[k] = 1; });
+      edges = g.edges.filter(function (e) { return ids[e[0]] && ids[e[1]]; }).map(function (e) { return [e[1], e[0]]; });
+      levels = layers(shown, nodes, uses);
+      /* A tree joining several sites (g.site is "") says how many boxes each site defines. */
+      var perSite = {}, parts = [];
+      shown.forEach(function (k) { perSite[nodes[k].site] = (perSite[nodes[k].site] || 0) + 1; });
+      if (!g.site) Object.keys(perSite).sort().forEach(function (s) { parts.push(perSite[s] + " from " + s); });
+      p.textContent = shown.length + " definitions and results" + (parts.length ? " (" + parts.join(", ") + ")" : "") +
+        ", " + edges.length + " dependencies, " + levels.length + " levels.";
+    }
+    select(focus || keys);
     var frame = document.createElement("div");  // what goes full screen: the menus, the key and the diagram
     frame.className = "dg-frame dg-fit";  // fitted by default, so a radial tree opens whole and centered in the column
     host.appendChild(frame);
@@ -929,7 +956,7 @@
     s.className = "dg-scroll";  // FULL_CSS gives it overflow-x:auto, so fit mode can turn that off
     frame.appendChild(s);
     function redraw() {
-      var bands = hierarchy(state.group, keys, nodes, g), svg;
+      var bands = hierarchy(state.group, shown, nodes, g), svg;
       bend = state.bend;
       try {
         if (state.layout !== "layered") svg = drawRadial(bands, nodes, edges, g, state.layout === "rings");
@@ -949,6 +976,8 @@
       s.textContent = "";
       s.appendChild(svg);
     }
+    if (focus) controls.appendChild(menu("Show", ["focus", "all"], SHOW_NAME, "focus",
+      function (v) { select(v === "all" ? keys : focus); redraw(); }));
     controls.appendChild(menu("Layout", ["radial", "rings", "layered"], LAYOUT_NAME, state.layout,
       function (v) { state.layout = v; redraw(); }));
     var groupNames = {};
@@ -1069,11 +1098,30 @@
     controls.appendChild(fit);
   }
 
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  /* Say in a tree's own element what could not be loaded: without a word, a page whose whole
+     content is the tree looks empty.  The console has the cause. */
+  function note(host, text) {
+    if (!host) return;
+    var p = document.createElement("p");
+    p.className = "dg-note";
+    p.setAttribute("role", "status");
+    p.textContent = text;
+    host.appendChild(p);
+  }
+
   /* An element with id "dependency-graph-site" gets a tree of every div on this site. */
   function wholeSite(g, nodes, uses) {
     var host = document.getElementById("dependency-graph-site");
     if (!host) return;
     var mine = Object.keys(nodes).filter(function (k) { return nodes[k].site === g.site && !nodes[k].external; });
+    if (!mine.length) return note(host, EMPTY);
     tree(host, g, nodes, uses, mine, g.modules && g.modules.length ? ["module", "page", "none"] : ["page", "none"]);
   }
 
@@ -1083,8 +1131,9 @@
   function allSites(host) {
     var urls = (host.getAttribute("data-json") || "").split(",").map(function (u) { return u.trim(); }).filter(Boolean);
     Promise.all(urls.map(function (u) {
-      return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; });
+      return getJson(u).catch(function (err) { console.warn(err); return null; });
     })).then(function (all) {
+      var lost = urls.filter(function (u, i) { return !all[i]; });
       var nodes = {}, seen = {}, edges = [], bases = {}, uses = {};
       all.filter(Boolean).forEach(function (j) {
         bases[j.site] = j.base;
@@ -1092,14 +1141,21 @@
         j.edges.forEach(function (e) { var key = e[0] + " " + e[1]; if (!seen[key]) { seen[key] = 1; edges.push(e); } });
       });
       var keys = Object.keys(nodes);
-      if (!keys.length) return;
+      if (!keys.length) return note(host, lost.length ? UNAVAILABLE : EMPTY);
+      if (lost.length) note(host, "This graph leaves out the sites whose data could not be loaded: " + lost.map(siteName).join(", ") + ".");
       edges.forEach(function (e) { (uses[e[0]] = uses[e[0]] || []).push(e[1]); });
       var siteOrder = all.filter(Boolean).map(function (j) { return j.site; });
       Object.keys(nodes).forEach(function (k) {  // a site linked to but not loaded goes last
         if (siteOrder.indexOf(nodes[k].site) < 0) siteOrder.push(nodes[k].site);
       });
-      tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"]);
+      tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"],
+        focusKeys(host.getAttribute("data-focus"), keys, nodes, uses));
     });
+  }
+
+  // The first folder of a graph's address, as in https://example.org/<site>/chapters/dependency-graph.json
+  function siteName(url) {
+    return new URL(url, location.href).pathname.split("/").filter(Boolean)[0] || url;
   }
 
   /* Sort sites so each comes after every site it uses (an edge [a, b] means a uses b), keeping the
@@ -1126,7 +1182,7 @@
 
   var all = document.getElementById("dependency-graph-all");
   if (all) allSites(all);
-  fetch(base + "dependency-graph.json").then(function (r) { return r.json(); }).then(function (g) {
+  getJson(base + "dependency-graph.json").then(function (g) {
     var nodes = {}, uses = {}, usedBy = {};
     g.nodes.forEach(function (n) { nodes[n.id] = n; });
     g.edges.forEach(function (e) {
@@ -1138,5 +1194,8 @@
     wholePage(g, nodes, uses);
     pagePrereqs(g, nodes, uses);
     wholeSite(g, nodes, uses);
-  }).catch(function () { /* the graph is an extra; a missing file leaves the page as it was */ });
+  }).catch(function (err) {  // the folded graphs are extras, so only the page of the site's tree says so
+    console.warn(err);
+    note(document.getElementById("dependency-graph-site"), UNAVAILABLE);
+  });
 })();
